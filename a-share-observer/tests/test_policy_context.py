@@ -19,6 +19,20 @@ class PolicyTests(unittest.TestCase):
 if __name__=='__main__':unittest.main()
 
 class HistoryTests(unittest.TestCase):
+ def test_one_time_stability_record_boundary_repair(self):
+  fixed=next(r for r in json.loads((P/'docs/data/policy-context.json').read_text())['records']
+             if r['id']=='pbc-financial-stability-20261127-v1')
+  broken={k:v for k,v in fixed.items() if k!='availability_boundary'}
+  base={'records':[broken],'events':[]}
+  self.assertTrue(m.check_history(base,{'records':[fixed],'events':[]}))
+  for changed in [
+      {**fixed, 'available_at':'2026-11-28T00:00:00+08:00'},
+      {**fixed, 'availability_boundary':'2026-11-27T00:00:00+08:00'},
+      {**fixed, 'summary':'Changed'}]:
+   with self.subTest(changed=changed):
+    with self.assertRaises(ValueError): m.check_history(base,{'records':[changed],'events':[]})
+  with self.assertRaises(ValueError):
+   m.check_history({'records':[fixed],'events':[]},{'records':[broken],'events':[]})
  def test_immutable_record(self):
   old={'records':[{'id':'a','value':1}],'events':[]}
   with self.assertRaises(ValueError):m.check_history(old,{'records':[{'id':'a','value':2}],'events':[]})
