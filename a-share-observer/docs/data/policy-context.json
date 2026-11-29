@@ -1136,6 +1136,7 @@
       "published_at": null,
       "published_precision": "date",
       "published_date": "2026-11-27",
+      "availability_boundary": "2026-11-28T00:00:00+08:00",
       "observed_at": "2026-11-28T13:27:35Z",
       "available_at": "2026-11-28T13:27:35Z",
       "period": "2026-11-27",
