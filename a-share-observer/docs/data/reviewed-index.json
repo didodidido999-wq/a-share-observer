@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-29T19:17:08.765591+00:00",
+  "generated_at": "2026-11-30T07:44:42.631334+00:00",
   "by_code": {
     "000656.SZ": [
       {
@@ -353,6 +353,46 @@
         "note": "公告确认11月27日停牌一天；按公告安排11月30日复牌，同日起撤销退市风险警示及其他风险警示，简称由*ST春天改为青海春天，日涨跌幅限制仍为10%。 精确公开时刻未核验，不用于历史可知回放。",
         "status": "verified",
         "available_at": "2026-11-27T07:46:00+00:00"
+      }
+    ],
+    "688795.SH": [
+      {
+        "revision": 1,
+        "supersedes": null,
+        "code": "688795.SH",
+        "kind": "event",
+        "value": null,
+        "unit": "",
+        "document_date": "2026-11-30",
+        "published_at": null,
+        "observed_at": "2026-11-30T07:44:42Z",
+        "status": "verified",
+        "id": "moore-threads-buyback-loan-20261130-v1",
+        "metric_id": "stock_buyback_loan",
+        "data_date": "2026-11-23",
+        "source_url": "https://star.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-11-30/688795_20261130_ZIUY.pdf",
+        "source_title": "摩尔线程集中竞价回购报告书（2026-045）",
+        "note": "11月23日董事会批准，11月24日首次披露。同一方案计划用5亿至10亿元回购、价格上限511元/股、期限12个月，拟用于员工持股或股权激励。中行北京分行提供不超过9亿元、期限不超过3年的贷款承诺；并非贷款到账或回购成交。本报告书精确公布时刻未核验。",
+        "available_at": "2026-11-30T07:44:42+00:00"
+      },
+      {
+        "revision": 1,
+        "supersedes": null,
+        "code": "688795.SH",
+        "kind": "event",
+        "value": null,
+        "unit": "",
+        "document_date": "2026-11-30",
+        "published_at": null,
+        "observed_at": "2026-11-30T07:44:42Z",
+        "status": "verified",
+        "id": "moore-threads-share-unlock-notice-20261130-v1",
+        "metric_id": "share_unlock",
+        "data_date": "2026-11-30",
+        "source_url": "https://star.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-11-30/688795_20261130_PRCU.pdf",
+        "source_title": "摩尔线程首发及战略配售部分限售股流通公告（2026-043）",
+        "note": "本公告列47名股东合计185,906,357股（总股本39.55%）拟于12月7日上市流通，其中首发限售173,306,357股、战略配售12,600,000股。解除限售不等于已减持；与回购不是同一事项。精确公布时刻未核验。",
+        "available_at": "2026-11-30T07:44:42+00:00"
       }
     ]
   },

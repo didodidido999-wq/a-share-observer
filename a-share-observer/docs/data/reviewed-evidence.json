@@ -432,6 +432,42 @@
       "source_title": "瑞茂通股价低于1元第三次退市风险提示（2026-133）",
       "note": "公司公告11月26日收盘0.67元/股，连续11个交易日低于1元；连续20个交易日每日收盘低于1元是终止上市条件之一，不表示已达到条件或已被决定退市。 精确公开时刻未核验，不用于历史可知回放。",
       "status": "verified"
+    },
+    {
+      "revision": 1,
+      "supersedes": null,
+      "code": "688795.SH",
+      "kind": "event",
+      "value": null,
+      "unit": "",
+      "document_date": "2026-11-30",
+      "published_at": null,
+      "observed_at": "2026-11-30T07:44:42Z",
+      "status": "verified",
+      "id": "moore-threads-buyback-loan-20261130-v1",
+      "metric_id": "stock_buyback_loan",
+      "data_date": "2026-11-23",
+      "source_url": "https://star.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-11-30/688795_20261130_ZIUY.pdf",
+      "source_title": "摩尔线程集中竞价回购报告书（2026-045）",
+      "note": "11月23日董事会批准，11月24日首次披露。同一方案计划用5亿至10亿元回购、价格上限511元/股、期限12个月，拟用于员工持股或股权激励。中行北京分行提供不超过9亿元、期限不超过3年的贷款承诺；并非贷款到账或回购成交。本报告书精确公布时刻未核验。"
+    },
+    {
+      "revision": 1,
+      "supersedes": null,
+      "code": "688795.SH",
+      "kind": "event",
+      "value": null,
+      "unit": "",
+      "document_date": "2026-11-30",
+      "published_at": null,
+      "observed_at": "2026-11-30T07:44:42Z",
+      "status": "verified",
+      "id": "moore-threads-share-unlock-notice-20261130-v1",
+      "metric_id": "share_unlock",
+      "data_date": "2026-11-30",
+      "source_url": "https://star.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-11-30/688795_20261130_PRCU.pdf",
+      "source_title": "摩尔线程首发及战略配售部分限售股流通公告（2026-043）",
+      "note": "本公告列47名股东合计185,906,357股（总股本39.55%）拟于12月7日上市流通，其中首发限售173,306,357股、战略配售12,600,000股。解除限售不等于已减持；与回购不是同一事项。精确公布时刻未核验。"
     }
   ],
   "catalog": [
