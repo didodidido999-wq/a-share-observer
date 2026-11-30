@@ -2660,6 +2660,16 @@
         "calendar_hash": "a0fbf232f060fb166eb0601fd2abdd13b96d3a801c3d081fedf0bb1926b21316"
       },
       "hash": "08d3066d60eeb642bddbb089a40a48cc0cc642bbb01c03b281e34497c2988684"
+    },
+    {
+      "sequence": 42,
+      "previous_hash": "08d3066d60eeb642bddbb089a40a48cc0cc642bbb01c03b281e34497c2988684",
+      "kind": "activation",
+      "payload": {
+        "forecast_id": "research-20261130T074136Z-427af788b4",
+        "activated_at": "2026-11-30T07:45:06.037788+00:00"
+      },
+      "hash": "20f54ba1297ee0dadcce5107d3dfd5b7d722d843f459a054cda4e9de0ada9ea8"
     }
   ]
 }
