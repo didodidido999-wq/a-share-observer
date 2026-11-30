@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "as_of": "2026-11-29",
-  "checked_at": "2026-11-29",
+  "as_of": "2026-11-30",
+  "checked_at": "2026-11-30",
   "scope": "统一观察清单合并短中期政策研究和增持回购候选，按代码去重。短期5—20个交易日，中期1—6个月；重点为研究顺序，非交易评级。历史902家及11月披露123家公司仍未全量对账；待核线索不计为确认贷款或成交。 六项稳市政策分组采用公开可溯源样本；互换便利无逐股名单、两融仅经营传导观察、主动ETF PCF估算非真实持仓。",
   "method": "2008历史参照：稳市资金→经济政策→真实订单/资源价格→利润增量；不直接复制历史板块。",
   "events": [
@@ -9,10 +9,10 @@
       "id": "margin",
       "title": "融资保证金下调至80%",
       "date": "2026-11-22",
-      "status": "scheduled",
-      "summary": "11月22日正式通知最低融资保证金100%→80%，11月30日起施行。尚未生效；融资空间测算非实际入市；名单为券商/金融科技经营传导观察，不是融资买入名单。 11月26日财通证券发布实施细则，部分注册制新股及北交所标的仍高于80%，存量100%合约调整至80%；不是所有股票统一80%。11月27日华林证券亦公布存量合约同步调整。",
-      "next_date": "2026-11-30",
-      "next": "11月30日生效后核查券商差异化比例、融资余额、净买入、成交与风险，不能把理论融资空间视作实际入市。",
+      "status": "implemented",
+      "summary": "11月22日正式通知最低融资保证金100%→80%，11月30日起施行。2026-11-30已生效；融资空间测算非实际入市；名单为券商/金融科技经营传导观察，不是融资买入名单。 11月26日财通证券发布实施细则，部分注册制新股及北交所标的仍高于80%，存量100%合约调整至80%；不是所有股票统一80%。11月27日华林证券亦公布存量合约同步调整。",
+      "next_date": null,
+      "next": "首日融资买入、偿还、余额及板块流向待核；11月27日融资余额21142.52亿元，仅生效前基准。",
       "source": "https://www.sse.com.cn/aboutus/mediacenter/hotandd/c/c_20261122_10838649.shtml",
       "stock_codes": [
         "300059",
@@ -25,7 +25,9 @@
       ],
       "additional_sources": [
         "https://www.ctsec.com/news/detail/9318061",
-        "https://www.yicai.com/news/103458000.html"
+        "https://www.yicai.com/news/103458000.html",
+        "https://www.szse.cn/disclosure/notice/t20261122_623985.html",
+        "https://data.10jqka.com.cn/market/rzrq/board/sz/"
       ]
     },
     {
@@ -1406,30 +1408,39 @@
       "priority": "重点",
       "state": "active",
       "added_at": "2026-11-24",
-      "updated_at": "2026-11-27",
+      "updated_at": "2026-11-30",
       "company_evidence": [
         {
           "date": "2026-11-23",
           "stage": "主动ETF首日PCF：报道估算持仓≥2亿元（非成交/实仓确认）",
           "source": "https://finance.sina.com.cn/roll/2026-11-23/doc-inizszeh8358303.shtml"
+        },
+        {
+          "date": "2026-11-30",
+          "stage": "首次实际回购99162股、5009.16万元；专项贷未确认",
+          "source": "https://www.nbd.com.cn/articles/2026-11-30/4663140.html"
         }
       ],
-      "review": "待核最新估值、财报、量价及风险\n2026-11-27复筛：通信网和广东算力部署强化政策研究，核实际采购、订单和估值；11月27日大涨后不以主题或涨幅提级。 回购须同计划核对余额、期限和用途。 截至11月25日融资余额/流通市值3.37%，5日融资净买入-64.49万元（东方财富转载交易所数据；非11月27日资金）。最新个股行情、估值与财务尚待完整同口径核对，暂保留原级别。",
+      "review": "待核最新估值、财报、量价及风险\n2026-11-27复筛：通信网和广东算力部署强化政策研究，核实际采购、订单和估值；11月27日大涨后不以主题或涨幅提级。 回购须同计划核对余额、期限和用途。 截至11月25日融资余额/流通市值3.37%，5日融资净买入-64.49万元（东方财富转载交易所数据；非11月27日资金）。最新个股行情、估值与财务尚待完整同口径核对，暂保留原级别。\n2026-11-30：首次成交，距计划下限19.4991亿元、上限39.4991亿元；完整个股估值量价横评未完成，保留排名。",
       "buyback_records": [
         {
           "id": "20261123",
-          "status": "planned",
+          "status": "executed",
           "date": "2026-11-24",
           "subject": "上市公司",
           "loan_cap_100m": null,
           "plan_min_100m": 20,
           "plan_max_100m": 40,
-          "actual_100m": null,
+          "actual_100m": 0.5009163504,
           "deadline": null,
           "purpose": "员工持股/股权激励及维护公司价值",
           "source": "https://finance.eastmoney.com/a/202611243938669713.html",
-          "notes": "11月24日披露报告书，价格上限600元；专项贷款和实际成交待核。",
-          "evidence_level": "权威财经报道"
+          "notes": "11月24日披露报告书，价格上限600元；专项贷款和实际成交待核。 11月30日17:34公开首次成交99162股、5009.163504万元；公告落款12月1日；专项贷款未确认。期限自11月23日董事会批准起3个月。",
+          "evidence_level": "权威财经报道",
+          "additional_sources": [
+            "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12731956&stockid=300308",
+            "https://www.nbd.com.cn/articles/2026-11-30/4663140.html"
+          ]
         }
       ],
       "core_rank": 13
@@ -8722,6 +8733,153 @@
           "evidence_level": "公司公告全文（指定报刊或镜像）"
         }
       ]
+    },
+    {
+      "code": "603067",
+      "name": "振华股份",
+      "themes": [
+        "buyback"
+      ],
+      "horizons": [
+        "short",
+        "medium"
+      ],
+      "drivers": [
+        {
+          "theme": "buyback",
+          "logic": "专项贷款承诺及回购计划；核实际执行"
+        }
+      ],
+      "priority": "观察",
+      "state": "active",
+      "added_at": "2026-11-30",
+      "updated_at": "2026-11-30",
+      "company_evidence": [
+        {
+          "date": "2026-11-30",
+          "stage": "专项贷款承诺及回购进展核验；提款未知",
+          "source": "https://www.cfi.net.cn/p20261129000247.html"
+        }
+      ],
+      "review": "\n2026-11-30：11月29日公开、公告落款11月30日；招行黄石分行承诺36个月，回购期限12个月、上限40.65元。实际签约、提款、成交未核。 财务、估值、量价及风险未完成同口径比较，保持观察。",
+      "buyback_records": [
+        {
+          "id": "20261124-company",
+          "status": "loan",
+          "date": "2026-11-30",
+          "subject": "上市公司",
+          "loan_cap_100m": 1.8,
+          "plan_min_100m": 1,
+          "plan_max_100m": 2,
+          "actual_100m": null,
+          "deadline": null,
+          "purpose": "股权激励、员工持股及可转债转股",
+          "source": "https://www.cfi.net.cn/p20261129000247.html",
+          "additional_sources": [
+            "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12721928&stockid=603067"
+          ],
+          "notes": "11月29日公开、公告落款11月30日；招行黄石分行承诺36个月，回购期限12个月、上限40.65元。实际签约、提款、成交未核。",
+          "evidence_level": "公司公告全文镜像"
+        }
+      ]
+    },
+    {
+      "code": "601609",
+      "name": "金田股份",
+      "themes": [
+        "buyback"
+      ],
+      "horizons": [
+        "short",
+        "medium"
+      ],
+      "drivers": [
+        {
+          "theme": "buyback",
+          "logic": "专项贷款承诺及回购计划；核实际执行"
+        }
+      ],
+      "priority": "观察",
+      "state": "active",
+      "added_at": "2026-11-30",
+      "updated_at": "2026-11-30",
+      "company_evidence": [
+        {
+          "date": "2026-11-30",
+          "stage": "专项贷款承诺及回购进展核验；提款未知",
+          "source": "https://www.nbd.com.cn/articles/2026-11-30/4662980.html"
+        }
+      ],
+      "review": "\n2026-11-30：11月30日16:44公开，巨潮公告索引12月1日；农行宁波江北分行承诺函有效24个月（非贷款期限）。11月26日原公告累计回购128万股、1011.0251万元；实际用贷未知。 财务、估值、量价及风险未完成同口径比较，保持观察。",
+      "buyback_records": [
+        {
+          "id": "20261124-company",
+          "status": "executed",
+          "date": "2026-11-30",
+          "subject": "上市公司",
+          "loan_cap_100m": 3.6,
+          "plan_min_100m": 2,
+          "plan_max_100m": 4,
+          "actual_100m": 0.10110251,
+          "deadline": "2027-11-23",
+          "purpose": "员工持股或股权激励",
+          "source": "https://www.nbd.com.cn/articles/2026-11-30/4662980.html",
+          "additional_sources": [
+            "https://static.cninfo.com.cn/finalpage/2026-11-26/1225687418.PDF"
+          ],
+          "notes": "11月30日16:44公开，巨潮公告索引12月1日；农行宁波江北分行承诺函有效24个月（非贷款期限）。11月26日原公告累计回购128万股、1011.0251万元；实际用贷未知。",
+          "evidence_level": "首次成交原公告；贷款权威报道"
+        }
+      ]
+    },
+    {
+      "code": "300248",
+      "name": "新开普",
+      "themes": [
+        "buyback"
+      ],
+      "horizons": [
+        "short",
+        "medium"
+      ],
+      "drivers": [
+        {
+          "theme": "buyback",
+          "logic": "专项贷款承诺及回购计划；核实际执行"
+        }
+      ],
+      "priority": "观察",
+      "state": "active",
+      "added_at": "2026-11-30",
+      "updated_at": "2026-11-30",
+      "company_evidence": [
+        {
+          "date": "2026-11-30",
+          "stage": "专项贷款承诺及回购进展核验；提款未知",
+          "source": "https://wap.stockstar.com/detail/AN2026112600003661"
+        }
+      ],
+      "review": "\n2026-11-30：11月26日公告补录；工行河南省分行承诺3年；11月9日董事会通过，回购期限12个月、价格上限12.37元。提款及成交待核，原公告全文待补。 财务、估值、量价及风险未完成同口径比较，保持观察。",
+      "buyback_records": [
+        {
+          "id": "20261109-company",
+          "status": "loan",
+          "date": "2026-11-26",
+          "subject": "上市公司",
+          "loan_cap_100m": 0.54,
+          "plan_min_100m": 0.3,
+          "plan_max_100m": 0.6,
+          "actual_100m": null,
+          "deadline": null,
+          "purpose": "员工持股或股权激励",
+          "source": "https://wap.stockstar.com/detail/AN2026112600003661",
+          "additional_sources": [
+            "https://www.caiwennews.com/article/1718249.shtml"
+          ],
+          "notes": "11月26日公告补录；工行河南省分行承诺3年；11月9日董事会通过，回购期限12个月、价格上限12.37元。提款及成交待核，原公告全文待补。",
+          "evidence_level": "公司公告摘要及财经报道"
+        }
+      ]
     }
   ],
   "change_log": [
@@ -8776,6 +8934,10 @@
     {
       "date": "2026-11-29",
       "summary": "补充首批主动ETF首周规模变化和PCF镜像核验渠道，第三方统计单独标识，非实际交易、不调整个股排名。来源：https://finance.eastmoney.com/a/202611293942457257.html"
+    },
+    {
+      "date": "2026-11-30",
+      "summary": "融资保证金下限80%已生效，首日融资净额待核；中际旭创首次回购5009.16万元（专项贷未确认）；新增振华、金田、新开普为观察，金田历史首次成交1011.0251万元，用贷未知。定向核验未完成全候选横评，保留重点排序。"
     }
   ],
   "archived": [],
@@ -8855,8 +9017,8 @@
       "id": "margin",
       "name": "融资融券逆周期调节",
       "value": "100% → 80%",
-      "detail": "11月30日生效；券商及金融科技仅经营受益观察。",
-      "basis": "正式通知，待生效"
+      "detail": "11月30日已生效；券商及金融科技仅经营受益观察，首日融资净额待核。",
+      "basis": "正式通知，已生效"
     }
   ]
 }
