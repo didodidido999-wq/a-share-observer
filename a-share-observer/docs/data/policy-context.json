@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-11-30T13:22:38Z",
+  "checked_at": "2026-11-30T14:03:33Z",
   "records": [
     {
       "id": "nbs-2026q3-gdp-v1",
@@ -1200,6 +1200,65 @@
       ],
       "interpretation": "生产恢复扩张，但需求仍收缩，政策研究优先验证实际订单、回款和盈利。",
       "limitations": "调查扩散指数非同比产值增速；不直接推断个股业绩。"
+    },
+    {
+      "id": "pbc-20261130-overnight-repo-v1",
+      "revision": 1,
+      "supersedes": null,
+      "title": "人民银行11月30日开展10835亿元隔夜逆回购",
+      "kind": "policy",
+      "source_url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026113008494995067/index.html",
+      "source_name": "中国人民银行公开市场业务操作室",
+      "published_at": "2026-11-30T09:20:30+08:00",
+      "published_precision": "datetime",
+      "published_date": "2026-11-30",
+      "observed_at": "2026-11-30T14:03:33Z",
+      "available_at": "2026-11-30T14:03:33Z",
+      "period": "2026-11-30，隔夜期",
+      "summary": "人民银行以固定利率、数量招标开展隔夜逆回购，投标量和中标量均为10835亿元，操作利率1.25%。",
+      "metrics": [
+        {
+          "name": "隔夜逆回购中标量",
+          "value": 10835,
+          "unit": "亿元",
+          "basis": "当日隔夜逆回购操作毛额"
+        },
+        {
+          "name": "隔夜操作利率",
+          "value": 1.25,
+          "unit": "%",
+          "basis": "隔夜逆回购固定操作利率"
+        }
+      ],
+      "interpretation": "隔夜、七天及中期操作按期限单列。",
+      "limitations": "本公告不提供到期对照，不能单独推算净投放，也不代表股票资金流入。"
+    },
+    {
+      "id": "mof-20261201-treasury-cash-deposit-24-plan-v1",
+      "revision": 1,
+      "supersedes": null,
+      "title": "财政部计划12月1日招标第24期国库现金定存",
+      "kind": "policy",
+      "source_url": "https://gks.mof.gov.cn/gongzuodongtai/202611/t20261126_4005436.htm",
+      "source_name": "财政部国库司",
+      "published_at": null,
+      "published_date": "2026-11-26",
+      "published_precision": "date",
+      "availability_boundary": "2026-11-27T00:00:00+08:00",
+      "observed_at": "2026-11-30T14:03:33Z",
+      "available_at": "2026-11-30T14:03:33Z",
+      "period": "2026-12-01至2027-02-02，2个月",
+      "summary": "第24期中央国库现金管理商业银行定期存款计划为1000亿元，12月1日北京时间9:00至9:30招标，当日起息，2027年2月2日到期。",
+      "metrics": [
+        {
+          "name": "计划存款量",
+          "value": 1000,
+          "unit": "亿元",
+          "basis": "计划招标量，非中标量"
+        }
+      ],
+      "interpretation": "是中央国库现金管理的商业银行定期存款安排，应与央行隔夜逆回购按工具区分。",
+      "limitations": "本通知只有计划，不代表已招标、已投放或股票资金。财政部网页只列发布日期。"
     }
   ],
   "events": [
