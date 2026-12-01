@@ -1291,6 +1291,38 @@
       ],
       "interpretation": "隔夜、七天及中期操作按期限单列。",
       "limitations": "本公告不提供到期对照，不能单独推算净投放，也不代表股票资金流入。"
+    },
+    {
+      "id": "margin-20261130-first-day-v1",
+      "revision": 1,
+      "supersedes": null,
+      "title": "融资保证金新规首日三所融资余额增加572.65亿元",
+      "kind": "market",
+      "source_url": "https://xinwen.bjd.com.cn/content/s6b0e28bde4b0e42f8f038fe4.html",
+      "source_name": "北京日报（转述沪深北交易所数据）",
+      "published_at": "2026-12-01T09:54:00+08:00",
+      "published_precision": "datetime",
+      "published_date": "2026-12-01",
+      "observed_at": "2026-12-01T13:05:40Z",
+      "available_at": "2026-12-01T13:05:40Z",
+      "period": "2026-11-30",
+      "summary": "沪深北交易所融资余额21715.15亿元，较上日增加572.65亿元。上交所11357.98亿元（+296.11），深交所10282.96亿元（+273.72），北交所74.21亿元（+2.82）。",
+      "metrics": [
+        {
+          "name": "融资余额",
+          "value": 21715.15,
+          "unit": "亿元",
+          "basis": "沪深北交易所融资余额，非两融总额"
+        },
+        {
+          "name": "融资余额日增",
+          "value": 572.65,
+          "unit": "亿元",
+          "basis": "较11月27日"
+        }
+      ],
+      "interpretation": "融资政策实施首日出现融资余额大幅增加；尚不足以确定全部新增由政策导致。",
+      "limitations": "媒体转述交易所数据，尚未逐所独立下载；融资客户交易不是国家队或互换便利实际买入。"
     }
   ],
   "events": [
