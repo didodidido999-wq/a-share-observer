@@ -1259,6 +1259,38 @@
       ],
       "interpretation": "是中央国库现金管理的商业银行定期存款安排，应与央行隔夜逆回购按工具区分。",
       "limitations": "本通知只有计划，不代表已招标、已投放或股票资金。财政部网页只列发布日期。"
+    },
+    {
+      "id": "pbc-20261201-overnight-repo-v1",
+      "revision": 1,
+      "supersedes": null,
+      "title": "人民银行12月1日开展13970亿元隔夜逆回购",
+      "kind": "policy",
+      "source_url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026120108501543972/index.html",
+      "source_name": "中国人民银行公开市场业务操作室",
+      "published_at": "2026-12-01T09:20:30+08:00",
+      "published_precision": "datetime",
+      "published_date": "2026-12-01",
+      "observed_at": "2026-12-01T07:41:01Z",
+      "available_at": "2026-12-01T07:41:01Z",
+      "period": "2026-12-01，隔夜期",
+      "summary": "人民银行以固定利率、数量招标开展隔夜逆回购，投标量和中标量均为13970亿元，操作利率1.25%。",
+      "metrics": [
+        {
+          "name": "隔夜逆回购中标量",
+          "value": 13970,
+          "unit": "亿元",
+          "basis": "当日隔夜逆回购操作毛额"
+        },
+        {
+          "name": "隔夜操作利率",
+          "value": 1.25,
+          "unit": "%",
+          "basis": "隔夜逆回购固定操作利率"
+        }
+      ],
+      "interpretation": "隔夜、七天及中期操作按期限单列。",
+      "limitations": "本公告不提供到期对照，不能单独推算净投放，也不代表股票资金流入。"
     }
   ],
   "events": [
