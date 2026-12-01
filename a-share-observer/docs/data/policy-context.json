@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-11-30T14:03:33Z",
+  "checked_at": "2026-12-01T14:30:06Z",
   "records": [
     {
       "id": "nbs-2026q3-gdp-v1",
@@ -1323,6 +1323,71 @@
       ],
       "interpretation": "融资政策实施首日出现融资余额大幅增加；尚不足以确定全部新增由政策导致。",
       "limitations": "媒体转述交易所数据，尚未逐所独立下载；融资客户交易不是国家队或互换便利实际买入。"
+    },
+    {
+      "id": "mof-20261201-treasury-cash-deposit-24-result-v2",
+      "revision": 2,
+      "supersedes": "mof-20261201-treasury-cash-deposit-24-plan-v1",
+      "title": "财政部确认第24期国库现金定存中标1000亿元",
+      "kind": "policy",
+      "source_url": "https://gks.mof.gov.cn/gongzuodongtai/202612/t20261201_4005676.htm",
+      "source_name": "财政部国库司",
+      "published_at": null,
+      "published_date": "2026-12-01",
+      "published_precision": "date",
+      "availability_boundary": "2026-12-02T00:00:00+08:00",
+      "observed_at": "2026-12-01T14:30:06Z",
+      "available_at": "2026-12-02T00:00:00+08:00",
+      "period": "2026-12-01至2027-02-02，2个月",
+      "summary": "12月1日上午招标完成，2个月期，实际中标1000亿元、利率1.35%，31家投标、22家中标。12月1日起息，2027年2月2日到期。",
+      "metrics": [
+        {
+          "name": "实际中标量",
+          "value": 1000,
+          "unit": "亿元",
+          "basis": "中央国库现金定存招标结果"
+        },
+        {
+          "name": "中标利率",
+          "value": 1.35,
+          "unit": "%",
+          "basis": "单一价格招标中标利率"
+        }
+      ],
+      "interpretation": "计划已取得官方中标结果；与央行隔夜逆回购分开记录。",
+      "limitations": "财政部原文只给发布日期；9:00–9:30是招标时段，不是公布时间。金额非股市资金，也不是货币市场净投放。"
+    },
+    {
+      "id": "margin-20261130-first-day-v2",
+      "revision": 2,
+      "supersedes": "margin-20261130-first-day-v1",
+      "title": "融资保证金新规首日三所融资余额增加572.65亿元",
+      "kind": "statistic",
+      "source_url": "https://news.bjd.com.cn/2026/12/01/12049881.shtml",
+      "source_name": "北京日报（转述沪深北交易所数据）",
+      "published_at": "2026-12-01T09:54:00+08:00",
+      "published_precision": "datetime",
+      "published_date": "2026-12-01",
+      "observed_at": "2026-12-01T14:30:06Z",
+      "available_at": "2026-12-01T14:30:06Z",
+      "period": "2026-11-30",
+      "summary": "沪深北交易所融资余额21715.15亿元，较上日增加572.65亿元。上交所11357.98亿元（+296.11），深交所10282.96亿元（+273.72），北交所74.21亿元（+2.82）。",
+      "metrics": [
+        {
+          "name": "融资余额",
+          "value": 21715.15,
+          "unit": "亿元",
+          "basis": "沪深北交易所融资余额，非两融总额"
+        },
+        {
+          "name": "融资余额日增",
+          "value": 572.65,
+          "unit": "亿元",
+          "basis": "较11月27日"
+        }
+      ],
+      "interpretation": "融资政策实施首日出现融资余额大幅增加；尚不足以确定全部新增由政策导致。",
+      "limitations": "北京日报转述沪深北交易所数据，未逐所独立下载。与中证数据融资融券日表不是同一口径，不混算；也不是国家队或互换便利实际买入。"
     }
   ],
   "events": [
@@ -1523,6 +1588,24 @@
       "warning": "景气扩张与实际订单、企业盈利及股票涨幅须分开；无一致预期不判断超预期。",
       "revision": 2,
       "supersedes": "nbs-20261130-pmi"
+    },
+    {
+      "id": "nbs-20261204-materials-v1",
+      "title": "11月下旬重要生产资料价格",
+      "scheduled_at": "2026-12-04T09:30:00+08:00",
+      "timezone": "Asia/Shanghai",
+      "announced_at": "2026-01-16T17:04:00+08:00",
+      "observed_at": "2026-12-01T14:30:06Z",
+      "available_at": "2026-12-01T14:30:06Z",
+      "source_url": "https://www.stats.gov.cn/fbyg/202302/t20230220_1913676.html",
+      "status": "scheduled",
+      "plan": "国家统计局发布预告；留意铜、铝、钢材和能源旬价相对中旬变化。",
+      "result": null,
+      "result_published_at": null,
+      "consensus": null,
+      "warning": "预告不是结果；旬度流通价格不等同PPI。",
+      "revision": 1,
+      "supersedes": null
     }
   ],
   "watchlist": [
