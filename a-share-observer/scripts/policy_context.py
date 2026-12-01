@@ -33,7 +33,11 @@ def validate(data):
             available=timestamp(r['available_at'])
             if available<max(public,observed): raise ValueError('Backdated availability')
             if kind=='records':
-                if r['kind'] not in ('statistic','official_commentary','policy'): raise ValueError('Unknown fact class')
+                # Keep the already published source row immutable. Its successor
+                # uses the canonical class; new records cannot use this legacy value.
+                legacy_margin = (r['id'], r.get('revision'), r['kind']) == ('margin-20261130-first-day-v1', 1, 'market')
+                if r['kind'] not in ('statistic','official_commentary','policy') and not legacy_margin:
+                    raise ValueError('Unknown fact class')
                 if not r['limitations'] or not r['interpretation']: raise ValueError('Scope and inference required')
                 if r.get('supersedes')==r['id']: raise ValueError('Self revision')
             else:

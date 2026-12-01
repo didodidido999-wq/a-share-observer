@@ -8,6 +8,11 @@ m=importlib.util.module_from_spec(s);s.loader.exec_module(m)
 class PolicyTests(unittest.TestCase):
  def setUp(self): self.d=json.loads((P/'docs/data/policy-context.json').read_text())
  def test_valid(self): m.validate(self.d)
+ def test_legacy_margin_class_is_not_allowed_for_new_records(self):
+  legacy=next(r for r in self.d['records'] if r['id']=='margin-20261130-first-day-v1')
+  self.assertEqual(legacy['kind'],'market')
+  with self.assertRaisesRegex(ValueError,'Unknown fact class'):
+   m.append(self.d,{'checked_at':self.d['checked_at'],'records':[{**legacy,'id':'another-market-v1'}]})
  def test_backdate(self):
   self.d['records'][0]['available_at']='2026-01-01T00:00:00Z'
   with self.assertRaises(ValueError): m.validate(self.d)
