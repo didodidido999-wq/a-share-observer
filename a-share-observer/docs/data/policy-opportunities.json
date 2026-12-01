@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "as_of": "2026-11-30",
-  "checked_at": "2026-11-30",
+  "as_of": "2026-12-01",
+  "checked_at": "2026-12-01",
   "scope": "统一观察清单合并短中期政策研究和增持回购候选，按代码去重。短期5—20个交易日，中期1—6个月；重点为研究顺序，非交易评级。历史902家及11月披露123家公司仍未全量对账；待核线索不计为确认贷款或成交。 六项稳市政策分组采用公开可溯源样本；互换便利无逐股名单、两融仅经营传导观察、主动ETF PCF估算非真实持仓。",
   "method": "2008历史参照：稳市资金→经济政策→真实订单/资源价格→利润增量；不直接复制历史板块。",
   "events": [
@@ -12,7 +12,7 @@
       "status": "implemented",
       "summary": "11月22日正式通知最低融资保证金100%→80%，11月30日起施行。2026-11-30已生效；融资空间测算非实际入市；名单为券商/金融科技经营传导观察，不是融资买入名单。 11月26日财通证券发布实施细则，部分注册制新股及北交所标的仍高于80%，存量100%合约调整至80%；不是所有股票统一80%。11月27日华林证券亦公布存量合约同步调整。",
       "next_date": null,
-      "next": "首日融资买入、偿还、余额及板块流向待核；11月27日融资余额21142.52亿元，仅生效前基准。",
+      "next": "11月30日沪深北融资余额21715.15亿元，较上日增加572.65亿元（北京日报12月1日转述交易所数据）；半导体净买额超百亿（财联社）。继续核对融资持续性、板块集中及价格位置，融资非国家队买盘。",
       "source": "https://www.sse.com.cn/aboutus/mediacenter/hotandd/c/c_20261122_10838649.shtml",
       "stock_codes": [
         "300059",
@@ -27,7 +27,9 @@
         "https://www.ctsec.com/news/detail/9318061",
         "https://www.yicai.com/news/103458000.html",
         "https://www.szse.cn/disclosure/notice/t20261122_623985.html",
-        "https://data.10jqka.com.cn/market/rzrq/board/sz/"
+        "https://data.10jqka.com.cn/market/rzrq/board/sz/",
+        "https://xinwen.bjd.com.cn/content/s6b0e28bde4b0e42f8f038fe4.html",
+        "https://www.sina.cn/news/detail/5371245375784792.html"
       ]
     },
     {
@@ -2103,7 +2105,8 @@
       "name": "美的集团",
       "themes": [
         "consumer",
-        "fundwatch"
+        "fundwatch",
+        "buyback"
       ],
       "horizons": [
         "medium"
@@ -2116,20 +2119,49 @@
         {
           "theme": "fundwatch",
           "logic": "首批主动ETF上市首日PCF估算配置；非实时持仓"
+        },
+        {
+          "theme": "buyback",
+          "logic": "公司回购计划实施结果；已完成不计未来买盘"
         }
       ],
       "priority": "观察",
       "state": "active",
       "added_at": "2026-11-24",
-      "updated_at": "2026-11-27",
+      "updated_at": "2026-12-01",
       "company_evidence": [
         {
           "date": "2026-11-23",
           "stage": "主动ETF首日PCF：报道估算持仓≥3亿元（非成交/实仓确认）",
           "source": "https://finance.sina.com.cn/roll/2026-11-23/doc-inizszeh8358303.shtml"
+        },
+        {
+          "date": "2026-12-01",
+          "stage": "公司回购完成",
+          "source": "https://finance.eastmoney.com/a/202612013944166358.html"
         }
       ],
-      "review": "待核最新估值、财报、量价及风险"
+      "review": "待核最新估值、财报、量价及风险\n2026-12-01：12月1日宣布本期实施完毕，累计148497601股、121.06亿元（11月20日公告已披露精确金额121.0575085亿元，股数一致，未见新增成交）；剩余未来买盘为0；专项贷款未知。 财务、估值、量价横评未完成，保留原优先级。",
+      "buyback_records": [
+        {
+          "id": "20260330-company",
+          "status": "complete",
+          "date": "2026-12-01",
+          "subject": "上市公司",
+          "loan_cap_100m": null,
+          "plan_min_100m": 65,
+          "plan_max_100m": 130,
+          "actual_100m": 121.0575085,
+          "deadline": null,
+          "purpose": "注销减资",
+          "source": "https://finance.eastmoney.com/a/202612013944166358.html",
+          "additional_sources": [
+            "https://reportify.cn/filings/1321205821522186240"
+          ],
+          "notes": "12月1日宣布本期实施完毕，累计148497601股、121.06亿元（11月20日公告已披露精确金额121.0575085亿元，股数一致，未见新增成交）；剩余未来买盘为0；专项贷款未知。",
+          "evidence_level": "当日权威报道＋历史公告摘要"
+        }
+      ]
     },
     {
       "code": "000651",
@@ -8880,6 +8912,154 @@
           "evidence_level": "公司公告摘要及财经报道"
         }
       ]
+    },
+    {
+      "code": "002080",
+      "name": "中材科技",
+      "themes": [
+        "buyback"
+      ],
+      "horizons": [
+        "short",
+        "medium"
+      ],
+      "drivers": [
+        {
+          "theme": "buyback",
+          "logic": "公司回购及融资证据，核实施与经营风险"
+        }
+      ],
+      "priority": "观察",
+      "state": "active",
+      "added_at": "2026-12-01",
+      "company_evidence": [
+        {
+          "date": "2026-12-01",
+          "stage": "新增专项贷款承诺",
+          "source": "https://news.ifeng.com/c/8yVQHRhE0Og"
+        }
+      ],
+      "review": "2026-12-01：12月1日取得农行北京分行贷款承诺，3年、年利率1.55%；11月13日董事会方案，股东会批准结果及实际回购/提款待核；回购上限62.70元。财经报道转述，贷款原公告待补。 财务、估值、量价横评未完成，保留原优先级。",
+      "updated_at": "2026-12-01",
+      "buyback_records": [
+        {
+          "id": "20261113-company",
+          "status": "loan",
+          "date": "2026-12-01",
+          "subject": "上市公司",
+          "loan_cap_100m": 2.25,
+          "plan_min_100m": 2,
+          "plan_max_100m": 2.5,
+          "actual_100m": null,
+          "deadline": null,
+          "purpose": "注销",
+          "source": "https://news.ifeng.com/c/8yVQHRhE0Og",
+          "additional_sources": [
+            "https://epaper.cs.com.cn/zgzqb/html/2026-11/14/nw.D110000zgzqb_20261114_6-B044.htm"
+          ],
+          "notes": "12月1日取得农行北京分行贷款承诺，3年、年利率1.55%；11月13日董事会方案，股东会批准结果及实际回购/提款待核；回购上限62.70元。财经报道转述，贷款原公告待补。",
+          "evidence_level": "指定报刊方案公告＋当日权威报道"
+        }
+      ]
+    },
+    {
+      "code": "601616",
+      "name": "广电电气",
+      "themes": [
+        "buyback"
+      ],
+      "horizons": [
+        "short",
+        "medium"
+      ],
+      "drivers": [
+        {
+          "theme": "buyback",
+          "logic": "公司回购及融资证据，核实施与经营风险"
+        }
+      ],
+      "priority": "观察",
+      "state": "active",
+      "added_at": "2026-12-01",
+      "company_evidence": [
+        {
+          "date": "2026-12-01",
+          "stage": "公司实际回购及融资披露",
+          "source": "https://cj.sina.com.cn/articles/view/5182171545/134e1a99902002lvry"
+        }
+      ],
+      "review": "2026-12-01：12月1日新增工行上海奉贤支行7200万元承诺，期限不超过3年；11月16日增加自筹资金来源。10月31日累计回购2980.20万股、11127.25万元，已达下限；11月最新成交及实际用贷未知，不能把旧成交归于新贷款。 财务、估值、量价横评未完成，保留原优先级。",
+      "updated_at": "2026-12-01",
+      "buyback_records": [
+        {
+          "id": "20260729-company",
+          "status": "executed",
+          "date": "2026-12-01",
+          "subject": "上市公司",
+          "loan_cap_100m": 0.72,
+          "plan_min_100m": 1,
+          "plan_max_100m": 2,
+          "actual_100m": 1.112725,
+          "deadline": "2027-07-29",
+          "purpose": "员工持股或股权激励",
+          "source": "https://cj.sina.com.cn/articles/view/5182171545/134e1a99902002lvry",
+          "additional_sources": [
+            "https://paper.cnstock.com/html/2026-11/02/content_2286025.htm"
+          ],
+          "notes": "12月1日新增工行上海奉贤支行7200万元承诺，期限不超过3年；11月16日增加自筹资金来源。10月31日累计回购2980.20万股、11127.25万元，已达下限；11月最新成交及实际用贷未知，不能把旧成交归于新贷款。",
+          "evidence_level": "指定报刊成交公告＋当日权威报道"
+        }
+      ]
+    },
+    {
+      "code": "002475",
+      "name": "立讯精密",
+      "themes": [
+        "buyback"
+      ],
+      "horizons": [
+        "short",
+        "medium"
+      ],
+      "drivers": [
+        {
+          "theme": "buyback",
+          "logic": "公司回购及融资证据，核实施与经营风险"
+        }
+      ],
+      "priority": "观察",
+      "state": "active",
+      "added_at": "2026-12-01",
+      "company_evidence": [
+        {
+          "date": "2026-12-01",
+          "stage": "公司实际回购及融资披露",
+          "source": "https://tw.tradingview.com/news/gelonghui%3A3f7c48f88acdf%3A0/"
+        }
+      ],
+      "review": "2026-12-01：截至11月30日累计2862.1万股、14.998758亿元；相较10月31日999915944.13元增加499959871.76元，资金来源披露为自筹（含专项贷款等），提款及贷款实际占比未拆分；下限已达，上限尚余5.00124亿元。三季报经营现金流-64.34亿元，需验证现金转换，非自动提升重点。 财务、估值、量价横评未完成，保留原优先级。",
+      "updated_at": "2026-12-01",
+      "buyback_records": [
+        {
+          "id": "20251231-company",
+          "status": "executed",
+          "date": "2026-12-01",
+          "subject": "上市公司",
+          "loan_cap_100m": null,
+          "plan_min_100m": 10,
+          "plan_max_100m": 20,
+          "actual_100m": 14.9987581589,
+          "deadline": "2026-12-31",
+          "purpose": "员工持股或股权激励",
+          "source": "https://tw.tradingview.com/news/gelonghui%3A3f7c48f88acdf%3A0/",
+          "additional_sources": [
+            "https://www.nbd.com.cn/articles/2026-10-15/4605966.html",
+            "https://www.ithome.com/1/019/752.htm"
+          ],
+          "notes": "截至11月30日累计2862.1万股、14.998758亿元；相较10月31日999915944.13元增加499959871.76元，资金来源披露为自筹（含专项贷款等），提款及贷款实际占比未拆分；下限已达，上限尚余5.00124亿元。三季报经营现金流-64.34亿元，需验证现金转换，非自动提升重点。",
+          "evidence_level": "当日公告报道＋历史公告报道，原公告待补"
+        }
+      ]
     }
   ],
   "change_log": [
@@ -8938,6 +9118,10 @@
     {
       "date": "2026-11-30",
       "summary": "融资保证金下限80%已生效，首日融资净额待核；中际旭创首次回购5009.16万元（专项贷未确认）；新增振华、金田、新开普为观察，金田历史首次成交1011.0251万元，用贷未知。定向核验未完成全候选横评，保留重点排序。"
+    },
+    {
+      "date": "2026-12-01",
+      "summary": "融资首日余额增加572.65亿元，半导体净买入超百亿；新增中材科技、广电电气贷款承诺，立讯精密回购进展，美的集团回购完成。全部为公告报道及历史公告交叉核验，未取得最新贷款原公告。未完成全候选量价/财务横评，不改重点排名。"
     }
   ],
   "archived": [],
@@ -9017,7 +9201,7 @@
       "id": "margin",
       "name": "融资融券逆周期调节",
       "value": "100% → 80%",
-      "detail": "11月30日已生效；券商及金融科技仅经营受益观察，首日融资净额待核。",
+      "detail": "11月30日生效；沪深北首日融资余额增加572.65亿元，半导体净买额超百亿（媒体转述交易所/行业统计）；非国家队买入，券商为经营传导观察。",
       "basis": "正式通知，已生效"
     }
   ]
