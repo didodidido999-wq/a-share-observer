@@ -352,19 +352,29 @@ def snapshot_index_rows(records,day):
     observed={}
     rejected=[]
     def get(group):
-        try:
-            d=base.client_get('/api/a-share-index/prices/snapshot',
-                              {'thscodes':','.join(x['code'] for x in group)})
-            return d.get('item',[]),[]
-        except base.ApiError as error:
-            if 'API业务代码 1002 (' not in str(error):
-                raise
-            if len(group)==1:
-                return [],[group[0]['code']]
-            mid=len(group)//2
-            left,bad_left=get(group[:mid])
-            right,bad_right=get(group[mid:])
-            return left+right,bad_left+bad_right
+        endpoint='/api/a-share-index/prices/snapshot'
+        params={'thscodes':','.join(x['code'] for x in group)}
+        delays=(2,5)
+        for attempt in range(len(delays)+1):
+            try:
+                d=base.client_get(endpoint,params)
+                return d.get('item',[]),[]
+            except base.ApiError as error:
+                message=str(error)
+                # The provider documents 5002 as an upstream error. Retry
+                # the same read, bounded; never turn it into a missing quote.
+                if message==f'API业务代码 5002 ({endpoint})' and attempt<len(delays):
+                    print(f'WARN index snapshot upstream 5002; retry in {delays[attempt]}s')
+                    time.sleep(delays[attempt])
+                    continue
+                if 'API业务代码 1002 (' not in message:
+                    raise
+                if len(group)==1:
+                    return [],[group[0]['code']]
+                mid=len(group)//2
+                left,bad_left=get(group[:mid])
+                right,bad_right=get(group[mid:])
+                return left+right,bad_left+bad_right
     with ThreadPoolExecutor(max_workers=base.MAX_WORKERS) as ex:
         for items,bad in ex.map(get,groups):
             rejected.extend(bad)
