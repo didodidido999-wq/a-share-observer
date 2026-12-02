@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-01T14:30:06Z",
+  "checked_at": "2026-12-02T07:41:34Z",
   "records": [
     {
       "id": "nbs-2026q3-gdp-v1",
@@ -1388,6 +1388,38 @@
       ],
       "interpretation": "融资政策实施首日出现融资余额大幅增加；尚不足以确定全部新增由政策导致。",
       "limitations": "北京日报转述沪深北交易所数据，未逐所独立下载。与中证数据融资融券日表不是同一口径，不混算；也不是国家队或互换便利实际买入。"
+    },
+    {
+      "id": "pbc-20261202-overnight-repo-v1",
+      "revision": 1,
+      "supersedes": null,
+      "title": "人民银行12月2日开展7060亿元隔夜逆回购",
+      "kind": "policy",
+      "source_url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026120208495997722/index.html",
+      "source_name": "中国人民银行公开市场业务操作室",
+      "published_at": "2026-12-02T09:20:30+08:00",
+      "published_precision": "datetime",
+      "published_date": "2026-12-02",
+      "observed_at": "2026-12-02T07:41:34Z",
+      "available_at": "2026-12-02T07:41:34Z",
+      "period": "2026-12-02，隔夜期",
+      "summary": "人民银行以固定利率、数量招标方式开展7060亿元隔夜逆回购，投标量与中标量均为7060亿元，利率为1.25%。",
+      "metrics": [
+        {
+          "name": "隔夜逆回购中标量",
+          "value": 7060,
+          "unit": "亿元",
+          "basis": "当日隔夜逆回购操作毛额"
+        },
+        {
+          "name": "隔夜操作利率",
+          "value": 1.25,
+          "unit": "%",
+          "basis": "隔夜逆回购固定操作利率"
+        }
+      ],
+      "interpretation": "隔夜、七天及中期操作按期限单列。",
+      "limitations": "本公告不提供到期对照，不能单独推算净投放，也不代表股票资金流入。"
     }
   ],
   "events": [
