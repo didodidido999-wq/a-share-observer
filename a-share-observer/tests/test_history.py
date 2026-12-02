@@ -122,3 +122,37 @@ def test_index_snapshot_must_not_swallow_auth_or_quota_errors(monkeypatch):
         assert False,'Provider credentials failure cannot be converted into missing quotes'
     except history.base.ApiError as error:
         assert '2003' in str(error)
+
+
+def test_index_snapshot_retries_transient_5002_and_preserves_real_quote(monkeypatch):
+    calls=[]
+    delays=[]
+    def fetch(endpoint, params):
+        calls.append((endpoint, params))
+        if len(calls) < 3:
+            raise history.base.ApiError(f'API业务代码 5002 ({endpoint})')
+        return {'item':[{'thscode':'000300.SH','last_price':123.45}]}
+    monkeypatch.setattr(history.base,'client_get',fetch)
+    monkeypatch.setattr(history.time,'sleep',delays.append)
+    rows=history.snapshot_index_rows([{'code':'000300.SH','name':'沪深300'}],
+                                     '2026-12-02')
+    assert len(calls)==3 and calls[0]==calls[1]==calls[2]
+    assert delays==[2,5]
+    assert rows[0]['close']==123.45 and rows[0]['date']=='2026-12-02'
+
+
+def test_index_snapshot_persistent_5002_still_fails_closed(monkeypatch):
+    calls=[]
+    delays=[]
+    def fetch(endpoint, params):
+        calls.append((endpoint, params))
+        raise history.base.ApiError(f'API业务代码 5002 ({endpoint})')
+    monkeypatch.setattr(history.base,'client_get',fetch)
+    monkeypatch.setattr(history.time,'sleep',delays.append)
+    try:
+        history.snapshot_index_rows([{'code':'000300.SH','name':'沪深300'}],
+                                    '2026-12-02')
+        assert False,'A persistent upstream error cannot publish missing quotes'
+    except history.base.ApiError as error:
+        assert '5002' in str(error)
+    assert len(calls)==3 and delays==[2,5]
