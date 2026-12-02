@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-02T08:40:00.334227+00:00",
+  "generated_at": "2026-12-02T08:40:45.226986+00:00",
   "current": {
     "schema_version": 1,
     "model_version": "breadth-trend-v1",
@@ -3292,7 +3292,7 @@
     }
   ],
   "background": {
-    "observed_at": "2026-12-02T08:40:00.334227+00:00",
+    "observed_at": "2026-12-02T08:40:45.226986+00:00",
     "items": [
       {
         "title": "三季度经济：增长与需求分项",
