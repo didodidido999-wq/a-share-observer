@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-02T07:41:34Z",
+  "checked_at": "2026-12-02T13:58:17.594Z",
   "records": [
     {
       "id": "nbs-2026q3-gdp-v1",
@@ -1420,6 +1420,44 @@
       ],
       "interpretation": "隔夜、七天及中期操作按期限单列。",
       "limitations": "本公告不提供到期对照，不能单独推算净投放，也不代表股票资金流入。"
+    },
+    {
+      "id": "margin-20261201-second-day-v1",
+      "revision": 1,
+      "supersedes": null,
+      "title": "融资保证金新规第二日融资余额再增155.13亿元",
+      "kind": "statistic",
+      "source_url": "https://finance.sina.com.cn/roll/2026-12-02/doc-inkasyrq9472173.shtml",
+      "source_name": "证券时报·数据宝（新浪转载）",
+      "published_at": "2026-12-02",
+      "published_precision": "date",
+      "published_date": "2026-12-02",
+      "observed_at": "2026-12-02T13:58:17.594Z",
+      "available_at": "2026-12-02T13:58:17.594Z",
+      "period": "2026-12-01",
+      "summary": "沪深北两融余额22171.78亿元，较前日增156.63亿元；融资余额21870.30亿元，较前日增155.13亿元。",
+      "metrics": [
+        {
+          "name": "融资余额",
+          "value": 21870.3,
+          "unit": "亿元",
+          "basis": "沪深北融资余额"
+        },
+        {
+          "name": "融资余额日增",
+          "value": 155.13,
+          "unit": "亿元",
+          "basis": "12月1日较11月30日"
+        },
+        {
+          "name": "两融余额",
+          "value": 22171.78,
+          "unit": "亿元",
+          "basis": "融资融券合计"
+        }
+      ],
+      "interpretation": "第二个交易日融资余额继续增加但增速较首日收窄；不能归因全部于保证金调整。",
+      "limitations": "媒体转述，未逐所独立下载。非国家队或互换便利直接买入；不可与两融余额增量混用。"
     }
   ],
   "events": [
