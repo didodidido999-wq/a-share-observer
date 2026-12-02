@@ -3168,6 +3168,16 @@
         "calendar_hash": "a0fbf232f060fb166eb0601fd2abdd13b96d3a801c3d081fedf0bb1926b21316"
       },
       "hash": "7ba98d8d912787c4a1002a71dfd15427dbc332c8f68e5944d2741d4930edad8f"
+    },
+    {
+      "sequence": 51,
+      "previous_hash": "7ba98d8d912787c4a1002a71dfd15427dbc332c8f68e5944d2741d4930edad8f",
+      "kind": "activation",
+      "payload": {
+        "forecast_id": "research-20261202T075102Z-124ba97378",
+        "activated_at": "2026-12-02T08:40:00.334227+00:00"
+      },
+      "hash": "392ed28058ef8e73b2ed9f13ae20db8f4c255c7204d0fd6b5deddaaf9743e968"
     }
   ]
 }
