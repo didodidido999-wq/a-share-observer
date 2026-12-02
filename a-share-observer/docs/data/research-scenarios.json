@@ -2,7 +2,7 @@
   "schema_version": 1,
   "version": "cross-index-policy-research-v1.1",
   "kind": "scenario_research_not_scored_forecast",
-  "generated_at": "2026-12-02T07:51:05.037048+00:00",
+  "generated_at": "2026-12-02T08:39:53.299486+00:00",
   "data_date": "2026-12-02",
   "headline": "多组指数同步改善，观察政策能否确认扩散",
   "scenario": "broad_improvement",
@@ -77,8 +77,8 @@
       },
       "source_snapshot": {
         "path": "data/history/2026-12-02.json",
-        "sha256": "c7ecad196de0fb27a2119414c459ffcd237aec4948debd1280250f4208f925a8",
-        "available_at": "2026-12-02T15:50:11.233343+08:00"
+        "sha256": "11626dbe03500f8e954e074f20382e620f6db19cfabb2ad5cbce96755b3f946e",
+        "available_at": "2026-12-02T16:38:17.731310+08:00"
       }
     },
     {
@@ -115,8 +115,8 @@
       },
       "source_snapshot": {
         "path": "data/history/2026-12-02.json",
-        "sha256": "c7ecad196de0fb27a2119414c459ffcd237aec4948debd1280250f4208f925a8",
-        "available_at": "2026-12-02T15:50:11.233343+08:00"
+        "sha256": "11626dbe03500f8e954e074f20382e620f6db19cfabb2ad5cbce96755b3f946e",
+        "available_at": "2026-12-02T16:38:17.731310+08:00"
       }
     },
     {
@@ -153,8 +153,8 @@
       },
       "source_snapshot": {
         "path": "data/history/2026-12-02.json",
-        "sha256": "c7ecad196de0fb27a2119414c459ffcd237aec4948debd1280250f4208f925a8",
-        "available_at": "2026-12-02T15:50:11.233343+08:00"
+        "sha256": "11626dbe03500f8e954e074f20382e620f6db19cfabb2ad5cbce96755b3f946e",
+        "available_at": "2026-12-02T16:38:17.731310+08:00"
       }
     },
     {
@@ -191,8 +191,8 @@
       },
       "source_snapshot": {
         "path": "data/history/2026-12-02.json",
-        "sha256": "c7ecad196de0fb27a2119414c459ffcd237aec4948debd1280250f4208f925a8",
-        "available_at": "2026-12-02T15:50:11.233343+08:00"
+        "sha256": "11626dbe03500f8e954e074f20382e620f6db19cfabb2ad5cbce96755b3f946e",
+        "available_at": "2026-12-02T16:38:17.731310+08:00"
       }
     },
     {
@@ -229,8 +229,8 @@
       },
       "source_snapshot": {
         "path": "data/history/2026-12-02.json",
-        "sha256": "c7ecad196de0fb27a2119414c459ffcd237aec4948debd1280250f4208f925a8",
-        "available_at": "2026-12-02T15:50:11.233343+08:00"
+        "sha256": "11626dbe03500f8e954e074f20382e620f6db19cfabb2ad5cbce96755b3f946e",
+        "available_at": "2026-12-02T16:38:17.731310+08:00"
       }
     },
     {
@@ -267,8 +267,8 @@
       },
       "source_snapshot": {
         "path": "data/history/2026-12-02.json",
-        "sha256": "c7ecad196de0fb27a2119414c459ffcd237aec4948debd1280250f4208f925a8",
-        "available_at": "2026-12-02T15:50:11.233343+08:00"
+        "sha256": "11626dbe03500f8e954e074f20382e620f6db19cfabb2ad5cbce96755b3f946e",
+        "available_at": "2026-12-02T16:38:17.731310+08:00"
       }
     },
     {
@@ -305,8 +305,8 @@
       },
       "source_snapshot": {
         "path": "data/history/2026-12-02.json",
-        "sha256": "c7ecad196de0fb27a2119414c459ffcd237aec4948debd1280250f4208f925a8",
-        "available_at": "2026-12-02T15:50:11.233343+08:00"
+        "sha256": "11626dbe03500f8e954e074f20382e620f6db19cfabb2ad5cbce96755b3f946e",
+        "available_at": "2026-12-02T16:38:17.731310+08:00"
       }
     },
     {
@@ -343,8 +343,8 @@
       },
       "source_snapshot": {
         "path": "data/history/2026-12-02.json",
-        "sha256": "c7ecad196de0fb27a2119414c459ffcd237aec4948debd1280250f4208f925a8",
-        "available_at": "2026-12-02T15:50:11.233343+08:00"
+        "sha256": "11626dbe03500f8e954e074f20382e620f6db19cfabb2ad5cbce96755b3f946e",
+        "available_at": "2026-12-02T16:38:17.731310+08:00"
       }
     },
     {
@@ -381,8 +381,8 @@
       },
       "source_snapshot": {
         "path": "data/history/2026-12-02.json",
-        "sha256": "c7ecad196de0fb27a2119414c459ffcd237aec4948debd1280250f4208f925a8",
-        "available_at": "2026-12-02T15:50:11.233343+08:00"
+        "sha256": "11626dbe03500f8e954e074f20382e620f6db19cfabb2ad5cbce96755b3f946e",
+        "available_at": "2026-12-02T16:38:17.731310+08:00"
       }
     }
   ],
@@ -432,7 +432,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 44.2,
+      "age_days": 44.3,
       "evidence_id": "nbs-2026q3-gdp-v1",
       "title": "三季度经济：增长与需求分项",
       "kind": "statistic",
@@ -1037,7 +1037,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 16.2,
+      "age_days": 16.3,
       "evidence_id": "nbs-202610-economy-v1",
       "title": "10月经济数据：工业增长，消费偏弱、投资下降",
       "kind": "statistic",
@@ -2264,7 +2264,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 7.9,
+      "age_days": 8.0,
       "evidence_id": "pbc-20261125-mlf-tender-plan-v1",
       "title": "央行预告11月25日8000亿元一年期MLF",
       "kind": "policy",
@@ -2624,7 +2624,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 5.1,
+      "age_days": 5.2,
       "evidence_id": "sc-20261127-capital-market-stability-v1",
       "title": "国常会部署资本市场投融资改革与稳市机制",
       "kind": "policy",
@@ -3192,7 +3192,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 1.2,
+      "age_days": 1.3,
       "evidence_id": "margin-20261130-first-day-v2",
       "title": "融资保证金新规首日三所融资余额增加572.65亿元",
       "kind": "statistic",
@@ -3456,9 +3456,9 @@
     },
     {
       "date": "2026-12-02",
-      "available_at": "2026-12-02T15:50:11.233343+08:00",
-      "sha256": "c7ecad196de0fb27a2119414c459ffcd237aec4948debd1280250f4208f925a8"
+      "available_at": "2026-12-02T16:38:17.731310+08:00",
+      "sha256": "11626dbe03500f8e954e074f20382e620f6db19cfabb2ad5cbce96755b3f946e"
     }
   ],
-  "input_digest": "41dd88f36f6143050cf46065f0147c9c578565a1fa37f8689146fdafbc7e05df"
+  "input_digest": "cd697bd5560f1117c226695cf8e5ff9e939fb9f294177777537989c2907fef05"
 }
