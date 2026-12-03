@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-03T13:53:38.809150+00:00",
+  "checked_at": "2026-12-03T13:59:53.051Z",
   "records": [
     {
       "id": "nbs-2026q3-gdp-v1",
@@ -1624,6 +1624,58 @@
       ],
       "interpretation": "可观察指数跟踪资金在生效前后的调仓，但应与政策资金行动分开看。",
       "limitations": "12月2日公告仅见发布日期，未确认具体发布时刻。名单调整不是已发生的资金交易，不能推断净流入金额、单股买卖方向或国家队行为。"
+    },
+    {
+      "id": "margin-20261202-sh-sz-v1",
+      "title": "融资保证金新规第三日沪深融资余额增151.64亿元",
+      "kind": "statistic",
+      "source_url": "https://www.stcn.com/article/detail/4364208.html",
+      "source_name": "人民财讯（证券时报）",
+      "published_at": "2026-12-03T08:51:00+08:00",
+      "published_precision": "datetime",
+      "published_date": "2026-12-03",
+      "period": "2026-12-02",
+      "summary": "沪深融资余额21947.90亿元，日增151.64亿元；沪增69.07亿元、深增82.57亿元。",
+      "metrics": [
+        {
+          "name": "融资余额",
+          "value": 21947.9,
+          "unit": "亿元",
+          "basis": "沪深两所，不含北交所"
+        },
+        {
+          "name": "融资余额日增",
+          "value": 151.64,
+          "unit": "亿元",
+          "basis": "沪深两所"
+        }
+      ],
+      "interpretation": "融资需求继续增加，第三日沪深增量与第二日沪深155.32亿元接近。",
+      "limitations": "媒体转述交易所数据；不能与沪深北口径直接累加，不等于国家队买入。",
+      "revision": 1,
+      "supersedes": null,
+      "observed_at": "2026-12-03T13:59:53.051Z",
+      "available_at": "2026-12-03T13:59:53.051Z"
+    },
+    {
+      "id": "vpp-market-20261201-v1",
+      "title": "虚拟电厂参与电力市场交易工作指引",
+      "kind": "policy",
+      "source_url": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202612/t20261201_1409184.html",
+      "source_name": "国家发改委、国家能源局",
+      "published_at": null,
+      "published_precision": "date",
+      "published_date": "2026-12-01",
+      "availability_boundary": "2026-12-02T00:00:00+08:00",
+      "period": "2026-11-20发文，12月1日公开",
+      "summary": "推动虚拟电厂常态化规模化参与电力市场。",
+      "metrics": [],
+      "interpretation": "核验地方市场准入、结算及订单，电网调度和储能为研究关联。",
+      "limitations": "未取得具体新补贴金额及公司订单；不得倒填历史或推断资金买入。",
+      "revision": 1,
+      "supersedes": null,
+      "observed_at": "2026-12-03T13:59:53.051Z",
+      "available_at": "2026-12-03T13:59:53.051Z"
     }
   ],
   "events": [
@@ -1881,6 +1933,11 @@
       "checked_at": "2026-12-03T13:53:38.809150+00:00",
       "scope": "复核统计局12月4日旬价和12月9日CPI/PPI日程、财政部第24期中标原文及第21期到期安排、人民银行235号原文、上交所和深交所休市通知索引及富时罗素季度评审；新增隔夜操作和A50调样公告。",
       "limitations": "未发现2027年沪深交易日历官方公告，不延伸评分；不把日程、到期安排或指数调样解读成股票资金已成交。并非对官方栏目穷尽扫描。"
+    },
+    {
+      "checked_at": "2026-12-03T13:59:53.051Z",
+      "scope": "补核12月2日沪深融资余额、虚拟电厂工作指引",
+      "limitations": "未覆盖所有政策栏目；未独立下载交易所融资全表。"
     }
   ]
 }
