@@ -50,6 +50,9 @@ def test_treasury_spread_and_no_future_data(tmp_path, monkeypatch):
     assert spread["unit"] == "bp"
     assert spread["point_in_time_publication"] == "unverified"
     assert len(req) == 1
+    assert req[0][0].endswith("/daily-treasury-rate-archives/par-yield-curve-rates-2026.xml")
+    assert "params" not in req[0][1]
+    assert spread["source"] == req[0][0]
     assert g.treasury(client=fake, today=date(2026, 6, 11)) == 0
 
 
