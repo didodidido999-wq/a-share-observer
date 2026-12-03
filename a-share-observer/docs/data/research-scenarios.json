@@ -2,7 +2,7 @@
   "schema_version": 1,
   "version": "cross-index-policy-research-v1.1",
   "kind": "scenario_research_not_scored_forecast",
-  "generated_at": "2026-12-03T09:32:41.321598+00:00",
+  "generated_at": "2026-12-03T09:38:16.287347+00:00",
   "data_date": "2026-12-03",
   "headline": "多组指数同步改善，观察政策能否确认扩散",
   "scenario": "broad_improvement",
@@ -2114,7 +2114,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 9.1,
+      "age_days": 9.2,
       "evidence_id": "pbc-20261124-hk-central-bank-bills-v1",
       "title": "人民银行在香港发行两期央票",
       "kind": "policy",
@@ -3632,33 +3632,33 @@
     },
     {
       "date": "2026-11-24",
-      "available_at": "2026-11-24T15:39:19.774815+08:00",
-      "sha256": "c4c4b5ee7b05ee86c9ab688ada7d7093b6d656e8b060d4f8629c72c838980844"
+      "available_at": "2026-12-03T17:36:34.969163+08:00",
+      "sha256": "9644721d4a53a90b3748e629a1e250fa878692c842a400e3c73f1060124497bb"
     },
     {
       "date": "2026-11-25",
-      "available_at": "2026-11-25T15:35:14.861600+08:00",
-      "sha256": "cdb6a94aaa07ebc439654d2e20c19683ed0e358310dc1949a680b5a7d13d8f22"
+      "available_at": "2026-12-03T17:36:35.176841+08:00",
+      "sha256": "bd4b26a5ba0e7df8717a1d623202451b928005c446622f9476462bd80aec3c8b"
     },
     {
       "date": "2026-11-26",
-      "available_at": "2026-11-26T15:38:07.955481+08:00",
-      "sha256": "6ad81e72ea687260a0418277ce3a3d5e22044617e3a931399d50dd09af3387d1"
+      "available_at": "2026-12-03T17:36:35.388970+08:00",
+      "sha256": "d6ee8b870f62631db4dc4754a3cfd41180d729ac13b363f0218c1ac237dfb7f3"
     },
     {
       "date": "2026-11-27",
-      "available_at": "2026-11-27T15:34:45.574216+08:00",
-      "sha256": "4981e7b817e8070a5a4a9ff8376f78b18a5481908add2d28ebf7d9190199910c"
+      "available_at": "2026-12-03T17:36:35.659822+08:00",
+      "sha256": "4ed11cf506c2b3570f6b8d26447f4036027c749551e98b3be83bedf22cb68bd7"
     },
     {
       "date": "2026-11-30",
-      "available_at": "2026-11-30T15:40:48.362569+08:00",
-      "sha256": "dc7f498ab31212193d303e8a78766b3e125b4e171102a422827c03710ca4ed73"
+      "available_at": "2026-12-03T17:36:35.962534+08:00",
+      "sha256": "ce3780710424da813603dc9669bcd8fecc806049c01350997f6093af9581cea9"
     },
     {
       "date": "2026-12-01",
-      "available_at": "2026-12-01T15:44:52.482764+08:00",
-      "sha256": "70146b8e9b458d96338ea0e4478a389a11da43578d9e7bbe77cde6af79a6f37b"
+      "available_at": "2026-12-03T17:36:36.171321+08:00",
+      "sha256": "31b533d473bc44ab13aab6cedf2830d013d7e076343ef1ca5a2a96ee317e6fc2"
     },
     {
       "date": "2026-12-02",
@@ -3671,5 +3671,5 @@
       "sha256": "c589525569e9beaaa914b4285553fab36100a9158b429bdbe315992754068943"
     }
   ],
-  "input_digest": "ad5169f0e253805304b7f35abea7d9632fa942e24dbb5170b3978370e34ae906"
+  "input_digest": "aba41c8e82a4de1658202fdd530254abbf6195ae20e44d4b2165fb93ce35b865"
 }
