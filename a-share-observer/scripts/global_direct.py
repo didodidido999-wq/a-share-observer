@@ -22,7 +22,7 @@ OUT = ROOT / "docs/data/global/series"
 START = date(2026, 6, 10)
 SHANGHAI = ZoneInfo("Asia/Shanghai")
 TREASURY_URL = ("https://home.treasury.gov/resource-center/data-chart-center/"
-                "interest-rates/pages/xml")
+                "interest-rates/daily-treasury-rate-archives/par-yield-curve-rates-{year}.xml")
 TREASURY_FIELDS = {
     "BC_1YEAR": ("ust_1y", "美债1年收益率"),
     "BC_2YEAR": ("ust_2y", "美债2年收益率"),
@@ -122,11 +122,13 @@ def treasury(client=None, today=None):
     client = client or requests.get
     total = 0
     for year in range(START.year, today.year + 1):
-        response = client(TREASURY_URL, params={
-            "data": "daily_treasury_yield_curve", "field_tdr_date_value": year
-        }, timeout=(12, 40), headers={"User-Agent": "MarketScope/1.0 (daily research)"})
+        # Treasury's current publisher distributes one static Atom file per year.
+        source = TREASURY_URL.format(year=year)
+        response = client(source, timeout=(12, 40),
+                          headers={"User-Agent": "MarketScope/1.0 (daily research)"})
         response.raise_for_status()
-        entries = parse_treasury(response.content)
+        entries = [(day, rates) for day, rates in parse_treasury(response.content)
+                   if date.fromisoformat(day).year == year]
         if not entries:
             raise ValueError(f"US Treasury {year}: empty or invalid response, refusing overwrite")
         series = {field: [] for field in TREASURY_FIELDS}
@@ -136,14 +138,14 @@ def treasury(client=None, today=None):
             for field, value in rates.items():
                 series[field].append({"date": day, "value": value})
         for field, (asset_id, name) in TREASURY_FIELDS.items():
-            total += int(write_series(asset_id, name, "treasury_yield", "%", TREASURY_URL,
+            total += int(write_series(asset_id, name, "treasury_yield", "%", source,
                                       series[field], symbol=field))
         # A spread must be computed ONLY when both tenors have the same session date.
         spread = [{"date": day, "value": round((rates["BC_10YEAR"] - rates["BC_2YEAR"]) * 100, 3)}
                   for day, rates in entries if day <= today.isoformat()
                   and "BC_10YEAR" in rates and "BC_2YEAR" in rates]
         total += int(write_series("ust_10y2y", "美债10年−2年期限利差", "treasury_spread", "bp",
-                                  TREASURY_URL, spread, symbol="BC_10YEAR-BC_2YEAR"))
+                                  source, spread, symbol="BC_10YEAR-BC_2YEAR"))
     return total
 
 
