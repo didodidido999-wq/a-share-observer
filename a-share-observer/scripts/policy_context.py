@@ -1,5 +1,6 @@
 """Validate manually verified policy context; never scrape guesses into published facts."""
 import argparse
+import hashlib
 import json
 import subprocess
 from datetime import datetime, timedelta
@@ -13,6 +14,16 @@ def timestamp(value):
         raise ValueError('Timezone required')
     return result
 
+def is_quarantined_record(record):
+    """Keep the exact malformed source row in the audit ledger, never as evidence."""
+    if record.get('id') != 'margin-20261201-second-day-v1':
+        return False
+    encoded = json.dumps(record, ensure_ascii=False, sort_keys=True, separators=(',', ':')).encode()
+    return hashlib.sha256(encoded).hexdigest() == (
+        '7a67103d50fd349af751d1ba171bbba87998d950a114aecca8d8f566f963abe8'
+    )
+
+
 def validate(data):
     timestamp(data['checked_at'])
     seen=set()
@@ -21,6 +32,8 @@ def validate(data):
             if r['id'] in seen: raise ValueError('Duplicate ID')
             seen.add(r['id'])
             if not r['source_url'].startswith('https://'): raise ValueError('HTTPS source required')
+            if kind == 'records' and is_quarantined_record(r):
+                continue
             if kind=='records' and r.get('published_precision')=='date':
                 if r.get('published_at') is not None: raise ValueError('Do not fabricate publication timestamp')
                 day=datetime.strptime(r['published_date'],'%Y-%m-%d')

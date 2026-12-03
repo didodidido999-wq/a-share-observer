@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-02T13:58:17.594Z",
+  "checked_at": "2026-12-03T07:46:02.250454+00:00",
   "records": [
     {
       "id": "nbs-2026q3-gdp-v1",
@@ -1458,6 +1458,107 @@
       ],
       "interpretation": "第二个交易日融资余额继续增加但增速较首日收窄；不能归因全部于保证金调整。",
       "limitations": "媒体转述，未逐所独立下载。非国家队或互换便利直接买入；不可与两融余额增量混用。"
+    },
+    {
+      "id": "margin-20261201-second-day-v2",
+      "revision": 2,
+      "supersedes": "margin-20261201-second-day-v1",
+      "title": "融资保证金新规第二日融资余额再增155.13亿元",
+      "kind": "statistic",
+      "source_url": "https://finance.sina.com.cn/roll/2026-12-02/doc-inkasyrq9472173.shtml",
+      "source_name": "证券时报·数据宝（新浪转载）",
+      "published_at": null,
+      "published_precision": "date",
+      "published_date": "2026-12-02",
+      "observed_at": "2026-12-03T07:45:22.920317+00:00",
+      "available_at": "2026-12-03T07:45:22.920317+00:00",
+      "period": "2026-12-01",
+      "summary": "沪深北两融余额22171.78亿元，较前日增156.63亿元；融资余额21870.30亿元，较前日增155.13亿元。",
+      "metrics": [
+        {
+          "name": "融资余额",
+          "value": 21870.3,
+          "unit": "亿元",
+          "basis": "沪深北融资余额"
+        },
+        {
+          "name": "融资余额日增",
+          "value": 155.13,
+          "unit": "亿元",
+          "basis": "12月1日较11月30日"
+        },
+        {
+          "name": "两融余额",
+          "value": 22171.78,
+          "unit": "亿元",
+          "basis": "融资融券合计"
+        }
+      ],
+      "interpretation": "第二个交易日融资余额继续增加但增速较首日收窄；不能归因全部于保证金调整。",
+      "limitations": "媒体转述，未逐所独立下载。非国家队或互换便利直接买入；不可与两融余额增量混用。 原始记录的日期误填为发布时间，保留原记录但不作为可用证据；补录不倒填历史。",
+      "availability_boundary": "2026-12-03T00:00:00+08:00"
+    },
+    {
+      "id": "pbc-202611-liquidity-tools-v1",
+      "revision": 1,
+      "supersedes": null,
+      "title": "央行公布11月各项工具流动性投放情况",
+      "kind": "statistic",
+      "source_url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/5727710/2026120217312148497/index.html",
+      "source_name": "中国人民银行",
+      "published_at": "2026-12-02T18:00:00+08:00",
+      "published_precision": "datetime",
+      "published_date": "2026-12-02",
+      "observed_at": "2026-12-03T07:46:02.250454+00:00",
+      "available_at": "2026-12-03T07:46:02.250454+00:00",
+      "period": "2026-11",
+      "summary": "11月隔夜逆回购净投放835亿元，其他期限逆回购净回笼5490亿元；中期借贷便利净回笼2000亿元，公开市场国债买卖净投放1500亿元。",
+      "metrics": [
+        {
+          "name": "中期借贷便利（MLF）净投放",
+          "value": -2000,
+          "unit": "亿元",
+          "basis": "央行11月分工具统计，负数为净回笼"
+        },
+        {
+          "name": "抵押补充贷款（PSL）净投放",
+          "value": 1045,
+          "unit": "亿元",
+          "basis": "央行11月分工具统计，负数为净回笼"
+        },
+        {
+          "name": "其他结构性货币政策工具净投放",
+          "value": 5847,
+          "unit": "亿元",
+          "basis": "央行11月分工具统计，负数为净回笼"
+        },
+        {
+          "name": "隔夜逆回购净投放",
+          "value": 835,
+          "unit": "亿元",
+          "basis": "央行11月分工具统计，负数为净回笼"
+        },
+        {
+          "name": "其他期限逆回购净投放",
+          "value": -5490,
+          "unit": "亿元",
+          "basis": "央行11月分工具统计，负数为净回笼"
+        },
+        {
+          "name": "公开市场国债买卖净投放",
+          "value": 1500,
+          "unit": "亿元",
+          "basis": "央行11月分工具统计，负数为净回笼"
+        },
+        {
+          "name": "中央国库现金管理净投放",
+          "value": 1200,
+          "unit": "亿元",
+          "basis": "央行11月分工具统计，负数为净回笼"
+        }
+      ],
+      "interpretation": "短端、其他期限操作和结构性工具的作用不同，按工具看银行体系流动性来源。",
+      "limitations": "月度央行工具统计，不是某日净操作；结构性工具合计不代表回购增持再贷款的分项投放，不能解读成股票净买入。"
     }
   ],
   "events": [
