@@ -470,6 +470,16 @@
       "next_date": null,
       "next": "核查地方市场准入、交易细则、实际聚合容量及结算收益，电网调度与储能设备订单单独验证。",
       "source": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202612/t20261201_1409184.html"
+    },
+    {
+      "id": "sasac-chem-20261202",
+      "title": "国资委公告组建中国特种化工集团",
+      "date": "2026-12-02",
+      "status": "published",
+      "summary": "经国务院批准组建，由国资委履行出资人职责；未公布具体上市公司资产划转或订单。",
+      "next_date": null,
+      "next": "核实具体业务资产边界、上市公司关联及正式重组/订单；无事实不得升级候选。",
+      "source": "https://wap.sasac.gov.cn/n2588020/n2588072/n2591064/n2591066/c36282435/content.html"
     }
   ],
   "themes": [
@@ -673,7 +683,8 @@
       "policies": [
         "demand",
         "december",
-        "monetary"
+        "monetary",
+        "sasac-chem-20261202"
       ],
       "logic": "真实需求与供需改善→价格及利润弹性",
       "verify": "产品价差、库存、开工率、现金流",
@@ -1682,25 +1693,36 @@
       "priority": "重点",
       "state": "active",
       "added_at": "2026-11-24",
-      "updated_at": "2026-11-27",
-      "company_evidence": [],
-      "review": "待核最新估值、财报、量价及风险\n2026-11-27复筛：有色冶炼行业利润累计增长71.7%，非采矿企业利润证据，核价格、成本、产量。 回购须同计划核对余额、期限和用途。 截至11月25日融资余额/流通市值1.73%，5日融资净买入-30226.55万元（东方财富转载交易所数据；非11月27日资金）。最新个股行情、估值与财务尚待完整同口径核对，暂保留原级别。",
+      "updated_at": "2026-12-03",
+      "company_evidence": [
+        {
+          "date": "2026-12-02",
+          "stage": "同计划实际回购累计进展",
+          "source": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12735181&stockid=603993"
+        }
+      ],
+      "review": "待核最新估值、财报、量价及风险\n2026-11-27复筛：有色冶炼行业利润累计增长71.7%，非采矿企业利润证据，核价格、成本、产量。 回购须同计划核对余额、期限和用途。 截至11月25日融资余额/流通市值1.73%，5日融资净买入-30226.55万元（东方财富转载交易所数据；非11月27日资金）。最新个股行情、估值与财务尚待完整同口径核对，暂保留原级别。\n12月3日：距下限5.873054亿元，上限15.873054亿元；关注铜钴价格、实际执行及估值。",
       "core_rank": 4,
       "buyback_records": [
         {
           "id": "20261106",
           "status": "executed",
-          "date": "2026-11-19",
+          "date": "2026-12-02",
           "subject": "上市公司",
           "loan_cap_100m": 18,
           "plan_min_100m": 10,
           "plan_max_100m": 20,
-          "actual_100m": 0.999985,
+          "actual_100m": 4.126946,
           "deadline": "2027-02-05",
           "purpose": "维护公司价值及股东权益",
-          "source": "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12713042&stockid=603993",
-          "notes": "11月18日首次成交；已取得贷款承诺并开立专户，当笔提款和用贷金额未证实。",
-          "evidence_level": "公告全文或公告镜像"
+          "source": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12735181&stockid=603993",
+          "notes": "截至11月30日累计回购3457.25万股、4.126946亿元；较11月25日32991.97万元增加8277.49万元。招行上海分行18亿元承诺，36个月，实际提款未证实。",
+          "evidence_level": "公司公告全文镜像",
+          "additional_sources": [
+            "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12713042&stockid=603993",
+            "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12723747&stockid=603993",
+            "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12701668&stockid=603993"
+          ]
         }
       ]
     },
@@ -9668,6 +9690,10 @@
     {
       "date": "2026-12-03",
       "summary": "12月3日公告及12月2日麦捷补录：8家公司新增贷款承诺证据，华秦、麦捷既有实际回购及海尔月末进展；12月2日沪深融资增151.64亿元；虚拟电厂交易指引补录。未完成全量横评，重点维持；同计划未能匹配者不覆盖："
+    },
+    {
+      "date": "2026-12-03",
+      "summary": "洛阳钼业同计划累计回购进展补核；新增特种化工集团组建官方节点，未据此提升个股重点。"
     }
   ],
   "archived": [],
