@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
-  "as_of": "2026-12-02",
-  "updated_at": "2026-12-02T13:57:17.190Z",
+  "as_of": "2026-12-03",
+  "updated_at": "2026-12-03T13:59:35.402Z",
   "scope": "人工整理的部分核验观察池；含历史资金证据与单独标识的PCF估算线索，非全量名单、实时持仓或投资评级。",
   "coverage": {
     "loan": "证监会截至2026-10末902家发行人、1110单公告为回填基准；本文件仅部分候选；11月26日四大行合计超6000亿为合同及额度承诺不同口径，非实际提款；新增案例仍非全量。",
     "swap": "第三批互换便利已知操作规模1000亿元；逐只股票买入名单未披露",
     "insurance": "仅部分有公开持仓证据的候选，未完成险资全部账户核查",
     "state": "国新诚通等仅部分公开事件",
-    "etf": "历史基准：2026-11-16前十大去重107只。11月23日上市首日PCF媒体估算926只；本池仅含少量具名样本，PCF为申赎篮子估算，不是实仓或实际买入。 11月26日第三方PCF估计股票资产248.2亿元、787只，非真实总持仓；581080、158900、581000已取得第三方镜像申赎基本信息及部分证券数量、现金替代标志，原始交易所清单未成功提取，不入实际成交记录。"
+    "etf": "历史基准：2026-11-16前十大去重107只。11月23日上市首日PCF媒体估算926只；本池仅含少量具名样本，PCF为申赎篮子估算，不是实仓或实际买入。 11月26日第三方PCF估计股票资产248.2亿元、787只，非真实总持仓；581080、158900、581000已取得第三方镜像申赎基本信息及部分证券数量、现金替代标志，原始交易所清单未成功提取，不入实际成交记录。 12月2日第三方份额：581080 14.20亿份、158900 11.68亿份；非逐股交易。"
   },
   "overview": [
     {
@@ -1733,6 +1733,204 @@
       "subject": "上市公司",
       "kind": "回购融资承诺",
       "basis": "公司公告全文镜像；不与前次累计成交重复相加"
+    },
+    {
+      "code": "688480",
+      "name": "赛恩斯",
+      "tags": [
+        "loan"
+      ],
+      "status": "loan",
+      "action": "公司回购专项贷款承诺",
+      "event_date": null,
+      "disclosed": "2026-12-03",
+      "quantity": "未核实",
+      "cash": "贷款承诺上限0.9亿元",
+      "funding": "交行湖南分行，3年，价格上限75.44元。 签约和实际提款未确认。",
+      "source": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12737659&stockid=688480",
+      "subject": "上市公司",
+      "kind": "回购融资承诺",
+      "basis": "公司公告全文镜像；非实际放款"
+    },
+    {
+      "code": "688048",
+      "name": "长光华芯",
+      "tags": [
+        "loan"
+      ],
+      "status": "loan",
+      "action": "公司回购专项贷款承诺",
+      "event_date": null,
+      "disclosed": "2026-12-03",
+      "quantity": "未核实",
+      "cash": "贷款承诺上限0.54亿元",
+      "funding": "中信银行苏州分行，≤3年；价格上限217.48元。 签约和实际提款未确认。",
+      "source": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12737369&stockid=688048",
+      "subject": "上市公司",
+      "kind": "回购融资承诺",
+      "basis": "公司公告全文镜像；非实际放款"
+    },
+    {
+      "code": "688353",
+      "name": "华盛锂电",
+      "tags": [
+        "loan"
+      ],
+      "status": "loan",
+      "action": "公司回购专项贷款承诺",
+      "event_date": null,
+      "disclosed": "2026-12-03",
+      "quantity": "未核实",
+      "cash": "贷款承诺上限0.9亿元",
+      "funding": "中信银行苏州分行，回购期限为董事会批准后3个月，价格上限98元；回购后按规则出售，实际贷款期限待核。 签约和实际提款未确认。",
+      "source": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12737500&stockid=688353",
+      "subject": "上市公司",
+      "kind": "回购融资承诺",
+      "basis": "公司公告全文镜像；非实际放款"
+    },
+    {
+      "code": "601700",
+      "name": "风范股份",
+      "tags": [
+        "loan"
+      ],
+      "status": "loan",
+      "action": "公司回购专项贷款承诺",
+      "event_date": null,
+      "disclosed": "2026-12-03",
+      "quantity": "未核实",
+      "cash": "贷款承诺上限1.8亿元",
+      "funding": "中信银行苏州分行，≤3年，第三期回购，价格上限8元。 签约和实际提款未确认。",
+      "source": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12737718&stockid=601700",
+      "subject": "上市公司",
+      "kind": "回购融资承诺",
+      "basis": "公司公告全文镜像；非实际放款"
+    },
+    {
+      "code": "601208",
+      "name": "东材科技",
+      "tags": [
+        "loan"
+      ],
+      "status": "loan",
+      "action": "公司回购专项贷款承诺",
+      "event_date": null,
+      "disclosed": "2026-12-03",
+      "quantity": "未核实",
+      "cash": "贷款承诺上限0.9亿元",
+      "funding": "工行绵阳分行，3年，≤实际回购金额90%；12月2日股东会批准，价格上限59元。 签约和实际提款未确认。",
+      "source": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12738235&stockid=601208",
+      "subject": "上市公司",
+      "kind": "回购融资承诺",
+      "basis": "公司公告全文镜像；非实际放款"
+    },
+    {
+      "code": "301210",
+      "name": "金杨精密",
+      "tags": [
+        "loan"
+      ],
+      "status": "loan",
+      "action": "公司回购专项贷款承诺",
+      "event_date": null,
+      "disclosed": "2026-12-03",
+      "quantity": "未核实",
+      "cash": "贷款承诺上限0.36亿元",
+      "funding": "兴业银行无锡分行，36个月；回购截止日待核。 签约和实际提款未确认。",
+      "source": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12736980&stockid=301210",
+      "subject": "上市公司",
+      "kind": "回购融资承诺",
+      "basis": "公司公告全文镜像；非实际放款"
+    },
+    {
+      "code": "688281",
+      "name": "华秦科技",
+      "tags": [
+        "loan"
+      ],
+      "status": "loan",
+      "action": "公司回购专项贷款承诺",
+      "event_date": null,
+      "disclosed": "2026-12-03",
+      "quantity": "未核实",
+      "cash": "贷款承诺上限0.4594亿元",
+      "funding": "民生银行西安分行，≤3年，暂定年利率1.55%；截至11月30日已回购73.68万股，提款及当笔用贷未证实。 签约和实际提款未确认。",
+      "source": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12737861&stockid=688281",
+      "subject": "上市公司",
+      "kind": "回购融资承诺",
+      "basis": "公司公告全文镜像；非实际放款"
+    },
+    {
+      "code": "688281",
+      "name": "华秦科技",
+      "tags": [
+        "loan"
+      ],
+      "status": "executed",
+      "action": "截至11月30日累计实际回购",
+      "event_date": "2026-11-30",
+      "disclosed": "2026-12-03",
+      "quantity": "73.68万股",
+      "cash": "累计0.2894647587亿元",
+      "funding": "民生银行西安分行，≤3年，暂定年利率1.55%；截至11月30日已回购73.68万股，提款及当笔用贷未证实。",
+      "source": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12737862&stockid=688281",
+      "subject": "上市公司",
+      "kind": "股份回购",
+      "basis": "公司公告全文镜像；累计值非当日新增，专项贷使用未证实"
+    },
+    {
+      "code": "300319",
+      "name": "麦捷科技",
+      "tags": [
+        "loan"
+      ],
+      "status": "loan",
+      "action": "公司回购专项贷款承诺",
+      "event_date": null,
+      "disclosed": "2026-12-02",
+      "quantity": "未核实",
+      "cash": "贷款承诺上限0.9亿元",
+      "funding": "工行深圳分行，≤36个月；12月1日从自有资金改为含专项贷；截至11月30日4349974股，旧交易不能归入新增专项贷款。 签约和实际提款未确认。",
+      "source": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12738083&stockid=300319",
+      "subject": "上市公司",
+      "kind": "回购融资承诺",
+      "basis": "公司公告全文镜像；非实际放款"
+    },
+    {
+      "code": "300319",
+      "name": "麦捷科技",
+      "tags": [
+        "loan"
+      ],
+      "status": "executed",
+      "action": "截至11月30日累计实际回购",
+      "event_date": "2026-11-30",
+      "disclosed": "2026-12-02",
+      "quantity": "4349974股",
+      "cash": "累计0.585907511亿元",
+      "funding": "工行深圳分行，≤36个月；12月1日从自有资金改为含专项贷；截至11月30日4349974股，旧交易不能归入新增专项贷款。",
+      "source": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12738089&stockid=300319",
+      "subject": "上市公司",
+      "kind": "股份回购",
+      "basis": "公司公告全文镜像；累计值非当日新增，专项贷使用未证实"
+    },
+    {
+      "code": "600690",
+      "name": "海尔智家",
+      "tags": [
+        "loan"
+      ],
+      "status": "executed",
+      "action": "截至11月30日累计A股回购",
+      "event_date": "2026-11-30",
+      "disclosed": "2026-12-02",
+      "quantity": "116051989股",
+      "cash": "累计24.2800654806亿元；11月9211.03万元",
+      "funding": "实际用贷待核，非全额专项贷买入",
+      "source": "https://www.cfi.net.cn/p20261201004230.html",
+      "subject": "上市公司",
+      "kind": "股份回购",
+      "basis": "公司公告全文镜像；累计值非当日新增"
     }
   ]
 }
