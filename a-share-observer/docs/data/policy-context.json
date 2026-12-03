@@ -333,7 +333,712 @@
           "name": "房地产开发投资同比",
           "value": -21.6,
           "unit": "%",
-          "basis": …10951 tokens truncated…es": null,
+          "basis": "1—10月累计"
+        },
+        {
+          "name": "城镇调查失业率",
+          "value": 5.1,
+          "unit": "%",
+          "basis": "10月单月"
+        }
+      ],
+      "interpretation": "工业与高技术制造业提供结构性支撑，消费和投资约束仍在；供需分化不支持把单项生产增长解读为全面需求复苏或确定的市场方向。",
+      "limitations": "单月同比与累计同比不可直接混比。投资同比采用官方可比口径；没有可靠一致预期，不标注超预期或不及预期。本次晚间才观测入库，不倒填为当日盘中策略已知证据，也不改写已冻结预测。"
+    },
+    {
+      "id": "pbc-20261117-overnight-repo-v1",
+      "revision": 1,
+      "supersedes": null,
+      "title": "11月17日隔夜逆回购操作结果",
+      "kind": "policy",
+      "source_url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026111708520297433/index.html",
+      "source_name": "中国人民银行公开市场业务操作室",
+      "published_at": "2026-11-17T09:20:30+08:00",
+      "published_precision": "datetime",
+      "published_date": "2026-11-17",
+      "observed_at": "2026-11-17T14:25:21+00:00",
+      "available_at": "2026-11-17T14:25:21+00:00",
+      "period": "2026-11-17",
+      "summary": "人民银行以固定利率、数量招标方式开展7140亿元隔夜逆回购，操作利率1.25%，投标量和中标量均为7140亿元。",
+      "metrics": [
+        {
+          "name": "隔夜逆回购中标量",
+          "value": 7140,
+          "unit": "亿元",
+          "basis": "当日实际操作总量，非净投放"
+        },
+        {
+          "name": "隔夜逆回购操作利率",
+          "value": 1.25,
+          "unit": "%",
+          "basis": "当日隔夜操作利率"
+        }
+      ],
+      "interpretation": "这是已实施的短期流动性操作，不是11月16日六个月买断式逆回购的结果，也不能将总操作量等同股票增量资金或确定利好。",
+      "limitations": "原公告未在本文同时列到期量，本记录不计算净投放。晚间才完成核验入库，不倒填今日盘中或已冻结预测；与六个月买断式计划严格分开。"
+    },
+    {
+      "id": "pbc-20261118-overnight-repo-v1",
+      "revision": 1,
+      "supersedes": null,
+      "title": "11月18日隔夜逆回购操作结果",
+      "kind": "policy",
+      "source_url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026111808511557962/index.html",
+      "source_name": "中国人民银行公开市场业务操作室",
+      "published_at": "2026-11-18T09:20:30+08:00",
+      "published_precision": "datetime",
+      "published_date": "2026-11-18",
+      "observed_at": "2026-11-18T14:10:49+00:00",
+      "available_at": "2026-11-18T14:10:49+00:00",
+      "period": "2026-11-18",
+      "summary": "人民银行以固定利率、数量招标方式开展7002亿元隔夜逆回购，操作利率1.25%，投标量和中标量均为7002亿元。",
+      "metrics": [
+        {
+          "name": "隔夜逆回购中标量",
+          "value": 7002,
+          "unit": "亿元",
+          "basis": "当日实际操作总量，非净投放"
+        },
+        {
+          "name": "隔夜逆回购操作利率",
+          "value": 1.25,
+          "unit": "%",
+          "basis": "当日隔夜操作利率"
+        }
+      ],
+      "interpretation": "这是已实施的短期流动性操作，不是11月16日六个月买断式逆回购的结果，也不能将总操作量等同股票增量资金或确定利好。",
+      "limitations": "原公告未同时列到期量，本记录不计算净投放；晚间才核验留存，不倒填盘中或已冻结预测。"
+    },
+    {
+      "id": "mof-20261109-us-tariff-v1",
+      "revision": 1,
+      "supersedes": null,
+      "title": "对美加征关税措施：24%税率继续暂停两个月",
+      "kind": "policy",
+      "source_url": "https://gss.mof.gov.cn/gzdt/zhengcefabu/202611/t20261109_4004260.htm",
+      "source_name": "国务院关税税则委员会（财政部关税司）",
+      "published_at": null,
+      "published_precision": "date",
+      "published_date": "2026-11-09",
+      "availability_boundary": "2026-11-10T00:00:00+08:00",
+      "effective_at": "2026-11-10T13:01:00+08:00",
+      "observed_at": "2026-11-18T14:10:49+00:00",
+      "available_at": "2026-11-18T14:10:49+00:00",
+      "period": "税委会公告2026年第6号；自2026-11-10 13:01起",
+      "summary": "公告调整税委会公告2025年第4号规定的措施：自11月10日13时01分起，两个月内继续暂停24%的对美加征关税税率，保留10%的对美加征关税税率。",
+      "metrics": [
+        {
+          "name": "继续暂停的加征税率",
+          "value": 24,
+          "unit": "%",
+          "basis": "该公告所指对美加征措施；暂停两个月"
+        },
+        {
+          "name": "保留的加征税率",
+          "value": 10,
+          "unit": "%",
+          "basis": "该公告所指对美加征措施；非商品最终综合税率"
+        }
+      ],
+      "interpretation": "这是指定加征关税措施的延续安排。企业影响仍需按商品税号、原产地及其他适用税费核对，不能推导全部进口商品总税率或A股确定方向。",
+      "limitations": "11月9日发布的旧公告在11月18日首次核验入库，不是今日新政策；原文仅给公开日期，按次日零时保守界限。不可由本条推断全部关税豁免，亦不回填历史预测。"
+    },
+    {
+      "id": "pbc-20261119-overnight-repo-v1",
+      "revision": 1,
+      "supersedes": null,
+      "title": "11月19日隔夜逆回购操作结果",
+      "kind": "policy",
+      "source_url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026111908555223899/index.html",
+      "source_name": "中国人民银行公开市场业务操作室",
+      "published_at": "2026-11-19T09:20:30+08:00",
+      "published_precision": "datetime",
+      "published_date": "2026-11-19",
+      "observed_at": "2026-11-19T13:50:37+00:00",
+      "available_at": "2026-11-19T13:50:37+00:00",
+      "period": "2026-11-19",
+      "summary": "人民银行以固定利率、数量招标方式开展7675亿元隔夜逆回购，利率1.25%，投标量与中标量均为7675亿元。",
+      "metrics": [
+        {
+          "name": "隔夜逆回购中标量",
+          "value": 7675,
+          "unit": "亿元",
+          "basis": "当日操作总量，非净投放"
+        },
+        {
+          "name": "隔夜逆回购操作利率",
+          "value": 1.25,
+          "unit": "%",
+          "basis": "当日隔夜操作利率"
+        }
+      ],
+      "interpretation": "短期流动性操作，不能据此推断股票增量资金，也不是11月16日六个月买断式逆回购的结果。",
+      "limitations": "原公告未同时披露到期量，本记录不计算净投放；盘后核验留存，不进入已冻结预测。"
+    },
+    {
+      "id": "pbc-20261119-treasury-cash-deposit-v1",
+      "revision": 1,
+      "supersedes": null,
+      "title": "11月19日中央国库现金管理第23期招标结果",
+      "kind": "policy",
+      "source_url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125481/2026111909215227241/index.html",
+      "source_name": "财政部、中国人民银行",
+      "published_at": "2026-11-19T09:40:00+08:00",
+      "published_precision": "datetime",
+      "published_date": "2026-11-19",
+      "observed_at": "2026-11-19T13:50:37+00:00",
+      "available_at": "2026-11-19T13:50:37+00:00",
+      "period": "2026-11-19",
+      "summary": "中央国库现金管理商业银行定期存款第23期中标1000亿元，利率1.30%，11月19日起息、12月17日到期，采用单一价格利率招标。",
+      "metrics": [
+        {
+          "name": "中央国库现金管理定存中标量",
+          "value": 1000,
+          "unit": "亿元",
+          "basis": "本期定期存款实际中标量"
+        },
+        {
+          "name": "中央国库现金管理定存中标利率",
+          "value": 1.3,
+          "unit": "%",
+          "basis": "本期中标利率"
+        }
+      ],
+      "interpretation": "这是国库现金管理的商业银行定期存款操作，不是逆回购或股票资金。",
+      "limitations": "未核对同期定存到期额，不与隔夜逆回购简单相加或计算银行体系净投放；盘后核验，不写入既有冻结预测。"
+    },
+    {
+      "id": "pbc-20261120-overnight-repo-v1",
+      "revision": 1,
+      "supersedes": null,
+      "title": "11月20日隔夜逆回购操作结果",
+      "kind": "policy",
+      "source_url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026112008523941940/index.html",
+      "source_name": "中国人民银行公开市场业务操作室",
+      "published_at": "2026-11-20T09:20:30+08:00",
+      "published_precision": "datetime",
+      "published_date": "2026-11-20",
+      "observed_at": "2026-11-20T13:39:30+00:00",
+      "available_at": "2026-11-20T13:39:30+00:00",
+      "period": "2026-11-20",
+      "summary": "人民银行开展3795亿元隔夜逆回购，操作利率1.25%，投标量与中标量均为3795亿元。",
+      "metrics": [
+        {
+          "name": "隔夜逆回购中标量",
+          "value": 3795,
+          "unit": "亿元",
+          "basis": "当日操作总量，非净投放"
+        },
+        {
+          "name": "隔夜逆回购操作利率",
+          "value": 1.25,
+          "unit": "%",
+          "basis": "当日隔夜操作利率"
+        }
+      ],
+      "interpretation": "银行间短期流动性操作，不能据此推断股市增量资金。",
+      "limitations": "央行此公告未列到期量；不计算净投放，也不是六个月买断式逆回购结果。"
+    },
+    {
+      "id": "mof-202610-fiscal-receipts-spending-v1",
+      "revision": 1,
+      "supersedes": null,
+      "title": "1–10月财政收支：一般预算与土地收入分化",
+      "kind": "statistic",
+      "source_url": "https://gks.mof.gov.cn/tongjishuju/202611/t20261119_4004986.htm",
+      "source_name": "财政部国库司",
+      "published_at": null,
+      "published_precision": "date",
+      "published_date": "2026-11-20",
+      "observed_at": "2026-11-21T13:55:56+00:00",
+      "available_at": "2026-11-21T13:55:56+00:00",
+      "period": "2026年1–10月",
+      "summary": "全国一般公共预算收入同比增长4.9%、支出增长1.0%；国有土地使用权出让收入下降25.8%。证券交易印花税累计2511亿元、增长54.1%。",
+      "metrics": [
+        {
+          "name": "全国一般公共预算收入同比",
+          "value": 4.9,
+          "unit": "%",
+          "basis": "1–10月累计同比"
+        },
+        {
+          "name": "全国一般公共预算支出同比",
+          "value": 1,
+          "unit": "%",
+          "basis": "1–10月累计同比"
+        },
+        {
+          "name": "国有土地使用权出让收入同比",
+          "value": -25.8,
+          "unit": "%",
+          "basis": "1–10月累计同比"
+        },
+        {
+          "name": "证券交易印花税",
+          "value": 2511,
+          "unit": "亿元",
+          "basis": "1–10月累计额"
+        },
+        {
+          "name": "证券交易印花税同比",
+          "value": 54.1,
+          "unit": "%",
+          "basis": "1–10月累计同比"
+        }
+      ],
+      "interpretation": "一般预算收入增长和土地出让收入回落同时存在，不能用前者代表各类地方财政收入同步改善。",
+      "limitations": "是累计统计而非新财政政策。证券交易印花税是税收收入，不是股市净流入；财政部页面仅注明公布日期。",
+      "availability_boundary": "2026-11-21T00:00:00+08:00"
+    },
+    {
+      "id": "pbc-202610-financial-market-operations-v1",
+      "revision": 1,
+      "supersedes": null,
+      "title": "10月金融市场：银行间资金利率回落",
+      "kind": "statistic",
+      "source_url": "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2026112015225760018/index.html",
+      "source_name": "中国人民银行",
+      "published_at": "2026-11-20T18:00:05+08:00",
+      "published_precision": "datetime",
+      "published_date": "2026-11-20",
+      "observed_at": "2026-11-21T13:55:56+00:00",
+      "available_at": "2026-11-21T13:55:56+00:00",
+      "period": "2026年10月",
+      "summary": "10月DR001和DR007月加权平均利率分别为1.28%和1.34%，环比分别下降10和6个基点。",
+      "metrics": [
+        {
+          "name": "DR001",
+          "value": 1.28,
+          "unit": "%",
+          "basis": "10月加权平均利率"
+        },
+        {
+          "name": "DR001环比变化",
+          "value": -10,
+          "unit": "BP",
+          "basis": "10月月均对9月月均"
+        },
+        {
+          "name": "DR007",
+          "value": 1.34,
+          "unit": "%",
+          "basis": "10月加权平均利率"
+        },
+        {
+          "name": "DR007环比变化",
+          "value": -6,
+          "unit": "BP",
+          "basis": "10月月均对9月月均"
+        }
+      ],
+      "interpretation": "10月银行间短期融资成本较9月回落，可作流动性背景。",
+      "limitations": "是月度统计，不是当前报价、新降息或A股增量资金证据；原文在11月20日收盘以后发布。"
+    },
+    {
+      "id": "pbc-20261123-overnight-repo-v1",
+      "revision": 1,
+      "supersedes": null,
+      "title": "11月23日隔夜逆回购操作结果",
+      "kind": "policy",
+      "source_url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026112309000142020/index.html",
+      "source_name": "中国人民银行公开市场业务操作室",
+      "published_at": "2026-11-23T09:20:30+08:00",
+      "published_precision": "datetime",
+      "published_date": "2026-11-23",
+      "observed_at": "2026-11-23T14:21:02+00:00",
+      "available_at": "2026-11-23T14:21:02+00:00",
+      "period": "2026-11-23",
+      "summary": "人民银行开展4995亿元隔夜逆回购，利率1.25%，投标量与中标量均为4995亿元。",
+      "metrics": [
+        {
+          "name": "隔夜逆回购中标量",
+          "value": 4995,
+          "unit": "亿元",
+          "basis": "当日操作总量，非净投放"
+        },
+        {
+          "name": "隔夜逆回购操作利率",
+          "value": 1.25,
+          "unit": "%",
+          "basis": "当日隔夜操作利率"
+        }
+      ],
+      "interpretation": "用于观察银行间短期流动性，不直接说明股票资金流入。",
+      "limitations": "公告未列到期量，不计算净投放；并非买断式逆回购或MLF结果。"
+    },
+    {
+      "id": "ndrc-20261120-government-investment-dispatch-v1",
+      "revision": 1,
+      "supersedes": null,
+      "title": "发改委调度政府投资项目建设与资金支付",
+      "kind": "official_commentary",
+      "source_url": "https://www.ndrc.gov.cn/fzggw/wld/yxh/zyhd/202611/t20261123_1409007.html",
+      "source_name": "国家发展改革委投资司",
+      "published_at": null,
+      "published_precision": "date",
+      "published_date": "2026-11-23",
+      "observed_at": "2026-11-23T14:21:02+00:00",
+      "available_at": "2026-11-24T00:00:00+08:00",
+      "period": "2026-11-20会议，2026-11-23公开",
+      "summary": "会议要求加快政府投资项目建设和资金支付，并做好重大项目前期工作和储备。",
+      "metrics": [],
+      "interpretation": "可观察已有项目的付款和工程进度是否加快。",
+      "limitations": "未公布新增预算金额、项目清单或实际支付结果；会议日期不是网页公开日期。",
+      "availability_boundary": "2026-11-24T00:00:00+08:00"
+    },
+    {
+      "id": "ndrc-20261123-eldercare-childcare-plan-v1",
+      "revision": 1,
+      "supersedes": null,
+      "title": "四部门印发养老和托育服务体系建设方案",
+      "kind": "policy",
+      "source_url": "https://www.ndrc.gov.cn/xwdt/tzgg/202611/t20261123_1409026.html",
+      "source_name": "国家发展改革委、民政部、国家卫生健康委、教育部",
+      "published_at": null,
+      "published_precision": "date",
+      "published_date": "2026-11-23",
+      "observed_at": "2026-11-23T14:21:02+00:00",
+      "available_at": "2026-11-24T00:00:00+08:00",
+      "period": "发改社会〔2026〕1623号，目标至2030年",
+      "summary": "方案提出扩大养老和托育服务供给，推进设施改造、医养结合和普惠托育。",
+      "metrics": [
+        {
+          "name": "养老机构护理型床位占比",
+          "value": 73,
+          "unit": "%",
+          "basis": "2030年目标"
+        },
+        {
+          "name": "社区养老服务机构和设施覆盖率",
+          "value": 70,
+          "unit": "%",
+          "basis": "2030年目标"
+        },
+        {
+          "name": "3岁以下婴幼儿入托率提升",
+          "value": 6,
+          "unit": "个百分点",
+          "basis": "2030年目标，相比2025年"
+        }
+      ],
+      "interpretation": "后续可跟踪地方实施细则、设施改造与采购落地。",
+      "limitations": "目标不是已实现数据；方案未公布对应的项目拨付或企业订单。11月9日为成文日期。",
+      "availability_boundary": "2026-11-24T00:00:00+08:00"
+    },
+    {
+      "id": "pbc-20261124-overnight-repo-v1",
+      "revision": 1,
+      "supersedes": null,
+      "title": "11月24日隔夜逆回购操作结果",
+      "kind": "policy",
+      "source_url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026112408521492245/index.html",
+      "source_name": "中国人民银行公开市场业务操作室",
+      "published_at": "2026-11-24T09:20:30+08:00",
+      "published_precision": "datetime",
+      "published_date": "2026-11-24",
+      "observed_at": "2026-11-24T13:41:12+00:00",
+      "available_at": "2026-11-24T13:41:12+00:00",
+      "period": "2026-11-24",
+      "summary": "人民银行开展5160亿元隔夜逆回购，利率1.25%，投标量与中标量均为5160亿元。",
+      "metrics": [
+        {
+          "name": "隔夜逆回购中标量",
+          "value": 5160,
+          "unit": "亿元",
+          "basis": "操作总量，非净投放"
+        },
+        {
+          "name": "隔夜逆回购操作利率",
+          "value": 1.25,
+          "unit": "%",
+          "basis": "隔夜操作利率"
+        }
+      ],
+      "interpretation": "用于观察银行间短期流动性。",
+      "limitations": "未列到期额，不计算净投放；不是7天期或买断式逆回购。"
+    },
+    {
+      "id": "nbs-20261124-material-prices-v1",
+      "revision": 1,
+      "supersedes": null,
+      "title": "11月中旬流通领域生产资料价格",
+      "kind": "statistic",
+      "source_url": "https://www.stats.gov.cn/sj/zxfbhjd/202611/t20261123_1965935.html",
+      "source_name": "国家统计局",
+      "published_at": "2026-11-24T09:30:00+08:00",
+      "published_precision": "datetime",
+      "published_date": "2026-11-24",
+      "observed_at": "2026-11-24T13:41:12+00:00",
+      "available_at": "2026-11-24T13:41:12+00:00",
+      "period": "2026年11月中旬与上旬对比",
+      "summary": "11月中旬对比上旬，50种生产资料中11种上涨、38种下降、1种持平；电解铜跌1.8%、铝锭跌2.6%、液化天然气跌4.5%。",
+      "metrics": [
+        {
+          "name": "价格上涨产品",
+          "value": 11,
+          "unit": "种",
+          "basis": "监测50种"
+        },
+        {
+          "name": "价格下降产品",
+          "value": 38,
+          "unit": "种",
+          "basis": "监测50种"
+        },
+        {
+          "name": "价格持平产品",
+          "value": 1,
+          "unit": "种",
+          "basis": "监测50种"
+        }
+      ],
+      "interpretation": "可用于观察原料价格变化是否跨品种扩散。",
+      "limitations": "独立旬度流通价格监测，不是PPI、企业采购价或实时商品报价。"
+    },
+    {
+      "id": "pbc-20261124-hk-central-bank-bills-v1",
+      "revision": 1,
+      "supersedes": null,
+      "title": "人民银行在香港发行两期央票",
+      "kind": "policy",
+      "source_url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026112413453178865/index.html",
+      "source_name": "中国人民银行公开市场业务操作室",
+      "published_at": "2026-11-24T14:00:00+08:00",
+      "published_precision": "datetime",
+      "published_date": "2026-11-24",
+      "observed_at": "2026-11-24T13:41:12+00:00",
+      "available_at": "2026-11-24T13:41:12+00:00",
+      "period": "2026-11-24，第十期及第十一期",
+      "summary": "通过香港金管局CMU平台在港发行3个月央票200亿元、中标利率1.32%；1年期300亿元、中标利率1.41%。",
+      "metrics": [
+        {
+          "name": "3个月发行量",
+          "value": 200,
+          "unit": "亿元",
+          "basis": "香港央票，91天"
+        },
+        {
+          "name": "3个月中标利率",
+          "value": 1.32,
+          "unit": "%",
+          "basis": "香港央票"
+        },
+        {
+          "name": "1年期发行量",
+          "value": 300,
+          "unit": "亿元",
+          "basis": "香港央票，1年"
+        },
+        {
+          "name": "1年期中标利率",
+          "value": 1.41,
+          "unit": "%",
+          "basis": "香港央票"
+        }
+      ],
+      "interpretation": "用于跟踪离岸人民币流动性工具。",
+      "limitations": "不能与境内逆回购或MLF合并为入市资金。"
+    },
+    {
+      "id": "pbc-20261125-7d-repo-tender-plan-v1",
+      "revision": 1,
+      "supersedes": null,
+      "title": "央行预告11月25日5000亿元7天期逆回购",
+      "kind": "policy",
+      "source_url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/5492845/2026112416390750568/index.html",
+      "source_name": "中国人民银行公开市场业务操作室",
+      "published_at": "2026-11-24T17:00:00+08:00",
+      "published_precision": "datetime",
+      "published_date": "2026-11-24",
+      "observed_at": "2026-11-24T13:41:12+00:00",
+      "available_at": "2026-11-24T13:41:12+00:00",
+      "period": "2026-11-25，招标计划",
+      "summary": "公告计划以固定数量、利率招标、多重价位中标方式开展5000亿元7天期逆回购。",
+      "metrics": [
+        {
+          "name": "拟招标规模",
+          "value": 5000,
+          "unit": "亿元",
+          "basis": "计划规模，不是已中标"
+        }
+      ],
+      "interpretation": "后续核对实际中标及到期口径。",
+      "limitations": "招标预告，不是实际中标、已投放或净投放；无具体计划时刻。"
+    },
+    {
+      "id": "pbc-20261125-mlf-tender-plan-v1",
+      "revision": 1,
+      "supersedes": null,
+      "title": "央行预告11月25日8000亿元一年期MLF",
+      "kind": "policy",
+      "source_url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125437/125446/125873/2026112417194622152/index.html",
+      "source_name": "中国人民银行",
+      "published_at": "2026-11-24T17:18:35+08:00",
+      "published_precision": "datetime",
+      "published_date": "2026-11-24",
+      "observed_at": "2026-11-24T13:41:12+00:00",
+      "available_at": "2026-11-24T13:41:12+00:00",
+      "period": "2026-11-25，招标计划",
+      "summary": "公告计划以固定数量、利率招标、多重价位中标方式开展8000亿元一年期中期借贷便利操作。",
+      "metrics": [
+        {
+          "name": "拟招标规模",
+          "value": 8000,
+          "unit": "亿元",
+          "basis": "计划规模，不是已中标"
+        }
+      ],
+      "interpretation": "后续核对实际操作、到期规模及期限。",
+      "limitations": "招标预告，不代表已完成或净投放，无具体计划时刻；不与7天期操作相混。"
+    },
+    {
+      "id": "pbc-20261125-overnight-repo-v1",
+      "revision": 1,
+      "supersedes": null,
+      "title": "人民银行11月25日开展6170亿元隔夜逆回购",
+      "kind": "policy",
+      "source_url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026112508510987799/index.html",
+      "source_name": "中国人民银行公开市场业务操作室",
+      "published_at": "2026-11-25T09:20:30+08:00",
+      "published_precision": "datetime",
+      "published_date": "2026-11-25",
+      "observed_at": "2026-11-25T13:57:32+00:00",
+      "available_at": "2026-11-25T13:57:32+00:00",
+      "period": "2026-11-25，隔夜期",
+      "summary": "人民银行以固定利率、数量招标方式开展6170亿元隔夜逆回购，投标量、中标量均为6170亿元，操作利率为1.25%。",
+      "metrics": [
+        {
+          "name": "隔夜逆回购中标量",
+          "value": 6170,
+          "unit": "亿元",
+          "basis": "当日隔夜逆回购操作毛额"
+        },
+        {
+          "name": "隔夜操作利率",
+          "value": 1.25,
+          "unit": "%",
+          "basis": "隔夜逆回购固定操作利率"
+        }
+      ],
+      "interpretation": "跟踪银行间短期流动性操作；与同日7天期逆回购和1年期MLF招标预告区分。",
+      "limitations": "本公告仅确认隔夜逆回购中标，不证明其他期限的操作结果、综合净投放或股票市场资金流向。"
+    },
+    {
+      "id": "pbc-20261126-overnight-repo-v1",
+      "revision": 1,
+      "supersedes": null,
+      "title": "人民银行11月26日开展5715亿元隔夜逆回购",
+      "kind": "policy",
+      "source_url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026112608535053011/index.html",
+      "source_name": "中国人民银行公开市场业务操作室",
+      "published_at": "2026-11-26T09:20:30+08:00",
+      "published_precision": "datetime",
+      "published_date": "2026-11-26",
+      "observed_at": "2026-11-26T13:47:19+00:00",
+      "available_at": "2026-11-26T13:47:19+00:00",
+      "period": "2026-11-26，隔夜期",
+      "summary": "人民银行以固定利率、数量招标方式开展5715亿元隔夜逆回购，投标量、中标量均为5715亿元，利率为1.25%。",
+      "metrics": [
+        {
+          "name": "隔夜逆回购中标量",
+          "value": 5715,
+          "unit": "亿元",
+          "basis": "当日隔夜逆回购操作毛额"
+        },
+        {
+          "name": "隔夜操作利率",
+          "value": 1.25,
+          "unit": "%",
+          "basis": "隔夜逆回购固定操作利率"
+        }
+      ],
+      "interpretation": "作为银行间短期流动性背景观察，隔夜操作与其他期限分别记录。",
+      "limitations": "本公告未披露同期到期量，不能单独推算净投放，也不代表A股资金流入。"
+    },
+    {
+      "id": "nbs-20261127-profits-v1",
+      "revision": 1,
+      "supersedes": null,
+      "title": "1—10月工业企业利润增长16.0%，行业分化明显",
+      "kind": "statistic",
+      "source_url": "https://www.stats.gov.cn/sj/zxfb/202611/t20261127_1965949.html",
+      "source_name": "国家统计局",
+      "published_at": "2026-11-27T09:30:00+08:00",
+      "published_precision": "datetime",
+      "published_date": "2026-11-27",
+      "observed_at": "2026-11-27T13:37:27Z",
+      "available_at": "2026-11-27T13:37:27Z",
+      "period": "2026年1—10月累计及10月单月",
+      "summary": "规上工业利润同比增长16.0%，10月单月增长20.1%。电子设备制造、有色冶炼、化工利润增长较快，汽车、电力生产供应利润下降；应收账款、产成品存货均同比增加。",
+      "metrics": [
+        {
+          "name": "规上工业利润累计同比",
+          "value": 16,
+          "unit": "%",
+          "basis": "1—10月累计；电子设备约数"
+        },
+        {
+          "name": "10月单月利润同比",
+          "value": 20.1,
+          "unit": "%",
+          "basis": "10月单月"
+        },
+        {
+          "name": "电子设备制造利润累计同比",
+          "value": 100,
+          "unit": "%",
+          "basis": "1—10月累计；电子设备约数"
+        },
+        {
+          "name": "有色冶炼加工利润累计同比",
+          "value": 71.7,
+          "unit": "%",
+          "basis": "1—10月累计；电子设备约数"
+        },
+        {
+          "name": "化工利润累计同比",
+          "value": 50.3,
+          "unit": "%",
+          "basis": "1—10月累计；电子设备约数"
+        },
+        {
+          "name": "汽车制造利润累计同比",
+          "value": -26,
+          "unit": "%",
+          "basis": "1—10月累计；电子设备约数"
+        },
+        {
+          "name": "电气机械利润累计同比",
+          "value": -8,
+          "unit": "%",
+          "basis": "1—10月累计；电子设备约数"
+        },
+        {
+          "name": "电力热力生产供应利润累计同比",
+          "value": -18.4,
+          "unit": "%",
+          "basis": "1—10月累计；电子设备约数"
+        },
+        {
+          "name": "10月末应收账款同比",
+          "value": 10.5,
+          "unit": "%",
+          "basis": "10月末"
+        },
+        {
+          "name": "10月末产成品存货同比",
+          "value": 12,
+          "unit": "%",
+          "basis": "10月末"
+        }
+      ],
+      "interpretation": "对算力硬件、有色、化工已有研究方向提供行业层证据；电网设备、新能源及汽车不能从总利润增速直接外推，关注订单、产品结构与回款。",
+      "limitations": "行业口径不是上市公司利润或政策资金成交；未取得一致预期；本次观察晚于盘中，不倒填历史可用时间。"
+    },
+    {
+      "id": "sc-20261127-capital-market-stability-v1",
+      "revision": 1,
+      "supersedes": null,
       "title": "国常会部署资本市场投融资改革与稳市机制",
       "kind": "policy",
       "source_url": "https://www.news.cn/20261127/4a8fe3d751b44b8f98a17ede3f78fd1b/c.html",
