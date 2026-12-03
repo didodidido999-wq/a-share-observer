@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "as_of": "2026-12-02",
-  "checked_at": "2026-12-02",
+  "as_of": "2026-12-03",
+  "checked_at": "2026-12-03",
   "scope": "统一观察清单合并短中期政策研究和增持回购候选，按代码去重。短期5—20个交易日，中期1—6个月；重点为研究顺序，非交易评级。历史902家及11月披露123家公司仍未全量对账；待核线索不计为确认贷款或成交。 六项稳市政策分组采用公开可溯源样本；互换便利无逐股名单、两融仅经营传导观察、主动ETF PCF估算非真实持仓。",
   "method": "2008历史参照：稳市资金→经济政策→真实订单/资源价格→利润增量；不直接复制历史板块。",
   "events": [
@@ -12,7 +12,7 @@
       "status": "implemented",
       "summary": "11月22日正式通知最低融资保证金100%→80%，11月30日起施行。2026-11-30已生效；融资空间测算非实际入市；名单为券商/金融科技经营传导观察，不是融资买入名单。 11月26日财通证券发布实施细则，部分注册制新股及北交所标的仍高于80%，存量100%合约调整至80%；不是所有股票统一80%。11月27日华林证券亦公布存量合约同步调整。",
       "next_date": null,
-      "next": "11月30日沪深北融资余额21715.15亿元，较上日增加572.65亿元（北京日报12月1日转述交易所数据）；半导体净买额超百亿（财联社）。继续核对融资持续性、板块集中及价格位置，融资非国家队买盘。 12月1日融资余额21870.30亿元，增加155.13亿元，增幅较首日收窄；来源证券时报数据宝。",
+      "next": "11月30日沪深北融资余额21715.15亿元，较上日增加572.65亿元（北京日报12月1日转述交易所数据）；半导体净买额超百亿（财联社）。继续核对融资持续性、板块集中及价格位置，融资非国家队买盘。 12月1日融资余额21870.30亿元，增加155.13亿元，增幅较首日收窄；来源证券时报数据宝。 12月2日沪深两所融资余额21947.90亿元，增加151.64亿元；不与沪深北口径直接混算。",
       "source": "https://www.sse.com.cn/aboutus/mediacenter/hotandd/c/c_20261122_10838649.shtml",
       "stock_codes": [
         "300059",
@@ -30,7 +30,8 @@
         "https://data.10jqka.com.cn/market/rzrq/board/sz/",
         "https://xinwen.bjd.com.cn/content/s6b0e28bde4b0e42f8f038fe4.html",
         "https://www.sina.cn/news/detail/5371245375784792.html",
-        "https://finance.sina.com.cn/roll/2026-12-02/doc-inkasyrq9472173.shtml"
+        "https://finance.sina.com.cn/roll/2026-12-02/doc-inkasyrq9472173.shtml",
+        "https://www.stcn.com/article/detail/4364208.html"
       ]
     },
     {
@@ -459,6 +460,16 @@
       "next_date": null,
       "next": "等待正式制度文件、触发条件、工具规模及实际操作；区分非银流动性和股票直接买入。",
       "source": "https://www.cnfin.com/yw-lb/detail/20261128/4501641_1.html"
+    },
+    {
+      "id": "vpp-market-20261201",
+      "title": "虚拟电厂参与电力市场交易工作指引",
+      "date": "2026-12-01",
+      "status": "published",
+      "summary": "发改委、能源局11月20日发文，12月1日公开，推动虚拟电厂常态化规模化参与电力市场；不是已签订单或新增补贴。",
+      "next_date": null,
+      "next": "核查地方市场准入、交易细则、实际聚合容量及结算收益，电网调度与储能设备订单单独验证。",
+      "source": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202612/t20261201_1409184.html"
     }
   ],
   "themes": [
@@ -472,7 +483,8 @@
         "sixnet",
         "capital",
         "storage",
-        "gd-compute-15fyp"
+        "gd-compute-15fyp",
+        "vpp-market-20261201"
       ],
       "logic": "电网投资→输变电/配网设备→中标和交付",
       "verify": "国家电网、南方电网批次招标、中标、订单毛利",
@@ -486,7 +498,8 @@
       "medium": "重点",
       "policies": [
         "storage",
-        "sixnet"
+        "sixnet",
+        "vpp-market-20261201"
       ],
       "logic": "装机和电价机制→电芯、PCS、系统集成、温控需求",
       "verify": "独立储能招标、容量电价、订单与利润率",
@@ -2240,24 +2253,33 @@
       "priority": "重点",
       "state": "active",
       "added_at": "2026-11-24",
-      "updated_at": "2026-11-27",
-      "company_evidence": [],
-      "review": "待核最新估值、财报、量价及风险\n2026-11-27复筛：维持原产业与公司验证条件，核同口径估值及现金流。 回购须同计划核对余额、期限和用途。 截至11月25日融资余额/流通市值0.79%，5日融资净买入-4418.81万元（东方财富转载交易所数据；非11月27日资金）。最新个股行情、估值与财务尚待完整同口径核对，暂保留原级别。",
+      "updated_at": "2026-12-03",
+      "company_evidence": [
+        {
+          "date": "2026-12-02",
+          "stage": "实际回购进展",
+          "source": "https://www.cfi.net.cn/p20261201004230.html"
+        }
+      ],
+      "review": "待核最新估值、财报、量价及风险\n2026-11-27复筛：维持原产业与公司验证条件，核同口径估值及现金流。 回购须同计划核对余额、期限和用途。 截至11月25日融资余额/流通市值0.79%，5日融资净买入-4418.81万元（东方财富转载交易所数据；非11月27日资金）。最新个股行情、估值与财务尚待完整同口径核对，暂保留原级别。\n2026-12-03：同计划距离下限5.7199345194亿元；仍需核实用贷、估值和现金流。",
       "buyback_records": [
         {
           "id": "fund-600690",
           "status": "executed",
-          "date": "2026-11-03",
+          "date": "2026-12-02",
           "subject": "上市公司",
           "loan_cap_100m": null,
-          "plan_min_100m": null,
-          "plan_max_100m": null,
-          "actual_100m": null,
-          "deadline": null,
-          "purpose": "股份回购",
-          "source": "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?CompanyCode=10000497&gather=1&id=12687134",
-          "notes": "公司截至10月底累计回购；累计约23.36亿元；历史累计值，非披露日新增买入；最高50亿元融资承诺；实际贷款提款未披露",
-          "evidence_level": "原资金池证据（须持续核验）"
+          "plan_min_100m": 30,
+          "plan_max_100m": 60,
+          "actual_100m": 24.2800654806,
+          "deadline": "2027-03-25",
+          "purpose": "员工持股或股权激励",
+          "source": "https://www.cfi.net.cn/p20261201004230.html",
+          "notes": "2026年11月累计回购421万股、9211.03万元；截至11月30日累计116051989股、24.2800654806亿元。此前披露累计约23.36亿元；原贷款承诺及实际提款仍需核对。",
+          "evidence_level": "公司公告全文镜像",
+          "additional_sources": [
+            "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?CompanyCode=10000497&gather=1&id=12687134"
+          ]
         }
       ],
       "core_rank": 26
@@ -6827,30 +6849,38 @@
       "priority": "观察",
       "state": "active",
       "added_at": "2026-11-27",
-      "updated_at": "2026-11-27",
+      "updated_at": "2026-12-03",
       "company_evidence": [
         {
           "date": "2026-11-26",
           "stage": "回购计划",
           "source": "https://www.caizhongshe.cn/article-7531696674495461363.html"
+        },
+        {
+          "date": "2026-12-03",
+          "stage": "回购专项贷款承诺",
+          "source": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12736980&stockid=301210"
         }
       ],
-      "review": "新增研究观察，财报、估值、量价与风险待核，不自动升为重点。",
+      "review": "新增研究观察，财报、估值、量价与风险待核，不自动升为重点。\n2026-12-03：兴业银行无锡分行，36个月；回购截止日待核。 正式合同及实际提款金额未确认。 实际回购未核。 尚未完成财报、估值和量价横评。",
       "buyback_records": [
         {
           "id": "disclosure-20261126-company-planned",
-          "status": "planned",
-          "date": "2026-11-26",
+          "status": "loan",
+          "date": "2026-12-03",
           "subject": "上市公司",
-          "loan_cap_100m": null,
+          "loan_cap_100m": 0.36,
           "plan_min_100m": 0.2,
           "plan_max_100m": 0.4,
           "actual_100m": null,
           "deadline": null,
-          "purpose": "待核",
-          "source": "https://www.caizhongshe.cn/article-7531696674495461363.html",
-          "notes": "上限43.65元",
-          "evidence_level": "财经媒体公告汇总，待逐份交易所原文对账"
+          "purpose": "员工持股或股权激励",
+          "source": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12736980&stockid=301210",
+          "notes": "兴业银行无锡分行，36个月；回购截止日待核。 正式合同及实际提款金额未确认。 实际回购未核。",
+          "evidence_level": "公司公告全文镜像",
+          "additional_sources": [
+            "https://www.caizhongshe.cn/article-7531696674495461363.html"
+          ]
         }
       ]
     },
@@ -7618,30 +7648,38 @@
       "priority": "观察",
       "state": "active",
       "added_at": "2026-11-27",
-      "updated_at": "2026-11-27",
+      "updated_at": "2026-12-03",
       "company_evidence": [
         {
           "date": "2026-11-26",
           "stage": "回购提议",
           "source": "https://www.caizhongshe.cn/article-7531696674495461363.html"
+        },
+        {
+          "date": "2026-12-03",
+          "stage": "回购专项贷款承诺",
+          "source": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12737369&stockid=688048"
         }
       ],
-      "review": "新增研究观察，财报、估值、量价与风险待核，不自动升为重点。",
+      "review": "新增研究观察，财报、估值、量价与风险待核，不自动升为重点。\n2026-12-03：中信银行苏州分行，≤3年；价格上限217.48元。 正式合同及实际提款金额未确认。 实际回购未核。 尚未完成财报、估值和量价横评。",
       "buyback_records": [
         {
           "id": "disclosure-20261126-company-proposal",
-          "status": "proposal",
-          "date": "2026-11-26",
+          "status": "loan",
+          "date": "2026-12-03",
           "subject": "上市公司",
-          "loan_cap_100m": null,
+          "loan_cap_100m": 0.54,
           "plan_min_100m": 0.3,
           "plan_max_100m": 0.6,
           "actual_100m": null,
-          "deadline": null,
+          "deadline": "2027-11-24",
           "purpose": "员工持股或股权激励",
-          "source": "https://www.caizhongshe.cn/article-7531696674495461363.html",
-          "notes": "预案，上限217.48元，期限12个月",
-          "evidence_level": "财经媒体公告汇总，待逐份交易所原文对账"
+          "source": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12737369&stockid=688048",
+          "notes": "中信银行苏州分行，≤3年；价格上限217.48元。 正式合同及实际提款金额未确认。 实际回购未核。",
+          "evidence_level": "公司公告全文镜像",
+          "additional_sources": [
+            "https://www.caizhongshe.cn/article-7531696674495461363.html"
+          ]
         }
       ]
     },
@@ -9264,6 +9302,302 @@
         }
       ],
       "updated_at": "2026-12-02"
+    },
+    {
+      "code": "688480",
+      "name": "赛恩斯",
+      "themes": [
+        "buyback"
+      ],
+      "horizons": [
+        "short",
+        "medium"
+      ],
+      "drivers": [
+        {
+          "theme": "buyback",
+          "logic": "已披露专项贷款承诺，验证同计划实际执行"
+        }
+      ],
+      "priority": "观察",
+      "state": "active",
+      "added_at": "2026-12-03",
+      "company_evidence": [
+        {
+          "date": "2026-12-03",
+          "stage": "回购专项贷款承诺",
+          "source": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12737659&stockid=688480"
+        }
+      ],
+      "review": "\n2026-12-03：交行湖南分行，3年，价格上限75.44元。 正式合同及实际提款金额未确认。 实际回购未核。 尚未完成财报、估值和量价横评。",
+      "buyback_records": [
+        {
+          "id": "20261123-company",
+          "status": "loan",
+          "date": "2026-12-03",
+          "subject": "上市公司",
+          "loan_cap_100m": 0.9,
+          "plan_min_100m": 0.5,
+          "plan_max_100m": 1,
+          "actual_100m": null,
+          "deadline": "2027-11-22",
+          "purpose": "员工持股或股权激励",
+          "source": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12737659&stockid=688480",
+          "additional_sources": [],
+          "notes": "交行湖南分行，3年，价格上限75.44元。 正式合同及实际提款金额未确认。 实际回购未核。",
+          "evidence_level": "公司公告全文镜像"
+        }
+      ],
+      "updated_at": "2026-12-03"
+    },
+    {
+      "code": "688353",
+      "name": "华盛锂电",
+      "themes": [
+        "buyback"
+      ],
+      "horizons": [
+        "short",
+        "medium"
+      ],
+      "drivers": [
+        {
+          "theme": "buyback",
+          "logic": "已披露专项贷款承诺，验证同计划实际执行"
+        }
+      ],
+      "priority": "观察",
+      "state": "active",
+      "added_at": "2026-12-03",
+      "company_evidence": [
+        {
+          "date": "2026-12-03",
+          "stage": "回购专项贷款承诺",
+          "source": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12737500&stockid=688353"
+        }
+      ],
+      "review": "\n2026-12-03：中信银行苏州分行，回购期限为董事会批准后3个月，价格上限98元；回购后按规则出售，实际贷款期限待核。 正式合同及实际提款金额未确认。 实际回购未核。 尚未完成财报、估值和量价横评。",
+      "buyback_records": [
+        {
+          "id": "20261202-company",
+          "status": "loan",
+          "date": "2026-12-03",
+          "subject": "上市公司",
+          "loan_cap_100m": 0.9,
+          "plan_min_100m": 0.5,
+          "plan_max_100m": 1,
+          "actual_100m": null,
+          "deadline": null,
+          "purpose": "维护公司价值及股东权益",
+          "source": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12737500&stockid=688353",
+          "additional_sources": [],
+          "notes": "中信银行苏州分行，回购期限为董事会批准后3个月，价格上限98元；回购后按规则出售，实际贷款期限待核。 正式合同及实际提款金额未确认。 实际回购未核。",
+          "evidence_level": "公司公告全文镜像"
+        }
+      ],
+      "updated_at": "2026-12-03"
+    },
+    {
+      "code": "601700",
+      "name": "风范股份",
+      "themes": [
+        "buyback"
+      ],
+      "horizons": [
+        "short",
+        "medium"
+      ],
+      "drivers": [
+        {
+          "theme": "buyback",
+          "logic": "已披露专项贷款承诺，验证同计划实际执行"
+        }
+      ],
+      "priority": "观察",
+      "state": "active",
+      "added_at": "2026-12-03",
+      "company_evidence": [
+        {
+          "date": "2026-12-03",
+          "stage": "回购专项贷款承诺",
+          "source": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12737718&stockid=601700"
+        }
+      ],
+      "review": "\n2026-12-03：中信银行苏州分行，≤3年，第三期回购，价格上限8元。 正式合同及实际提款金额未确认。 实际回购未核。 尚未完成财报、估值和量价横评。",
+      "buyback_records": [
+        {
+          "id": "20261130-company-third",
+          "status": "loan",
+          "date": "2026-12-03",
+          "subject": "上市公司",
+          "loan_cap_100m": 1.8,
+          "plan_min_100m": 1,
+          "plan_max_100m": 2,
+          "actual_100m": null,
+          "deadline": "2027-11-29",
+          "purpose": "员工持股或股权激励",
+          "source": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12737718&stockid=601700",
+          "additional_sources": [],
+          "notes": "中信银行苏州分行，≤3年，第三期回购，价格上限8元。 正式合同及实际提款金额未确认。 实际回购未核。",
+          "evidence_level": "公司公告全文镜像"
+        }
+      ],
+      "updated_at": "2026-12-03"
+    },
+    {
+      "code": "601208",
+      "name": "东材科技",
+      "themes": [
+        "buyback"
+      ],
+      "horizons": [
+        "short",
+        "medium"
+      ],
+      "drivers": [
+        {
+          "theme": "buyback",
+          "logic": "已披露专项贷款承诺，验证同计划实际执行"
+        }
+      ],
+      "priority": "观察",
+      "state": "active",
+      "added_at": "2026-12-03",
+      "company_evidence": [
+        {
+          "date": "2026-12-03",
+          "stage": "回购专项贷款承诺",
+          "source": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12738235&stockid=601208"
+        }
+      ],
+      "review": "\n2026-12-03：工行绵阳分行，3年，≤实际回购金额90%；12月2日股东会批准，价格上限59元。 正式合同及实际提款金额未确认。 实际回购未核。 尚未完成财报、估值和量价横评。",
+      "buyback_records": [
+        {
+          "id": "20261202-company",
+          "status": "loan",
+          "date": "2026-12-03",
+          "subject": "上市公司",
+          "loan_cap_100m": 0.9,
+          "plan_min_100m": 0.5,
+          "plan_max_100m": 1,
+          "actual_100m": null,
+          "deadline": "2027-12-01",
+          "purpose": "注销减资",
+          "source": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12738235&stockid=601208",
+          "additional_sources": [],
+          "notes": "工行绵阳分行，3年，≤实际回购金额90%；12月2日股东会批准，价格上限59元。 正式合同及实际提款金额未确认。 实际回购未核。",
+          "evidence_level": "公司公告全文镜像"
+        }
+      ],
+      "updated_at": "2026-12-03"
+    },
+    {
+      "code": "688281",
+      "name": "华秦科技",
+      "themes": [
+        "buyback"
+      ],
+      "horizons": [
+        "short",
+        "medium"
+      ],
+      "drivers": [
+        {
+          "theme": "buyback",
+          "logic": "已披露专项贷款承诺，验证同计划实际执行"
+        }
+      ],
+      "priority": "观察",
+      "state": "active",
+      "added_at": "2026-12-03",
+      "company_evidence": [
+        {
+          "date": "2026-12-03",
+          "stage": "回购专项贷款承诺",
+          "source": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12737861&stockid=688281"
+        },
+        {
+          "date": "2026-12-03",
+          "stage": "实际回购累计进度",
+          "source": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12737862&stockid=688281"
+        }
+      ],
+      "review": "\n2026-12-03：民生银行西安分行，≤3年，暂定年利率1.55%；截至11月30日已回购73.68万股，提款及当笔用贷未证实。 正式合同及实际提款金额未确认。 尚未完成财报、估值和量价横评。",
+      "buyback_records": [
+        {
+          "id": "20261028-company",
+          "status": "executed",
+          "date": "2026-12-03",
+          "subject": "上市公司",
+          "loan_cap_100m": 0.4594,
+          "plan_min_100m": 0.4,
+          "plan_max_100m": 0.8,
+          "actual_100m": 0.2894647587,
+          "deadline": "2027-01-27",
+          "purpose": "维护公司价值及股东权益",
+          "source": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12737861&stockid=688281",
+          "additional_sources": [
+            "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12737862&stockid=688281"
+          ],
+          "notes": "民生银行西安分行，≤3年，暂定年利率1.55%；截至11月30日已回购73.68万股，提款及当笔用贷未证实。 正式合同及实际提款金额未确认。",
+          "evidence_level": "公司公告全文镜像"
+        }
+      ],
+      "updated_at": "2026-12-03"
+    },
+    {
+      "code": "300319",
+      "name": "麦捷科技",
+      "themes": [
+        "buyback"
+      ],
+      "horizons": [
+        "short",
+        "medium"
+      ],
+      "drivers": [
+        {
+          "theme": "buyback",
+          "logic": "已披露专项贷款承诺，验证同计划实际执行"
+        }
+      ],
+      "priority": "观察",
+      "state": "active",
+      "added_at": "2026-12-03",
+      "company_evidence": [
+        {
+          "date": "2026-12-02",
+          "stage": "回购专项贷款承诺",
+          "source": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12738083&stockid=300319"
+        },
+        {
+          "date": "2026-12-02",
+          "stage": "实际回购累计进度",
+          "source": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12738089&stockid=300319"
+        }
+      ],
+      "review": "\n2026-12-03：工行深圳分行，≤36个月；12月1日从自有资金改为含专项贷；截至11月30日4349974股，旧交易不能归入新增专项贷款。 正式合同及实际提款金额未确认。 尚未完成财报、估值和量价横评。",
+      "buyback_records": [
+        {
+          "id": "20261022-company",
+          "status": "executed",
+          "date": "2026-12-02",
+          "subject": "上市公司",
+          "loan_cap_100m": 0.9,
+          "plan_min_100m": 0.5,
+          "plan_max_100m": 1,
+          "actual_100m": 0.585907511,
+          "deadline": "2027-10-21",
+          "purpose": "员工持股或股权激励",
+          "source": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12738083&stockid=300319",
+          "additional_sources": [
+            "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12738089&stockid=300319"
+          ],
+          "notes": "工行深圳分行，≤36个月；12月1日从自有资金改为含专项贷；截至11月30日4349974股，旧交易不能归入新增专项贷款。 正式合同及实际提款金额未确认。",
+          "evidence_level": "公司公告全文镜像"
+        }
+      ],
+      "updated_at": "2026-12-03"
     }
   ],
   "change_log": [
@@ -9330,6 +9664,10 @@
     {
       "date": "2026-12-02",
       "summary": "融资新规第二日融资余额再增155.13亿元；麦格米特、坤泰股份、华源控股新增补录，南芯科技、赣锋锂业、沪电股份、宁德时代回购进展，中材科技股东会批准及贷款公告补核；未完成全候选横评，保留原重点排序。"
+    },
+    {
+      "date": "2026-12-03",
+      "summary": "12月3日公告及12月2日麦捷补录：8家公司新增贷款承诺证据，华秦、麦捷既有实际回购及海尔月末进展；12月2日沪深融资增151.64亿元；虚拟电厂交易指引补录。未完成全量横评，重点维持；同计划未能匹配者不覆盖："
     }
   ],
   "archived": [],
