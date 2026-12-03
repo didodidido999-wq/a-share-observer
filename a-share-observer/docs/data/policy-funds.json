@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "as_of": "2026-12-03",
-  "updated_at": "2026-12-03T13:59:35.402Z",
+  "updated_at": "2026-12-03T14:01:59.510Z",
   "scope": "人工整理的部分核验观察池；含历史资金证据与单独标识的PCF估算线索，非全量名单、实时持仓或投资评级。",
   "coverage": {
     "loan": "证监会截至2026-10末902家发行人、1110单公告为回填基准；本文件仅部分候选；11月26日四大行合计超6000亿为合同及额度承诺不同口径，非实际提款；新增案例仍非全量。",
@@ -159,17 +159,17 @@
         "loan",
         "insurance"
       ],
-      "status": "planned",
+      "status": "loan",
       "action": "公司回购贷款承诺",
       "event_date": null,
-      "disclosed": "2026-11-14",
+      "disclosed": "2026-11-12",
       "quantity": "—",
       "cash": "承诺上限18亿元",
-      "funding": "贷款承诺不等于实际放款或回购",
-      "source": "https://www.csrc.gov.cn/csrc/c100028/c7668092/content.shtml",
+      "funding": "招行上海分行，36个月，实际提款未披露",
+      "source": "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12701668&stockid=603993",
       "subject": "上市公司",
       "kind": "回购融资承诺",
-      "basis": "本记录为历史候选；逐股公告链接待补"
+      "basis": "公司公告全文镜像；历史候选补核"
     },
     {
       "code": "600886",
@@ -1931,6 +1931,24 @@
       "subject": "上市公司",
       "kind": "股份回购",
       "basis": "公司公告全文镜像；累计值非当日新增"
+    },
+    {
+      "code": "603993",
+      "name": "洛阳钼业",
+      "tags": [
+        "loan"
+      ],
+      "status": "executed",
+      "action": "截至11月30日累计实际回购",
+      "event_date": "2026-11-30",
+      "disclosed": "2026-12-02",
+      "quantity": "3457.25万股",
+      "cash": "累计4.126946亿元；较11月25日增加8277.49万元",
+      "funding": "18亿元贷款承诺，实际提款未确认",
+      "source": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12735181&stockid=603993",
+      "subject": "上市公司",
+      "kind": "股份回购",
+      "basis": "公司公告全文镜像；累计非新增"
     }
   ]
 }
