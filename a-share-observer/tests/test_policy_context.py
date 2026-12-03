@@ -45,3 +45,18 @@ class HistoryTests(unittest.TestCase):
   self.assertTrue(m.check_history({'records':[{'id':'a'}],'events':[]},{'records':[{'id':'a'},{'id':'b'}],'events':[]}))
  def test_deleted_event(self):
   with self.assertRaises(ValueError):m.check_history({'records':[],'events':[{'id':'a'}]},{'records':[],'events':[]})
+
+
+class QuarantineTests(unittest.TestCase):
+ def test_only_the_unchanged_archived_row_is_quarantined(self):
+  data=json.loads((P/'docs/data/policy-context.json').read_text())
+  bad=next(r for r in data['records'] if r['id']=='margin-20261201-second-day-v1')
+  good=next(r for r in data['records'] if r.get('supersedes')==bad['id'])
+  self.assertTrue(m.is_quarantined_record(bad))
+  self.assertFalse(m.is_quarantined_record(good))
+  self.assertFalse(m.is_quarantined_record({**bad,'summary':'changed'}))
+  self.assertIsNone(good['published_at'])
+  self.assertEqual(good['availability_boundary'],'2026-12-03T00:00:00+08:00')
+  self.assertGreaterEqual(m.timestamp(good['available_at']),m.timestamp(good['observed_at']))
+  with self.assertRaisesRegex(ValueError,'Do not fabricate publication timestamp'):
+   m.append(data,{'checked_at':data['checked_at'],'records':[{**bad,'id':'new-invalid-record'}]})
