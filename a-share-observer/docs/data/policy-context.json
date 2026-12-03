@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-03T13:59:53.051Z",
+  "checked_at": "2026-12-03T14:02:03.698Z",
   "records": [
     {
       "id": "nbs-2026q3-gdp-v1",
@@ -1676,6 +1676,26 @@
       "supersedes": null,
       "observed_at": "2026-12-03T13:59:53.051Z",
       "available_at": "2026-12-03T13:59:53.051Z"
+    },
+    {
+      "id": "sasac-chem-20261202-v1",
+      "revision": 1,
+      "supersedes": null,
+      "title": "国务院国资委组建中国特种化工集团",
+      "kind": "policy",
+      "source_url": "https://wap.sasac.gov.cn/n2588020/n2588072/n2591064/n2591066/c36282435/content.html",
+      "source_name": "国务院国资委",
+      "published_at": null,
+      "published_precision": "date",
+      "published_date": "2026-12-02",
+      "availability_boundary": "2026-12-03T00:00:00+08:00",
+      "observed_at": "2026-12-03T14:02:03.698Z",
+      "available_at": "2026-12-03T14:02:03.698Z",
+      "period": "2026-12-02公告",
+      "summary": "经国务院批准组建，由国资委履行出资人职责。",
+      "metrics": [],
+      "interpretation": "特种化工产业组织变化，待核资产边界和实际业务。",
+      "limitations": "未披露具体上市公司资产划转、订单或资金流向。"
     }
   ],
   "events": [
