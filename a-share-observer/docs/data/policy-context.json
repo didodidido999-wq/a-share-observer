@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-04T13:07:52Z",
+  "checked_at": "2026-12-04T14:22:44+00:00",
   "records": [
     {
       "id": "nbs-2026q3-gdp-v1",
@@ -1786,6 +1786,70 @@
       "metrics": [],
       "interpretation": "观察并网流程、储能和新能源项目建设、电网设备订单；工程资产回购不是股票回购。",
       "limitations": "没有逐股资金或订单证据；原网页仅列公布日期，历史可用时间按次日边界保守记录。"
+    },
+    {
+      "revision": 1,
+      "supersedes": null,
+      "kind": "policy",
+      "source_name": "中国人民银行公开市场业务操作室",
+      "published_precision": "datetime",
+      "observed_at": "2026-12-04T14:22:44+00:00",
+      "available_at": "2026-12-04T14:22:44+00:00",
+      "id": "pbc-20261204-overnight-repo-v1",
+      "title": "人民银行12月4日开展2230亿元隔夜逆回购",
+      "source_url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026120408485382818/index.html",
+      "published_at": "2026-12-04T09:20:30+08:00",
+      "published_date": "2026-12-04",
+      "period": "2026-12-04，隔夜期",
+      "summary": "人民银行以固定利率、数量招标方式开展隔夜逆回购，投标量与中标量均为2230亿元，固定操作利率1.25%。",
+      "metrics": [
+        {
+          "name": "隔夜逆回购中标量",
+          "value": 2230,
+          "unit": "亿元",
+          "basis": "当日隔夜操作毛额"
+        },
+        {
+          "name": "隔夜操作利率",
+          "value": 1.25,
+          "unit": "%",
+          "basis": "固定操作利率"
+        }
+      ],
+      "interpretation": "仅用于观察银行体系短端流动性，隔夜操作与其他期限工具分开。",
+      "limitations": "未列当日各项到期金额，不能从本公告推定全口径净投放或股票资金流入。"
+    },
+    {
+      "revision": 1,
+      "supersedes": null,
+      "kind": "policy",
+      "source_name": "中国人民银行公开市场业务操作室",
+      "published_precision": "datetime",
+      "observed_at": "2026-12-04T14:22:44+00:00",
+      "available_at": "2026-12-04T14:22:44+00:00",
+      "id": "pbc-20261204-outright-repo-plan-v1",
+      "title": "央行预告12月4日开展8000亿元买断式逆回购",
+      "source_url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/5492845/2026120316385662120/index.html",
+      "published_at": "2026-12-03T17:00:00+08:00",
+      "published_date": "2026-12-03",
+      "period": "拟于2026-12-04操作，91天",
+      "summary": "12月3日招标公告计划在12月4日以固定数量、利率招标、多重价位中标方式开展8000亿元买断式逆回购，期限91天，到期日为2027年3月5日（遇节假日顺延）。",
+      "metrics": [
+        {
+          "name": "计划操作规模",
+          "value": 8000,
+          "unit": "亿元",
+          "basis": "招标公告计划，非核验后的成交结果"
+        },
+        {
+          "name": "期限",
+          "value": 91,
+          "unit": "天",
+          "basis": "公告称3个月"
+        }
+      ],
+      "interpretation": "与2230亿元隔夜操作不是同一工具或结果。只作为待核验的银行间流动性安排。",
+      "limitations": "本次未核到与该次操作对应的官方结果及实际净投放；不以计划日到来代替结果，不把净增与总规模混同。"
     }
   ],
   "events": [
