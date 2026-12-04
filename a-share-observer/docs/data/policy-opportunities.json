@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "as_of": "2026-12-03",
-  "checked_at": "2026-12-03",
+  "as_of": "2026-12-04",
+  "checked_at": "2026-12-04",
   "scope": "统一观察清单合并短中期政策研究和增持回购候选，按代码去重。短期5—20个交易日，中期1—6个月；重点为研究顺序，非交易评级。历史902家及11月披露123家公司仍未全量对账；待核线索不计为确认贷款或成交。 六项稳市政策分组采用公开可溯源样本；互换便利无逐股名单、两融仅经营传导观察、主动ETF PCF估算非真实持仓。",
   "method": "2008历史参照：稳市资金→经济政策→真实订单/资源价格→利润增量；不直接复制历史板块。",
   "events": [
@@ -12,7 +12,7 @@
       "status": "implemented",
       "summary": "11月22日正式通知最低融资保证金100%→80%，11月30日起施行。2026-11-30已生效；融资空间测算非实际入市；名单为券商/金融科技经营传导观察，不是融资买入名单。 11月26日财通证券发布实施细则，部分注册制新股及北交所标的仍高于80%，存量100%合约调整至80%；不是所有股票统一80%。11月27日华林证券亦公布存量合约同步调整。",
       "next_date": null,
-      "next": "11月30日沪深北融资余额21715.15亿元，较上日增加572.65亿元（北京日报12月1日转述交易所数据）；半导体净买额超百亿（财联社）。继续核对融资持续性、板块集中及价格位置，融资非国家队买盘。 12月1日融资余额21870.30亿元，增加155.13亿元，增幅较首日收窄；来源证券时报数据宝。 12月2日沪深两所融资余额21947.90亿元，增加151.64亿元；不与沪深北口径直接混算。",
+      "next": "11月30日沪深北融资余额21715.15亿元，较上日增加572.65亿元（北京日报12月1日转述交易所数据）；半导体净买额超百亿（财联社）。继续核对融资持续性、板块集中及价格位置，融资非国家队买盘。 12月1日融资余额21870.30亿元，增加155.13亿元，增幅较首日收窄；来源证券时报数据宝。 12月2日沪深两所融资余额21947.90亿元，增加151.64亿元；不与沪深北口径直接混算。 12月3日沪深融资余额21999.64亿元，增加51.74亿元；增量放缓。",
       "source": "https://www.sse.com.cn/aboutus/mediacenter/hotandd/c/c_20261122_10838649.shtml",
       "stock_codes": [
         "300059",
@@ -31,7 +31,8 @@
         "https://xinwen.bjd.com.cn/content/s6b0e28bde4b0e42f8f038fe4.html",
         "https://www.sina.cn/news/detail/5371245375784792.html",
         "https://finance.sina.com.cn/roll/2026-12-02/doc-inkasyrq9472173.shtml",
-        "https://www.stcn.com/article/detail/4364208.html"
+        "https://www.stcn.com/article/detail/4364208.html",
+        "https://www.stcn.com/article/detail/4366116.html"
       ]
     },
     {
@@ -1343,24 +1344,34 @@
       "priority": "重点",
       "state": "active",
       "added_at": "2026-11-24",
-      "updated_at": "2026-11-27",
-      "company_evidence": [],
-      "review": "待核最新估值、财报、量价及风险\n2026-11-27复筛：通信网和广东算力部署强化政策研究，核实际采购、订单和估值；11月27日大涨后不以主题或涨幅提级。 回购须同计划核对余额、期限和用途。 截至11月25日融资余额/流通市值1.95%，5日融资净买入-37110.51万元（东方财富转载交易所数据；非11月27日资金）。最新个股行情、估值与财务尚待完整同口径核对，暂保留原级别。",
+      "updated_at": "2026-12-04",
+      "company_evidence": [
+        {
+          "date": "2026-12-02",
+          "stage": "实际累计回购进展",
+          "source": "https://static.cninfo.com.cn/finalpage/2026-12-02/1225699501.PDF"
+        }
+      ],
+      "review": "待核最新估值、财报、量价及风险\n2026-11-27复筛：通信网和广东算力部署强化政策研究，核实际采购、订单和估值；11月27日大涨后不以主题或涨幅提级。 回购须同计划核对余额、期限和用途。 截至11月25日融资余额/流通市值1.95%，5日融资净买入-37110.51万元（东方财富转载交易所数据；非11月27日资金）。最新个股行情、估值与财务尚待完整同口径核对，暂保留原级别。\n2026-12-04核验：截至11月30日2983765股，累计499624968.01元；较原首次回购记录增加2.6436592743亿元。中信北京贷款承诺7.2亿元、≤3年，提款及实际使用未披露；本期未宣布完成。 尚未取得最新同口径估值、量价与完整财务比较。",
       "buyback_records": [
         {
           "id": "20261104",
           "status": "executed",
-          "date": "2026-11-20",
+          "date": "2026-12-02",
           "subject": "上市公司",
           "loan_cap_100m": 7.2,
           "plan_min_100m": 5,
           "plan_max_100m": 8,
-          "actual_100m": 2.3525904058,
+          "actual_100m": 4.9962496801,
           "deadline": "2027-11-03",
           "purpose": "员工持股或股权激励",
-          "source": "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?CompanyCode=80505315&gather=1&id=12714660",
-          "notes": "首笔成交11月19日；贷款实际提款未披露。",
-          "evidence_level": "公告全文或公告镜像"
+          "source": "https://static.cninfo.com.cn/finalpage/2026-12-02/1225699501.PDF",
+          "notes": "首笔成交11月19日；贷款实际提款未披露。\n截至11月30日2983765股，累计499624968.01元；较原首次回购记录增加2.6436592743亿元。中信北京贷款承诺7.2亿元、≤3年，提款及实际使用未披露；本期未宣布完成。",
+          "evidence_level": "公司公告全文/指定报刊或原公告",
+          "additional_sources": [
+            "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?CompanyCode=80505315&gather=1&id=12714660",
+            "https://epaper.cs.com.cn/zgzqb/html/2026-11/13/nw.D110000zgzqb_20261113_5-B050.htm"
+          ]
         }
       ],
       "core_rank": 10
@@ -2578,24 +2589,34 @@
       "priority": "重点",
       "state": "active",
       "added_at": "2026-11-24",
-      "updated_at": "2026-11-27",
-      "company_evidence": [],
-      "review": "研究初选；尚待逐股核验最新财报、估值、量价、减持及现金流风险\n2026-11-27复筛：通信网和广东算力部署强化政策研究，核实际采购、订单和估值；11月27日大涨后不以主题或涨幅提级。 回购须同计划核对余额、期限和用途。 截至11月25日融资余额/流通市值8.43%，5日融资净买入-40000.24万元（东方财富转载交易所数据；非11月27日资金）。最新个股行情、估值与财务尚待完整同口径核对，暂保留原级别。",
+      "updated_at": "2026-12-04",
+      "company_evidence": [
+        {
+          "date": "2026-12-01",
+          "stage": "实际累计回购进展",
+          "source": "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12735858&stockid=300476"
+        }
+      ],
+      "review": "研究初选；尚待逐股核验最新财报、估值、量价、减持及现金流风险\n2026-11-27复筛：通信网和广东算力部署强化政策研究，核实际采购、订单和估值；11月27日大涨后不以主题或涨幅提级。 回购须同计划核对余额、期限和用途。 截至11月25日融资余额/流通市值8.43%，5日融资净买入-40000.24万元（东方财富转载交易所数据；非11月27日资金）。最新个股行情、估值与财务尚待完整同口径核对，暂保留原级别。\n2026-12-04核验：截至11月30日123900股，15028282元；较11月23日首次回购增加13993928元；11月17日工行惠州承诺2.7亿元，≤3年（原池额度空值补齐），提款及实际使用未披露；11月16日董事会通过起12个月。公司11月18日公告部分高多层及高阶HDI排单至2028年，待核订单兑现与现金流。 尚未取得最新同口径估值、量价与完整财务比较。",
       "buyback_records": [
         {
           "id": "20261116",
           "status": "executed",
-          "date": "2026-11-24",
+          "date": "2026-12-01",
           "subject": "上市公司",
-          "loan_cap_100m": null,
+          "loan_cap_100m": 2.7,
           "plan_min_100m": 1.5,
           "plan_max_100m": 3,
-          "actual_100m": 0.01034354,
+          "actual_100m": 0.15028282,
           "deadline": null,
           "purpose": "员工持股或股权激励",
-          "source": "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?CompanyCode=80323384&gather=1&id=12722481",
-          "notes": "首次成交11月23日；期限自11月16日起不超过12个月；专项贷款金额待单独核验。",
-          "evidence_level": "公告全文或公告镜像"
+          "source": "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12735858&stockid=300476",
+          "notes": "首次成交11月23日；期限自11月16日起不超过12个月；专项贷款金额待单独核验。\n截至11月30日123900股，15028282元；较11月23日首次回购增加13993928元；11月17日工行惠州承诺2.7亿元，≤3年（原池额度空值补齐），提款及实际使用未披露；11月16日董事会通过起12个月。公司11月18日公告部分高多层及高阶HDI排单至2028年，待核订单兑现与现金流。",
+          "evidence_level": "公司公告全文/指定报刊或原公告",
+          "additional_sources": [
+            "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?CompanyCode=80323384&gather=1&id=12722481",
+            "https://static.cninfo.com.cn/finalpage/2026-11-18/1225678459.PDF"
+          ]
         }
       ],
       "core_rank": 11
@@ -9620,6 +9641,296 @@
         }
       ],
       "updated_at": "2026-12-03"
+    },
+    {
+      "code": "002145",
+      "name": "钛能化学",
+      "themes": [
+        "buyback"
+      ],
+      "horizons": [
+        "short",
+        "medium"
+      ],
+      "drivers": [
+        {
+          "theme": "buyback",
+          "logic": "核对同一计划的真实资金执行与剩余期限"
+        }
+      ],
+      "priority": "观察",
+      "state": "active",
+      "added_at": "2026-12-04",
+      "company_evidence": [
+        {
+          "date": "2026-12-04",
+          "stage": "专项贷款承诺",
+          "source": "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12739544&stockid=002145"
+        }
+      ],
+      "review": "\n2026-12-04核验：民生银行合肥分行，3年；截至11月30日尚未实施回购，12月4日贷款承诺，签约及提款未确认。零成交仅对应11月30日。价格上限5.88元。 尚未取得最新同口径估值、量价与完整财务比较。",
+      "buyback_records": [
+        {
+          "id": "20261124-company",
+          "status": "loan",
+          "date": "2026-12-04",
+          "subject": "上市公司",
+          "loan_cap_100m": 7,
+          "plan_min_100m": 6,
+          "plan_max_100m": 12,
+          "actual_100m": 0,
+          "deadline": "2027-02-23",
+          "purpose": "维护公司价值及股东权益",
+          "source": "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12739544&stockid=002145",
+          "additional_sources": [
+            "https://epaper.cs.com.cn/zgzqb/html/2026-12/03/nw.D110000zgzqb_20261203_7-B029.htm"
+          ],
+          "notes": "民生银行合肥分行，3年；截至11月30日尚未实施回购，12月4日贷款承诺，签约及提款未确认。零成交仅对应11月30日。价格上限5.88元。",
+          "evidence_level": "公司公告全文/指定报刊或原公告"
+        }
+      ],
+      "updated_at": "2026-12-04"
+    },
+    {
+      "code": "002614",
+      "name": "奥佳华",
+      "themes": [
+        "buyback"
+      ],
+      "horizons": [
+        "short",
+        "medium"
+      ],
+      "drivers": [
+        {
+          "theme": "buyback",
+          "logic": "核对同一计划的真实资金执行与剩余期限"
+        }
+      ],
+      "priority": "观察",
+      "state": "active",
+      "added_at": "2026-12-04",
+      "company_evidence": [
+        {
+          "date": "2026-12-04",
+          "stage": "专项贷款承诺",
+          "source": "https://www.cfi.net.cn/p20261203002195.html"
+        }
+      ],
+      "review": "\n2026-12-04核验：12月3日晚公开，工行厦门分行贷款承诺2亿元、期限3年；回购价格上限10元，董事会通过起12个月。实际成交、提款未确认。10月控股股东及一致行动人协议转让9.62%，关注后续股权变化。 尚未取得最新同口径估值、量价与完整财务比较。",
+      "buyback_records": [
+        {
+          "id": "20261203-company",
+          "status": "loan",
+          "date": "2026-12-04",
+          "subject": "上市公司",
+          "loan_cap_100m": 2,
+          "plan_min_100m": 1.5,
+          "plan_max_100m": 2.5,
+          "actual_100m": null,
+          "deadline": null,
+          "purpose": "员工持股或股权激励",
+          "source": "https://www.cfi.net.cn/p20261203002195.html",
+          "additional_sources": [],
+          "notes": "12月3日晚公开，工行厦门分行贷款承诺2亿元、期限3年；回购价格上限10元，董事会通过起12个月。实际成交、提款未确认。10月控股股东及一致行动人协议转让9.62%，关注后续股权变化。",
+          "evidence_level": "公司公告全文/指定报刊或原公告"
+        }
+      ],
+      "updated_at": "2026-12-04"
+    },
+    {
+      "code": "002574",
+      "name": "明牌珠宝",
+      "themes": [
+        "buyback"
+      ],
+      "horizons": [
+        "short",
+        "medium"
+      ],
+      "drivers": [
+        {
+          "theme": "buyback",
+          "logic": "核对同一计划的真实资金执行与剩余期限"
+        }
+      ],
+      "priority": "观察",
+      "state": "active",
+      "added_at": "2026-12-04",
+      "company_evidence": [
+        {
+          "date": "2026-12-05",
+          "stage": "专项贷款承诺",
+          "source": "https://www.cfi.net.cn/p20261204002176.html",
+          "observed_at": "2026-12-04"
+        }
+      ],
+      "review": "\n2026-12-04核验：12月4日17:08已有公开报道，公告落款12月5日；日月集团直接持股31.17%，一致行动合计54.25%；中信绍兴分行，≤36个月；公告披露日起6个月，无价格区间。实际成交、提款未确认。 尚未取得最新同口径估值、量价与完整财务比较。",
+      "buyback_records": [
+        {
+          "id": "20261205-shareholder",
+          "status": "loan",
+          "date": "2026-12-05",
+          "subject": "浙江日月首饰集团有限公司",
+          "loan_cap_100m": 1,
+          "plan_min_100m": 0.56,
+          "plan_max_100m": 1.12,
+          "actual_100m": null,
+          "deadline": null,
+          "purpose": "控股股东增持",
+          "source": "https://www.cfi.net.cn/p20261204002176.html",
+          "additional_sources": [
+            "https://www.dahecube.com/live/903909.html"
+          ],
+          "notes": "12月4日17:08已有公开报道，公告落款12月5日；日月集团直接持股31.17%，一致行动合计54.25%；中信绍兴分行，≤36个月；公告披露日起6个月，无价格区间。实际成交、提款未确认。",
+          "evidence_level": "公司公告全文/指定报刊或原公告",
+          "observed_at": "2026-12-04"
+        }
+      ],
+      "updated_at": "2026-12-04"
+    },
+    {
+      "code": "002219",
+      "name": "新里程",
+      "themes": [
+        "buyback"
+      ],
+      "horizons": [
+        "short",
+        "medium"
+      ],
+      "drivers": [
+        {
+          "theme": "buyback",
+          "logic": "核对同一计划的真实资金执行与剩余期限"
+        }
+      ],
+      "priority": "观察",
+      "state": "active",
+      "added_at": "2026-12-04",
+      "company_evidence": [
+        {
+          "date": "2026-12-03",
+          "stage": "专项贷款承诺",
+          "source": "https://epaper.cs.com.cn/zgzqb/html/2026-12/03/nw.D110000zgzqb_20261203_5-B054.htm"
+        }
+      ],
+      "review": "\n2026-12-04核验：邮储银行北京海淀区支行承诺4500万元，期限3年；原增持计划2026-06-17起6个月，近截止期，成交、正式合同及提款未确认，不以计划金额推算剩余。 尚未取得最新同口径估值、量价与完整财务比较。",
+      "buyback_records": [
+        {
+          "id": "20260617-shareholder",
+          "status": "loan",
+          "date": "2026-12-03",
+          "subject": "北京新里程健康产业集团有限公司",
+          "loan_cap_100m": 0.45,
+          "plan_min_100m": 0.5,
+          "plan_max_100m": 1,
+          "actual_100m": null,
+          "deadline": null,
+          "purpose": "控股股东增持",
+          "source": "https://epaper.cs.com.cn/zgzqb/html/2026-12/03/nw.D110000zgzqb_20261203_5-B054.htm",
+          "additional_sources": [
+            "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12738678&stockid=002219"
+          ],
+          "notes": "邮储银行北京海淀区支行承诺4500万元，期限3年；原增持计划2026-06-17起6个月，近截止期，成交、正式合同及提款未确认，不以计划金额推算剩余。",
+          "evidence_level": "公司公告全文/指定报刊或原公告"
+        }
+      ],
+      "updated_at": "2026-12-04"
+    },
+    {
+      "code": "300272",
+      "name": "开能健康",
+      "themes": [
+        "buyback"
+      ],
+      "horizons": [
+        "short",
+        "medium"
+      ],
+      "drivers": [
+        {
+          "theme": "buyback",
+          "logic": "核对同一计划的真实资金执行与剩余期限"
+        }
+      ],
+      "priority": "观察",
+      "state": "active",
+      "added_at": "2026-12-04",
+      "company_evidence": [
+        {
+          "date": "2026-12-03",
+          "stage": "专项贷款承诺",
+          "source": "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?CompanyCode=80144125&gather=1&id=12740713"
+        }
+      ],
+      "review": "\n2026-12-04核验：工行上海浦东开发区支行，≤3年，利率不低于1.55%；回购价格上限6.5元，11月4日董事会批准起6个月。资金来源调整为含专项贷款，实际成交及提款未确认。 尚未取得最新同口径估值、量价与完整财务比较。",
+      "buyback_records": [
+        {
+          "id": "20261104-company",
+          "status": "loan",
+          "date": "2026-12-03",
+          "subject": "上市公司",
+          "loan_cap_100m": 0.9,
+          "plan_min_100m": 0.5,
+          "plan_max_100m": 1,
+          "actual_100m": null,
+          "deadline": null,
+          "purpose": "员工持股或股权激励",
+          "source": "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?CompanyCode=80144125&gather=1&id=12740713",
+          "additional_sources": [],
+          "notes": "工行上海浦东开发区支行，≤3年，利率不低于1.55%；回购价格上限6.5元，11月4日董事会批准起6个月。资金来源调整为含专项贷款，实际成交及提款未确认。",
+          "evidence_level": "公司公告全文/指定报刊或原公告"
+        }
+      ],
+      "updated_at": "2026-12-04"
+    },
+    {
+      "code": "603229",
+      "name": "奥翔药业",
+      "themes": [
+        "buyback"
+      ],
+      "horizons": [
+        "short",
+        "medium"
+      ],
+      "drivers": [
+        {
+          "theme": "buyback",
+          "logic": "核对同一计划的真实资金执行与剩余期限"
+        }
+      ],
+      "priority": "观察",
+      "state": "active",
+      "added_at": "2026-12-04",
+      "company_evidence": [
+        {
+          "date": "2026-12-04",
+          "stage": "专项贷款承诺",
+          "source": "https://www.cfi.net.cn/p20261203001200.html"
+        }
+      ],
+      "review": "\n2026-12-04核验：12月3日晚公开，12月4日公告；中行台州分行，≤3年；回购价格上限10元，12月2日董事会通过起12个月。实际成交、提款未确认。 尚未取得最新同口径估值、量价与完整财务比较。",
+      "buyback_records": [
+        {
+          "id": "20261202-company",
+          "status": "loan",
+          "date": "2026-12-04",
+          "subject": "上市公司",
+          "loan_cap_100m": 0.9,
+          "plan_min_100m": 0.5,
+          "plan_max_100m": 1,
+          "actual_100m": null,
+          "deadline": null,
+          "purpose": "员工持股或股权激励",
+          "source": "https://www.cfi.net.cn/p20261203001200.html",
+          "additional_sources": [],
+          "notes": "12月3日晚公开，12月4日公告；中行台州分行，≤3年；回购价格上限10元，12月2日董事会通过起12个月。实际成交、提款未确认。",
+          "evidence_level": "公司公告全文/指定报刊或原公告"
+        }
+      ],
+      "updated_at": "2026-12-04"
     }
   ],
   "change_log": [
@@ -9694,6 +10005,10 @@
     {
       "date": "2026-12-03",
       "summary": "洛阳钼业同计划累计回购进展补核；新增特种化工集团组建官方节点，未据此提升个股重点。"
+    },
+    {
+      "date": "2026-12-04",
+      "summary": "新增6只专项贷款相关候选；补核海光信息、胜宏科技原计划实际执行及胜宏历史承诺额度；12月3日融资增量放缓，重点排名未全量复筛，不调整。"
     }
   ],
   "archived": [],
