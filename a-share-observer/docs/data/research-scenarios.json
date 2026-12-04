@@ -2,7 +2,7 @@
   "schema_version": 1,
   "version": "cross-index-policy-research-v1.1",
   "kind": "scenario_research_not_scored_forecast",
-  "generated_at": "2026-12-04T16:31:22.005903+00:00",
+  "generated_at": "2026-12-04T16:53:44.754893+00:00",
   "data_date": "2026-12-04",
   "headline": "权重相对抗跌，市场多数股票仍承压",
   "scenario": "defensive_divergence",
@@ -2114,7 +2114,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 10.4,
+      "age_days": 10.5,
       "evidence_id": "pbc-20261124-hk-central-bank-bills-v1",
       "title": "人民银行在香港发行两期央票",
       "kind": "policy",
@@ -4299,5 +4299,5 @@
       "sha256": "fbbf54171badcb5a0968f6d6e2b67dd37a993203e4ef5b63d6f3af06d1761cd4"
     }
   ],
-  "input_digest": "d4b9de3332eccef895f29495deb92b9fac3069e5ea02280b0f9c546b19f228f7"
+  "input_digest": "fb28a1abf5127c72809360df6c27ef2a98a31f8024fad1c6940527322fc20dcb"
 }
