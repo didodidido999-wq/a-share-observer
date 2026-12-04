@@ -481,6 +481,19 @@
       "next_date": null,
       "next": "核实具体业务资产边界、上市公司关联及正式重组/订单；无事实不得升级候选。",
       "source": "https://wap.sasac.gov.cn/n2588020/n2588072/n2591064/n2591066/c36282435/content.html"
+    },
+    {
+      "id": "grid-open-20261204",
+      "title": "电网公平开放监管办法正式公布",
+      "date": "2026-12-04",
+      "status": "published",
+      "summary": "发改委第52号令，11月23日审议通过、11月24日签署，12月4日公开，2027年1月1日施行。部门规章强化公平接网、信息公开和监管约束；符合条件的自建接网工程回购是工程资产回购，不是股票回购。",
+      "next_date": "2027-01-01",
+      "next": "核查地方实施、并网项目实际进度、合规接网工程资产回购及电网设备招标；未确认上市公司订单，不据此提升股票排名。",
+      "source": "https://www.ndrc.gov.cn/xxgk/zcfb/fzggwl/202612/t20261204_1409265.html",
+      "additional_sources": [
+        "https://www.cnfin.com/yw-lb/detail/20261204/4504752_1.html"
+      ]
     }
   ],
   "themes": [
@@ -495,7 +508,8 @@
         "capital",
         "storage",
         "gd-compute-15fyp",
-        "vpp-market-20261201"
+        "vpp-market-20261201",
+        "grid-open-20261204"
       ],
       "logic": "电网投资→输变电/配网设备→中标和交付",
       "verify": "国家电网、南方电网批次招标、中标、订单毛利",
@@ -510,7 +524,8 @@
       "policies": [
         "storage",
         "sixnet",
-        "vpp-market-20261201"
+        "vpp-market-20261201",
+        "grid-open-20261204"
       ],
       "logic": "装机和电价机制→电芯、PCS、系统集成、温控需求",
       "verify": "独立储能招标、容量电价、订单与利润率",
@@ -5190,30 +5205,39 @@
       "priority": "观察",
       "state": "active",
       "added_at": "2026-11-27",
-      "updated_at": "2026-11-27",
+      "updated_at": "2026-12-04",
       "company_evidence": [
         {
           "date": "2026-11-27",
           "stage": "回购专项贷款承诺",
           "source": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12726296&stockid=002166"
+        },
+        {
+          "date": "2026-12-03",
+          "stage": "首次实际回购",
+          "source": "https://www.cfi.net.cn/p20261202001204.html"
         }
       ],
-      "review": "新增研究观察，财报、估值、量价与风险待核，不自动升为重点。",
+      "review": "新增研究观察，财报、估值、量价与风险待核，不自动升为重点。\n12月4日：已出现首次实际回购，未核用贷，维持观察，财务及股东减持风险待查。",
       "buyback_records": [
         {
           "id": "20261123",
-          "status": "loan",
-          "date": "2026-11-27",
+          "status": "executed",
+          "date": "2026-12-03",
           "subject": "上市公司",
           "loan_cap_100m": 0.9,
           "plan_min_100m": 0.5,
           "plan_max_100m": 1,
-          "actual_100m": null,
-          "deadline": null,
+          "actual_100m": 0.01038125,
+          "deadline": "2027-11-22",
           "purpose": "股权激励或员工持股",
-          "source": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12726296&stockid=002166",
-          "notes": "中信银行桂林分行；贷款3年且不超过回购资金总额90%，上限9.56元，回购期12个月；正式签约、实际提款与本计划成交待核。",
-          "evidence_level": "公司公告全文转载"
+          "source": "https://www.cfi.net.cn/p20261202001204.html",
+          "notes": "中信银行桂林分行；贷款3年且不超过回购资金总额90%，上限9.56元，回购期12个月；正式签约、实际提款与本计划成交待核。 12月2日首次回购170000股，1038125元（不含交易费），剩余计划下限0.48961875亿元，上限0.98961875亿元，实际贷款提款及当笔使用仍未确认。截止日按董事会日期及12个月推算。",
+          "evidence_level": "公司公告全文转载",
+          "additional_sources": [
+            "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12726296&stockid=002166",
+            "https://www.cfi.net.cn/p20261202001204.html"
+          ]
         }
       ]
     },
@@ -10009,6 +10033,10 @@
     {
       "date": "2026-12-04",
       "summary": "新增6只专项贷款相关候选；补核海光信息、胜宏科技原计划实际执行及胜宏历史承诺额度；12月3日融资增量放缓，重点排名未全量复筛，不调整。"
+    },
+    {
+      "date": "2026-12-04",
+      "summary": "补充电网公平开放监管办法正式公布及2027-01-01生效节点；莱茵生物同计划首次成交补核（原贷款不重复计入），未调整重点。"
     }
   ],
   "archived": [],
