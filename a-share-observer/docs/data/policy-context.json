@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-03T14:02:03.698Z",
+  "checked_at": "2026-12-04T13:07:52Z",
   "records": [
     {
       "id": "nbs-2026q3-gdp-v1",
@@ -1696,6 +1696,76 @@
       "metrics": [],
       "interpretation": "特种化工产业组织变化，待核资产边界和实际业务。",
       "limitations": "未披露具体上市公司资产划转、订单或资金流向。"
+    },
+    {
+      "id": "margin-20261203-v1",
+      "revision": 1,
+      "supersedes": null,
+      "title": "沪深融资余额继续增加但增量放缓",
+      "kind": "statistic",
+      "source_url": "https://www.stcn.com/article/detail/4366116.html",
+      "source_name": "证券时报·人民财讯（交易所数据）",
+      "published_at": "2026-12-04T08:50:00+08:00",
+      "published_precision": "datetime",
+      "published_date": "2026-12-04",
+      "observed_at": "2026-12-04T13:07:52Z",
+      "available_at": "2026-12-04T13:07:52Z",
+      "period": "2026-12-03",
+      "summary": "沪深融资余额21999.64亿元，增加51.74亿元。",
+      "metrics": [
+        {
+          "name": "沪深融资余额",
+          "value": 21999.64,
+          "unit": "亿元",
+          "basis": "沪深两所"
+        },
+        {
+          "name": "日增量",
+          "value": 51.74,
+          "unit": "亿元",
+          "basis": "沪深两所"
+        }
+      ],
+      "interpretation": "融资增量较前日151.64亿元放缓，关注持续性。",
+      "limitations": "不含北交所；不等于国家队买入或因果归因。"
+    },
+    {
+      "id": "nbs-materials-202611late-v1",
+      "revision": 1,
+      "supersedes": null,
+      "title": "11月下旬重要生产资料价格",
+      "kind": "statistic",
+      "source_url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261203_1966001.html",
+      "source_name": "国家统计局",
+      "published_at": "2026-12-04T09:30:00+08:00",
+      "published_precision": "datetime",
+      "published_date": "2026-12-04",
+      "observed_at": "2026-12-04T13:07:52Z",
+      "available_at": "2026-12-04T13:07:52Z",
+      "period": "2026年11月下旬",
+      "summary": "50种监测产品7涨41跌2平；电解铜96643.3元/吨，较中旬下降10.3%，铝锭下降0.5%。",
+      "metrics": [
+        {
+          "name": "电解铜旬价",
+          "value": 96643.3,
+          "unit": "元/吨",
+          "basis": "流通领域监测"
+        },
+        {
+          "name": "电解铜环比旬价",
+          "value": -10.3,
+          "unit": "%",
+          "basis": "较11月中旬"
+        },
+        {
+          "name": "铝锭环比旬价",
+          "value": -0.5,
+          "unit": "%",
+          "basis": "较11月中旬"
+        }
+      ],
+      "interpretation": "有色资源价格风险需关注；并非单日现货价格或企业利润变动。",
+      "limitations": "旬度价格不是PPI、期货价格或公司结算价格。"
     }
   ],
   "events": [
@@ -1958,6 +2028,11 @@
       "checked_at": "2026-12-03T13:59:53.051Z",
       "scope": "补核12月2日沪深融资余额、虚拟电厂工作指引",
       "limitations": "未覆盖所有政策栏目；未独立下载交易所融资全表。"
+    },
+    {
+      "checked_at": "2026-12-04T13:07:52Z",
+      "scope": "核查沪深融资及统计局旬价、公告样本",
+      "limitations": "未全覆盖各部门政策及逐股行情；交易所原始PCF未取得。"
     }
   ]
 }
