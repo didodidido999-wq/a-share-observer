@@ -2,7 +2,7 @@
   "schema_version": 1,
   "version": "cross-index-policy-research-v1.1",
   "kind": "scenario_research_not_scored_forecast",
-  "generated_at": "2026-12-04T07:49:24.700507+00:00",
+  "generated_at": "2026-12-04T08:43:52.209860+00:00",
   "data_date": "2026-12-04",
   "headline": "权重相对抗跌，市场多数股票仍承压",
   "scenario": "defensive_divergence",
@@ -77,8 +77,8 @@
       },
       "source_snapshot": {
         "path": "data/history/2026-12-04.json",
-        "sha256": "f605d60dddb71f61af2a5ecbc7b6d8d6dd1f164378e71ad6f333fb9e2e509bab",
-        "available_at": "2026-12-04T15:48:34.556042+08:00"
+        "sha256": "fbbf54171badcb5a0968f6d6e2b67dd37a993203e4ef5b63d6f3af06d1761cd4",
+        "available_at": "2026-12-04T16:43:07.900261+08:00"
       }
     },
     {
@@ -115,8 +115,8 @@
       },
       "source_snapshot": {
         "path": "data/history/2026-12-04.json",
-        "sha256": "f605d60dddb71f61af2a5ecbc7b6d8d6dd1f164378e71ad6f333fb9e2e509bab",
-        "available_at": "2026-12-04T15:48:34.556042+08:00"
+        "sha256": "fbbf54171badcb5a0968f6d6e2b67dd37a993203e4ef5b63d6f3af06d1761cd4",
+        "available_at": "2026-12-04T16:43:07.900261+08:00"
       }
     },
     {
@@ -153,8 +153,8 @@
       },
       "source_snapshot": {
         "path": "data/history/2026-12-04.json",
-        "sha256": "f605d60dddb71f61af2a5ecbc7b6d8d6dd1f164378e71ad6f333fb9e2e509bab",
-        "available_at": "2026-12-04T15:48:34.556042+08:00"
+        "sha256": "fbbf54171badcb5a0968f6d6e2b67dd37a993203e4ef5b63d6f3af06d1761cd4",
+        "available_at": "2026-12-04T16:43:07.900261+08:00"
       }
     },
     {
@@ -191,8 +191,8 @@
       },
       "source_snapshot": {
         "path": "data/history/2026-12-04.json",
-        "sha256": "f605d60dddb71f61af2a5ecbc7b6d8d6dd1f164378e71ad6f333fb9e2e509bab",
-        "available_at": "2026-12-04T15:48:34.556042+08:00"
+        "sha256": "fbbf54171badcb5a0968f6d6e2b67dd37a993203e4ef5b63d6f3af06d1761cd4",
+        "available_at": "2026-12-04T16:43:07.900261+08:00"
       }
     },
     {
@@ -229,8 +229,8 @@
       },
       "source_snapshot": {
         "path": "data/history/2026-12-04.json",
-        "sha256": "f605d60dddb71f61af2a5ecbc7b6d8d6dd1f164378e71ad6f333fb9e2e509bab",
-        "available_at": "2026-12-04T15:48:34.556042+08:00"
+        "sha256": "fbbf54171badcb5a0968f6d6e2b67dd37a993203e4ef5b63d6f3af06d1761cd4",
+        "available_at": "2026-12-04T16:43:07.900261+08:00"
       }
     },
     {
@@ -267,8 +267,8 @@
       },
       "source_snapshot": {
         "path": "data/history/2026-12-04.json",
-        "sha256": "f605d60dddb71f61af2a5ecbc7b6d8d6dd1f164378e71ad6f333fb9e2e509bab",
-        "available_at": "2026-12-04T15:48:34.556042+08:00"
+        "sha256": "fbbf54171badcb5a0968f6d6e2b67dd37a993203e4ef5b63d6f3af06d1761cd4",
+        "available_at": "2026-12-04T16:43:07.900261+08:00"
       }
     },
     {
@@ -305,8 +305,8 @@
       },
       "source_snapshot": {
         "path": "data/history/2026-12-04.json",
-        "sha256": "f605d60dddb71f61af2a5ecbc7b6d8d6dd1f164378e71ad6f333fb9e2e509bab",
-        "available_at": "2026-12-04T15:48:34.556042+08:00"
+        "sha256": "fbbf54171badcb5a0968f6d6e2b67dd37a993203e4ef5b63d6f3af06d1761cd4",
+        "available_at": "2026-12-04T16:43:07.900261+08:00"
       }
     },
     {
@@ -343,8 +343,8 @@
       },
       "source_snapshot": {
         "path": "data/history/2026-12-04.json",
-        "sha256": "f605d60dddb71f61af2a5ecbc7b6d8d6dd1f164378e71ad6f333fb9e2e509bab",
-        "available_at": "2026-12-04T15:48:34.556042+08:00"
+        "sha256": "fbbf54171badcb5a0968f6d6e2b67dd37a993203e4ef5b63d6f3af06d1761cd4",
+        "available_at": "2026-12-04T16:43:07.900261+08:00"
       }
     },
     {
@@ -381,8 +381,8 @@
       },
       "source_snapshot": {
         "path": "data/history/2026-12-04.json",
-        "sha256": "f605d60dddb71f61af2a5ecbc7b6d8d6dd1f164378e71ad6f333fb9e2e509bab",
-        "available_at": "2026-12-04T15:48:34.556042+08:00"
+        "sha256": "fbbf54171badcb5a0968f6d6e2b67dd37a993203e4ef5b63d6f3af06d1761cd4",
+        "available_at": "2026-12-04T16:43:07.900261+08:00"
       }
     }
   ],
@@ -432,7 +432,7 @@
     {
       "current_eligible": false,
       "freshness": "background_only",
-      "age_days": 46.2,
+      "age_days": 46.3,
       "evidence_id": "nbs-2026q3-gdp-v1",
       "title": "三季度经济：增长与需求分项",
       "kind": "statistic",
@@ -1037,7 +1037,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 18.2,
+      "age_days": 18.3,
       "evidence_id": "nbs-202610-economy-v1",
       "title": "10月经济数据：工业增长，消费偏弱、投资下降",
       "kind": "statistic",
@@ -2264,7 +2264,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 9.9,
+      "age_days": 10.0,
       "evidence_id": "pbc-20261125-mlf-tender-plan-v1",
       "title": "央行预告11月25日8000亿元一年期MLF",
       "kind": "policy",
@@ -2624,7 +2624,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 7.1,
+      "age_days": 7.2,
       "evidence_id": "sc-20261127-capital-market-stability-v1",
       "title": "国常会部署资本市场投融资改革与稳市机制",
       "kind": "policy",
@@ -3192,7 +3192,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 3.2,
+      "age_days": 3.3,
       "evidence_id": "margin-20261130-first-day-v2",
       "title": "融资保证金新规首日三所融资余额增加572.65亿元",
       "kind": "statistic",
@@ -3948,8 +3948,8 @@
     },
     {
       "date": "2026-12-01",
-      "available_at": "2026-12-03T17:36:36.171321+08:00",
-      "sha256": "31b533d473bc44ab13aab6cedf2830d013d7e076343ef1ca5a2a96ee317e6fc2"
+      "available_at": "2026-12-04T16:43:07.560679+08:00",
+      "sha256": "f9276f876d10cde9a445c7862dce62d5f2047d8f01517fa2a839f3dbe8c23368"
     },
     {
       "date": "2026-12-02",
@@ -3963,9 +3963,9 @@
     },
     {
       "date": "2026-12-04",
-      "available_at": "2026-12-04T15:48:34.556042+08:00",
-      "sha256": "f605d60dddb71f61af2a5ecbc7b6d8d6dd1f164378e71ad6f333fb9e2e509bab"
+      "available_at": "2026-12-04T16:43:07.900261+08:00",
+      "sha256": "fbbf54171badcb5a0968f6d6e2b67dd37a993203e4ef5b63d6f3af06d1761cd4"
     }
   ],
-  "input_digest": "40c8ac68a30b36655420b349df8fb7595395c24473783918d1ca16f61b90297b"
+  "input_digest": "0b47d84716ce629b8333fb736efc02aa3b32e57d3d46f2e574025a73a8221dbc"
 }
