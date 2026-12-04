@@ -1766,6 +1766,26 @@
       ],
       "interpretation": "有色资源价格风险需关注；并非单日现货价格或企业利润变动。",
       "limitations": "旬度价格不是PPI、期货价格或公司结算价格。"
+    },
+    {
+      "id": "grid-open-20261204-v1",
+      "revision": 1,
+      "supersedes": null,
+      "title": "电网公平开放监管办法公布",
+      "kind": "policy",
+      "source_url": "https://www.ndrc.gov.cn/xxgk/zcfb/fzggwl/202612/t20261204_1409265.html",
+      "source_name": "国家发展改革委",
+      "published_at": null,
+      "published_precision": "date",
+      "published_date": "2026-12-04",
+      "availability_boundary": "2026-12-05T00:00:00+08:00",
+      "observed_at": "2026-12-04T13:07:52Z",
+      "available_at": "2026-12-05T00:00:00+08:00",
+      "period": "2027-01-01起施行",
+      "summary": "第52号令，强化公平接网监管。11月23日审议、11月24日签署，12月4日公开。",
+      "metrics": [],
+      "interpretation": "观察并网流程、储能和新能源项目建设、电网设备订单；工程资产回购不是股票回购。",
+      "limitations": "没有逐股资金或订单证据；原网页仅列公布日期，历史可用时间按次日边界保守记录。"
     }
   ],
   "events": [
@@ -1984,6 +2004,24 @@
       "warning": "预告不是结果；旬度流通价格不等同PPI。",
       "revision": 1,
       "supersedes": null
+    },
+    {
+      "id": "nbs-20261204-materials-v2",
+      "title": "11月下旬重要生产资料价格",
+      "scheduled_at": "2026-12-04T09:30:00+08:00",
+      "timezone": "Asia/Shanghai",
+      "announced_at": "2026-01-16T17:04:00+08:00",
+      "observed_at": "2026-12-04T13:07:52Z",
+      "available_at": "2026-12-04T13:07:52Z",
+      "source_url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261203_1966001.html",
+      "status": "released",
+      "plan": "国家统计局发布预告；留意铜、铝、钢材和能源旬价相对中旬变化。",
+      "result": "50种监测产品7涨41跌2平；电解铜96643.3元/吨，旬环比下降10.3%，铝锭下降0.5%。",
+      "result_published_at": "2026-12-04T09:30:00+08:00",
+      "consensus": null,
+      "warning": "旬价不等同PPI、日内现货价格或上市公司利润。无一致预期。",
+      "revision": 2,
+      "supersedes": "nbs-20261204-materials-v1"
     }
   ],
   "watchlist": [
