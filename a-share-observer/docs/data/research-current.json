@@ -1,20 +1,20 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-03T10:37:24.193608+00:00",
+  "generated_at": "2026-12-04T07:49:21.813444+00:00",
   "current": {
     "schema_version": 1,
     "model_version": "breadth-trend-v1",
-    "issued_at": "2026-12-03T07:54:28.766934+00:00",
+    "issued_at": "2026-12-04T07:49:21.813444+00:00",
     "issued_at_meaning": "generation_time_not_verified_publication",
-    "data_date": "2026-12-03",
+    "data_date": "2026-12-04",
     "kind": "prospective_end_of_day",
     "benchmark": "000300.SH",
     "benchmark_name": "沪深300",
-    "reference_close": 4059.93,
+    "reference_close": 4005.79,
     "primary_horizon": 5,
-    "judgment": "up",
-    "label": "偏强",
-    "analysis": "截至2026-12-03，沪深300近5个归档交易间隔变化+4.09%，上涨股票占比63.4%。两项同时偏强，规则辅助结论为偏强，但需防止成交与宽度背离。",
+    "judgment": "down",
+    "label": "偏弱",
+    "analysis": "截至2026-12-04，沪深300近5个归档交易间隔变化-1.41%，上涨股票占比8.2%。两项同时偏弱，规则辅助结论为偏弱，重点观察宽度修复，而非断言持续下跌。",
     "probabilities": null,
     "thresholds_pct": {
       "1": 0.5,
@@ -29,7 +29,7 @@
       },
       {
         "horizon": 5,
-        "judgment": "up",
+        "judgment": "down",
         "role": "主判断"
       },
       {
@@ -40,19 +40,15 @@
     ],
     "evidence": [
       {
-        "id": "benchmark:2026-12-03",
+        "id": "benchmark:2026-12-04",
         "title": "沪深300价格与近5个归档交易间隔",
-        "date": "2026-12-03",
+        "date": "2026-12-04",
         "values": {
-          "close": 4059.93,
-          "pct": -0.396458,
-          "change_5_sessions_pct": 4.08609042314545,
-          "start_date": "2026-11-26",
+          "close": 4005.79,
+          "pct": -1.333521,
+          "change_5_sessions_pct": -1.4095287788021826,
+          "start_date": "2026-11-27",
           "input_points": [
-            [
-              "2026-11-26",
-              3900.55
-            ],
             [
               "2026-11-27",
               4063.06
@@ -72,80 +68,84 @@
             [
               "2026-12-03",
               4059.93
+            ],
+            [
+              "2026-12-04",
+              4005.79
             ]
           ]
         },
         "inference": "价格动量提供趋势证据，不代表趋势必然延续；归档间隔不冒充已经核验的交易日历。",
         "source": "站内真实日终归档；上游同花顺财经",
-        "available_at": "2026-12-03T15:53:44.444418+08:00",
-        "observed_at": "2026-12-03T07:54:28.766934+00:00",
-        "archive_sha256": "295fe07f7f4af0b25381f7d29767cab00904ae0ba4bed0749b4b86d1c3e0e601",
-        "archive_url": "data/history/2026-12-03.json",
+        "available_at": "2026-12-04T15:48:34.556042+08:00",
+        "observed_at": "2026-12-04T07:49:21.813444+00:00",
+        "archive_sha256": "f605d60dddb71f61af2a5ecbc7b6d8d6dd1f164378e71ad6f333fb9e2e509bab",
+        "archive_url": "data/history/2026-12-04.json",
         "route": {
           "page": "today",
-          "date": "2026-12-03",
+          "date": "2026-12-04",
           "anchor": "market-index-section"
         }
       },
       {
-        "id": "breadth:2026-12-03",
+        "id": "breadth:2026-12-04",
         "title": "全市场上涨覆盖与中位数",
-        "date": "2026-12-03",
+        "date": "2026-12-04",
         "values": {
-          "up": 3534,
-          "down": 1866,
-          "flat": 176,
-          "up_ratio": 0.6337876614060258,
-          "median_pct": 0.556,
-          "turnover_100m": 16442.82
+          "up": 460,
+          "down": 5096,
+          "flat": 22,
+          "up_ratio": 0.08246683399067767,
+          "median_pct": -4.335,
+          "turnover_100m": 20400.89
         },
         "inference": "宽度反映涨跌是否由少数权重股驱动；弱宽度支持风险警示，也可能接近短期超跌反弹。",
         "source": "站内真实日终归档；上游同花顺财经",
-        "available_at": "2026-12-03T15:53:44.444418+08:00",
-        "observed_at": "2026-12-03T07:54:28.766934+00:00",
-        "archive_sha256": "295fe07f7f4af0b25381f7d29767cab00904ae0ba4bed0749b4b86d1c3e0e601",
-        "archive_url": "data/history/2026-12-03.json",
+        "available_at": "2026-12-04T15:48:34.556042+08:00",
+        "observed_at": "2026-12-04T07:49:21.813444+00:00",
+        "archive_sha256": "f605d60dddb71f61af2a5ecbc7b6d8d6dd1f164378e71ad6f333fb9e2e509bab",
+        "archive_url": "data/history/2026-12-04.json",
         "route": {
           "page": "today",
-          "date": "2026-12-03",
+          "date": "2026-12-04",
           "anchor": "kpi-grid"
         }
       },
       {
-        "id": "style:2026-12-03",
+        "id": "style:2026-12-04",
         "title": "权重与成长分化",
-        "date": "2026-12-03",
+        "date": "2026-12-04",
         "values": {
           "indices": [
             {
               "name": "中证500",
               "code": "000905.SH",
-              "close": 6594.31,
-              "pct": 0.326647
+              "close": 6415.04,
+              "pct": -2.718556
             },
             {
               "name": "上证50",
               "code": "000016.SH",
-              "close": 2832.44,
-              "pct": -0.231067
+              "close": 2822.7,
+              "pct": -0.343873
             },
             {
               "name": "创业板指",
               "code": "399006.SZ",
-              "close": 2464.5064,
-              "pct": -0.79676
+              "close": 2354.0882,
+              "pct": -4.480337
             }
           ]
         },
         "inference": "风格分化是反证检查：权重抗跌不代表多数股票止跌，成长回升也不等于广谱复苏。",
         "source": "站内真实日终归档；上游同花顺财经",
-        "available_at": "2026-12-03T15:53:44.444418+08:00",
-        "observed_at": "2026-12-03T07:54:28.766934+00:00",
-        "archive_sha256": "295fe07f7f4af0b25381f7d29767cab00904ae0ba4bed0749b4b86d1c3e0e601",
-        "archive_url": "data/history/2026-12-03.json",
+        "available_at": "2026-12-04T15:48:34.556042+08:00",
+        "observed_at": "2026-12-04T07:49:21.813444+00:00",
+        "archive_sha256": "f605d60dddb71f61af2a5ecbc7b6d8d6dd1f164378e71ad6f333fb9e2e509bab",
+        "archive_url": "data/history/2026-12-04.json",
         "route": {
           "page": "today",
-          "date": "2026-12-03",
+          "date": "2026-12-04",
           "anchor": "market-index-section"
         }
       }
@@ -168,10 +168,10 @@
     ],
     "baseline": {
       "always_up": "up",
-      "momentum_sign": "up"
+      "momentum_sign": "down"
     },
-    "input_hash": "41e61c048b17b8c5f71202eeb3613f43db8efa0e17fa299027fbeccd2fd67b14",
-    "id": "research-20261203T075428Z-83514108b6"
+    "input_hash": "3a9e2e99ceff052b78ad489da421394f617b2b2a662db3860672513c6fb375d4",
+    "id": "research-20261204T074921Z-7c475adbe7"
   },
   "forecasts": [
     {
@@ -2753,6 +2753,178 @@
       },
       "input_hash": "41e61c048b17b8c5f71202eeb3613f43db8efa0e17fa299027fbeccd2fd67b14",
       "id": "research-20261203T075428Z-83514108b6"
+    },
+    {
+      "schema_version": 1,
+      "model_version": "breadth-trend-v1",
+      "issued_at": "2026-12-04T07:49:21.813444+00:00",
+      "issued_at_meaning": "generation_time_not_verified_publication",
+      "data_date": "2026-12-04",
+      "kind": "prospective_end_of_day",
+      "benchmark": "000300.SH",
+      "benchmark_name": "沪深300",
+      "reference_close": 4005.79,
+      "primary_horizon": 5,
+      "judgment": "down",
+      "label": "偏弱",
+      "analysis": "截至2026-12-04，沪深300近5个归档交易间隔变化-1.41%，上涨股票占比8.2%。两项同时偏弱，规则辅助结论为偏弱，重点观察宽度修复，而非断言持续下跌。",
+      "probabilities": null,
+      "thresholds_pct": {
+        "1": 0.5,
+        "5": 1.0,
+        "20": 2.0
+      },
+      "targets": [
+        {
+          "horizon": 1,
+          "judgment": "abstain",
+          "role": "辅助观察，不单独预测"
+        },
+        {
+          "horizon": 5,
+          "judgment": "down",
+          "role": "主判断"
+        },
+        {
+          "horizon": 20,
+          "judgment": "abstain",
+          "role": "辅助观察，不单独预测"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "benchmark:2026-12-04",
+          "title": "沪深300价格与近5个归档交易间隔",
+          "date": "2026-12-04",
+          "values": {
+            "close": 4005.79,
+            "pct": -1.333521,
+            "change_5_sessions_pct": -1.4095287788021826,
+            "start_date": "2026-11-27",
+            "input_points": [
+              [
+                "2026-11-27",
+                4063.06
+              ],
+              [
+                "2026-11-30",
+                4114.32
+              ],
+              [
+                "2026-12-01",
+                4082.27
+              ],
+              [
+                "2026-12-02",
+                4076.09
+              ],
+              [
+                "2026-12-03",
+                4059.93
+              ],
+              [
+                "2026-12-04",
+                4005.79
+              ]
+            ]
+          },
+          "inference": "价格动量提供趋势证据，不代表趋势必然延续；归档间隔不冒充已经核验的交易日历。",
+          "source": "站内真实日终归档；上游同花顺财经",
+          "available_at": "2026-12-04T15:48:34.556042+08:00",
+          "observed_at": "2026-12-04T07:49:21.813444+00:00",
+          "archive_sha256": "f605d60dddb71f61af2a5ecbc7b6d8d6dd1f164378e71ad6f333fb9e2e509bab",
+          "archive_url": "data/history/2026-12-04.json",
+          "route": {
+            "page": "today",
+            "date": "2026-12-04",
+            "anchor": "market-index-section"
+          }
+        },
+        {
+          "id": "breadth:2026-12-04",
+          "title": "全市场上涨覆盖与中位数",
+          "date": "2026-12-04",
+          "values": {
+            "up": 460,
+            "down": 5096,
+            "flat": 22,
+            "up_ratio": 0.08246683399067767,
+            "median_pct": -4.335,
+            "turnover_100m": 20400.89
+          },
+          "inference": "宽度反映涨跌是否由少数权重股驱动；弱宽度支持风险警示，也可能接近短期超跌反弹。",
+          "source": "站内真实日终归档；上游同花顺财经",
+          "available_at": "2026-12-04T15:48:34.556042+08:00",
+          "observed_at": "2026-12-04T07:49:21.813444+00:00",
+          "archive_sha256": "f605d60dddb71f61af2a5ecbc7b6d8d6dd1f164378e71ad6f333fb9e2e509bab",
+          "archive_url": "data/history/2026-12-04.json",
+          "route": {
+            "page": "today",
+            "date": "2026-12-04",
+            "anchor": "kpi-grid"
+          }
+        },
+        {
+          "id": "style:2026-12-04",
+          "title": "权重与成长分化",
+          "date": "2026-12-04",
+          "values": {
+            "indices": [
+              {
+                "name": "中证500",
+                "code": "000905.SH",
+                "close": 6415.04,
+                "pct": -2.718556
+              },
+              {
+                "name": "上证50",
+                "code": "000016.SH",
+                "close": 2822.7,
+                "pct": -0.343873
+              },
+              {
+                "name": "创业板指",
+                "code": "399006.SZ",
+                "close": 2354.0882,
+                "pct": -4.480337
+              }
+            ]
+          },
+          "inference": "风格分化是反证检查：权重抗跌不代表多数股票止跌，成长回升也不等于广谱复苏。",
+          "source": "站内真实日终归档；上游同花顺财经",
+          "available_at": "2026-12-04T15:48:34.556042+08:00",
+          "observed_at": "2026-12-04T07:49:21.813444+00:00",
+          "archive_sha256": "f605d60dddb71f61af2a5ecbc7b6d8d6dd1f164378e71ad6f333fb9e2e509bab",
+          "archive_url": "data/history/2026-12-04.json",
+          "route": {
+            "page": "today",
+            "date": "2026-12-04",
+            "anchor": "market-index-section"
+          }
+        }
+      ],
+      "counter_evidence": [
+        "单日极弱宽度可能伴随超跌反弹，不能线性外推。",
+        "重大新政策和海外冲击尚未纳入量化规则，可能改变当前方向。"
+      ],
+      "invalidation": [
+        "上涨覆盖重新超过55%且5个归档间隔动量转正，重新评估偏弱判断。",
+        "上涨覆盖低于45%且动量转负，重新评估偏强判断。",
+        "数据源修订、关键输入缺失或超过4个自然日未更新时停止沿用该判断。"
+      ],
+      "limitations": [
+        "规则辅助研究，未校准概率，未证明预测能力。",
+        "这是盘后数据研究，不是当日14:45可得数据；不回填历史预测。",
+        "宏观、政策、机构持仓和外围代理仅作背景，不冒充本规则的已量化输入。",
+        "指数变化以发出时已知收盘值作研究参照，包含之后开盘跳空；不是可成交策略收益。",
+        "到期评价须核验交易日历，缺失或迟到行情不作零处理。"
+      ],
+      "baseline": {
+        "always_up": "up",
+        "momentum_sign": "down"
+      },
+      "input_hash": "3a9e2e99ceff052b78ad489da421394f617b2b2a662db3860672513c6fb375d4",
+      "id": "research-20261204T074921Z-7c475adbe7"
     }
   ],
   "evaluations": [
@@ -3163,6 +3335,40 @@
       },
       "source_archive_hash": "295fe07f7f4af0b25381f7d29767cab00904ae0ba4bed0749b4b86d1c3e0e601",
       "calendar_hash": "a0fbf232f060fb166eb0601fd2abdd13b96d3a801c3d081fedf0bb1926b21316"
+    },
+    {
+      "forecast_id": "research-20261127T073525Z-095ad5e606",
+      "horizon": 5,
+      "due_date": "2026-12-04",
+      "evaluated_at": "2026-12-04T07:49:21.813444+00:00",
+      "status": "evaluated",
+      "actual_close": 4005.79,
+      "return_pct": -1.4095287788021826,
+      "actual_class": "down",
+      "correct": false,
+      "baselines": {
+        "always_up": false,
+        "momentum_sign": false
+      },
+      "source_archive_hash": "f605d60dddb71f61af2a5ecbc7b6d8d6dd1f164378e71ad6f333fb9e2e509bab",
+      "calendar_hash": "a0fbf232f060fb166eb0601fd2abdd13b96d3a801c3d081fedf0bb1926b21316"
+    },
+    {
+      "forecast_id": "research-20261203T075428Z-83514108b6",
+      "horizon": 1,
+      "due_date": "2026-12-04",
+      "evaluated_at": "2026-12-04T07:49:21.813444+00:00",
+      "status": "abstained",
+      "actual_close": 4005.79,
+      "return_pct": -1.3335205286790663,
+      "actual_class": "down",
+      "correct": null,
+      "baselines": {
+        "always_up": false,
+        "momentum_sign": false
+      },
+      "source_archive_hash": "f605d60dddb71f61af2a5ecbc7b6d8d6dd1f164378e71ad6f333fb9e2e509bab",
+      "calendar_hash": "a0fbf232f060fb166eb0601fd2abdd13b96d3a801c3d081fedf0bb1926b21316"
     }
   ],
   "target_statuses": [
@@ -3388,7 +3594,7 @@
       "horizon": 5,
       "judgment": "up",
       "due_date": "2026-12-04",
-      "status": "pending"
+      "status": "evaluated"
     },
     {
       "forecast_id": "research-20261127T073525Z-095ad5e606",
@@ -3465,7 +3671,7 @@
       "horizon": 1,
       "judgment": "abstain",
       "due_date": "2026-12-04",
-      "status": "pending"
+      "status": "abstained"
     },
     {
       "forecast_id": "research-20261203T075428Z-83514108b6",
@@ -3480,6 +3686,27 @@
       "judgment": "abstain",
       "due_date": "2026-12-31",
       "status": "pending"
+    },
+    {
+      "forecast_id": "research-20261204T074921Z-7c475adbe7",
+      "horizon": 1,
+      "judgment": "abstain",
+      "due_date": null,
+      "status": "not_activated"
+    },
+    {
+      "forecast_id": "research-20261204T074921Z-7c475adbe7",
+      "horizon": 5,
+      "judgment": "down",
+      "due_date": null,
+      "status": "not_activated"
+    },
+    {
+      "forecast_id": "research-20261204T074921Z-7c475adbe7",
+      "horizon": 20,
+      "judgment": "abstain",
+      "due_date": null,
+      "status": "not_activated"
     }
   ],
   "reviews": [
@@ -3519,7 +3746,7 @@
     }
   ],
   "background": {
-    "observed_at": "2026-12-03T10:37:24.193608+00:00",
+    "observed_at": "2026-12-04T07:49:21.813444+00:00",
     "items": [
       {
         "title": "三季度经济：增长与需求分项",
@@ -4124,12 +4351,82 @@
         "available_at": "2026-12-03T07:46:02.250454+00:00"
       },
       {
+        "title": "人民银行12月3日开展4510亿元隔夜逆回购",
+        "fact": "人民银行以固定利率、数量招标方式开展隔夜逆回购，投标量与中标量均为4510亿元，操作利率为1.25%。",
+        "analysis": "用于跟踪银行间短端流动性操作，与其他期限工具分开观察。",
+        "limitations": "该公告未列出当日各项到期金额，不能从本公告单独推定全口径净投放或股市资金流入。",
+        "source_url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026120308492568945/index.html",
+        "evidence_id": "pbc-20261203-overnight-repo-v1",
+        "route": {
+          "page": "policy",
+          "anchor": "pbc-20261203-overnight-repo-v1"
+        },
+        "data_date": "2026-12-03，隔夜期",
+        "available_at": "2026-12-03T13:53:38.809150+00:00"
+      },
+      {
+        "title": "富时中国A50公告换入及换出各8只，12月21日开盘起生效",
+        "fact": "富时罗素公布中国A50指数季度评审结果，换入、换出各8只，计划自12月21日开盘起生效。该A股指数与港股富时中国50是不同指数。",
+        "analysis": "可观察指数跟踪资金在生效前后的调仓，但应与政策资金行动分开看。",
+        "limitations": "12月2日公告仅见发布日期，未确认具体发布时刻。名单调整不是已发生的资金交易，不能推断净流入金额、单股买卖方向或国家队行为。",
+        "source_url": "https://www.lseg.com/en/media-centre/press-releases/ftse-russell/2026/ftse-china-index-series-quarterly-review-q4-2026",
+        "evidence_id": "ftse-20261202-china-a50-quarterly-review-v1",
+        "route": {
+          "page": "policy",
+          "anchor": "ftse-20261202-china-a50-quarterly-review-v1"
+        },
+        "data_date": "2026年第四季度评审；12月21日开盘起生效",
+        "available_at": "2026-12-03T13:53:38.809150+00:00"
+      },
+      {
+        "title": "融资保证金新规第三日沪深融资余额增151.64亿元",
+        "fact": "沪深融资余额21947.90亿元，日增151.64亿元；沪增69.07亿元、深增82.57亿元。",
+        "analysis": "融资需求继续增加，第三日沪深增量与第二日沪深155.32亿元接近。",
+        "limitations": "媒体转述交易所数据；不能与沪深北口径直接累加，不等于国家队买入。",
+        "source_url": "https://www.stcn.com/article/detail/4364208.html",
+        "evidence_id": "margin-20261202-sh-sz-v1",
+        "route": {
+          "page": "policy",
+          "anchor": "margin-20261202-sh-sz-v1"
+        },
+        "data_date": "2026-12-02",
+        "available_at": "2026-12-03T13:59:53.051Z"
+      },
+      {
+        "title": "虚拟电厂参与电力市场交易工作指引",
+        "fact": "推动虚拟电厂常态化规模化参与电力市场。",
+        "analysis": "核验地方市场准入、结算及订单，电网调度和储能为研究关联。",
+        "limitations": "未取得具体新补贴金额及公司订单；不得倒填历史或推断资金买入。",
+        "source_url": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202612/t20261201_1409184.html",
+        "evidence_id": "vpp-market-20261201-v1",
+        "route": {
+          "page": "policy",
+          "anchor": "vpp-market-20261201-v1"
+        },
+        "data_date": "2026-11-20发文，12月1日公开",
+        "available_at": "2026-12-03T13:59:53.051Z"
+      },
+      {
+        "title": "国务院国资委组建中国特种化工集团",
+        "fact": "经国务院批准组建，由国资委履行出资人职责。",
+        "analysis": "特种化工产业组织变化，待核资产边界和实际业务。",
+        "limitations": "未披露具体上市公司资产划转、订单或资金流向。",
+        "source_url": "https://wap.sasac.gov.cn/n2588020/n2588072/n2591064/n2591066/c36282435/content.html",
+        "evidence_id": "sasac-chem-20261202-v1",
+        "route": {
+          "page": "policy",
+          "anchor": "sasac-chem-20261202-v1"
+        },
+        "data_date": "2026-12-02公告",
+        "available_at": "2026-12-03T14:02:03.698Z"
+      },
+      {
         "title": "中国国债2年收益率",
-        "fact": "1.176%",
+        "fact": "1.1723%",
         "analysis": "资金价格影响估值折现及融资成本；利率下行也可能反映需求偏弱，不能单向解释为股市利好。",
         "limitations": "短历史、公布时刻未核验；仅当前背景，不纳入方向规则或历史14:45回放。",
         "source_url": "https://data.eastmoney.com/cjsj/zmgzsyl.html",
-        "data_date": "2026-12-01",
+        "data_date": "2026-12-03",
         "route": {
           "page": "macro",
           "anchor": "risk-macro-section"
@@ -4137,11 +4434,11 @@
       },
       {
         "title": "中国国债10年收益率",
-        "fact": "1.5626%",
+        "fact": "1.5578%",
         "analysis": "资金价格影响估值折现及融资成本；利率下行也可能反映需求偏弱，不能单向解释为股市利好。",
         "limitations": "短历史、公布时刻未核验；仅当前背景，不纳入方向规则或历史14:45回放。",
         "source_url": "https://data.eastmoney.com/cjsj/zmgzsyl.html",
-        "data_date": "2026-12-01",
+        "data_date": "2026-12-03",
         "route": {
           "page": "macro",
           "anchor": "risk-macro-section"
@@ -4149,11 +4446,11 @@
       },
       {
         "title": "Shibor隔夜",
-        "fact": "1.272%",
+        "fact": "1.265%",
         "analysis": "资金价格影响估值折现及融资成本；利率下行也可能反映需求偏弱，不能单向解释为股市利好。",
         "limitations": "短历史、公布时刻未核验；仅当前背景，不纳入方向规则或历史14:45回放。",
         "source_url": "https://data.eastmoney.com/shibor/shibor.aspx",
-        "data_date": "2026-12-02",
+        "data_date": "2026-12-03",
         "route": {
           "page": "macro",
           "anchor": "risk-macro-section"
@@ -4161,11 +4458,11 @@
       },
       {
         "title": "Shibor1周",
-        "fact": "1.297%",
+        "fact": "1.285%",
         "analysis": "资金价格影响估值折现及融资成本；利率下行也可能反映需求偏弱，不能单向解释为股市利好。",
         "limitations": "短历史、公布时刻未核验；仅当前背景，不纳入方向规则或历史14:45回放。",
         "source_url": "https://data.eastmoney.com/shibor/shibor.aspx",
-        "data_date": "2026-12-02",
+        "data_date": "2026-12-03",
         "route": {
           "page": "macro",
           "anchor": "risk-macro-section"
@@ -4173,10 +4470,10 @@
       },
       {
         "title": "融资交易背景",
-        "fact": "融资余额 21870.297 亿元；净买入 155.129 亿元",
+        "fact": "融资余额 22074.867 亿元；净买入 52.101 亿元",
         "analysis": "杠杆资金的边际变化需结合成交规模与价格确认，单日净买入不代表持续增量资金。",
         "limitations": "融资不是全部散户或主力资金；ETF份额变化也不能确认汇金买卖。未纳入方向规则。",
-        "data_date": "2026-12-01",
+        "data_date": "2026-12-03",
         "source_url": "https://data.eastmoney.com/rzrq/total.html",
         "route": {
           "page": "capital",
