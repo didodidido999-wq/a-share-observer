@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-04T14:22:45.166967+00:00",
+  "generated_at": "2026-12-04T16:17:46.639912+00:00",
   "current": {
     "schema_version": 1,
     "model_version": "breadth-trend-v1",
@@ -3775,7 +3775,7 @@
     }
   ],
   "background": {
-    "observed_at": "2026-12-04T14:22:45.166967+00:00",
+    "observed_at": "2026-12-04T16:17:46.639912+00:00",
     "items": [
       {
         "title": "三季度经济：增长与需求分项",
@@ -4476,6 +4476,20 @@
         },
         "data_date": "2026年11月下旬",
         "available_at": "2026-12-04T13:07:52Z"
+      },
+      {
+        "title": "电网公平开放监管办法公布",
+        "fact": "第52号令，强化公平接网监管。11月23日审议、11月24日签署，12月4日公开。",
+        "analysis": "观察并网流程、储能和新能源项目建设、电网设备订单；工程资产回购不是股票回购。",
+        "limitations": "没有逐股资金或订单证据；原网页仅列公布日期，历史可用时间按次日边界保守记录。",
+        "source_url": "https://www.ndrc.gov.cn/xxgk/zcfb/fzggwl/202612/t20261204_1409265.html",
+        "evidence_id": "grid-open-20261204-v1",
+        "route": {
+          "page": "policy",
+          "anchor": "grid-open-20261204-v1"
+        },
+        "data_date": "2027-01-01起施行",
+        "available_at": "2026-12-05T00:00:00+08:00"
       },
       {
         "title": "人民银行12月4日开展2230亿元隔夜逆回购",
