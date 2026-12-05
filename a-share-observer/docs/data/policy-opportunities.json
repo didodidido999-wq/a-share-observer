@@ -785,7 +785,7 @@
         "previous_core_rank": 1,
         "short": {
           "status": "短期5日明显走弱，暂不作为交易机会",
-          "rank": 76,
+          "rank": 85,
           "price_change_1d_pct": -1.95,
           "price_change_5d_pct": -5.49,
           "turnover_100m": 39.23,
@@ -845,7 +845,7 @@
         "previous_core_rank": 2,
         "short": {
           "status": "仍弱于5日基准，需观察企稳",
-          "rank": 62,
+          "rank": 66,
           "price_change_1d_pct": -1.44,
           "price_change_5d_pct": -3.59,
           "turnover_100m": 22.94,
@@ -906,7 +906,7 @@
         "previous_core_rank": 3,
         "short": {
           "status": "仍弱于5日基准，需观察企稳",
-          "rank": 70,
+          "rank": 77,
           "price_close": 15.73,
           "price_change_1d_pct": -0.694,
           "price_change_5d_pct": -4.609,
@@ -976,7 +976,7 @@
         "previous_core_rank": null,
         "short": {
           "status": "短期5日明显走弱，暂不作为交易机会",
-          "rank": 77,
+          "rank": 86,
           "price_change_1d_pct": -2.62,
           "price_change_5d_pct": -6.04,
           "turnover_100m": 21.52,
@@ -1023,20 +1023,27 @@
         "previous_priority": "观察",
         "previous_core_rank": null,
         "short": {
-          "status": "12月4日个股行情待补",
-          "rank": null,
-          "data_as_of": null
+          "status": "短期5日明显走弱，暂不作为交易机会",
+          "rank": 88,
+          "price_close": 43.9,
+          "price_change_1d_pct": -3.516,
+          "price_change_5d_pct": -6.853,
+          "turnover_100m": 11.5,
+          "data_as_of": "2026-12-04",
+          "source_type": "第三方行情收盘快照/历史K线数据，非交易所逐笔"
         },
         "medium": {
           "status": "中期企业盈利/估值待补证据",
           "rank": null,
           "financial_as_of": null
         },
-        "change": "unreviewed",
-        "reason": "未从现有同花顺300股代表池与当日板块代表股档案取得12月4日该股价格，不能根据前日融资或主题热度替代当日行情。",
-        "sources": [],
+        "change": "unchanged",
+        "reason": "补核12月4日收盘43.9元、当日-3.52%、近5个交易日-6.85%，成交额约11.5亿元。不能以单日涨跌代替实质基本面判断。",
+        "sources": [
+          "https://www.zhunshangshi.com/hq/detail.php?ts_code=300803.SZ"
+        ],
         "checked_at": "2026-12-05",
-        "market_as_of": null,
+        "market_as_of": "2026-12-04",
         "material_risk": "政策与财务须核实实际成交、订单、解禁及现金流；未取得部分字段不得视作无风险。"
       }
     },
@@ -1066,20 +1073,27 @@
         "previous_priority": "观察",
         "previous_core_rank": null,
         "short": {
-          "status": "12月4日个股行情待补",
-          "rank": null,
-          "data_as_of": null
+          "status": "仍弱于5日基准，需观察企稳",
+          "rank": 63,
+          "price_close": 7.89,
+          "price_change_1d_pct": -1.375,
+          "price_change_5d_pct": -3.545,
+          "turnover_100m": 4.96,
+          "data_as_of": "2026-12-04",
+          "source_type": "第三方行情收盘快照/历史K线数据，非交易所逐笔"
         },
         "medium": {
           "status": "中期企业盈利/估值待补证据",
           "rank": null,
           "financial_as_of": null
         },
-        "change": "unreviewed",
-        "reason": "未从现有同花顺300股代表池与当日板块代表股档案取得12月4日该股价格，不能根据前日融资或主题热度替代当日行情。",
-        "sources": [],
+        "change": "unchanged",
+        "reason": "补核12月4日收盘7.89元、当日-1.38%、近5个交易日-3.54%，成交额约4.96亿元。不能以单日涨跌代替实质基本面判断。",
+        "sources": [
+          "https://quotejs.cfi.cn/quote19610_600958.html"
+        ],
         "checked_at": "2026-12-05",
-        "market_as_of": null,
+        "market_as_of": "2026-12-04",
         "material_risk": "政策与财务须核实实际成交、订单、解禁及现金流；未取得部分字段不得视作无风险。"
       }
     },
@@ -1181,7 +1195,7 @@
         "previous_core_rank": 17,
         "short": {
           "status": "仍弱于5日基准，需观察企稳",
-          "rank": 58,
+          "rank": 60,
           "price_close": 10.27,
           "price_change_1d_pct": -3.022,
           "price_change_5d_pct": -3.387,
@@ -1368,20 +1382,27 @@
         "previous_priority": "观察",
         "previous_core_rank": null,
         "short": {
-          "status": "12月4日个股行情待补",
-          "rank": null,
-          "data_as_of": null
+          "status": "仍弱于5日基准，需观察企稳",
+          "rank": 58,
+          "price_close": 18.18,
+          "price_change_1d_pct": -0.764,
+          "price_change_5d_pct": -3.143,
+          "turnover_100m": 8.09,
+          "data_as_of": "2026-12-04",
+          "source_type": "第三方行情收盘快照/历史K线数据，非交易所逐笔"
         },
         "medium": {
           "status": "中期企业盈利/估值待补证据",
           "rank": null,
           "financial_as_of": null
         },
-        "change": "unreviewed",
-        "reason": "未从现有同花顺300股代表池与当日板块代表股档案取得12月4日该股价格，不能根据前日融资或主题热度替代当日行情。",
-        "sources": [],
+        "change": "unchanged",
+        "reason": "补核12月4日收盘18.18元、当日-0.76%、近5个交易日-3.14%，成交额约8.09亿元。不能以单日涨跌代替实质基本面判断。",
+        "sources": [
+          "https://www.zhunshangshi.com/hq/detail.php?ts_code=600089.SH"
+        ],
         "checked_at": "2026-12-05",
-        "market_as_of": null,
+        "market_as_of": "2026-12-04",
         "material_risk": "政策与财务须核实实际成交、订单、解禁及现金流；未取得部分字段不得视作无风险。"
       }
     },
@@ -1411,20 +1432,27 @@
         "previous_priority": "观察",
         "previous_core_rank": null,
         "short": {
-          "status": "12月4日个股行情待补",
-          "rank": null,
-          "data_as_of": null
+          "status": "仍弱于5日基准，需观察企稳",
+          "rank": 65,
+          "price_close": 25.89,
+          "price_change_1d_pct": -1.783,
+          "price_change_5d_pct": -3.575,
+          "turnover_100m": 3.53,
+          "data_as_of": "2026-12-04",
+          "source_type": "第三方行情收盘快照/历史K线数据，非交易所逐笔"
         },
         "medium": {
           "status": "中期企业盈利/估值待补证据",
           "rank": null,
           "financial_as_of": null
         },
-        "change": "unreviewed",
-        "reason": "未从现有同花顺300股代表池与当日板块代表股档案取得12月4日该股价格，不能根据前日融资或主题热度替代当日行情。",
-        "sources": [],
+        "change": "unchanged",
+        "reason": "补核12月4日收盘25.89元、当日-1.78%、近5个交易日-3.58%，成交额约3.53亿元。不能以单日涨跌代替实质基本面判断。",
+        "sources": [
+          "https://www.zhunshangshi.com/hq/detail.php?ts_code=000400.SZ"
+        ],
         "checked_at": "2026-12-05",
-        "market_as_of": null,
+        "market_as_of": "2026-12-04",
         "material_risk": "政策与财务须核实实际成交、订单、解禁及现金流；未取得部分字段不得视作无风险。"
       }
     },
@@ -1454,21 +1482,47 @@
         "previous_priority": "观察",
         "previous_core_rank": null,
         "short": {
-          "status": "12月4日个股行情待补",
-          "rank": null,
-          "data_as_of": null
+          "status": "仍弱于5日基准，需观察企稳",
+          "rank": 78,
+          "price_close": 28.24,
+          "price_change_1d_pct": -5.804,
+          "price_change_5d_pct": -4.884,
+          "turnover_100m": 5.02,
+          "data_as_of": "2026-12-04",
+          "source_type": "第三方行情收盘快照/历史K线数据，非交易所逐笔"
         },
         "medium": {
-          "status": "中期企业盈利/估值待补证据",
+          "status": "2026年前三季度营收8.34%、扣非净利7.2%、每股经营现金流-0.25元，12月4日PE(TTM)27.02；扣非利润增长但收入增速较低，现金流每股为负，债务指标需按订单预收与应付拆解。中期排序仍待原报告及订单横评。",
           "rank": null,
-          "financial_as_of": null
+          "financial_as_of": "2026-09-30",
+          "valuation_as_of": "2026-12-04"
         },
-        "change": "unreviewed",
-        "reason": "未从现有同花顺300股代表池与当日板块代表股档案取得12月4日该股价格，不能根据前日融资或主题热度替代当日行情。",
-        "sources": [],
+        "change": "unchanged",
+        "reason": "补核12月4日收盘28.24元、当日-5.80%、近5个交易日-4.88%，成交额约5.02亿元。不能以单日涨跌代替实质基本面判断。",
+        "sources": [
+          "https://www.zhunshangshi.com/hq/detail.php?ts_code=601126.SH",
+          "https://www.zhunshangshi.com/caiwu/?ts_code=601126.SH"
+        ],
         "checked_at": "2026-12-05",
-        "market_as_of": null,
-        "material_risk": "政策与财务须核实实际成交、订单、解禁及现金流；未取得部分字段不得视作无风险。"
+        "market_as_of": "2026-12-04",
+        "material_risk": "政策与财务须核实实际成交、订单、解禁及现金流；未取得部分字段不得视作无风险。",
+        "secondary_financial_snapshot": {
+          "source": "https://www.zhunshangshi.com/caiwu/?ts_code=601126.SH",
+          "report_as_of": "2026-09-30",
+          "financials": {
+            "roe_pct": 15.76,
+            "revenue_yoy_pct": 8.34,
+            "net_profit_yoy_pct": 5.91,
+            "recurring_profit_yoy_pct": 7.2,
+            "asset_liability_ratio_pct": 63,
+            "operating_cashflow_per_share_yuan": -0.25
+          },
+          "valuation": {
+            "pe_ttm": 27.02,
+            "as_of": "2026-12-04"
+          },
+          "source_level": "第三方财务转引，需原上市公告复核"
+        }
       }
     },
     {
@@ -1497,20 +1551,27 @@
         "previous_priority": "观察",
         "previous_core_rank": null,
         "short": {
-          "status": "12月4日个股行情待补",
-          "rank": null,
-          "data_as_of": null
+          "status": "短期5日明显走弱，暂不作为交易机会",
+          "rank": 83,
+          "price_close": 34.28,
+          "price_change_1d_pct": -1.72,
+          "price_change_5d_pct": -5.304,
+          "turnover_100m": 2.94,
+          "data_as_of": "2026-12-04",
+          "source_type": "第三方行情收盘快照/历史K线数据，非交易所逐笔"
         },
         "medium": {
           "status": "中期企业盈利/估值待补证据",
           "rank": null,
           "financial_as_of": null
         },
-        "change": "unreviewed",
-        "reason": "未从现有同花顺300股代表池与当日板块代表股档案取得12月4日该股价格，不能根据前日融资或主题热度替代当日行情。",
-        "sources": [],
+        "change": "unchanged",
+        "reason": "补核12月4日收盘34.28元、当日-1.72%、近5个交易日-5.30%，成交额约2.94亿元。不能以单日涨跌代替实质基本面判断。",
+        "sources": [
+          "https://www.zhunshangshi.com/hq/detail.php?ts_code=603606.SH"
+        ],
         "checked_at": "2026-12-05",
-        "market_as_of": null,
+        "market_as_of": "2026-12-04",
         "material_risk": "政策与财务须核实实际成交、订单、解禁及现金流；未取得部分字段不得视作无风险。"
       }
     },
@@ -1542,7 +1603,7 @@
         "previous_core_rank": 20,
         "short": {
           "status": "短期5日明显走弱，暂不作为交易机会",
-          "rank": 85,
+          "rank": 95,
           "price_change_1d_pct": -5.3,
           "price_change_5d_pct": -10.04,
           "turnover_100m": 39.73,
@@ -1632,7 +1693,7 @@
         "previous_core_rank": 21,
         "short": {
           "status": "短期5日明显走弱，暂不作为交易机会",
-          "rank": 73,
+          "rank": 81,
           "price_change_1d_pct": -3.13,
           "price_change_5d_pct": -5.03,
           "turnover_100m": 100.81,
@@ -1682,7 +1743,7 @@
         "previous_core_rank": 22,
         "short": {
           "status": "短期5日明显走弱，暂不作为交易机会",
-          "rank": 82,
+          "rank": 92,
           "price_close": 145.51,
           "price_change_1d_pct": -5.819,
           "price_change_5d_pct": -9.198,
@@ -1751,7 +1812,7 @@
         "previous_core_rank": null,
         "short": {
           "status": "短期5日明显走弱，暂不作为交易机会",
-          "rank": 83,
+          "rank": 93,
           "price_change_1d_pct": -6.05,
           "price_change_5d_pct": -9.85,
           "turnover_100m": 22.22,
@@ -1805,7 +1866,7 @@
         "previous_core_rank": 23,
         "short": {
           "status": "仍弱于5日基准，需观察企稳",
-          "rank": 47,
+          "rank": 48,
           "price_close": 24.03,
           "price_change_1d_pct": -3.378,
           "price_change_5d_pct": -1.476,
@@ -1873,20 +1934,27 @@
         "previous_priority": "观察",
         "previous_core_rank": null,
         "short": {
-          "status": "12月4日个股行情待补",
-          "rank": null,
-          "data_as_of": null
+          "status": "仍弱于5日基准，需观察企稳",
+          "rank": 69,
+          "price_close": 31.67,
+          "price_change_1d_pct": -4.952,
+          "price_change_5d_pct": -3.855,
+          "turnover_100m": 3.53,
+          "data_as_of": "2026-12-04",
+          "source_type": "第三方行情收盘快照/历史K线数据，非交易所逐笔"
         },
         "medium": {
           "status": "中期企业盈利/估值待补证据",
           "rank": null,
           "financial_as_of": null
         },
-        "change": "unreviewed",
-        "reason": "未从现有同花顺300股代表池与当日板块代表股档案取得12月4日该股价格，不能根据前日融资或主题热度替代当日行情。",
-        "sources": [],
+        "change": "unchanged",
+        "reason": "补核12月4日收盘31.67元、当日-4.95%、近5个交易日-3.85%，成交额约3.53亿元。不能以单日涨跌代替实质基本面判断。",
+        "sources": [
+          "https://igu888.com/hangqing/300693.html"
+        ],
         "checked_at": "2026-12-05",
-        "market_as_of": null,
+        "market_as_of": "2026-12-04",
         "material_risk": "政策与财务须核实实际成交、订单、解禁及现金流；未取得部分字段不得视作无风险。"
       }
     },
@@ -1921,20 +1989,27 @@
         "previous_priority": "观察",
         "previous_core_rank": null,
         "short": {
-          "status": "12月4日个股行情待补",
-          "rank": null,
-          "data_as_of": null
+          "status": "仍弱于5日基准，需观察企稳",
+          "rank": 45,
+          "price_close": 36.65,
+          "price_change_1d_pct": -6.956,
+          "price_change_5d_pct": -0.946,
+          "turnover_100m": 18.24,
+          "data_as_of": "2026-12-04",
+          "source_type": "第三方行情收盘快照/历史K线数据，非交易所逐笔"
         },
         "medium": {
           "status": "中期企业盈利/估值待补证据",
           "rank": null,
           "financial_as_of": null
         },
-        "change": "unreviewed",
-        "reason": "未从现有同花顺300股代表池与当日板块代表股档案取得12月4日该股价格，不能根据前日融资或主题热度替代当日行情。",
-        "sources": [],
+        "change": "unchanged",
+        "reason": "补核12月4日收盘36.65元、当日-6.96%、近5个交易日-0.95%，成交额约18.24亿元。不能以单日涨跌代替实质基本面判断。",
+        "sources": [
+          "https://www.zhunshangshi.com/hq/detail.php?ts_code=002837.SZ"
+        ],
         "checked_at": "2026-12-05",
-        "market_as_of": null,
+        "market_as_of": "2026-12-04",
         "material_risk": "政策与财务须核实实际成交、订单、解禁及现金流；未取得部分字段不得视作无风险。"
       }
     },
@@ -1969,21 +2044,47 @@
         "previous_priority": "观察",
         "previous_core_rank": null,
         "short": {
-          "status": "12月4日个股行情待补",
-          "rank": null,
-          "data_as_of": null
+          "status": "仍弱于5日基准，需观察企稳",
+          "rank": 74,
+          "price_close": 25,
+          "price_change_1d_pct": -4.834,
+          "price_change_5d_pct": -4.434,
+          "turnover_100m": 2.46,
+          "data_as_of": "2026-12-04",
+          "source_type": "第三方行情收盘快照/历史K线数据，非交易所逐笔"
         },
         "medium": {
-          "status": "中期企业盈利/估值待补证据",
+          "status": "2026年前三季度营收15.53%、扣非净利12.75%、每股经营现金流0.24元，12月4日PE(TTM)21.84；电源业务改善、经营现金流每股略正；订单持续与估值尚待公告验证。中期排序仍待原报告及订单横评。",
           "rank": null,
-          "financial_as_of": null
+          "financial_as_of": "2026-09-30",
+          "valuation_as_of": "2026-12-04"
         },
-        "change": "unreviewed",
-        "reason": "未从现有同花顺300股代表池与当日板块代表股档案取得12月4日该股价格，不能根据前日融资或主题热度替代当日行情。",
-        "sources": [],
+        "change": "unchanged",
+        "reason": "补核12月4日收盘25元、当日-4.83%、近5个交易日-4.43%，成交额约2.46亿元。不能以单日涨跌代替实质基本面判断。",
+        "sources": [
+          "https://www.zhunshangshi.com/hq/detail.php?tab=flow&ts_code=002518.SZ",
+          "https://www.zhunshangshi.com/caiwu/?ts_code=002518.SZ"
+        ],
         "checked_at": "2026-12-05",
-        "market_as_of": null,
-        "material_risk": "政策与财务须核实实际成交、订单、解禁及现金流；未取得部分字段不得视作无风险。"
+        "market_as_of": "2026-12-04",
+        "material_risk": "政策与财务须核实实际成交、订单、解禁及现金流；未取得部分字段不得视作无风险。",
+        "secondary_financial_snapshot": {
+          "source": "https://www.zhunshangshi.com/caiwu/?ts_code=002518.SZ",
+          "report_as_of": "2026-09-30",
+          "financials": {
+            "roe_pct": 10.11,
+            "revenue_yoy_pct": 15.53,
+            "net_profit_yoy_pct": 12.48,
+            "recurring_profit_yoy_pct": 12.75,
+            "asset_liability_ratio_pct": 38.79,
+            "operating_cashflow_per_share_yuan": 0.24
+          },
+          "valuation": {
+            "pe_ttm": 21.84,
+            "as_of": "2026-12-04"
+          },
+          "source_level": "第三方财务转引，需原上市公告复核"
+        }
       }
     },
     {
@@ -2127,7 +2228,7 @@
         "previous_core_rank": null,
         "short": {
           "status": "短期5日明显走弱，暂不作为交易机会",
-          "rank": 86,
+          "rank": 96,
           "price_close": 1010.99,
           "price_change_1d_pct": -2.405,
           "price_change_5d_pct": -11.703,
@@ -2224,20 +2325,27 @@
         "previous_priority": "观察",
         "previous_core_rank": null,
         "short": {
-          "status": "12月4日个股行情待补",
-          "rank": null,
-          "data_as_of": null
+          "status": "仍弱于5日基准，需观察企稳",
+          "rank": 73,
+          "price_close": 50.01,
+          "price_change_1d_pct": -4.906,
+          "price_change_5d_pct": -4.397,
+          "turnover_100m": 12.36,
+          "data_as_of": "2026-12-04",
+          "source_type": "第三方行情收盘快照/历史K线数据，非交易所逐笔"
         },
         "medium": {
           "status": "中期企业盈利/估值待补证据",
           "rank": null,
           "financial_as_of": null
         },
-        "change": "unreviewed",
-        "reason": "未从现有同花顺300股代表池与当日板块代表股档案取得12月4日该股价格，不能根据前日融资或主题热度替代当日行情。",
-        "sources": [],
+        "change": "unchanged",
+        "reason": "补核12月4日收盘50.01元、当日-4.91%、近5个交易日-4.40%，成交额约12.36亿元。不能以单日涨跌代替实质基本面判断。",
+        "sources": [
+          "https://www.zhunshangshi.com/hq/detail.php?ts_code=300442.SZ"
+        ],
         "checked_at": "2026-12-05",
-        "market_as_of": null,
+        "market_as_of": "2026-12-04",
         "material_risk": "政策与财务须核实实际成交、订单、解禁及现金流；未取得部分字段不得视作无风险。"
       }
     },
@@ -2312,7 +2420,7 @@
         "previous_core_rank": 13,
         "short": {
           "status": "短期5日明显走弱，暂不作为交易机会",
-          "rank": 88,
+          "rank": 98,
           "price_change_1d_pct": -9.12,
           "price_change_5d_pct": -14.75,
           "turnover_100m": 252.97,
@@ -2361,7 +2469,7 @@
         "previous_core_rank": null,
         "short": {
           "status": "短期5日明显走弱，暂不作为交易机会",
-          "rank": 87,
+          "rank": 97,
           "price_change_1d_pct": -8.24,
           "price_change_5d_pct": -13.38,
           "turnover_100m": 223.41,
@@ -2568,7 +2676,7 @@
         "previous_core_rank": null,
         "short": {
           "status": "仍弱于5日基准，需观察企稳",
-          "rank": 64,
+          "rank": 68,
           "price_change_1d_pct": -0.58,
           "price_change_5d_pct": -3.85,
           "turnover_100m": 75.18,
@@ -2651,7 +2759,7 @@
         "previous_core_rank": 5,
         "short": {
           "status": "仍弱于5日基准，需观察企稳",
-          "rank": 57,
+          "rank": 59,
           "price_change_1d_pct": -2.63,
           "price_change_5d_pct": -3.22,
           "turnover_100m": 57.9,
@@ -2735,7 +2843,7 @@
         "previous_core_rank": 4,
         "short": {
           "status": "仍弱于5日基准，需观察企稳",
-          "rank": 65,
+          "rank": 70,
           "price_close": 12.25,
           "price_change_1d_pct": -3.543,
           "price_change_5d_pct": -3.922,
@@ -2805,7 +2913,7 @@
         "previous_core_rank": null,
         "short": {
           "status": "仍弱于5日基准，需观察企稳",
-          "rank": 53,
+          "rank": 54,
           "price_change_1d_pct": -4.67,
           "price_change_5d_pct": -2.69,
           "turnover_100m": 9.82,
@@ -2853,7 +2961,7 @@
         "previous_core_rank": null,
         "short": {
           "status": "仍弱于5日基准，需观察企稳",
-          "rank": 54,
+          "rank": 55,
           "price_change_1d_pct": -4.01,
           "price_change_5d_pct": -2.93,
           "turnover_100m": 6.67,
@@ -2901,7 +3009,7 @@
         "previous_core_rank": null,
         "short": {
           "status": "仍弱于5日基准，需观察企稳",
-          "rank": 63,
+          "rank": 67,
           "price_change_1d_pct": -4.65,
           "price_change_5d_pct": -3.67,
           "turnover_100m": 3.8,
@@ -2949,7 +3057,7 @@
         "previous_core_rank": null,
         "short": {
           "status": "仍弱于5日基准，需观察企稳",
-          "rank": 52,
+          "rank": 53,
           "price_change_1d_pct": -3.07,
           "price_change_5d_pct": -2.69,
           "turnover_100m": 13.26,
@@ -2997,7 +3105,7 @@
         "previous_core_rank": null,
         "short": {
           "status": "短期5日明显走弱，暂不作为交易机会",
-          "rank": 74,
+          "rank": 82,
           "price_change_1d_pct": -3.89,
           "price_change_5d_pct": -5.06,
           "turnover_100m": 8.14,
@@ -3342,7 +3450,7 @@
         "previous_core_rank": null,
         "short": {
           "status": "仍弱于5日基准，需观察企稳",
-          "rank": 48,
+          "rank": 49,
           "price_change_1d_pct": -1.1,
           "price_change_5d_pct": -1.64,
           "turnover_100m": 1.01,
@@ -3438,7 +3546,7 @@
         "previous_core_rank": null,
         "short": {
           "status": "短期5日明显走弱，暂不作为交易机会",
-          "rank": 81,
+          "rank": 91,
           "price_change_1d_pct": -2.1,
           "price_change_5d_pct": -7.91,
           "turnover_100m": 8.61,
@@ -4210,7 +4318,7 @@
         "previous_core_rank": 15,
         "short": {
           "status": "仍弱于5日基准，需观察企稳",
-          "rank": 60,
+          "rank": 62,
           "price_change_1d_pct": -2.97,
           "price_change_5d_pct": -3.52,
           "turnover_100m": 23.21,
@@ -4286,7 +4394,7 @@
         "previous_core_rank": 7,
         "short": {
           "status": "短期5日明显走弱，暂不作为交易机会",
-          "rank": 78,
+          "rank": 87,
           "price_close": 66.5,
           "price_change_1d_pct": -2.076,
           "price_change_5d_pct": -6.588,
@@ -4390,7 +4498,7 @@
         "previous_core_rank": 11,
         "short": {
           "status": "短期5日明显走弱，暂不作为交易机会",
-          "rank": 80,
+          "rank": 90,
           "price_change_1d_pct": -6.06,
           "price_change_5d_pct": -7.48,
           "turnover_100m": 76.17,
@@ -4965,7 +5073,7 @@
         "previous_core_rank": 6,
         "short": {
           "status": "仍弱于5日基准，需观察企稳",
-          "rank": 68,
+          "rank": 75,
           "price_change_1d_pct": -6.87,
           "price_change_5d_pct": -4.53,
           "turnover_100m": 66.28,
@@ -5446,7 +5554,7 @@
         "previous_core_rank": 14,
         "short": {
           "status": "仍弱于5日基准，需观察企稳",
-          "rank": 66,
+          "rank": 71,
           "price_close": 28.9,
           "price_change_1d_pct": -4.305,
           "price_change_5d_pct": -3.923,
@@ -5540,7 +5648,7 @@
         "previous_core_rank": 25,
         "short": {
           "status": "仍弱于5日基准，需观察企稳",
-          "rank": 67,
+          "rank": 72,
           "price_close": 74.31,
           "price_change_1d_pct": -6.316,
           "price_change_5d_pct": -3.992,
@@ -5627,7 +5735,7 @@
         "previous_core_rank": null,
         "short": {
           "status": "仍弱于5日基准，需观察企稳",
-          "rank": 69,
+          "rank": 76,
           "price_change_1d_pct": -3.14,
           "price_change_5d_pct": -4.55,
           "turnover_100m": 10.79,
@@ -6985,7 +7093,7 @@
         "previous_core_rank": null,
         "short": {
           "status": "仍弱于5日基准，需观察企稳",
-          "rank": 61,
+          "rank": 64,
           "price_close": 27.27,
           "price_change_1d_pct": -2.988,
           "price_change_5d_pct": -3.571,
@@ -7231,7 +7339,7 @@
         "previous_core_rank": null,
         "short": {
           "status": "仍弱于5日基准，需观察企稳",
-          "rank": 59,
+          "rank": 61,
           "price_change_1d_pct": -1.68,
           "price_change_5d_pct": -3.46,
           "turnover_100m": 3.36,
@@ -7817,7 +7925,7 @@
         "previous_core_rank": null,
         "short": {
           "status": "短期5日明显走弱，暂不作为交易机会",
-          "rank": 84,
+          "rank": 94,
           "price_close": 97,
           "price_change_1d_pct": -4.264,
           "price_change_5d_pct": -9.86,
@@ -7892,7 +8000,7 @@
         "previous_core_rank": null,
         "short": {
           "status": "短期5日明显走弱，暂不作为交易机会",
-          "rank": 79,
+          "rank": 89,
           "price_close": 22.03,
           "price_change_1d_pct": -3.757,
           "price_change_5d_pct": -7.398,
@@ -7970,7 +8078,7 @@
         "previous_core_rank": null,
         "short": {
           "status": "仍弱于5日基准，需观察企稳",
-          "rank": 49,
+          "rank": 50,
           "price_change_1d_pct": -5.71,
           "price_change_5d_pct": -1.76,
           "turnover_100m": 13.49,
@@ -9080,7 +9188,7 @@
         "previous_core_rank": null,
         "short": {
           "status": "仍弱于5日基准，需观察企稳",
-          "rank": 55,
+          "rank": 56,
           "price_change_1d_pct": -2.39,
           "price_change_5d_pct": -3.08,
           "turnover_100m": 4.77,
@@ -13308,7 +13416,7 @@
         "previous_core_rank": null,
         "short": {
           "status": "仍弱于5日基准，需观察企稳",
-          "rank": 56,
+          "rank": 57,
           "price_change_1d_pct": -0.26,
           "price_change_5d_pct": -3.13,
           "turnover_100m": 27.47,
@@ -13472,7 +13580,7 @@
         "previous_core_rank": null,
         "short": {
           "status": "仍弱于5日基准，需观察企稳",
-          "rank": 51,
+          "rank": 52,
           "price_change_1d_pct": -0.35,
           "price_change_5d_pct": -2.17,
           "turnover_100m": 18.15,
@@ -14022,7 +14130,7 @@
         "previous_core_rank": null,
         "short": {
           "status": "仍弱于5日基准，需观察企稳",
-          "rank": 50,
+          "rank": 51,
           "price_change_1d_pct": -5.71,
           "price_change_5d_pct": -1.84,
           "turnover_100m": 12.41,
@@ -14116,7 +14224,7 @@
         "previous_core_rank": null,
         "short": {
           "status": "仍弱于5日基准，需观察企稳",
-          "rank": 71,
+          "rank": 79,
           "price_close": 28,
           "price_change_1d_pct": -4.924,
           "price_change_5d_pct": -4.956,
@@ -14421,7 +14529,7 @@
         "previous_core_rank": null,
         "short": {
           "status": "仍弱于5日基准，需观察企稳",
-          "rank": 46,
+          "rank": 47,
           "price_close": 8.85,
           "price_change_1d_pct": -4.221,
           "price_change_5d_pct": -1.117,
@@ -14726,7 +14834,7 @@
         "previous_core_rank": null,
         "short": {
           "status": "短期5日明显走弱，暂不作为交易机会",
-          "rank": 75,
+          "rank": 84,
           "price_change_1d_pct": -4.28,
           "price_change_5d_pct": -5.34,
           "turnover_100m": 43.61,
@@ -15311,7 +15419,7 @@
         "previous_core_rank": null,
         "short": {
           "status": "仍弱于5日基准，需观察企稳",
-          "rank": 45,
+          "rank": 46,
           "price_change_1d_pct": -2.94,
           "price_change_5d_pct": -0.95,
           "turnover_100m": 0.84,
@@ -15467,7 +15575,7 @@
         "previous_core_rank": null,
         "short": {
           "status": "仍弱于5日基准，需观察企稳",
-          "rank": 72,
+          "rank": 80,
           "price_close": 3.63,
           "price_change_1d_pct": -4.724,
           "price_change_5d_pct": -4.974,
@@ -15943,6 +16051,10 @@
     {
       "date": "2026-12-05",
       "summary": "继续补齐23只股票12月4日收盘价与5日强度，其中11只原重点的财务及估值第三方指标完成初核。短期行情覆盖94→117/228，5日可比65→88，未覆盖134→111；其他旧重点未按单日涨跌做无证据评级变更。"
+    },
+    {
+      "date": "2026-12-05",
+      "summary": "自主续核10只不同板块股票12月4日收盘和5日表现，新增2只第三方财务快照；价格覆盖127/228、5日强度98/228、未覆盖101。不随意变更重点股排名。"
     }
   ],
   "archived": [],
@@ -16032,13 +16144,13 @@
     "baseline_date": "2026-12-04",
     "status": "partial",
     "total_candidates": 228,
-    "reviewed_count": 117,
-    "unreviewed_count": 111,
+    "reviewed_count": 127,
+    "unreviewed_count": 101,
     "market_as_of": "2026-12-04",
-    "price_5d_count": 88,
+    "price_5d_count": 98,
     "company_fundamentals_fully_verified_count": 0,
     "policy_screened_count": 228,
-    "note": "延续12月5日首轮部分复筛，主动补充可公开核验的23只12月4日行情，并复查其中11家2026年前三季度财务与相应估值快照（第三方转引、部分估值截至12月3日）。现在228只股票中117只取得当日价格、88只具备5日强度序列，剩余111只当日行情仍缺。全部228只政策/既有事件已初扫，但原始年报、订单、解禁、估值及财务横比仍未全量完成：status=partial。旧27只核心不凭缺口强行改名次，短期排名只在已核覆盖范围内有效，非买入信号。",
-    "secondary_financial_indicator_count": 11
+    "note": "在首轮228只动态重筛之上，继续主动补齐10只12月4日价格/5日可比行情；当前统计：当日收盘价已取得127/228，近5日可比98只，仍缺101只。第三方财务/估值快照13只，原报告/订单/减持完整横评仍未完成（partial）；不要把技术强度排名当全池最终投资优选。",
+    "secondary_financial_indicator_count": 13
   }
 }
