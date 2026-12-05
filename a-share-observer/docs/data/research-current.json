@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-04T17:23:00.342078+00:00",
+  "generated_at": "2026-12-05T17:33:09.411869+00:00",
   "current": {
     "schema_version": 1,
     "model_version": "breadth-trend-v1",
@@ -3775,7 +3775,7 @@
     }
   ],
   "background": {
-    "observed_at": "2026-12-04T17:23:00.342078+00:00",
+    "observed_at": "2026-12-05T17:33:09.411869+00:00",
     "items": [
       {
         "title": "三季度经济：增长与需求分项",
@@ -4520,12 +4520,40 @@
         "available_at": "2026-12-04T14:22:44+00:00"
       },
       {
+        "title": "证监会就内幕交易案件行政处罚实施规则征求意见",
+        "fact": "12月4日公开征求意见，拟细化内幕信息、主体、行为及处罚认定，意见反馈截止2027年1月4日。",
+        "analysis": "监管规则征求意见稿，尚未实施；仅作监管背景，不作为市场强弱或资金流入证据。",
+        "limitations": "原文只列日期，未核到精确发布时间；2027年1月4日是反馈截止日，不是生效日。",
+        "source_url": "https://www.csrc.gov.cn/csrc/c101981/c7675133/content.shtml",
+        "evidence_id": "csrc-20261204-insider-trading-draft-v1",
+        "route": {
+          "page": "policy",
+          "anchor": "csrc-20261204-insider-trading-draft-v1"
+        },
+        "data_date": "2026-12-04发布；征求意见至2027-01-04",
+        "available_at": "2026-12-05T14:15:57.021916+00:00"
+      },
+      {
+        "title": "证监会就利用未公开信息交易案件行政处罚实施规则征求意见",
+        "fact": "12月4日公开征求意见，拟规范利用未公开信息交易案件的行政执法，意见反馈截止2027年1月4日。",
+        "analysis": "与内幕交易规则为两份独立草案，尚未实施；只作监管背景，不作为行情或资金方向证据。",
+        "limitations": "原文只列日期，未核到精确发布时间；2027年1月4日是反馈截止日，不是生效日。",
+        "source_url": "https://www.csrc.gov.cn/csrc/c101981/c7675016/content.shtml",
+        "evidence_id": "csrc-20261204-undisclosed-information-draft-v1",
+        "route": {
+          "page": "policy",
+          "anchor": "csrc-20261204-undisclosed-information-draft-v1"
+        },
+        "data_date": "2026-12-04发布；征求意见至2027-01-04",
+        "available_at": "2026-12-05T14:15:57.021916+00:00"
+      },
+      {
         "title": "中国国债2年收益率",
-        "fact": "1.1723%",
+        "fact": "1.168%",
         "analysis": "资金价格影响估值折现及融资成本；利率下行也可能反映需求偏弱，不能单向解释为股市利好。",
         "limitations": "短历史、公布时刻未核验；仅当前背景，不纳入方向规则或历史14:45回放。",
         "source_url": "https://data.eastmoney.com/cjsj/zmgzsyl.html",
-        "data_date": "2026-12-03",
+        "data_date": "2026-12-04",
         "route": {
           "page": "macro",
           "anchor": "risk-macro-section"
@@ -4533,11 +4561,11 @@
       },
       {
         "title": "中国国债10年收益率",
-        "fact": "1.5578%",
+        "fact": "1.558%",
         "analysis": "资金价格影响估值折现及融资成本；利率下行也可能反映需求偏弱，不能单向解释为股市利好。",
         "limitations": "短历史、公布时刻未核验；仅当前背景，不纳入方向规则或历史14:45回放。",
         "source_url": "https://data.eastmoney.com/cjsj/zmgzsyl.html",
-        "data_date": "2026-12-03",
+        "data_date": "2026-12-04",
         "route": {
           "page": "macro",
           "anchor": "risk-macro-section"
@@ -4545,11 +4573,11 @@
       },
       {
         "title": "Shibor隔夜",
-        "fact": "1.265%",
+        "fact": "1.255%",
         "analysis": "资金价格影响估值折现及融资成本；利率下行也可能反映需求偏弱，不能单向解释为股市利好。",
         "limitations": "短历史、公布时刻未核验；仅当前背景，不纳入方向规则或历史14:45回放。",
         "source_url": "https://data.eastmoney.com/shibor/shibor.aspx",
-        "data_date": "2026-12-03",
+        "data_date": "2026-12-04",
         "route": {
           "page": "macro",
           "anchor": "risk-macro-section"
@@ -4557,11 +4585,11 @@
       },
       {
         "title": "Shibor1周",
-        "fact": "1.285%",
+        "fact": "1.28%",
         "analysis": "资金价格影响估值折现及融资成本；利率下行也可能反映需求偏弱，不能单向解释为股市利好。",
         "limitations": "短历史、公布时刻未核验；仅当前背景，不纳入方向规则或历史14:45回放。",
         "source_url": "https://data.eastmoney.com/shibor/shibor.aspx",
-        "data_date": "2026-12-03",
+        "data_date": "2026-12-04",
         "route": {
           "page": "macro",
           "anchor": "risk-macro-section"
