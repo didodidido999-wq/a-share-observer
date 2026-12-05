@@ -6530,24 +6530,37 @@
       "priority": "观察",
       "state": "active",
       "added_at": "2026-11-24",
-      "updated_at": "2026-11-25",
-      "company_evidence": [],
-      "review": "已确认贷款承诺；中期还要核可转债转换、利润与现金流。",
+      "updated_at": "2026-12-05",
+      "company_evidence": [
+        {
+          "date": "2026-12-05",
+          "stage": "同一期回购已完成",
+          "source": "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?CompanyCode=80198903&gather=1&id=12742632"
+        }
+      ],
+      "review": "已确认贷款承诺；中期还要核可转债转换、利润与现金流。\n回购催化失效：12月4日累计成交119984135元，已完成0.6—1.2亿元计划；可转债转换，非注销。实际贷款使用额未披露，剩余计划为零。",
       "buyback_records": [
         {
           "id": "20261102",
-          "status": "loan",
+          "status": "complete",
           "date": "2026-11-19",
           "subject": "上市公司",
           "loan_cap_100m": 1.08,
           "plan_min_100m": 0.6,
           "plan_max_100m": 1.2,
-          "actual_100m": null,
-          "deadline": "2027-11-02",
+          "actual_100m": 1.19984135,
+          "deadline": "2027-11-01",
           "purpose": "可转债转换",
           "source": "https://epaper.cs.com.cn/zgzqb/html/2026-11/19/nw.D110000zgzqb_20261119_3-B017.htm",
-          "notes": "建设银行厦门市分行承诺上限1.08亿元；本轮未确认提款及成交。非注销。",
-          "evidence_level": "公告全文或公告镜像"
+          "notes": "建设银行厦门市分行承诺上限1.08亿元；本轮未确认提款及成交。非注销。 12月4日累计成交119984135元，已完成0.6—1.2亿元计划；可转债转换，非注销。实际贷款使用额未披露，剩余计划为零。",
+          "evidence_level": "公告全文或公告镜像",
+          "actual_as_of": "2026-12-04",
+          "actual_shares": 2571100,
+          "additional_sources": [
+            "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?CompanyCode=80198903&gather=1&id=12742632"
+          ],
+          "remaining_min_100m": 0,
+          "remaining_max_100m": 0
         }
       ],
       "screening": {
@@ -6567,10 +6580,11 @@
           "financial_as_of": null
         },
         "change": "unchanged",
-        "reason": "12月4日当日变动 -7.19%；缺连续5日价格，暂不能完成短期横排。",
+        "reason": "12月4日当日变动 -7.19%；缺连续5日价格，暂不能完成短期横排。 12月4日累计成交119984135元，已完成0.6—1.2亿元计划；可转债转换，非注销。实际贷款使用额未披露，剩余计划为零。",
         "sources": [
           "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-04.json",
-          "https://epaper.cs.com.cn/zgzqb/html/2026-11/19/nw.D110000zgzqb_20261119_3-B017.htm"
+          "https://epaper.cs.com.cn/zgzqb/html/2026-11/19/nw.D110000zgzqb_20261119_3-B017.htm",
+          "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?CompanyCode=80198903&gather=1&id=12742632"
         ],
         "checked_at": "2026-12-05",
         "market_as_of": "2026-12-04",
@@ -8528,30 +8542,42 @@
       "priority": "观察",
       "state": "active",
       "added_at": "2026-11-27",
-      "updated_at": "2026-11-27",
+      "updated_at": "2026-12-05",
       "company_evidence": [
         {
           "date": "2026-11-27",
           "stage": "回购专项贷款承诺",
           "source": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12725543&stockid=603950"
+        },
+        {
+          "date": "2026-12-05",
+          "stage": "同一期回购已实际成交",
+          "source": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12741298&stockid=603950"
         }
       ],
-      "review": "新增研究观察，财报、估值、量价与风险待核，不自动升为重点。",
+      "review": "新增研究观察，财报、估值、量价与风险待核，不自动升为重点。\n新增执行证据：同2026年11月20日披露的第二次回购计划；截至12月4日累计934.02万元、32万股。计划1—2亿元，距下限9065.98万元；贷款提款和成交用贷未确认。",
       "buyback_records": [
         {
           "id": "20261119",
-          "status": "loan",
+          "status": "executed",
           "date": "2026-11-27",
           "subject": "上市公司",
           "loan_cap_100m": 1.8,
           "plan_min_100m": 1,
           "plan_max_100m": 2,
-          "actual_100m": null,
+          "actual_100m": 0.093402,
           "deadline": null,
           "purpose": "维护公司价值及股东权益",
           "source": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12725543&stockid=603950",
-          "notes": "兴业银行襄阳分行；期限≤36个月，回购上限55元，董事会11月19日通过，回购期≤3个月；正式签约、实际提款与本计划成交待核。",
-          "evidence_level": "公司公告全文转载"
+          "notes": "兴业银行襄阳分行；期限≤36个月，回购上限55元，董事会11月19日通过，回购期≤3个月；正式签约、实际提款与本计划成交待核。 同2026年11月20日披露的第二次回购计划；截至12月4日累计934.02万元、32万股。计划1—2亿元，距下限9065.98万元；贷款提款和成交用贷未确认。",
+          "evidence_level": "公司公告全文转载",
+          "actual_as_of": "2026-12-04",
+          "actual_shares": 320000,
+          "additional_sources": [
+            "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12741298&stockid=603950"
+          ],
+          "remaining_min_100m": 0.906598,
+          "remaining_max_100m": 1.906598
         }
       ],
       "screening": {
@@ -8569,9 +8595,10 @@
           "financial_as_of": null
         },
         "change": "unreviewed",
-        "reason": "未从现有同花顺300股代表池与当日板块代表股档案取得12月4日该股价格，不能根据前日融资或主题热度替代当日行情。",
+        "reason": "未从现有同花顺300股代表池与当日板块代表股档案取得12月4日该股价格，不能根据前日融资或主题热度替代当日行情。 同2026年11月20日披露的第二次回购计划；截至12月4日累计934.02万元、32万股。计划1—2亿元，距下限9065.98万元；贷款提款和成交用贷未确认。",
         "sources": [
-          "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12725543&stockid=603950"
+          "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12725543&stockid=603950",
+          "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12741298&stockid=603950"
         ],
         "checked_at": "2026-12-05",
         "market_as_of": null,
@@ -11690,30 +11717,42 @@
       "priority": "观察",
       "state": "active",
       "added_at": "2026-11-27",
-      "updated_at": "2026-11-27",
+      "updated_at": "2026-12-05",
       "company_evidence": [
         {
           "date": "2026-11-26",
           "stage": "回购计划",
           "source": "https://www.caizhongshe.cn/article-7531696674495461363.html"
+        },
+        {
+          "date": "2026-12-05",
+          "stage": "同一期回购已实际成交",
+          "source": "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12743444&stockid=000887"
         }
       ],
-      "review": "新增研究观察，财报、估值、量价与风险待核，不自动升为重点。",
+      "review": "新增研究观察，财报、估值、量价与风险待核，不自动升为重点。\n新增执行证据：12月4日首次回购1049.8394万元；计划1—2亿元，距下限8950.1606万元；股权激励/员工持股，12月7日回购价上限调整至24.95元。未取得专项贷款证据，不能列为专项贷款成交。",
       "buyback_records": [
         {
           "id": "disclosure-20261126-company-planned",
-          "status": "planned",
+          "status": "executed",
           "date": "2026-11-26",
           "subject": "上市公司",
           "loan_cap_100m": null,
           "plan_min_100m": 1,
           "plan_max_100m": 2,
-          "actual_100m": null,
+          "actual_100m": 0.10498394,
           "deadline": null,
           "purpose": "待核",
           "source": "https://www.caizhongshe.cn/article-7531696674495461363.html",
-          "notes": "上限25元，期限12个月",
-          "evidence_level": "财经媒体公告汇总，待逐份交易所原文对账"
+          "notes": "上限25元，期限12个月 12月4日首次回购1049.8394万元；计划1—2亿元，距下限8950.1606万元；股权激励/员工持股，12月7日回购价上限调整至24.95元。未取得专项贷款证据，不能列为专项贷款成交。",
+          "evidence_level": "财经媒体公告汇总，待逐份交易所原文对账",
+          "actual_as_of": "2026-12-04",
+          "actual_shares": 718500,
+          "additional_sources": [
+            "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12743444&stockid=000887"
+          ],
+          "remaining_min_100m": 0.89501606,
+          "remaining_max_100m": 1.8950160600000001
         }
       ],
       "screening": {
@@ -11731,9 +11770,10 @@
           "financial_as_of": null
         },
         "change": "unreviewed",
-        "reason": "未从现有同花顺300股代表池与当日板块代表股档案取得12月4日该股价格，不能根据前日融资或主题热度替代当日行情。",
+        "reason": "未从现有同花顺300股代表池与当日板块代表股档案取得12月4日该股价格，不能根据前日融资或主题热度替代当日行情。 12月4日首次回购1049.8394万元；计划1—2亿元，距下限8950.1606万元；股权激励/员工持股，12月7日回购价上限调整至24.95元。未取得专项贷款证据，不能列为专项贷款成交。",
         "sources": [
-          "https://www.caizhongshe.cn/article-7531696674495461363.html"
+          "https://www.caizhongshe.cn/article-7531696674495461363.html",
+          "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12743444&stockid=000887"
         ],
         "checked_at": "2026-12-05",
         "market_as_of": null,
@@ -12618,7 +12658,7 @@
       "priority": "观察",
       "state": "active",
       "added_at": "2026-11-27",
-      "updated_at": "2026-11-28",
+      "updated_at": "2026-12-05",
       "company_evidence": [
         {
           "date": "2026-11-26",
@@ -12629,27 +12669,37 @@
           "date": "2026-11-24",
           "stage": "回购计划升级：贷款承诺，执行待核",
           "source": "https://www.cfi.net.cn/p20261123002336.html"
+        },
+        {
+          "date": "2026-12-05",
+          "stage": "同一期回购已实际成交",
+          "source": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12743197&stockid=601003"
         }
       ],
-      "review": "新增研究观察，财报、估值、量价与风险待核，不自动升为重点。\n2026-11-28补核：11月20日董事会通过，12个月；工行广西分行承诺9000万元，期限≤3年；未核合同、提款或成交。 核首笔成交和经营质量，维持观察。",
+      "review": "新增研究观察，财报、估值、量价与风险待核，不自动升为重点。\n2026-11-28补核：11月20日董事会通过，12个月；工行广西分行承诺9000万元，期限≤3年；未核合同、提款或成交。 核首笔成交和经营质量，维持观察。\n新增执行证据：12月4日首次回购119.695万元，计划5000万—1亿元，距下限4880.305万元；股权激励；实际用贷未披露。",
       "buyback_records": [
         {
           "id": "disclosure-20261126-company-planned",
-          "status": "loan",
+          "status": "executed",
           "date": "2026-11-24",
           "subject": "上市公司",
           "loan_cap_100m": 0.9,
           "plan_min_100m": 0.5,
           "plan_max_100m": 1,
-          "actual_100m": null,
-          "deadline": null,
+          "actual_100m": 0.0119695,
+          "deadline": "2027-11-19",
           "purpose": "股权激励",
           "source": "https://www.cfi.net.cn/p20261123002336.html",
-          "notes": "11月20日董事会通过，12个月；工行广西分行承诺9000万元，期限≤3年；未核合同、提款或成交。",
+          "notes": "11月20日董事会通过，12个月；工行广西分行承诺9000万元，期限≤3年；未核合同、提款或成交。 12月4日首次回购119.695万元，计划5000万—1亿元，距下限4880.305万元；股权激励；实际用贷未披露。",
           "evidence_level": "公司公告全文转载（金额另核承诺函）",
           "additional_sources": [
-            "https://www.caizhongshe.cn/article-7531696674495461363.html"
-          ]
+            "https://www.caizhongshe.cn/article-7531696674495461363.html",
+            "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12743197&stockid=601003"
+          ],
+          "actual_as_of": "2026-12-04",
+          "actual_shares": 396000,
+          "remaining_min_100m": 0.4880305,
+          "remaining_max_100m": 0.9880305
         }
       ],
       "screening": {
@@ -12667,9 +12717,10 @@
           "financial_as_of": null
         },
         "change": "unreviewed",
-        "reason": "未从现有同花顺300股代表池与当日板块代表股档案取得12月4日该股价格，不能根据前日融资或主题热度替代当日行情。",
+        "reason": "未从现有同花顺300股代表池与当日板块代表股档案取得12月4日该股价格，不能根据前日融资或主题热度替代当日行情。 12月4日首次回购119.695万元，计划5000万—1亿元，距下限4880.305万元；股权激励；实际用贷未披露。",
         "sources": [
-          "https://www.cfi.net.cn/p20261123002336.html"
+          "https://www.cfi.net.cn/p20261123002336.html",
+          "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12743197&stockid=601003"
         ],
         "checked_at": "2026-12-05",
         "market_as_of": null,
@@ -12845,7 +12896,7 @@
       "priority": "观察",
       "state": "active",
       "added_at": "2026-11-27",
-      "updated_at": "2026-11-28",
+      "updated_at": "2026-12-05",
       "company_evidence": [
         {
           "date": "2026-11-26",
@@ -12856,28 +12907,38 @@
           "date": "2026-11-26",
           "stage": "回购计划升级：贷款承诺，执行待核",
           "source": "https://www.cfi.net.cn/p20261126000937.html"
+        },
+        {
+          "date": "2026-12-05",
+          "stage": "同一期回购已实际成交",
+          "source": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12743442&stockid=002917"
         }
       ],
-      "review": "新增研究观察，财报、估值、量价与风险待核，不自动升为重点。\n2026-11-28补核：11月24日董事会通过，3个月；工行深圳分行承诺7200万元，期限≤3年；额度来源为承诺函转载，回购报告书证实专项贷款安排。签约、提款、成交未核。 核首笔成交和经营质量，维持观察。",
+      "review": "新增研究观察，财报、估值、量价与风险待核，不自动升为重点。\n2026-11-28补核：11月24日董事会通过，3个月；工行深圳分行承诺7200万元，期限≤3年；额度来源为承诺函转载，回购报告书证实专项贷款安排。签约、提款、成交未核。 核首笔成交和经营质量，维持观察。\n新增执行证据：12月4日首次回购500.0258万元；计划4000万—8000万元，距下限3499.9742万元；贷款承诺7200万元，成交实际用贷未披露；维护价值用途，非直接注销。",
       "buyback_records": [
         {
           "id": "disclosure-20261126-company-planned",
-          "status": "loan",
+          "status": "executed",
           "date": "2026-11-26",
           "subject": "上市公司",
           "loan_cap_100m": 0.72,
           "plan_min_100m": 0.4,
           "plan_max_100m": 0.8,
-          "actual_100m": null,
+          "actual_100m": 0.05000258,
           "deadline": null,
           "purpose": "维护公司价值及股东权益；后续出售，未出售才注销",
           "source": "https://www.cfi.net.cn/p20261126000937.html",
-          "notes": "11月24日董事会通过，3个月；工行深圳分行承诺7200万元，期限≤3年；额度来源为承诺函转载，回购报告书证实专项贷款安排。签约、提款、成交未核。",
+          "notes": "11月24日董事会通过，3个月；工行深圳分行承诺7200万元，期限≤3年；额度来源为承诺函转载，回购报告书证实专项贷款安排。签约、提款、成交未核。 12月4日首次回购500.0258万元；计划4000万—8000万元，距下限3499.9742万元；贷款承诺7200万元，成交实际用贷未披露；维护价值用途，非直接注销。",
           "evidence_level": "公司公告全文转载（金额另核承诺函）",
           "additional_sources": [
             "https://www.caizhongshe.cn/article-7531696674495461363.html",
-            "https://www.yfbzb.com/inviteBid/detail/20261125_651117612.html"
-          ]
+            "https://www.yfbzb.com/inviteBid/detail/20261125_651117612.html",
+            "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12743442&stockid=002917"
+          ],
+          "actual_as_of": "2026-12-04",
+          "actual_shares": 565800,
+          "remaining_min_100m": 0.34999742,
+          "remaining_max_100m": 0.74999742
         }
       ],
       "screening": {
@@ -12897,10 +12958,11 @@
           "financial_as_of": null
         },
         "change": "unchanged",
-        "reason": "12月4日当日变动 -9.97%；缺连续5日价格，暂不能完成短期横排。",
+        "reason": "12月4日当日变动 -9.97%；缺连续5日价格，暂不能完成短期横排。 12月4日首次回购500.0258万元；计划4000万—8000万元，距下限3499.9742万元；贷款承诺7200万元，成交实际用贷未披露；维护价值用途，非直接注销。",
         "sources": [
           "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-04.json",
-          "https://www.cfi.net.cn/p20261126000937.html"
+          "https://www.cfi.net.cn/p20261126000937.html",
+          "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12743442&stockid=002917"
         ],
         "checked_at": "2026-12-05",
         "market_as_of": "2026-12-04",
@@ -16125,6 +16187,140 @@
         "market_as_of": null,
         "material_risk": "政策与财务须核实实际成交、订单、解禁及现金流；未取得部分字段不得视作无风险。"
       }
+    },
+    {
+      "code": "300906",
+      "name": "日月明",
+      "themes": [
+        "buyback"
+      ],
+      "horizons": [
+        "short",
+        "medium"
+      ],
+      "drivers": [
+        {
+          "theme": "buyback",
+          "logic": "专项贷款承诺与回购方案；真实执行、剩余金额和流通市值待核"
+        }
+      ],
+      "priority": "观察",
+      "state": "active",
+      "added_at": "2026-12-05",
+      "updated_at": "2026-12-05",
+      "company_evidence": [
+        {
+          "date": "2026-12-04",
+          "stage": "专项贷款承诺",
+          "source": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12742570&stockid=300906"
+        }
+      ],
+      "review": "交通银行江西省分行承诺上限4320万元、3年；12月3日董事会通过，实施期3个月，价格上限30元，维护公司价值与股东权益。尚未核实签约、提款及成交。 量价、经营财务、估值及风险尚未横评，非重点。",
+      "buyback_records": [
+        {
+          "id": "20261203",
+          "status": "loan",
+          "date": "2026-12-04",
+          "subject": "上市公司",
+          "loan_cap_100m": 0.432,
+          "plan_min_100m": 0.36,
+          "plan_max_100m": 0.48,
+          "actual_100m": null,
+          "deadline": null,
+          "purpose": "维护公司价值及股东权益",
+          "source": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12742570&stockid=300906",
+          "notes": "交通银行江西省分行承诺上限4320万元、3年；12月3日董事会通过，实施期3个月，价格上限30元，维护公司价值与股东权益。尚未核实签约、提款及成交。",
+          "evidence_level": "公司公告全文镜像"
+        }
+      ],
+      "screening": {
+        "date": "2026-12-05",
+        "review_status": "unreviewed",
+        "previous_priority": null,
+        "previous_core_rank": null,
+        "short": {
+          "status": "新候选·实际成交和行情待核",
+          "rank": null
+        },
+        "medium": {
+          "status": "财务估值待核",
+          "rank": null
+        },
+        "change": "new",
+        "reason": "交通银行江西省分行承诺上限4320万元、3年；12月3日董事会通过，实施期3个月，价格上限30元，维护公司价值与股东权益。尚未核实签约、提款及成交。",
+        "sources": [
+          "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12742570&stockid=300906"
+        ],
+        "checked_at": "2026-12-05",
+        "market_as_of": null
+      }
+    },
+    {
+      "code": "688790",
+      "name": "昂瑞微",
+      "themes": [
+        "buyback"
+      ],
+      "horizons": [
+        "short",
+        "medium"
+      ],
+      "drivers": [
+        {
+          "theme": "buyback",
+          "logic": "专项贷款承诺与回购方案；真实执行、剩余金额和流通市值待核"
+        }
+      ],
+      "priority": "观察",
+      "state": "active",
+      "added_at": "2026-12-05",
+      "updated_at": "2026-12-05",
+      "company_evidence": [
+        {
+          "date": "2026-12-05",
+          "stage": "专项贷款承诺",
+          "source": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12743003&stockid=688790"
+        }
+      ],
+      "review": "中信银行北京分行承诺1.35亿元、3年；11月30日董事会通过，回购价上限108.64元，用于维护公司价值与股东权益；期限待核，尚未核实签约、提款及成交。 量价、经营财务、估值及风险尚未横评，非重点。",
+      "buyback_records": [
+        {
+          "id": "20261201",
+          "status": "loan",
+          "date": "2026-12-05",
+          "subject": "上市公司",
+          "loan_cap_100m": 1.35,
+          "plan_min_100m": 1,
+          "plan_max_100m": 1.5,
+          "actual_100m": null,
+          "deadline": null,
+          "purpose": "维护公司价值及股东权益",
+          "source": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12743003&stockid=688790",
+          "notes": "中信银行北京分行承诺1.35亿元、3年；11月30日董事会通过，回购价上限108.64元，用于维护公司价值与股东权益；期限待核，尚未核实签约、提款及成交。",
+          "evidence_level": "公司公告全文镜像"
+        }
+      ],
+      "screening": {
+        "date": "2026-12-05",
+        "review_status": "unreviewed",
+        "previous_priority": null,
+        "previous_core_rank": null,
+        "short": {
+          "status": "新候选·实际成交和行情待核",
+          "rank": null
+        },
+        "medium": {
+          "status": "财务估值待核",
+          "rank": null
+        },
+        "change": "new",
+        "reason": "中信银行北京分行承诺1.35亿元、3年；11月30日董事会通过，回购价上限108.64元，用于维护公司价值与股东权益；期限待核，尚未核实签约、提款及成交。",
+        "sources": [
+          "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12743003&stockid=688790"
+        ],
+        "checked_at": "2026-12-05",
+        "market_as_of": null
+      }
     }
   ],
   "change_log": [
@@ -16227,6 +16423,10 @@
     {
       "date": "2026-12-05",
       "summary": "续核8只12月4日历史行情，价格覆盖135/228，5日可比106。不因仅有技术数据调整重点级别；全池综合筛选仍部分完成。"
+    },
+    {
+      "date": "2026-12-05",
+      "summary": "新增日月明、昂瑞微专项贷款承诺观察；华懋科技完成回购、长源东谷累计进展、金奥博及柳钢首次回购、中鼎首次回购（非专项贷已证实）。均未因孤立资金信号提升重点；华懋原计划剩余为0。"
     }
   ],
   "archived": [],
@@ -16315,14 +16515,14 @@
     "previous_date": "2026-12-04",
     "baseline_date": "2026-12-04",
     "status": "partial",
-    "total_candidates": 228,
+    "total_candidates": 230,
     "reviewed_count": 135,
-    "unreviewed_count": 93,
+    "unreviewed_count": 95,
     "market_as_of": "2026-12-04",
     "price_5d_count": 106,
     "company_fundamentals_fully_verified_count": 0,
     "policy_screened_count": 228,
-    "note": "12月5日继续核验：新增8只12月4日第三方历史行情；135/228只取得当日涨跌，106只具5日可比行情，缺93只。技术样本排序不等于短期综合研究排名；中期原财报、订单、估值、风险及全池比较未完成。周六无新交易日。",
+    "note": "12月5日继续核验：新增8只12月4日第三方历史行情；135/228只取得当日涨跌，106只具5日可比行情，缺93只。技术样本排序不等于短期综合研究排名；中期原财报、订单、估值、风险及全池比较未完成。周六无新交易日。 新增2只贷款承诺观察候选，候选共230只、未取得最新行情95只；原5只同计划成交/完成证据更新，其中中鼎非已证实专项贷。",
     "secondary_financial_indicator_count": 13
   }
 }
