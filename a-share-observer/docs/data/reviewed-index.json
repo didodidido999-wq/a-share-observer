@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-04T19:45:58.394466+00:00",
+  "generated_at": "2026-12-05T07:48:36.681177+00:00",
   "by_code": {
     "000656.SZ": [
       {
@@ -553,6 +553,48 @@
         "note": "公告列12月1日停牌一天、12月2日复牌并改简称ST科蓝，涨跌幅限制仍为20%。依据行政处罚事先告知书，非最终处罚决定或退市决定。 未核到精确公开时刻。",
         "status": "verified",
         "available_at": "2026-12-04T07:47:28+00:00"
+      }
+    ],
+    "688202.SH": [
+      {
+        "id": "688202-20261205-buyback-loan-commitment-v1",
+        "revision": 1,
+        "supersedes": null,
+        "code": "688202.SH",
+        "kind": "event",
+        "metric_id": "buyback_loan_commitment",
+        "value": null,
+        "unit": "",
+        "data_date": "2026-12-05",
+        "document_date": "2026-12-05",
+        "published_at": null,
+        "observed_at": "2026-12-05T07:47:11+00:00",
+        "source_url": "https://static.cninfo.com.cn/finalpage/2026-12-05/1225708924.PDF",
+        "source_title": "美迪西回购股份方案（2026-061）",
+        "note": "12月4日董事会通过拟回购3,000万至5,000万元、价格上限105元/股、期限3个月，拟用于员工持股或股权激励。公告确认中信银行上海分行出具回购专项贷款承诺函，未披露承诺金额或期限，不等于已提款或成交。公告落款12月5日，精确公开时刻未核验。",
+        "status": "verified",
+        "available_at": "2026-12-05T07:47:11+00:00"
+      }
+    ],
+    "600176.SH": [
+      {
+        "id": "600176-20261205-buyback-plan-progress-v1",
+        "revision": 1,
+        "supersedes": null,
+        "code": "600176.SH",
+        "kind": "event",
+        "metric_id": "buyback_plan_progress",
+        "value": null,
+        "unit": "",
+        "data_date": "2026-12-04",
+        "document_date": "2026-12-04",
+        "published_at": null,
+        "observed_at": "2026-12-05T07:47:11+00:00",
+        "source_url": "https://static.cninfo.com.cn/finalpage/2026-12-05/1225707695.PDF",
+        "source_title": "中国巨石回购报告书（2026-084）",
+        "note": "11月30日股东会批准同一回购方案，拟回购1.5亿至2.5亿元、价格上限49.15元/股，实施期至2027年2月28日，拟注销。报告书重述11月21日披露的中行桐乡支行不超过2.25亿元、期限不超过3年的专项贷款承诺，不是第二笔授信，亦非提款或成交。报告书落款12月4日，巨潮公告列表日期12月5日，精确公开时刻未核验。",
+        "status": "verified",
+        "available_at": "2026-12-05T07:47:11+00:00"
       }
     ]
   },
