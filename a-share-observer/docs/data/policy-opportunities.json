@@ -785,11 +785,12 @@
         "previous_core_rank": 1,
         "short": {
           "status": "短期5日明显走弱，暂不作为交易机会",
-          "rank": 85,
+          "rank": 93,
           "price_change_1d_pct": -1.95,
           "price_change_5d_pct": -5.49,
           "turnover_100m": 39.23,
-          "data_as_of": "2026-12-04"
+          "data_as_of": "2026-12-04",
+          "rank_basis": "仅106只有5日行情的技术强度样本排序，非短期综合研究排名"
         },
         "medium": {
           "status": "保留原中期研究·三年财务估值横评待核",
@@ -845,11 +846,12 @@
         "previous_core_rank": 2,
         "short": {
           "status": "仍弱于5日基准，需观察企稳",
-          "rank": 66,
+          "rank": 73,
           "price_change_1d_pct": -1.44,
           "price_change_5d_pct": -3.59,
           "turnover_100m": 22.94,
-          "data_as_of": "2026-12-04"
+          "data_as_of": "2026-12-04",
+          "rank_basis": "仅106只有5日行情的技术强度样本排序，非短期综合研究排名"
         },
         "medium": {
           "status": "保留原中期研究·三年财务估值横评待核",
@@ -906,13 +908,14 @@
         "previous_core_rank": 3,
         "short": {
           "status": "仍弱于5日基准，需观察企稳",
-          "rank": 77,
+          "rank": 85,
           "price_close": 15.73,
           "price_change_1d_pct": -0.694,
           "price_change_5d_pct": -4.609,
           "turnover_100m": 11.75,
           "data_as_of": "2026-12-04",
-          "source_type": "第三方行情快照（非交易所原始成交文件）"
+          "source_type": "第三方行情快照（非交易所原始成交文件）",
+          "rank_basis": "仅106只有5日行情的技术强度样本排序，非短期综合研究排名"
         },
         "medium": {
           "status": "2026Q3收入同比+28.51%、扣非同比+46.87%、每股经营现金流6.22元；PE(TTM)9.09（2026-12-03）。证券公司负债率不能套制造业阈值；并购/业务调整导致利润指标可比性需复核，PE口径前一交易日。 中期最终排序待官方财报、行业订单与同口径横评。",
@@ -976,11 +979,12 @@
         "previous_core_rank": null,
         "short": {
           "status": "短期5日明显走弱，暂不作为交易机会",
-          "rank": 86,
+          "rank": 94,
           "price_change_1d_pct": -2.62,
           "price_change_5d_pct": -6.04,
           "turnover_100m": 21.52,
-          "data_as_of": "2026-12-04"
+          "data_as_of": "2026-12-04",
+          "rank_basis": "仅106只有5日行情的技术强度样本排序，非短期综合研究排名"
         },
         "medium": {
           "status": "中期企业盈利/估值待补证据",
@@ -1024,13 +1028,14 @@
         "previous_core_rank": null,
         "short": {
           "status": "短期5日明显走弱，暂不作为交易机会",
-          "rank": 88,
+          "rank": 96,
           "price_close": 43.9,
           "price_change_1d_pct": -3.516,
           "price_change_5d_pct": -6.853,
           "turnover_100m": 11.5,
           "data_as_of": "2026-12-04",
-          "source_type": "第三方行情收盘快照/历史K线数据，非交易所逐笔"
+          "source_type": "第三方行情收盘快照/历史K线数据，非交易所逐笔",
+          "rank_basis": "仅106只有5日行情的技术强度样本排序，非短期综合研究排名"
         },
         "medium": {
           "status": "中期企业盈利/估值待补证据",
@@ -1074,13 +1079,14 @@
         "previous_core_rank": null,
         "short": {
           "status": "仍弱于5日基准，需观察企稳",
-          "rank": 63,
+          "rank": 70,
           "price_close": 7.89,
           "price_change_1d_pct": -1.375,
           "price_change_5d_pct": -3.545,
           "turnover_100m": 4.96,
           "data_as_of": "2026-12-04",
-          "source_type": "第三方行情收盘快照/历史K线数据，非交易所逐笔"
+          "source_type": "第三方行情收盘快照/历史K线数据，非交易所逐笔",
+          "rank_basis": "仅106只有5日行情的技术强度样本排序，非短期综合研究排名"
         },
         "medium": {
           "status": "中期企业盈利/估值待补证据",
@@ -1125,13 +1131,14 @@
         "previous_core_rank": 16,
         "short": {
           "status": "5日相对强度可继续观察",
-          "rank": 14,
+          "rank": 21,
           "price_close": 22.72,
           "price_change_1d_pct": 0.309,
           "price_change_5d_pct": 0.888,
           "turnover_100m": 3.99,
           "data_as_of": "2026-12-04",
-          "source_type": "第三方行情快照（非交易所原始成交文件）"
+          "source_type": "第三方行情快照（非交易所原始成交文件）",
+          "rank_basis": "仅106只有5日行情的技术强度样本排序，非短期综合研究排名"
         },
         "medium": {
           "status": "2026Q3收入同比-3.36%、扣非同比+24.25%、每股经营现金流-0.31元；PE(TTM)22.52（2026-12-04）。营收同比为负、利润同比为正但经营现金流每股为负；须验证订单与利润质量。 中期最终排序待官方财报、行业订单与同口径横评。",
@@ -1195,13 +1202,14 @@
         "previous_core_rank": 17,
         "short": {
           "status": "仍弱于5日基准，需观察企稳",
-          "rank": 60,
+          "rank": 67,
           "price_close": 10.27,
           "price_change_1d_pct": -3.022,
           "price_change_5d_pct": -3.387,
           "turnover_100m": 6.93,
           "data_as_of": "2026-12-04",
-          "source_type": "第三方行情快照（非交易所原始成交文件）"
+          "source_type": "第三方行情快照（非交易所原始成交文件）",
+          "rank_basis": "仅106只有5日行情的技术强度样本排序，非短期综合研究排名"
         },
         "medium": {
           "status": "2026Q3收入同比+10.8%、扣非同比+28.15%、每股经营现金流-0.5元；PE(TTM)35.45（2026-12-04）。扣非改善但ROE不高且现金流每股为负，PE较高需验证订单回款。 中期最终排序待官方财报、行业订单与同口径横评。",
@@ -1265,11 +1273,12 @@
         "previous_core_rank": 18,
         "short": {
           "status": "当日抗跌但5日趋势待修复",
-          "rank": 34,
+          "rank": 42,
           "price_change_1d_pct": 0.61,
           "price_change_5d_pct": -0.77,
           "turnover_100m": 10.92,
-          "data_as_of": "2026-12-04"
+          "data_as_of": "2026-12-04",
+          "rank_basis": "仅106只有5日行情的技术强度样本排序，非短期综合研究排名"
         },
         "medium": {
           "status": "保留原中期研究·三年财务估值横评待核",
@@ -1314,13 +1323,14 @@
         "previous_core_rank": 19,
         "short": {
           "status": "当日抗跌但5日趋势待修复",
-          "rank": 35,
+          "rank": 43,
           "price_close": 113,
           "price_change_1d_pct": 2.115,
           "price_change_5d_pct": -0.79,
           "turnover_100m": 17.35,
           "data_as_of": "2026-12-04",
-          "source_type": "第三方行情快照（非交易所原始成交文件）"
+          "source_type": "第三方行情快照（非交易所原始成交文件）",
+          "rank_basis": "仅106只有5日行情的技术强度样本排序，非短期综合研究排名"
         },
         "medium": {
           "status": "2026Q3收入同比+28.46%、扣非同比+13.69%、每股经营现金流1.25元；PE(TTM)26.46（2026-12-04）。电网设备需求有政策线索，营收增速高于扣非利润；需核实中标及现金转换。 中期最终排序待官方财报、行业订单与同口径横评。",
@@ -1383,13 +1393,14 @@
         "previous_core_rank": null,
         "short": {
           "status": "仍弱于5日基准，需观察企稳",
-          "rank": 58,
+          "rank": 65,
           "price_close": 18.18,
           "price_change_1d_pct": -0.764,
           "price_change_5d_pct": -3.143,
           "turnover_100m": 8.09,
           "data_as_of": "2026-12-04",
-          "source_type": "第三方行情收盘快照/历史K线数据，非交易所逐笔"
+          "source_type": "第三方行情收盘快照/历史K线数据，非交易所逐笔",
+          "rank_basis": "仅106只有5日行情的技术强度样本排序，非短期综合研究排名"
         },
         "medium": {
           "status": "中期企业盈利/估值待补证据",
@@ -1433,13 +1444,14 @@
         "previous_core_rank": null,
         "short": {
           "status": "仍弱于5日基准，需观察企稳",
-          "rank": 65,
+          "rank": 72,
           "price_close": 25.89,
           "price_change_1d_pct": -1.783,
           "price_change_5d_pct": -3.575,
           "turnover_100m": 3.53,
           "data_as_of": "2026-12-04",
-          "source_type": "第三方行情收盘快照/历史K线数据，非交易所逐笔"
+          "source_type": "第三方行情收盘快照/历史K线数据，非交易所逐笔",
+          "rank_basis": "仅106只有5日行情的技术强度样本排序，非短期综合研究排名"
         },
         "medium": {
           "status": "中期企业盈利/估值待补证据",
@@ -1483,13 +1495,14 @@
         "previous_core_rank": null,
         "short": {
           "status": "仍弱于5日基准，需观察企稳",
-          "rank": 78,
+          "rank": 86,
           "price_close": 28.24,
           "price_change_1d_pct": -5.804,
           "price_change_5d_pct": -4.884,
           "turnover_100m": 5.02,
           "data_as_of": "2026-12-04",
-          "source_type": "第三方行情收盘快照/历史K线数据，非交易所逐笔"
+          "source_type": "第三方行情收盘快照/历史K线数据，非交易所逐笔",
+          "rank_basis": "仅106只有5日行情的技术强度样本排序，非短期综合研究排名"
         },
         "medium": {
           "status": "2026年前三季度营收8.34%、扣非净利7.2%、每股经营现金流-0.25元，12月4日PE(TTM)27.02；扣非利润增长但收入增速较低，现金流每股为负，债务指标需按订单预收与应付拆解。中期排序仍待原报告及订单横评。",
@@ -1552,13 +1565,14 @@
         "previous_core_rank": null,
         "short": {
           "status": "短期5日明显走弱，暂不作为交易机会",
-          "rank": 83,
+          "rank": 91,
           "price_close": 34.28,
           "price_change_1d_pct": -1.72,
           "price_change_5d_pct": -5.304,
           "turnover_100m": 2.94,
           "data_as_of": "2026-12-04",
-          "source_type": "第三方行情收盘快照/历史K线数据，非交易所逐笔"
+          "source_type": "第三方行情收盘快照/历史K线数据，非交易所逐笔",
+          "rank_basis": "仅106只有5日行情的技术强度样本排序，非短期综合研究排名"
         },
         "medium": {
           "status": "中期企业盈利/估值待补证据",
@@ -1603,11 +1617,12 @@
         "previous_core_rank": 20,
         "short": {
           "status": "短期5日明显走弱，暂不作为交易机会",
-          "rank": 95,
+          "rank": 103,
           "price_change_1d_pct": -5.3,
           "price_change_5d_pct": -10.04,
           "turnover_100m": 39.73,
-          "data_as_of": "2026-12-04"
+          "data_as_of": "2026-12-04",
+          "rank_basis": "仅106只有5日行情的技术强度样本排序，非短期综合研究排名"
         },
         "medium": {
           "status": "保留原中期研究·三年财务估值横评待核",
@@ -1693,11 +1708,12 @@
         "previous_core_rank": 21,
         "short": {
           "status": "短期5日明显走弱，暂不作为交易机会",
-          "rank": 81,
+          "rank": 89,
           "price_change_1d_pct": -3.13,
           "price_change_5d_pct": -5.03,
           "turnover_100m": 100.81,
-          "data_as_of": "2026-12-04"
+          "data_as_of": "2026-12-04",
+          "rank_basis": "仅106只有5日行情的技术强度样本排序，非短期综合研究排名"
         },
         "medium": {
           "status": "保留原中期研究·三年财务估值横评待核",
@@ -1743,13 +1759,14 @@
         "previous_core_rank": 22,
         "short": {
           "status": "短期5日明显走弱，暂不作为交易机会",
-          "rank": 92,
+          "rank": 100,
           "price_close": 145.51,
           "price_change_1d_pct": -5.819,
           "price_change_5d_pct": -9.198,
           "turnover_100m": 4.45,
           "data_as_of": "2026-12-04",
-          "source_type": "第三方行情快照（非交易所原始成交文件）"
+          "source_type": "第三方行情快照（非交易所原始成交文件）",
+          "rank_basis": "仅106只有5日行情的技术强度样本排序，非短期综合研究排名"
         },
         "medium": {
           "status": "2026Q3收入同比+44.51%、扣非同比+105.26%、每股经营现金流-5.12元；PE(TTM)18.99（2026-12-03）。储能业绩增长但资产负债率高、经营现金流每股显著为负，暂不因表面PE低而升级。 中期最终排序待官方财报、行业订单与同口径横评。",
@@ -1812,11 +1829,12 @@
         "previous_core_rank": null,
         "short": {
           "status": "短期5日明显走弱，暂不作为交易机会",
-          "rank": 93,
+          "rank": 101,
           "price_change_1d_pct": -6.05,
           "price_change_5d_pct": -9.85,
           "turnover_100m": 22.22,
-          "data_as_of": "2026-12-04"
+          "data_as_of": "2026-12-04",
+          "rank_basis": "仅106只有5日行情的技术强度样本排序，非短期综合研究排名"
         },
         "medium": {
           "status": "中期企业盈利/估值待补证据",
@@ -1866,13 +1884,14 @@
         "previous_core_rank": 23,
         "short": {
           "status": "仍弱于5日基准，需观察企稳",
-          "rank": 48,
+          "rank": 51,
           "price_close": 24.03,
           "price_change_1d_pct": -3.378,
           "price_change_5d_pct": -1.476,
           "turnover_100m": 5.29,
           "data_as_of": "2026-12-04",
-          "source_type": "第三方行情快照（非交易所原始成交文件）"
+          "source_type": "第三方行情快照（非交易所原始成交文件）",
+          "rank_basis": "仅106只有5日行情的技术强度样本排序，非短期综合研究排名"
         },
         "medium": {
           "status": "2026Q3收入同比+5.91%、扣非同比+6.16%、每股经营现金流0.9元；PE(TTM)33.78（2026-12-03）。归母利润增速显著高于扣非，核心利润成长和估值仍需核对。 中期最终排序待官方财报、行业订单与同口径横评。",
@@ -1935,13 +1954,14 @@
         "previous_core_rank": null,
         "short": {
           "status": "仍弱于5日基准，需观察企稳",
-          "rank": 69,
+          "rank": 76,
           "price_close": 31.67,
           "price_change_1d_pct": -4.952,
           "price_change_5d_pct": -3.855,
           "turnover_100m": 3.53,
           "data_as_of": "2026-12-04",
-          "source_type": "第三方行情收盘快照/历史K线数据，非交易所逐笔"
+          "source_type": "第三方行情收盘快照/历史K线数据，非交易所逐笔",
+          "rank_basis": "仅106只有5日行情的技术强度样本排序，非短期综合研究排名"
         },
         "medium": {
           "status": "中期企业盈利/估值待补证据",
@@ -1996,7 +2016,8 @@
           "price_change_5d_pct": -0.946,
           "turnover_100m": 18.24,
           "data_as_of": "2026-12-04",
-          "source_type": "第三方行情收盘快照/历史K线数据，非交易所逐笔"
+          "source_type": "第三方行情收盘快照/历史K线数据，非交易所逐笔",
+          "rank_basis": "仅106只有5日行情的技术强度样本排序，非短期综合研究排名"
         },
         "medium": {
           "status": "中期企业盈利/估值待补证据",
@@ -2045,13 +2066,14 @@
         "previous_core_rank": null,
         "short": {
           "status": "仍弱于5日基准，需观察企稳",
-          "rank": 74,
+          "rank": 82,
           "price_close": 25,
           "price_change_1d_pct": -4.834,
           "price_change_5d_pct": -4.434,
           "turnover_100m": 2.46,
           "data_as_of": "2026-12-04",
-          "source_type": "第三方行情收盘快照/历史K线数据，非交易所逐笔"
+          "source_type": "第三方行情收盘快照/历史K线数据，非交易所逐笔",
+          "rank_basis": "仅106只有5日行情的技术强度样本排序，非短期综合研究排名"
         },
         "medium": {
           "status": "2026年前三季度营收15.53%、扣非净利12.75%、每股经营现金流0.24元，12月4日PE(TTM)21.84；电源业务改善、经营现金流每股略正；订单持续与估值尚待公告验证。中期排序仍待原报告及订单横评。",
@@ -2153,13 +2175,14 @@
         "previous_core_rank": 10,
         "short": {
           "status": "仍弱于5日基准，需观察企稳",
-          "rank": 42,
+          "rank": 35,
           "price_close": 199.2,
           "price_change_1d_pct": -2.012,
           "price_change_5d_pct": -0.25,
           "turnover_100m": 59.53,
           "data_as_of": "2026-12-04",
-          "source_type": "第三方行情快照（非交易所原始成交文件）"
+          "source_type": "第三方行情快照（非交易所原始成交文件）",
+          "rank_basis": "仅106只有5日行情的技术强度样本排序，非短期综合研究排名"
         },
         "medium": {
           "status": "2026Q3收入同比+57.58%、扣非同比+42.25%、每股经营现金流-1.05元；PE(TTM)134.96（2026-12-04）。高增长但估值明显偏高，经营现金流每股为负，现金利润匹配不足。 中期最终排序待官方财报、行业订单与同口径横评。",
@@ -2228,13 +2251,14 @@
         "previous_core_rank": null,
         "short": {
           "status": "短期5日明显走弱，暂不作为交易机会",
-          "rank": 96,
+          "rank": 104,
           "price_close": 1010.99,
           "price_change_1d_pct": -2.405,
           "price_change_5d_pct": -11.703,
           "turnover_100m": 120.52,
           "data_as_of": "2026-12-04",
-          "source_type": "第三方行情快照（非交易所原始成交文件）"
+          "source_type": "第三方行情快照（非交易所原始成交文件）",
+          "rank_basis": "仅106只有5日行情的技术强度样本排序，非短期综合研究排名"
         },
         "medium": {
           "status": "中期企业盈利/估值待补证据",
@@ -2278,11 +2302,12 @@
         "previous_core_rank": null,
         "short": {
           "status": "5日仍正但当日回撤需警戒",
-          "rank": 26,
+          "rank": 8,
           "price_change_1d_pct": -3.51,
           "price_change_5d_pct": 3.95,
           "turnover_100m": 32.19,
-          "data_as_of": "2026-12-04"
+          "data_as_of": "2026-12-04",
+          "rank_basis": "仅106只有5日行情的技术强度样本排序，非短期综合研究排名"
         },
         "medium": {
           "status": "中期企业盈利/估值待补证据",
@@ -2326,13 +2351,14 @@
         "previous_core_rank": null,
         "short": {
           "status": "仍弱于5日基准，需观察企稳",
-          "rank": 73,
+          "rank": 81,
           "price_close": 50.01,
           "price_change_1d_pct": -4.906,
           "price_change_5d_pct": -4.397,
           "turnover_100m": 12.36,
           "data_as_of": "2026-12-04",
-          "source_type": "第三方行情收盘快照/历史K线数据，非交易所逐笔"
+          "source_type": "第三方行情收盘快照/历史K线数据，非交易所逐笔",
+          "rank_basis": "仅106只有5日行情的技术强度样本排序，非短期综合研究排名"
         },
         "medium": {
           "status": "中期企业盈利/估值待补证据",
@@ -2420,11 +2446,12 @@
         "previous_core_rank": 13,
         "short": {
           "status": "短期5日明显走弱，暂不作为交易机会",
-          "rank": 98,
+          "rank": 106,
           "price_change_1d_pct": -9.12,
           "price_change_5d_pct": -14.75,
           "turnover_100m": 252.97,
-          "data_as_of": "2026-12-04"
+          "data_as_of": "2026-12-04",
+          "rank_basis": "仅106只有5日行情的技术强度样本排序，非短期综合研究排名"
         },
         "medium": {
           "status": "保留原中期研究·三年财务估值横评待核",
@@ -2469,11 +2496,12 @@
         "previous_core_rank": null,
         "short": {
           "status": "短期5日明显走弱，暂不作为交易机会",
-          "rank": 97,
+          "rank": 105,
           "price_change_1d_pct": -8.24,
           "price_change_5d_pct": -13.38,
           "turnover_100m": 223.41,
-          "data_as_of": "2026-12-04"
+          "data_as_of": "2026-12-04",
+          "rank_basis": "仅106只有5日行情的技术强度样本排序，非短期综合研究排名"
         },
         "medium": {
           "status": "中期企业盈利/估值待补证据",
@@ -2534,11 +2562,12 @@
         "previous_core_rank": 24,
         "short": {
           "status": "5日相对强度可继续观察",
-          "rank": 3,
+          "rank": 7,
           "price_change_1d_pct": -0.02,
           "price_change_5d_pct": 4.07,
           "turnover_100m": 69.25,
-          "data_as_of": "2026-12-04"
+          "data_as_of": "2026-12-04",
+          "rank_basis": "仅106只有5日行情的技术强度样本排序，非短期综合研究排名"
         },
         "medium": {
           "status": "保留原中期研究·三年财务估值横评待核",
@@ -2620,11 +2649,12 @@
         "previous_core_rank": null,
         "short": {
           "status": "5日相对强度可继续观察",
-          "rank": 2,
+          "rank": 6,
           "price_change_1d_pct": 1.81,
           "price_change_5d_pct": 4.42,
           "turnover_100m": 80.99,
-          "data_as_of": "2026-12-04"
+          "data_as_of": "2026-12-04",
+          "rank_basis": "仅106只有5日行情的技术强度样本排序，非短期综合研究排名"
         },
         "medium": {
           "status": "扣非增长有证据·估值与现金流不支持中期提级",
@@ -2676,11 +2706,12 @@
         "previous_core_rank": null,
         "short": {
           "status": "仍弱于5日基准，需观察企稳",
-          "rank": 68,
+          "rank": 75,
           "price_change_1d_pct": -0.58,
           "price_change_5d_pct": -3.85,
           "turnover_100m": 75.18,
-          "data_as_of": "2026-12-04"
+          "data_as_of": "2026-12-04",
+          "rank_basis": "仅106只有5日行情的技术强度样本排序，非短期综合研究排名"
         },
         "medium": {
           "status": "中期企业盈利/估值待补证据",
@@ -2759,11 +2790,12 @@
         "previous_core_rank": 5,
         "short": {
           "status": "仍弱于5日基准，需观察企稳",
-          "rank": 59,
+          "rank": 66,
           "price_change_1d_pct": -2.63,
           "price_change_5d_pct": -3.22,
           "turnover_100m": 57.9,
-          "data_as_of": "2026-12-04"
+          "data_as_of": "2026-12-04",
+          "rank_basis": "仅106只有5日行情的技术强度样本排序，非短期综合研究排名"
         },
         "medium": {
           "status": "保留原中期研究·三年财务估值横评待核",
@@ -2843,13 +2875,14 @@
         "previous_core_rank": 4,
         "short": {
           "status": "仍弱于5日基准，需观察企稳",
-          "rank": 70,
+          "rank": 77,
           "price_close": 12.25,
           "price_change_1d_pct": -3.543,
           "price_change_5d_pct": -3.922,
           "turnover_100m": 23.79,
           "data_as_of": "2026-12-04",
-          "source_type": "第三方行情快照（非交易所原始成交文件）"
+          "source_type": "第三方行情快照（非交易所原始成交文件）",
+          "rank_basis": "仅106只有5日行情的技术强度样本排序，非短期综合研究排名"
         },
         "medium": {
           "status": "2026Q3收入同比+42.48%、扣非同比+60.52%、每股经营现金流0.63元；PE(TTM)8.71（2026-12-04）。铜钴价格周期敏感；扣非利润成长且经营现金流每股为正，不把低PE等于低周期风险。 中期最终排序待官方财报、行业订单与同口径横评。",
@@ -2913,11 +2946,12 @@
         "previous_core_rank": null,
         "short": {
           "status": "仍弱于5日基准，需观察企稳",
-          "rank": 54,
+          "rank": 58,
           "price_change_1d_pct": -4.67,
           "price_change_5d_pct": -2.69,
           "turnover_100m": 9.82,
-          "data_as_of": "2026-12-04"
+          "data_as_of": "2026-12-04",
+          "rank_basis": "仅106只有5日行情的技术强度样本排序，非短期综合研究排名"
         },
         "medium": {
           "status": "中期企业盈利/估值待补证据",
@@ -2961,11 +2995,12 @@
         "previous_core_rank": null,
         "short": {
           "status": "仍弱于5日基准，需观察企稳",
-          "rank": 55,
+          "rank": 61,
           "price_change_1d_pct": -4.01,
           "price_change_5d_pct": -2.93,
           "turnover_100m": 6.67,
-          "data_as_of": "2026-12-04"
+          "data_as_of": "2026-12-04",
+          "rank_basis": "仅106只有5日行情的技术强度样本排序，非短期综合研究排名"
         },
         "medium": {
           "status": "中期企业盈利/估值待补证据",
@@ -3009,11 +3044,12 @@
         "previous_core_rank": null,
         "short": {
           "status": "仍弱于5日基准，需观察企稳",
-          "rank": 67,
+          "rank": 74,
           "price_change_1d_pct": -4.65,
           "price_change_5d_pct": -3.67,
           "turnover_100m": 3.8,
-          "data_as_of": "2026-12-04"
+          "data_as_of": "2026-12-04",
+          "rank_basis": "仅106只有5日行情的技术强度样本排序，非短期综合研究排名"
         },
         "medium": {
           "status": "中期企业盈利/估值待补证据",
@@ -3057,11 +3093,12 @@
         "previous_core_rank": null,
         "short": {
           "status": "仍弱于5日基准，需观察企稳",
-          "rank": 53,
+          "rank": 59,
           "price_change_1d_pct": -3.07,
           "price_change_5d_pct": -2.69,
           "turnover_100m": 13.26,
-          "data_as_of": "2026-12-04"
+          "data_as_of": "2026-12-04",
+          "rank_basis": "仅106只有5日行情的技术强度样本排序，非短期综合研究排名"
         },
         "medium": {
           "status": "中期企业盈利/估值待补证据",
@@ -3105,11 +3142,12 @@
         "previous_core_rank": null,
         "short": {
           "status": "短期5日明显走弱，暂不作为交易机会",
-          "rank": 82,
+          "rank": 90,
           "price_change_1d_pct": -3.89,
           "price_change_5d_pct": -5.06,
           "turnover_100m": 8.14,
-          "data_as_of": "2026-12-04"
+          "data_as_of": "2026-12-04",
+          "rank_basis": "仅106只有5日行情的技术强度样本排序，非短期综合研究排名"
         },
         "medium": {
           "status": "中期企业盈利/估值待补证据",
@@ -3186,11 +3224,12 @@
         "previous_core_rank": 12,
         "short": {
           "status": "5日仍正但当日回撤需警戒",
-          "rank": 29,
+          "rank": 26,
           "price_change_1d_pct": -3.21,
           "price_change_5d_pct": 0.67,
           "turnover_100m": 19.56,
-          "data_as_of": "2026-12-04"
+          "data_as_of": "2026-12-04",
+          "rank_basis": "仅106只有5日行情的技术强度样本排序，非短期综合研究排名"
         },
         "medium": {
           "status": "保留原中期研究·三年财务估值横评待核",
@@ -3234,9 +3273,15 @@
         "previous_priority": "观察",
         "previous_core_rank": null,
         "short": {
-          "status": "12月4日个股行情待补",
-          "rank": null,
-          "data_as_of": null
+          "status": "已核5日价格表现，待核板块相对强度",
+          "rank": 60,
+          "data_as_of": "2026-12-04",
+          "price_close": 3.24,
+          "price_change_1d_pct": -2.41,
+          "price_change_5d_pct": -2.703,
+          "turnover_100m": 1.16,
+          "source_type": "第三方历史行情表，5日按11月27日至12月4日收盘计算，未验证除权影响",
+          "rank_basis": "仅106只有5日行情的技术强度样本排序，非短期综合研究排名"
         },
         "medium": {
           "status": "中期企业盈利/估值待补证据",
@@ -3244,11 +3289,14 @@
           "financial_as_of": null
         },
         "change": "unreviewed",
-        "reason": "未从现有同花顺300股代表池与当日板块代表股档案取得12月4日该股价格，不能根据前日融资或主题热度替代当日行情。",
-        "sources": [],
+        "reason": "本轮增补12月4日收盘3.24元、当日-2.41%、近5日-2.703%、成交额1.16亿元；短中期最终评级尚未完成。",
+        "sources": [
+          "https://www.zhunshangshi.com/hq/detail.php?ts_code=000778.SZ"
+        ],
         "checked_at": "2026-12-05",
-        "market_as_of": null,
-        "material_risk": "政策与财务须核实实际成交、订单、解禁及现金流；未取得部分字段不得视作无风险。"
+        "market_as_of": "2026-12-04",
+        "material_risk": "政策与财务须核实实际成交、订单、解禁及现金流；未取得部分字段不得视作无风险。",
+        "review_status": "partial"
       }
     },
     {
@@ -3277,9 +3325,15 @@
         "previous_priority": "观察",
         "previous_core_rank": null,
         "short": {
-          "status": "12月4日个股行情待补",
-          "rank": null,
-          "data_as_of": null
+          "status": "近5日上涨较明显，待核催化及位置",
+          "rank": 1,
+          "data_as_of": "2026-12-04",
+          "price_close": 9.91,
+          "price_change_1d_pct": 1.02,
+          "price_change_5d_pct": 10.479,
+          "turnover_100m": 2.54,
+          "source_type": "第三方历史行情表，5日按11月27日至12月4日收盘计算，未验证除权影响",
+          "rank_basis": "仅106只有5日行情的技术强度样本排序，非短期综合研究排名"
         },
         "medium": {
           "status": "中期企业盈利/估值待补证据",
@@ -3287,11 +3341,14 @@
           "financial_as_of": null
         },
         "change": "unreviewed",
-        "reason": "未从现有同花顺300股代表池与当日板块代表股档案取得12月4日该股价格，不能根据前日融资或主题热度替代当日行情。",
-        "sources": [],
+        "reason": "本轮增补12月4日收盘9.91元、当日1.02%、近5日10.479%、成交额2.54亿元；短中期最终评级尚未完成。",
+        "sources": [
+          "https://www.zhunshangshi.com/hq/detail.php?ts_code=002457.SZ"
+        ],
         "checked_at": "2026-12-05",
-        "market_as_of": null,
-        "material_risk": "政策与财务须核实实际成交、订单、解禁及现金流；未取得部分字段不得视作无风险。"
+        "market_as_of": "2026-12-04",
+        "material_risk": "政策与财务须核实实际成交、订单、解禁及现金流；未取得部分字段不得视作无风险。",
+        "review_status": "partial"
       }
     },
     {
@@ -3363,9 +3420,15 @@
         "previous_priority": "观察",
         "previous_core_rank": null,
         "short": {
-          "status": "12月4日个股行情待补",
-          "rank": null,
-          "data_as_of": null
+          "status": "已核5日价格表现，待核板块相对强度",
+          "rank": 52,
+          "data_as_of": "2026-12-04",
+          "price_close": 7.86,
+          "price_change_1d_pct": -2.24,
+          "price_change_5d_pct": -1.627,
+          "turnover_100m": 0.69,
+          "source_type": "第三方历史行情表，5日按11月27日至12月4日收盘计算，未验证除权影响",
+          "rank_basis": "仅106只有5日行情的技术强度样本排序，非短期综合研究排名"
         },
         "medium": {
           "status": "中期企业盈利/估值待补证据",
@@ -3373,11 +3436,14 @@
           "financial_as_of": null
         },
         "change": "unreviewed",
-        "reason": "未从现有同花顺300股代表池与当日板块代表股档案取得12月4日该股价格，不能根据前日融资或主题热度替代当日行情。",
-        "sources": [],
+        "reason": "本轮增补12月4日收盘7.86元、当日-2.24%、近5日-1.627%、成交额0.69亿元；短中期最终评级尚未完成。",
+        "sources": [
+          "https://www.zhunshangshi.com/hq/detail.php?ts_code=002372.SZ"
+        ],
         "checked_at": "2026-12-05",
-        "market_as_of": null,
-        "material_risk": "政策与财务须核实实际成交、订单、解禁及现金流；未取得部分字段不得视作无风险。"
+        "market_as_of": "2026-12-04",
+        "material_risk": "政策与财务须核实实际成交、订单、解禁及现金流；未取得部分字段不得视作无风险。",
+        "review_status": "partial"
       }
     },
     {
@@ -3406,9 +3472,15 @@
         "previous_priority": "观察",
         "previous_core_rank": null,
         "short": {
-          "status": "12月4日个股行情待补",
-          "rank": null,
-          "data_as_of": null
+          "status": "已核5日价格表现，待核板块相对强度",
+          "rank": 41,
+          "data_as_of": "2026-12-04",
+          "price_close": 4.35,
+          "price_change_1d_pct": -0.68,
+          "price_change_5d_pct": -0.685,
+          "turnover_100m": 2.94,
+          "source_type": "第三方历史行情表，5日按11月27日至12月4日收盘计算，未验证除权影响",
+          "rank_basis": "仅106只有5日行情的技术强度样本排序，非短期综合研究排名"
         },
         "medium": {
           "status": "中期企业盈利/估值待补证据",
@@ -3416,11 +3488,14 @@
           "financial_as_of": null
         },
         "change": "unreviewed",
-        "reason": "未从现有同花顺300股代表池与当日板块代表股档案取得12月4日该股价格，不能根据前日融资或主题热度替代当日行情。",
-        "sources": [],
+        "reason": "本轮增补12月4日收盘4.35元、当日-0.68%、近5日-0.685%、成交额2.94亿元；短中期最终评级尚未完成。",
+        "sources": [
+          "https://www.zhunshangshi.com/hq/detail.php?ts_code=601669.SH"
+        ],
         "checked_at": "2026-12-05",
-        "market_as_of": null,
-        "material_risk": "政策与财务须核实实际成交、订单、解禁及现金流；未取得部分字段不得视作无风险。"
+        "market_as_of": "2026-12-04",
+        "material_risk": "政策与财务须核实实际成交、订单、解禁及现金流；未取得部分字段不得视作无风险。",
+        "review_status": "partial"
       }
     },
     {
@@ -3450,11 +3525,12 @@
         "previous_core_rank": null,
         "short": {
           "status": "仍弱于5日基准，需观察企稳",
-          "rank": 49,
+          "rank": 53,
           "price_change_1d_pct": -1.1,
           "price_change_5d_pct": -1.64,
           "turnover_100m": 1.01,
-          "data_as_of": "2026-12-04"
+          "data_as_of": "2026-12-04",
+          "rank_basis": "仅106只有5日行情的技术强度样本排序，非短期综合研究排名"
         },
         "medium": {
           "status": "中期企业盈利/估值待补证据",
@@ -3498,11 +3574,12 @@
         "previous_core_rank": null,
         "short": {
           "status": "仍弱于5日基准，需观察企稳",
-          "rank": 44,
+          "rank": 39,
           "price_change_1d_pct": -0.38,
           "price_change_5d_pct": -0.65,
           "turnover_100m": 9.07,
-          "data_as_of": "2026-12-04"
+          "data_as_of": "2026-12-04",
+          "rank_basis": "仅106只有5日行情的技术强度样本排序，非短期综合研究排名"
         },
         "medium": {
           "status": "中期企业盈利/估值待补证据",
@@ -3546,11 +3623,12 @@
         "previous_core_rank": null,
         "short": {
           "status": "短期5日明显走弱，暂不作为交易机会",
-          "rank": 91,
+          "rank": 99,
           "price_change_1d_pct": -2.1,
           "price_change_5d_pct": -7.91,
           "turnover_100m": 8.61,
-          "data_as_of": "2026-12-04"
+          "data_as_of": "2026-12-04",
+          "rank_basis": "仅106只有5日行情的技术强度样本排序，非短期综合研究排名"
         },
         "medium": {
           "status": "中期企业盈利/估值待补证据",
@@ -3605,11 +3683,12 @@
         "previous_core_rank": null,
         "short": {
           "status": "5日相对强度可继续观察",
-          "rank": 22,
+          "rank": 31,
           "price_change_1d_pct": -0.7,
           "price_change_5d_pct": 0.22,
           "turnover_100m": 36.33,
-          "data_as_of": "2026-12-04"
+          "data_as_of": "2026-12-04",
+          "rank_basis": "仅106只有5日行情的技术强度样本排序，非短期综合研究排名"
         },
         "medium": {
           "status": "中期企业盈利/估值待补证据",
@@ -3665,11 +3744,12 @@
         "previous_core_rank": null,
         "short": {
           "status": "当日抗跌但5日趋势待修复",
-          "rank": 36,
+          "rank": 44,
           "price_change_1d_pct": 0.31,
           "price_change_5d_pct": -0.94,
           "turnover_100m": 51.64,
-          "data_as_of": "2026-12-04"
+          "data_as_of": "2026-12-04",
+          "rank_basis": "仅106只有5日行情的技术强度样本排序，非短期综合研究排名"
         },
         "medium": {
           "status": "中期企业盈利/估值待补证据",
@@ -3725,11 +3805,12 @@
         "previous_core_rank": null,
         "short": {
           "status": "5日相对强度可继续观察",
-          "rank": 7,
+          "rank": 14,
           "price_change_1d_pct": 1.62,
           "price_change_5d_pct": 2.45,
           "turnover_100m": 14.97,
-          "data_as_of": "2026-12-04"
+          "data_as_of": "2026-12-04",
+          "rank_basis": "仅106只有5日行情的技术强度样本排序，非短期综合研究排名"
         },
         "medium": {
           "status": "中期企业盈利/估值待补证据",
@@ -3815,11 +3896,12 @@
         "previous_core_rank": null,
         "short": {
           "status": "5日相对强度可继续观察",
-          "rank": 20,
+          "rank": 29,
           "price_change_1d_pct": 3.58,
           "price_change_5d_pct": 0.61,
           "turnover_100m": 40.19,
-          "data_as_of": "2026-12-04"
+          "data_as_of": "2026-12-04",
+          "rank_basis": "仅106只有5日行情的技术强度样本排序，非短期综合研究排名"
         },
         "medium": {
           "status": "现金流仍正但扣非与增速待核",
@@ -3864,11 +3946,12 @@
         "previous_core_rank": null,
         "short": {
           "status": "5日相对强度可继续观察",
-          "rank": 15,
+          "rank": 22,
           "price_change_1d_pct": 1.6,
           "price_change_5d_pct": 0.84,
           "turnover_100m": 18.81,
-          "data_as_of": "2026-12-04"
+          "data_as_of": "2026-12-04",
+          "rank_basis": "仅106只有5日行情的技术强度样本排序，非短期综合研究排名"
         },
         "medium": {
           "status": "中期企业盈利/估值待补证据",
@@ -3945,11 +4028,12 @@
         "previous_core_rank": 26,
         "short": {
           "status": "5日相对强度可继续观察",
-          "rank": 10,
+          "rank": 17,
           "price_change_1d_pct": 2.52,
           "price_change_5d_pct": 1.41,
           "turnover_100m": 12.67,
-          "data_as_of": "2026-12-04"
+          "data_as_of": "2026-12-04",
+          "rank_basis": "仅106只有5日行情的技术强度样本排序，非短期综合研究排名"
         },
         "medium": {
           "status": "保留原中期研究·三年财务估值横评待核",
@@ -4005,11 +4089,12 @@
         "previous_core_rank": null,
         "short": {
           "status": "5日相对强度可继续观察",
-          "rank": 4,
+          "rank": 10,
           "price_change_1d_pct": 1.89,
           "price_change_5d_pct": 2.76,
           "turnover_100m": 86.58,
-          "data_as_of": "2026-12-04"
+          "data_as_of": "2026-12-04",
+          "rank_basis": "仅106只有5日行情的技术强度样本排序，非短期综合研究排名"
         },
         "medium": {
           "status": "中期企业盈利/估值待补证据",
@@ -4054,11 +4139,12 @@
         "previous_core_rank": null,
         "short": {
           "status": "5日相对强度可继续观察",
-          "rank": 5,
+          "rank": 11,
           "price_change_1d_pct": 0.55,
           "price_change_5d_pct": 2.63,
           "turnover_100m": 23.13,
-          "data_as_of": "2026-12-04"
+          "data_as_of": "2026-12-04",
+          "rank_basis": "仅106只有5日行情的技术强度样本排序，非短期综合研究排名"
         },
         "medium": {
           "status": "中期企业盈利/估值待补证据",
@@ -4102,11 +4188,12 @@
         "previous_core_rank": null,
         "short": {
           "status": "5日相对强度可继续观察",
-          "rank": 17,
+          "rank": 25,
           "price_change_1d_pct": 0.28,
           "price_change_5d_pct": 0.67,
           "turnover_100m": 9.53,
-          "data_as_of": "2026-12-04"
+          "data_as_of": "2026-12-04",
+          "rank_basis": "仅106只有5日行情的技术强度样本排序，非短期综合研究排名"
         },
         "medium": {
           "status": "中期企业盈利/估值待补证据",
@@ -4150,11 +4237,12 @@
         "previous_core_rank": null,
         "short": {
           "status": "5日相对强度可继续观察",
-          "rank": 12,
+          "rank": 19,
           "price_change_1d_pct": 3.5,
           "price_change_5d_pct": 1.1,
           "turnover_100m": 21.01,
-          "data_as_of": "2026-12-04"
+          "data_as_of": "2026-12-04",
+          "rank_basis": "仅106只有5日行情的技术强度样本排序，非短期综合研究排名"
         },
         "medium": {
           "status": "中期企业盈利/估值待补证据",
@@ -4197,9 +4285,15 @@
         "previous_priority": "观察",
         "previous_core_rank": null,
         "short": {
-          "status": "12月4日个股行情待补",
-          "rank": null,
-          "data_as_of": null
+          "status": "近5日走弱，待核企稳及风险",
+          "rank": 62,
+          "data_as_of": "2026-12-04",
+          "price_close": 27.8,
+          "price_change_1d_pct": 0.14,
+          "price_change_5d_pct": -3.068,
+          "turnover_100m": 1.93,
+          "source_type": "第三方历史行情表，5日按11月27日至12月4日收盘计算，未验证除权影响",
+          "rank_basis": "仅106只有5日行情的技术强度样本排序，非短期综合研究排名"
         },
         "medium": {
           "status": "中期企业盈利/估值待补证据",
@@ -4207,11 +4301,14 @@
           "financial_as_of": null
         },
         "change": "unreviewed",
-        "reason": "未从现有同花顺300股代表池与当日板块代表股档案取得12月4日该股价格，不能根据前日融资或主题热度替代当日行情。",
-        "sources": [],
+        "reason": "本轮增补12月4日收盘27.8元、当日0.14%、近5日-3.068%、成交额1.93亿元；短中期最终评级尚未完成。",
+        "sources": [
+          "https://www.zhunshangshi.com/hq/detail.php?ts_code=002223.SZ"
+        ],
         "checked_at": "2026-12-05",
-        "market_as_of": null,
-        "material_risk": "政策与财务须核实实际成交、订单、解禁及现金流；未取得部分字段不得视作无风险。"
+        "market_as_of": "2026-12-04",
+        "material_risk": "政策与财务须核实实际成交、订单、解禁及现金流；未取得部分字段不得视作无风险。",
+        "review_status": "partial"
       }
     },
     {
@@ -4240,9 +4337,15 @@
         "previous_priority": "观察",
         "previous_core_rank": null,
         "short": {
-          "status": "12月4日个股行情待补",
-          "rank": null,
-          "data_as_of": null
+          "status": "已核5日价格表现，待核板块相对强度",
+          "rank": 23,
+          "data_as_of": "2026-12-04",
+          "price_close": 36.4,
+          "price_change_1d_pct": -3.65,
+          "price_change_5d_pct": 0.831,
+          "turnover_100m": 2.3,
+          "source_type": "第三方历史行情表，5日按11月27日至12月4日收盘计算，未验证除权影响",
+          "rank_basis": "仅106只有5日行情的技术强度样本排序，非短期综合研究排名"
         },
         "medium": {
           "status": "中期企业盈利/估值待补证据",
@@ -4250,11 +4353,14 @@
           "financial_as_of": null
         },
         "change": "unreviewed",
-        "reason": "未从现有同花顺300股代表池与当日板块代表股档案取得12月4日该股价格，不能根据前日融资或主题热度替代当日行情。",
-        "sources": [],
+        "reason": "本轮增补12月4日收盘36.4元、当日-3.65%、近5日0.831%、成交额2.3亿元；短中期最终评级尚未完成。",
+        "sources": [
+          "https://www.zhunshangshi.com/hq/detail.php?ts_code=688626.SH"
+        ],
         "checked_at": "2026-12-05",
-        "market_as_of": null,
-        "material_risk": "政策与财务须核实实际成交、订单、解禁及现金流；未取得部分字段不得视作无风险。"
+        "market_as_of": "2026-12-04",
+        "material_risk": "政策与财务须核实实际成交、订单、解禁及现金流；未取得部分字段不得视作无风险。",
+        "review_status": "partial"
       }
     },
     {
@@ -4318,11 +4424,12 @@
         "previous_core_rank": 15,
         "short": {
           "status": "仍弱于5日基准，需观察企稳",
-          "rank": 62,
+          "rank": 69,
           "price_change_1d_pct": -2.97,
           "price_change_5d_pct": -3.52,
           "turnover_100m": 23.21,
-          "data_as_of": "2026-12-04"
+          "data_as_of": "2026-12-04",
+          "rank_basis": "仅106只有5日行情的技术强度样本排序，非短期综合研究排名"
         },
         "medium": {
           "status": "保留原中期研究·三年财务估值横评待核",
@@ -4394,13 +4501,14 @@
         "previous_core_rank": 7,
         "short": {
           "status": "短期5日明显走弱，暂不作为交易机会",
-          "rank": 87,
+          "rank": 95,
           "price_close": 66.5,
           "price_change_1d_pct": -2.076,
           "price_change_5d_pct": -6.588,
           "turnover_100m": 6.86,
           "data_as_of": "2026-12-04",
-          "source_type": "第三方行情快照（非交易所原始成交文件）"
+          "source_type": "第三方行情快照（非交易所原始成交文件）",
+          "rank_basis": "仅106只有5日行情的技术强度样本排序，非短期综合研究排名"
         },
         "medium": {
           "status": "2026Q3收入同比+28.81%、扣非同比+15.48%、每股经营现金流0.52元；PE(TTM)19.09（2026-12-04）。营收与利润增长，但扣非增速显著低于归母，资产负债率较高。 中期最终排序待官方财报、行业订单与同口径横评。",
@@ -4498,11 +4606,12 @@
         "previous_core_rank": 11,
         "short": {
           "status": "短期5日明显走弱，暂不作为交易机会",
-          "rank": 90,
+          "rank": 98,
           "price_change_1d_pct": -6.06,
           "price_change_5d_pct": -7.48,
           "turnover_100m": 76.17,
-          "data_as_of": "2026-12-04"
+          "data_as_of": "2026-12-04",
+          "rank_basis": "仅106只有5日行情的技术强度样本排序，非短期综合研究排名"
         },
         "medium": {
           "status": "保留原中期研究·三年财务估值横评待核",
@@ -4574,11 +4683,12 @@
         "previous_core_rank": 9,
         "short": {
           "status": "5日相对强度可继续观察",
-          "rank": 1,
+          "rank": 4,
           "price_change_1d_pct": -2.55,
           "price_change_5d_pct": 5.33,
           "turnover_100m": 26.16,
-          "data_as_of": "2026-12-04"
+          "data_as_of": "2026-12-04",
+          "rank_basis": "仅106只有5日行情的技术强度样本排序，非短期综合研究排名"
         },
         "medium": {
           "status": "保留原中期研究·三年财务估值横评待核",
@@ -4645,9 +4755,15 @@
         "previous_priority": "观察",
         "previous_core_rank": null,
         "short": {
-          "status": "12月4日个股行情待补",
-          "rank": null,
-          "data_as_of": null
+          "status": "近5日走弱，待核企稳及风险",
+          "rank": 80,
+          "data_as_of": "2026-12-04",
+          "price_close": 48.55,
+          "price_change_1d_pct": -4.56,
+          "price_change_5d_pct": -4.013,
+          "turnover_100m": 4.15,
+          "source_type": "第三方历史行情表，5日按11月27日至12月4日收盘计算，未验证除权影响",
+          "rank_basis": "仅106只有5日行情的技术强度样本排序，非短期综合研究排名"
         },
         "medium": {
           "status": "中期企业盈利/估值待补证据",
@@ -4655,13 +4771,15 @@
           "financial_as_of": null
         },
         "change": "unreviewed",
-        "reason": "未从现有同花顺300股代表池与当日板块代表股档案取得12月4日该股价格，不能根据前日融资或主题热度替代当日行情。",
+        "reason": "本轮增补12月4日收盘48.55元、当日-4.56%、近5日-4.013%、成交额4.15亿元；短中期最终评级尚未完成。",
         "sources": [
-          "https://static.cninfo.com.cn/finalpage/2026-11-23/1225683685.PDF"
+          "https://static.cninfo.com.cn/finalpage/2026-11-23/1225683685.PDF",
+          "https://www.zhunshangshi.com/hq/detail.php?ts_code=300724.SZ"
         ],
         "checked_at": "2026-12-05",
-        "market_as_of": null,
-        "material_risk": "政策与财务须核实实际成交、订单、解禁及现金流；未取得部分字段不得视作无风险。"
+        "market_as_of": "2026-12-04",
+        "material_risk": "政策与财务须核实实际成交、订单、解禁及现金流；未取得部分字段不得视作无风险。",
+        "review_status": "partial"
       }
     },
     {
@@ -4713,9 +4831,15 @@
         "previous_priority": "观察",
         "previous_core_rank": null,
         "short": {
-          "status": "12月4日个股行情待补",
-          "rank": null,
-          "data_as_of": null
+          "status": "近5日上涨较明显，待核催化及位置",
+          "rank": 2,
+          "data_as_of": "2026-12-04",
+          "price_close": 69.52,
+          "price_change_1d_pct": -2.46,
+          "price_change_5d_pct": 7.383,
+          "turnover_100m": 9.65,
+          "source_type": "第三方历史行情表，5日按11月27日至12月4日收盘计算，未验证除权影响",
+          "rank_basis": "仅106只有5日行情的技术强度样本排序，非短期综合研究排名"
         },
         "medium": {
           "status": "中期企业盈利/估值待补证据",
@@ -4723,13 +4847,15 @@
           "financial_as_of": null
         },
         "change": "unreviewed",
-        "reason": "未从现有同花顺300股代表池与当日板块代表股档案取得12月4日该股价格，不能根据前日融资或主题热度替代当日行情。",
+        "reason": "本轮增补12月4日收盘69.52元、当日-2.46%、近5日7.383%、成交额9.65亿元；短中期最终评级尚未完成。",
         "sources": [
-          "https://www.cfi.net.cn/p20261123001706.html"
+          "https://www.cfi.net.cn/p20261123001706.html",
+          "https://www.zhunshangshi.com/hq/detail.php?ts_code=301611.SZ"
         ],
         "checked_at": "2026-12-05",
-        "market_as_of": null,
-        "material_risk": "政策与财务须核实实际成交、订单、解禁及现金流；未取得部分字段不得视作无风险。"
+        "market_as_of": "2026-12-04",
+        "material_risk": "政策与财务须核实实际成交、订单、解禁及现金流；未取得部分字段不得视作无风险。",
+        "review_status": "partial"
       }
     },
     {
@@ -4990,11 +5116,12 @@
         "previous_core_rank": 8,
         "short": {
           "status": "5日仍正但当日回撤需警戒",
-          "rank": 25,
+          "rank": 5,
           "price_change_1d_pct": -6.13,
           "price_change_5d_pct": 4.88,
           "turnover_100m": 80.83,
-          "data_as_of": "2026-12-04"
+          "data_as_of": "2026-12-04",
+          "rank_basis": "仅106只有5日行情的技术强度样本排序，非短期综合研究排名"
         },
         "medium": {
           "status": "保留原中期研究·三年财务估值横评待核",
@@ -5073,11 +5200,12 @@
         "previous_core_rank": 6,
         "short": {
           "status": "仍弱于5日基准，需观察企稳",
-          "rank": 75,
+          "rank": 83,
           "price_change_1d_pct": -6.87,
           "price_change_5d_pct": -4.53,
           "turnover_100m": 66.28,
-          "data_as_of": "2026-12-04"
+          "data_as_of": "2026-12-04",
+          "rank_basis": "仅106只有5日行情的技术强度样本排序，非短期综合研究排名"
         },
         "medium": {
           "status": "保留原中期研究·三年财务估值横评待核",
@@ -5554,13 +5682,14 @@
         "previous_core_rank": 14,
         "short": {
           "status": "仍弱于5日基准，需观察企稳",
-          "rank": 71,
+          "rank": 78,
           "price_close": 28.9,
           "price_change_1d_pct": -4.305,
           "price_change_5d_pct": -3.923,
           "turnover_100m": 4.85,
           "data_as_of": "2026-12-04",
-          "source_type": "第三方行情快照（非交易所原始成交文件）"
+          "source_type": "第三方行情快照（非交易所原始成交文件）",
+          "rank_basis": "仅106只有5日行情的技术强度样本排序，非短期综合研究排名"
         },
         "medium": {
           "status": "2026Q3收入同比+45.04%、扣非同比+68.57%、每股经营现金流2.38元；PE(TTM)13.96（2026-12-03）。周期性材料业务盈利回升且现金流每股为正，但杠杆、价格周期与估值时点需核对。 中期最终排序待官方财报、行业订单与同口径横评。",
@@ -5648,13 +5777,14 @@
         "previous_core_rank": 25,
         "short": {
           "status": "仍弱于5日基准，需观察企稳",
-          "rank": 72,
+          "rank": 79,
           "price_close": 74.31,
           "price_change_1d_pct": -6.316,
           "price_change_5d_pct": -3.992,
           "turnover_100m": 45.46,
           "data_as_of": "2026-12-04",
-          "source_type": "第三方行情快照（非交易所原始成交文件）"
+          "source_type": "第三方行情快照（非交易所原始成交文件）",
+          "rank_basis": "仅106只有5日行情的技术强度样本排序，非短期综合研究排名"
         },
         "medium": {
           "status": "2026Q3收入同比+76.74%、扣非同比+115.76%、每股经营现金流1.72元；PE(TTM)35（2026-12-03）。扣非增长、经营现金流每股为正，短期跌幅大，估值快照早于本轮股价。 中期最终排序待官方财报、行业订单与同口径横评。",
@@ -5735,11 +5865,12 @@
         "previous_core_rank": null,
         "short": {
           "status": "仍弱于5日基准，需观察企稳",
-          "rank": 76,
+          "rank": 84,
           "price_change_1d_pct": -3.14,
           "price_change_5d_pct": -4.55,
           "turnover_100m": 10.79,
-          "data_as_of": "2026-12-04"
+          "data_as_of": "2026-12-04",
+          "rank_basis": "仅106只有5日行情的技术强度样本排序，非短期综合研究排名"
         },
         "medium": {
           "status": "中期企业盈利/估值待补证据",
@@ -7093,13 +7224,14 @@
         "previous_core_rank": null,
         "short": {
           "status": "仍弱于5日基准，需观察企稳",
-          "rank": 64,
+          "rank": 71,
           "price_close": 27.27,
           "price_change_1d_pct": -2.988,
           "price_change_5d_pct": -3.571,
           "turnover_100m": 3.35,
           "data_as_of": "2026-12-04",
-          "source_type": "第三方行情快照（非交易所原始成交文件）"
+          "source_type": "第三方行情快照（非交易所原始成交文件）",
+          "rank_basis": "仅106只有5日行情的技术强度样本排序，非短期综合研究排名"
         },
         "medium": {
           "status": "中期企业盈利/估值待补证据",
@@ -7192,11 +7324,12 @@
         "previous_core_rank": null,
         "short": {
           "status": "当日抗跌但5日趋势待修复",
-          "rank": 32,
+          "rank": 38,
           "price_change_1d_pct": 1.39,
           "price_change_5d_pct": -0.41,
           "turnover_100m": 20.02,
-          "data_as_of": "2026-12-04"
+          "data_as_of": "2026-12-04",
+          "rank_basis": "仅106只有5日行情的技术强度样本排序，非短期综合研究排名"
         },
         "medium": {
           "status": "中期企业盈利/估值待补证据",
@@ -7247,11 +7380,12 @@
         "previous_core_rank": null,
         "short": {
           "status": "当日抗跌但5日趋势待修复",
-          "rank": 40,
+          "rank": 57,
           "price_change_1d_pct": 0.26,
           "price_change_5d_pct": -2.36,
           "turnover_100m": 16.18,
-          "data_as_of": "2026-12-04"
+          "data_as_of": "2026-12-04",
+          "rank_basis": "仅106只有5日行情的技术强度样本排序，非短期综合研究排名"
         },
         "medium": {
           "status": "中期企业盈利/估值待补证据",
@@ -7339,11 +7473,12 @@
         "previous_core_rank": null,
         "short": {
           "status": "仍弱于5日基准，需观察企稳",
-          "rank": 61,
+          "rank": 68,
           "price_change_1d_pct": -1.68,
           "price_change_5d_pct": -3.46,
           "turnover_100m": 3.36,
-          "data_as_of": "2026-12-04"
+          "data_as_of": "2026-12-04",
+          "rank_basis": "仅106只有5日行情的技术强度样本排序，非短期综合研究排名"
         },
         "medium": {
           "status": "中期企业盈利/估值待补证据",
@@ -7430,11 +7565,12 @@
         "previous_core_rank": null,
         "short": {
           "status": "当日抗跌但5日趋势待修复",
-          "rank": 37,
+          "rank": 47,
           "price_change_1d_pct": 0.37,
           "price_change_5d_pct": -1.01,
           "turnover_100m": 6.41,
-          "data_as_of": "2026-12-04"
+          "data_as_of": "2026-12-04",
+          "rank_basis": "仅106只有5日行情的技术强度样本排序，非短期综合研究排名"
         },
         "medium": {
           "status": "中期企业盈利/估值待补证据",
@@ -7527,13 +7663,14 @@
         "previous_core_rank": null,
         "short": {
           "status": "仍弱于5日基准，需观察企稳",
-          "rank": 41,
+          "rank": 34,
           "price_close": 19.99,
           "price_change_1d_pct": -1.137,
           "price_change_5d_pct": -0.1,
           "turnover_100m": 0.87,
           "data_as_of": "2026-12-04",
-          "source_type": "第三方行情快照（非交易所原始成交文件）"
+          "source_type": "第三方行情快照（非交易所原始成交文件）",
+          "rank_basis": "仅106只有5日行情的技术强度样本排序，非短期综合研究排名"
         },
         "medium": {
           "status": "中期企业盈利/估值待补证据",
@@ -7578,13 +7715,14 @@
         "previous_core_rank": null,
         "short": {
           "status": "5日相对强度可继续观察",
-          "rank": 13,
+          "rank": 20,
           "price_close": 16.25,
           "price_change_1d_pct": -0.246,
           "price_change_5d_pct": 0.932,
           "turnover_100m": 3.39,
           "data_as_of": "2026-12-04",
-          "source_type": "第三方行情快照（非交易所原始成交文件）"
+          "source_type": "第三方行情快照（非交易所原始成交文件）",
+          "rank_basis": "仅106只有5日行情的技术强度样本排序，非短期综合研究排名"
         },
         "medium": {
           "status": "中期企业盈利/估值待补证据",
@@ -7647,13 +7785,14 @@
         "previous_core_rank": null,
         "short": {
           "status": "5日仍正但当日回撤需警戒",
-          "rank": 30,
+          "rank": 32,
           "price_close": 12.86,
           "price_change_1d_pct": -3.886,
           "price_change_5d_pct": 0.078,
           "turnover_100m": 2.86,
           "data_as_of": "2026-12-04",
-          "source_type": "第三方行情快照（非交易所原始成交文件）"
+          "source_type": "第三方行情快照（非交易所原始成交文件）",
+          "rank_basis": "仅106只有5日行情的技术强度样本排序，非短期综合研究排名"
         },
         "medium": {
           "status": "中期企业盈利/估值待补证据",
@@ -7925,13 +8064,14 @@
         "previous_core_rank": null,
         "short": {
           "status": "短期5日明显走弱，暂不作为交易机会",
-          "rank": 94,
+          "rank": 102,
           "price_close": 97,
           "price_change_1d_pct": -4.264,
           "price_change_5d_pct": -9.86,
           "turnover_100m": 9.37,
           "data_as_of": "2026-12-04",
-          "source_type": "第三方行情快照（非交易所原始成交文件）"
+          "source_type": "第三方行情快照（非交易所原始成交文件）",
+          "rank_basis": "仅106只有5日行情的技术强度样本排序，非短期综合研究排名"
         },
         "medium": {
           "status": "中期企业盈利/估值待补证据",
@@ -8000,13 +8140,14 @@
         "previous_core_rank": null,
         "short": {
           "status": "短期5日明显走弱，暂不作为交易机会",
-          "rank": 89,
+          "rank": 97,
           "price_close": 22.03,
           "price_change_1d_pct": -3.757,
           "price_change_5d_pct": -7.398,
           "turnover_100m": 1.97,
           "data_as_of": "2026-12-04",
-          "source_type": "第三方行情快照（非交易所原始成交文件）"
+          "source_type": "第三方行情快照（非交易所原始成交文件）",
+          "rank_basis": "仅106只有5日行情的技术强度样本排序，非短期综合研究排名"
         },
         "medium": {
           "status": "中期企业盈利/估值待补证据",
@@ -8078,11 +8219,12 @@
         "previous_core_rank": null,
         "short": {
           "status": "仍弱于5日基准，需观察企稳",
-          "rank": 50,
+          "rank": 54,
           "price_change_1d_pct": -5.71,
           "price_change_5d_pct": -1.76,
           "turnover_100m": 13.49,
-          "data_as_of": "2026-12-04"
+          "data_as_of": "2026-12-04",
+          "rank_basis": "仅106只有5日行情的技术强度样本排序，非短期综合研究排名"
         },
         "medium": {
           "status": "中期企业盈利/估值待补证据",
@@ -8343,13 +8485,14 @@
         "previous_core_rank": null,
         "short": {
           "status": "5日相对强度可继续观察",
-          "rank": 11,
+          "rank": 18,
           "price_close": 4.71,
           "price_change_1d_pct": 0.426,
           "price_change_5d_pct": 1.29,
           "turnover_100m": 13.4,
           "data_as_of": "2026-12-04",
-          "source_type": "第三方行情快照（非交易所原始成交文件）"
+          "source_type": "第三方行情快照（非交易所原始成交文件）",
+          "rank_basis": "仅106只有5日行情的技术强度样本排序，非短期综合研究排名"
         },
         "medium": {
           "status": "中期企业盈利/估值待补证据",
@@ -9188,11 +9331,12 @@
         "previous_core_rank": null,
         "short": {
           "status": "仍弱于5日基准，需观察企稳",
-          "rank": 56,
+          "rank": 63,
           "price_change_1d_pct": -2.39,
           "price_change_5d_pct": -3.08,
           "turnover_100m": 4.77,
-          "data_as_of": "2026-12-04"
+          "data_as_of": "2026-12-04",
+          "rank_basis": "仅106只有5日行情的技术强度样本排序，非短期综合研究排名"
         },
         "medium": {
           "status": "中期企业盈利/估值待补证据",
@@ -10449,11 +10593,12 @@
         "previous_core_rank": null,
         "short": {
           "status": "当日抗跌但5日趋势待修复",
-          "rank": 31,
+          "rank": 36,
           "price_change_1d_pct": 0.77,
           "price_change_5d_pct": -0.27,
           "turnover_100m": 16.05,
-          "data_as_of": "2026-12-04"
+          "data_as_of": "2026-12-04",
+          "rank_basis": "仅106只有5日行情的技术强度样本排序，非短期综合研究排名"
         },
         "medium": {
           "status": "中期企业盈利/估值待补证据",
@@ -11646,11 +11791,12 @@
         "previous_core_rank": null,
         "short": {
           "status": "5日仍正但当日回撤需警戒",
-          "rank": 24,
+          "rank": 3,
           "price_change_1d_pct": -5.03,
           "price_change_5d_pct": 6.78,
           "turnover_100m": 36.61,
-          "data_as_of": "2026-12-04"
+          "data_as_of": "2026-12-04",
+          "rank_basis": "仅106只有5日行情的技术强度样本排序，非短期综合研究排名"
         },
         "medium": {
           "status": "中期企业盈利/估值待补证据",
@@ -12864,11 +13010,12 @@
         "previous_core_rank": null,
         "short": {
           "status": "当日抗跌但5日趋势待修复",
-          "rank": 38,
+          "rank": 48,
           "price_change_1d_pct": 0.03,
           "price_change_5d_pct": -1.07,
           "turnover_100m": 48.6,
-          "data_as_of": "2026-12-04"
+          "data_as_of": "2026-12-04",
+          "rank_basis": "仅106只有5日行情的技术强度样本排序，非短期综合研究排名"
         },
         "medium": {
           "status": "中期企业盈利/估值待补证据",
@@ -12920,11 +13067,12 @@
         "previous_core_rank": null,
         "short": {
           "status": "仍弱于5日基准，需观察企稳",
-          "rank": 43,
+          "rank": 37,
           "price_change_1d_pct": -0.95,
           "price_change_5d_pct": -0.4,
           "turnover_100m": 14.32,
-          "data_as_of": "2026-12-04"
+          "data_as_of": "2026-12-04",
+          "rank_basis": "仅106只有5日行情的技术强度样本排序，非短期综合研究排名"
         },
         "medium": {
           "status": "中期企业盈利/估值待补证据",
@@ -13028,11 +13176,12 @@
         "previous_core_rank": null,
         "short": {
           "status": "5日相对强度可继续观察",
-          "rank": 8,
+          "rank": 15,
           "price_change_1d_pct": 1.46,
           "price_change_5d_pct": 2.33,
           "turnover_100m": 25.2,
-          "data_as_of": "2026-12-04"
+          "data_as_of": "2026-12-04",
+          "rank_basis": "仅106只有5日行情的技术强度样本排序，非短期综合研究排名"
         },
         "medium": {
           "status": "中期企业盈利/估值待补证据",
@@ -13084,11 +13233,12 @@
         "previous_core_rank": null,
         "short": {
           "status": "5日相对强度可继续观察",
-          "rank": 18,
+          "rank": 27,
           "price_change_1d_pct": 0.88,
           "price_change_5d_pct": 0.66,
           "turnover_100m": 46.52,
-          "data_as_of": "2026-12-04"
+          "data_as_of": "2026-12-04",
+          "rank_basis": "仅106只有5日行情的技术强度样本排序，非短期综合研究排名"
         },
         "medium": {
           "status": "中期企业盈利/估值待补证据",
@@ -13140,11 +13290,12 @@
         "previous_core_rank": null,
         "short": {
           "status": "5日相对强度可继续观察",
-          "rank": 9,
+          "rank": 16,
           "price_change_1d_pct": -0.87,
           "price_change_5d_pct": 1.88,
           "turnover_100m": 9.36,
-          "data_as_of": "2026-12-04"
+          "data_as_of": "2026-12-04",
+          "rank_basis": "仅106只有5日行情的技术强度样本排序，非短期综合研究排名"
         },
         "medium": {
           "status": "中期企业盈利/估值待补证据",
@@ -13248,11 +13399,12 @@
         "previous_core_rank": null,
         "short": {
           "status": "5日相对强度可继续观察",
-          "rank": 6,
+          "rank": 13,
           "price_change_1d_pct": 0.5,
           "price_change_5d_pct": 2.52,
           "turnover_100m": 12.27,
-          "data_as_of": "2026-12-04"
+          "data_as_of": "2026-12-04",
+          "rank_basis": "仅106只有5日行情的技术强度样本排序，非短期综合研究排名"
         },
         "medium": {
           "status": "中期企业盈利/估值待补证据",
@@ -13304,11 +13456,12 @@
         "previous_core_rank": null,
         "short": {
           "status": "5日相对强度可继续观察",
-          "rank": 19,
+          "rank": 28,
           "price_change_1d_pct": 3.14,
           "price_change_5d_pct": 0.64,
           "turnover_100m": 31.14,
-          "data_as_of": "2026-12-04"
+          "data_as_of": "2026-12-04",
+          "rank_basis": "仅106只有5日行情的技术强度样本排序，非短期综合研究排名"
         },
         "medium": {
           "status": "中期企业盈利/估值待补证据",
@@ -13360,11 +13513,12 @@
         "previous_core_rank": null,
         "short": {
           "status": "5日相对强度可继续观察",
-          "rank": 23,
+          "rank": 33,
           "price_change_1d_pct": 0.04,
           "price_change_5d_pct": 0.04,
           "turnover_100m": 6.97,
-          "data_as_of": "2026-12-04"
+          "data_as_of": "2026-12-04",
+          "rank_basis": "仅106只有5日行情的技术强度样本排序，非短期综合研究排名"
         },
         "medium": {
           "status": "中期企业盈利/估值待补证据",
@@ -13416,11 +13570,12 @@
         "previous_core_rank": null,
         "short": {
           "status": "仍弱于5日基准，需观察企稳",
-          "rank": 57,
+          "rank": 64,
           "price_change_1d_pct": -0.26,
           "price_change_5d_pct": -3.13,
           "turnover_100m": 27.47,
-          "data_as_of": "2026-12-04"
+          "data_as_of": "2026-12-04",
+          "rank_basis": "仅106只有5日行情的技术强度样本排序，非短期综合研究排名"
         },
         "medium": {
           "status": "中期企业盈利/估值待补证据",
@@ -13524,11 +13679,12 @@
         "previous_core_rank": null,
         "short": {
           "status": "5日相对强度可继续观察",
-          "rank": 21,
+          "rank": 30,
           "price_change_1d_pct": 0.8,
           "price_change_5d_pct": 0.45,
           "turnover_100m": 27.43,
-          "data_as_of": "2026-12-04"
+          "data_as_of": "2026-12-04",
+          "rank_basis": "仅106只有5日行情的技术强度样本排序，非短期综合研究排名"
         },
         "medium": {
           "status": "中期企业盈利/估值待补证据",
@@ -13580,11 +13736,12 @@
         "previous_core_rank": null,
         "short": {
           "status": "仍弱于5日基准，需观察企稳",
-          "rank": 52,
+          "rank": 56,
           "price_change_1d_pct": -0.35,
           "price_change_5d_pct": -2.17,
           "turnover_100m": 18.15,
-          "data_as_of": "2026-12-04"
+          "data_as_of": "2026-12-04",
+          "rank_basis": "仅106只有5日行情的技术强度样本排序，非短期综合研究排名"
         },
         "medium": {
           "status": "中期企业盈利/估值待补证据",
@@ -13636,11 +13793,12 @@
         "previous_core_rank": null,
         "short": {
           "status": "当日抗跌但5日趋势待修复",
-          "rank": 39,
+          "rank": 50,
           "price_change_1d_pct": 1.7,
           "price_change_5d_pct": -1.27,
           "turnover_100m": 37.62,
-          "data_as_of": "2026-12-04"
+          "data_as_of": "2026-12-04",
+          "rank_basis": "仅106只有5日行情的技术强度样本排序，非短期综合研究排名"
         },
         "medium": {
           "status": "中期企业盈利/估值待补证据",
@@ -13692,11 +13850,12 @@
         "previous_core_rank": null,
         "short": {
           "status": "当日抗跌但5日趋势待修复",
-          "rank": 33,
+          "rank": 40,
           "price_change_1d_pct": 0.67,
           "price_change_5d_pct": -0.67,
           "turnover_100m": 21.64,
-          "data_as_of": "2026-12-04"
+          "data_as_of": "2026-12-04",
+          "rank_basis": "仅106只有5日行情的技术强度样本排序，非短期综合研究排名"
         },
         "medium": {
           "status": "中期企业盈利/估值待补证据",
@@ -14130,11 +14289,12 @@
         "previous_core_rank": null,
         "short": {
           "status": "仍弱于5日基准，需观察企稳",
-          "rank": 51,
+          "rank": 55,
           "price_change_1d_pct": -5.71,
           "price_change_5d_pct": -1.84,
           "turnover_100m": 12.41,
-          "data_as_of": "2026-12-04"
+          "data_as_of": "2026-12-04",
+          "rank_basis": "仅106只有5日行情的技术强度样本排序，非短期综合研究排名"
         },
         "medium": {
           "status": "中期企业盈利/估值待补证据",
@@ -14224,13 +14384,14 @@
         "previous_core_rank": null,
         "short": {
           "status": "仍弱于5日基准，需观察企稳",
-          "rank": 79,
+          "rank": 87,
           "price_close": 28,
           "price_change_1d_pct": -4.924,
           "price_change_5d_pct": -4.956,
           "turnover_100m": 1.52,
           "data_as_of": "2026-12-04",
-          "source_type": "第三方行情快照（非交易所原始成交文件）"
+          "source_type": "第三方行情快照（非交易所原始成交文件）",
+          "rank_basis": "仅106只有5日行情的技术强度样本排序，非短期综合研究排名"
         },
         "medium": {
           "status": "中期企业盈利/估值待补证据",
@@ -14300,13 +14461,14 @@
         "previous_core_rank": null,
         "short": {
           "status": "5日仍正但当日回撤需警戒",
-          "rank": 28,
+          "rank": 12,
           "price_close": 20.61,
           "price_change_1d_pct": -3.737,
           "price_change_5d_pct": 2.588,
           "turnover_100m": 1.74,
           "data_as_of": "2026-12-04",
-          "source_type": "第三方行情快照（非交易所原始成交文件）"
+          "source_type": "第三方行情快照（非交易所原始成交文件）",
+          "rank_basis": "仅106只有5日行情的技术强度样本排序，非短期综合研究排名"
         },
         "medium": {
           "status": "中期企业盈利/估值待补证据",
@@ -14378,11 +14540,12 @@
         "previous_core_rank": null,
         "short": {
           "status": "5日相对强度可继续观察",
-          "rank": 16,
+          "rank": 24,
           "price_change_1d_pct": -2.48,
           "price_change_5d_pct": 0.78,
           "turnover_100m": 4.59,
-          "data_as_of": "2026-12-04"
+          "data_as_of": "2026-12-04",
+          "rank_basis": "仅106只有5日行情的技术强度样本排序，非短期综合研究排名"
         },
         "medium": {
           "status": "中期企业盈利/估值待补证据",
@@ -14529,13 +14692,14 @@
         "previous_core_rank": null,
         "short": {
           "status": "仍弱于5日基准，需观察企稳",
-          "rank": 47,
+          "rank": 49,
           "price_close": 8.85,
           "price_change_1d_pct": -4.221,
           "price_change_5d_pct": -1.117,
           "turnover_100m": 3.86,
           "data_as_of": "2026-12-04",
-          "source_type": "第三方行情快照（非交易所原始成交文件）"
+          "source_type": "第三方行情快照（非交易所原始成交文件）",
+          "rank_basis": "仅106只有5日行情的技术强度样本排序，非短期综合研究排名"
         },
         "medium": {
           "status": "中期企业盈利/估值待补证据",
@@ -14685,11 +14849,12 @@
         "previous_core_rank": null,
         "short": {
           "status": "5日仍正但当日回撤需警戒",
-          "rank": 27,
+          "rank": 9,
           "price_change_1d_pct": -8.78,
           "price_change_5d_pct": 2.78,
           "turnover_100m": 27.73,
-          "data_as_of": "2026-12-04"
+          "data_as_of": "2026-12-04",
+          "rank_basis": "仅106只有5日行情的技术强度样本排序，非短期综合研究排名"
         },
         "medium": {
           "status": "中期企业盈利/估值待补证据",
@@ -14834,11 +14999,12 @@
         "previous_core_rank": null,
         "short": {
           "status": "短期5日明显走弱，暂不作为交易机会",
-          "rank": 84,
+          "rank": 92,
           "price_change_1d_pct": -4.28,
           "price_change_5d_pct": -5.34,
           "turnover_100m": 43.61,
-          "data_as_of": "2026-12-04"
+          "data_as_of": "2026-12-04",
+          "rank_basis": "仅106只有5日行情的技术强度样本排序，非短期综合研究排名"
         },
         "medium": {
           "status": "中期企业盈利/估值待补证据",
@@ -15423,7 +15589,8 @@
           "price_change_1d_pct": -2.94,
           "price_change_5d_pct": -0.95,
           "turnover_100m": 0.84,
-          "data_as_of": "2026-12-04"
+          "data_as_of": "2026-12-04",
+          "rank_basis": "仅106只有5日行情的技术强度样本排序，非短期综合研究排名"
         },
         "medium": {
           "status": "中期企业盈利/估值待补证据",
@@ -15575,13 +15742,14 @@
         "previous_core_rank": null,
         "short": {
           "status": "仍弱于5日基准，需观察企稳",
-          "rank": 80,
+          "rank": 88,
           "price_close": 3.63,
           "price_change_1d_pct": -4.724,
           "price_change_5d_pct": -4.974,
           "turnover_100m": 2.59,
           "data_as_of": "2026-12-04",
-          "source_type": "第三方行情快照（非交易所原始成交文件）"
+          "source_type": "第三方行情快照（非交易所原始成交文件）",
+          "rank_basis": "仅106只有5日行情的技术强度样本排序，非短期综合研究排名"
         },
         "medium": {
           "status": "中期企业盈利/估值待补证据",
@@ -16055,6 +16223,10 @@
     {
       "date": "2026-12-05",
       "summary": "自主续核10只不同板块股票12月4日收盘和5日表现，新增2只第三方财务快照；价格覆盖127/228、5日强度98/228、未覆盖101。不随意变更重点股排名。"
+    },
+    {
+      "date": "2026-12-05",
+      "summary": "续核8只12月4日历史行情，价格覆盖135/228，5日可比106。不因仅有技术数据调整重点级别；全池综合筛选仍部分完成。"
     }
   ],
   "archived": [],
@@ -16144,13 +16316,13 @@
     "baseline_date": "2026-12-04",
     "status": "partial",
     "total_candidates": 228,
-    "reviewed_count": 127,
-    "unreviewed_count": 101,
+    "reviewed_count": 135,
+    "unreviewed_count": 93,
     "market_as_of": "2026-12-04",
-    "price_5d_count": 98,
+    "price_5d_count": 106,
     "company_fundamentals_fully_verified_count": 0,
     "policy_screened_count": 228,
-    "note": "在首轮228只动态重筛之上，继续主动补齐10只12月4日价格/5日可比行情；当前统计：当日收盘价已取得127/228，近5日可比98只，仍缺101只。第三方财务/估值快照13只，原报告/订单/减持完整横评仍未完成（partial）；不要把技术强度排名当全池最终投资优选。",
+    "note": "12月5日继续核验：新增8只12月4日第三方历史行情；135/228只取得当日涨跌，106只具5日可比行情，缺93只。技术样本排序不等于短期综合研究排名；中期原财报、订单、估值、风险及全池比较未完成。周六无新交易日。",
     "secondary_financial_indicator_count": 13
   }
 }
