@@ -26,3 +26,8 @@
 
 ## 交互状态与标志微修
 保留原牛头上升柱的比例和柱形，微调牛角、额头、鼻口及眼部轮廓；不加品牌副标题。普通控件悬停用暖灰，持续选中用低饱和珊瑚橙底与深色字；主导航保持珊瑚橙。板块、题材、异动热力色块悬停仅定位描边，不修改原始数值颜色、色阶透明度或底层行背景；展开板块只突出名称区，保留缺失与涨跌信息。新增真实浏览器计算样式回归检查。
+
+## 2026-12-05 每日全池动态重点筛选与变动表（最新用户要求）
+每次日检对所有 active 股票（含原重点和观察）做同一标准的真实竞争筛选；不得用原重点名单代替重选，禁止以结构核查、读取旧数据冒充横向复筛；实际受检数量与数据日期必须核实，数据不足标部分完成/待核。重点股数量及 core_rank 由研究结论决定，不固定26只、不可无证据强制变动。短期5—20交易日与中期1—6个月独立判断；中长线质量评级独立。原五线资金事实与政策受益继续分离。
+在现有 schema_version 1 上可选增加顶层 screening_run {date,previous_date,baseline_date,status:'pending'|'partial'|'complete',total_candidates,reviewed_count,unreviewed_count,market_as_of,note}；date 为本次真实全池复筛日期（待执行填 null），market_as_of 为最新有效交易日。每个已复筛 stocks[] 可增 screening {date,review_status:'complete'|'partial'|'unreviewed', previous_priority,previous_core_rank, short:{status,rank}, medium:{status,rank}, change:'new'|'promoted'|'demoted'|'up'|'down'|'unchanged'|'archived'|'unreviewed'|'pending',reason,market_as_of,sources:[URL]}。日期与主表一致；短中期排名可单独为 null（未完成/不适用时不能硬编）；priority='重点'/'观察'和唯一连续 core_rank 为默认混合研究排序；prev_* 必须来自上一份真实快照，首轮仅基准不伪造比较。重大变化增量记录 change_log，并保留具名理由与证据，避免复用旧资金事件或历史期次。已有名单在第一次全量复筛前为历史基准，网站显示“待复筛”与覆盖率，不允许写“今日已重选”。
+网站“股票机会”默认动态重点表：一股一行，可查名次、短期、中期、相对上次变化及来源详情；全部候选可切换。仅当真实审核完成且证据足够才更新股票评级或排序；未变的股票可以维持名次但必须真实复筛。每日完成核查但无实质内容变化，仅更新真实 checked_at，不推进 as_of。代码修改不得触及非政策页及交易功能，必须检查移动端与关联链接、GitHub main和线上部署状态。

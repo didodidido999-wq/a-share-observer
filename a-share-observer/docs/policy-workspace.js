@@ -99,19 +99,52 @@ const staleDate=day(data.opportunities?.checked_at),staleTime=Date.parse(staleDa
 const content=n('div',null,'pw-content');surface.append(content);
 if(view==='stocks')drawStocks(content);else if(view==='policy')drawPolicy(content);else drawFunds(content);
 }
+
+function screeningRecord(s){
+ const run=data.opportunities?.screening_run,rec=s.screening;
+ return run&&['complete','partial'].includes(run.status)&&run.date&&rec&&rec.date===run.date?rec:null;
+}
+function screeningTerm(s,term){
+ const val=screeningRecord(s)?.[term];
+ if(val&&typeof val.status==='string')return val.status+(Number.isInteger(val.rank)?' #'+val.rank:'');
+ return (s.horizons||[]).includes(term)?'旧期限·待复筛':'— 待复筛';
+}
+function screeningDelta(s){
+ const rec=screeningRecord(s);if(!rec)return '基准·待复筛';
+ const changes={new:'新候选',promoted:'新晋重点',demoted:'降为观察',up:'排名上升',down:'排名下降',unchanged:'维持',archived:'归档',unreviewed:'未评估',pending:'待核'};
+ let label=changes[rec.change]||'待核';
+ if(Number.isInteger(rec.previous_core_rank)&&Number.isInteger(s.core_rank)&&rec.previous_core_rank!==s.core_rank)label+=' '+rec.previous_core_rank+'→'+s.core_rank;
+ return label;
+}
 function drawStocks(host){
 if(!data.opportunities&&!data.funds){host.append(memo('研究数据暂不可用。'));return;}
 const all=stocks(),archived=stocks(true).filter(s=>s.state==='archived'),core=all.filter(s=>s.priority==='重点'),tmap=new Map((data.opportunities?.themes||[]).map(t=>[t.id,t]));
-const h=n('div',null,'pw-heading');h.append(n('h2','股票机会'),n('span',`${core.length}只重点 / ${all.length}只候选`,'pw-total'));host.append(h);
-const panel=n('section',null,'pw-panel pw-stock-panel');const controls=n('div',null,'pw-filters');const scopes=n('div',null,'pw-segment');
+const h=n('div',null,'pw-heading');h.append(n('h2','动态重点股票'),n('span',`${core.length}只重点 / ${all.length}只候选`,'pw-total'));host.append(h);
+const panel=n('section',null,'pw-panel pw-stock-panel');
+ const run=data.opportunities?.screening_run;const count=(data.opportunities?.stocks||[]).filter(x=>x.state!=='archived').length;
+ const notice=run?.status==='complete'?'完成':run?.status==='partial'?'部分完成':'未完成全池统一复筛';
+ const reviewed=Number.isInteger(run?.reviewed_count)?run.reviewed_count:0;
+ const total=Number.isInteger(run?.total_candidates)?run.total_candidates:count;
+ const when=run?.date||run?.baseline_date||data.opportunities?.as_of||'未知';
+ const stage=n('p',`每日竞争筛选：${notice} · 核验 ${reviewed}/${total} 只 · 数据基准 ${when}${run?.market_as_of?' · 行情截至 '+run.market_as_of:''}。${run?.status==='pending'?' 当前名次仅为旧基准，不代表今日已重新评选。':''}`,'pw-screen-summary');
+ panel.append(stage);
+ const controls=n('div',null,'pw-filters');const scopes=n('div',null,'pw-segment');
 const scopeBtns=[];for(const [id,txt] of [['core','重点'],['all','全部候选'],['favorite','我的关注'],...(archived.length?[['archived','已归档']]:[])]){const b=btn(txt,()=>{stockFilter.scope=id;update();},'pw-seg');b.dataset.scope=id;scopeBtns.push([id,b]);scopes.append(b);}controls.append(scopes,select('研究期限',[['all','全部期限'],['short','短期'],['medium','中期']],stockFilter.horizon,v=>{stockFilter.horizon=v;update();}),select('产业方向',[['all','全部方向'],...[...tmap.values()].sort((a,b)=>a.rank-b.rank).map(t=>[t.id,t.name])],stockFilter.theme,v=>{stockFilter.theme=v;update();}),search('搜索股票名称 / 代码',stockFilter.q,v=>{stockFilter.q=v;if(v.trim()&&stockFilter.scope==='core')stockFilter.scope='all';update();}));panel.append(controls);
 const status=n('p',null,'pw-result');status.setAttribute('role','status');panel.append(status);const list=n('div',null,'pw-stock-list');list.id='policy-opportunity-list';panel.append(list);
 const split=n('div',null,'pw-stock-workspace');split.append(panel);host.append(split);const method=n('div');method.append(memo('以研究优先级排序，不是上涨概率或交易评级。短期 5—20 个交易日，中期 1—6 个月。'));host.append(details('研究口径',method,'pw-method-note'));
 function update(){for(const [id,b] of scopeBtns)b.setAttribute('aria-pressed',String(stockFilter.scope===id));const q=stockFilter.q.trim().toLowerCase();const rows=(stockFilter.scope==='archived'?archived:all).filter(s=>(stockFilter.scope==='all'||stockFilter.scope==='archived'||stockFilter.scope==='core'&&s.priority==='重点'||stockFilter.scope==='favorite'&&favorites.has(s.code))&&(stockFilter.horizon==='all'||(s.horizons||[]).includes(stockFilter.horizon))&&(stockFilter.theme==='all'||(s.themes||[]).includes(stockFilter.theme))&&(!q||(s.code+' '+s.name).toLowerCase().includes(q)));
 status.textContent=`显示 ${rows.length} 只 · ${stockFilter.scope==='core'?'重点研究':stockFilter.scope==='favorite'?'本机收藏':stockFilter.scope==='archived'?'历史归档':'全部候选'}`;
 list.replaceChildren();if(!rows.length){list.append(memo('当前筛选无匹配股票。'));return;}
-const head=n('div',null,'pw-stock-head');for(const t of ['股票','关注理由','研究期限','资金线索'])head.append(n('span',t));list.append(head);
-for(const s of rows){const row=btn('',()=>openStockPreview(s.code,row),'pw-stock-row');row.dataset.code=s.code;row.setAttribute('aria-haspopup','dialog');const id=n('span',null,'pw-stock-id');id.append(n('strong',s.name),n('small',s.code+(stockFilter.scope!=='core'&&s.priority==='重点'?' · 重点':'')));const term=(s.horizons||[]).map(h=>h==='short'?'短期':'中期').join(' / ')||'待评估';row.append(id,n('span',reasons(s),'pw-stock-reason'),n('span',term,'pw-stock-term'),n('span',fundStatus(s),'pw-stock-evidence'));row.setAttribute('aria-label','查看'+s.name+' '+s.code+'详情');list.append(row);}}
+const head=n('div',null,'pw-stock-head');for(const t of ['股票 / 研究名次','关注依据 · 资金证据','短期','中期','相对上轮'])head.append(n('span',t));list.append(head);
+for(const s of rows){
+ const row=btn('',()=>openStockPreview(s.code,row),'pw-stock-row');row.dataset.code=s.code;row.setAttribute('aria-haspopup','dialog');
+ const id=n('span',null,'pw-stock-id');
+ const rank=s.priority==='重点'&&Number.isInteger(s.core_rank)?'#'+s.core_rank:'观察';
+ id.append(n('span',rank,'pw-stock-rank'),n('strong',s.name),n('small',s.code));
+ const reason=n('span',null,'pw-stock-reason');reason.append(n('strong',reasons(s)),n('small',fundStatus(s)));
+ row.append(id,reason,n('span',screeningTerm(s,'short'),'pw-stock-short'),n('span',screeningTerm(s,'medium'),'pw-stock-medium'),n('span',screeningDelta(s),'pw-stock-change'));
+ row.setAttribute('aria-label','查看'+s.name+' '+s.code+'详情');list.append(row);
+ }}
 update();}
 function openStockPreview(code,trigger){const s=stocks(true).find(x=>x.code===code);if(!s)return;const popup=n('dialog',null,'pw-dialog pw-preview-dialog');popup.setAttribute('aria-labelledby','pw-preview-title');const content=n('div',null,'pw-stock-preview');popup.append(content);renderStockPreview(content,s);activateDialog(popup,trigger);}
 function renderStockPreview(host,s){
@@ -138,6 +171,13 @@ function closeDialog(){if(dialog)finishDialog(dialog);}
 function openStock(code,source='all'){
 const s=stocks(true).find(x=>x.code===code);if(!s)return;const body=n('div',null,'pw-dialog-body');const themeMap=new Map((data.opportunities?.themes||[]).map(t=>[t.id,t]));const eventMap=new Map((data.opportunities?.events||[]).map(e=>[e.id,e]));
 const overview=section('关注理由',null);overview.append(n('p',reasons(s)),memo((s.priority==='重点'?'重点研究':'观察候选')+' · '+((s.horizons||[]).map(h=>h==='short'?'短期':'中期').join(' / ')||'期限待评估')));body.append(overview);
+ const run=data.opportunities?.screening_run,rec=screeningRecord(s);
+ const screen=section('每日动态竞争筛选',run?.status==='pending'?'当前26只仍为历史名单，尚未完成按同一标准全池复筛。':'仅展示已核实的筛选结论，不以旧排名伪装今日结果。');
+ if(rec){
+ screen.append(dl([['筛选日期',rec.date],['短期5—20交易日',screeningTerm(s,'short')],['中期1—6个月',screeningTerm(s,'medium')],['相对上轮',screeningDelta(s)],['前次优先级',rec.previous_priority||'待核'],['前次名次',Number.isInteger(rec.previous_core_rank)?rec.previous_core_rank:'—'],['行情截至',rec.market_as_of||run?.market_as_of||'待核']]));
+ screen.append(memo(rec.reason||'变化理由待核'));for(const u of rec.sources||[])screen.append(link('筛选证据',u));
+ }else screen.append(memo('本轮尚未取得可逐股追溯的同口径复筛结果。现有重点名次为历史快照。'));
+ body.append(screen);
 const fund=section('资金与公司行动','按计划及披露主体分开；承诺、提款、成交及持仓不是同一概念。');const rows=matchingFundEntries(s,source);
 if(!rows.length)fund.append(memo('该分类暂无已收录记录，不代表没有真实交易。'));for(const e of rows)fund.append(fundDetail(e));if(rows.length&&source!=='all')fund.append(btn('查看该股全部资金记录',()=>openStock(code),'pw-text-button'));body.append(fund);
 const policy=section('相关政策及产业逻辑',null);if(!(s.drivers||[]).length)policy.append(memo('尚未完成产业研究。'));for(const a of s.drivers||[]){const t=themeMap.get(a.theme);const block=n('div',null,'pw-record');block.append(n('h4',(t?.name||a.theme)+' · '+a.logic),memo('传导：'+(t?.logic||'待核')),memo('验证：'+(t?.verify||'待核')),memo('风险：'+(t?.risk||'待核')));for(const id of t?.policies||[]){const event=eventMap.get(id);if(event&&(!Array.isArray(event.stock_codes)||event.stock_codes.includes(s.code)))block.append(link(event.title+' · '+(labels[event.status]||event.status),event.source));}policy.append(block);}body.append(policy);
