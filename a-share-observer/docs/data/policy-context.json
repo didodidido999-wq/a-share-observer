@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-04T14:22:44+00:00",
+  "checked_at": "2026-12-05T14:15:57.021916+00:00",
   "records": [
     {
       "id": "nbs-2026q3-gdp-v1",
@@ -1850,6 +1850,46 @@
       ],
       "interpretation": "与2230亿元隔夜操作不是同一工具或结果。只作为待核验的银行间流动性安排。",
       "limitations": "本次未核到与该次操作对应的官方结果及实际净投放；不以计划日到来代替结果，不把净增与总规模混同。"
+    },
+    {
+      "revision": 1,
+      "supersedes": null,
+      "kind": "policy",
+      "source_name": "中国证监会",
+      "published_at": null,
+      "published_date": "2026-12-04",
+      "published_precision": "date",
+      "availability_boundary": "2026-12-05T00:00:00+08:00",
+      "observed_at": "2026-12-05T14:15:57.021916+00:00",
+      "available_at": "2026-12-05T14:15:57.021916+00:00",
+      "period": "2026-12-04发布；征求意见至2027-01-04",
+      "metrics": [],
+      "limitations": "原文只列日期，未核到精确发布时间；2027年1月4日是反馈截止日，不是生效日。",
+      "id": "csrc-20261204-insider-trading-draft-v1",
+      "title": "证监会就内幕交易案件行政处罚实施规则征求意见",
+      "source_url": "https://www.csrc.gov.cn/csrc/c101981/c7675133/content.shtml",
+      "summary": "12月4日公开征求意见，拟细化内幕信息、主体、行为及处罚认定，意见反馈截止2027年1月4日。",
+      "interpretation": "监管规则征求意见稿，尚未实施；仅作监管背景，不作为市场强弱或资金流入证据。"
+    },
+    {
+      "revision": 1,
+      "supersedes": null,
+      "kind": "policy",
+      "source_name": "中国证监会",
+      "published_at": null,
+      "published_date": "2026-12-04",
+      "published_precision": "date",
+      "availability_boundary": "2026-12-05T00:00:00+08:00",
+      "observed_at": "2026-12-05T14:15:57.021916+00:00",
+      "available_at": "2026-12-05T14:15:57.021916+00:00",
+      "period": "2026-12-04发布；征求意见至2027-01-04",
+      "metrics": [],
+      "limitations": "原文只列日期，未核到精确发布时间；2027年1月4日是反馈截止日，不是生效日。",
+      "id": "csrc-20261204-undisclosed-information-draft-v1",
+      "title": "证监会就利用未公开信息交易案件行政处罚实施规则征求意见",
+      "source_url": "https://www.csrc.gov.cn/csrc/c101981/c7675016/content.shtml",
+      "summary": "12月4日公开征求意见，拟规范利用未公开信息交易案件的行政执法，意见反馈截止2027年1月4日。",
+      "interpretation": "与内幕交易规则为两份独立草案，尚未实施；只作监管背景，不作为行情或资金方向证据。"
     }
   ],
   "events": [
