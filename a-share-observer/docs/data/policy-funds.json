@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "as_of": "2026-12-04",
-  "updated_at": "2026-12-04T13:07:52Z",
+  "as_of": "2026-12-05",
+  "updated_at": "2026-12-05T13:38:02Z",
   "scope": "人工整理的部分核验观察池；含历史资金证据与单独标识的PCF估算线索，非全量名单、实时持仓或投资评级。",
   "coverage": {
     "loan": "证监会截至2026-10末902家发行人、1110单公告为回填基准；本文件仅部分候选；11月26日四大行合计超6000亿为合同及额度承诺不同口径，非实际提款；新增案例仍非全量。",
@@ -2112,6 +2112,114 @@
       "subject": "上市公司",
       "kind": "股份回购",
       "basis": "同一期首次实际成交，公司公告全文镜像"
+    },
+    {
+      "code": "603306",
+      "name": "华懋科技",
+      "tags": [
+        "loan"
+      ],
+      "status": "executed",
+      "action": "同一期回购已实施完毕",
+      "event_date": "2026-12-04",
+      "disclosed": "2026-12-05",
+      "quantity": "2571100股（累计）",
+      "cash": "1.19984135亿元（累计）",
+      "funding": "12月4日累计成交119984135元，已完成0.6—1.2亿元计划；可转债转换，非注销。实际贷款使用额未披露，剩余计划为零。",
+      "source": "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?CompanyCode=80198903&gather=1&id=12742632",
+      "subject": "上市公司",
+      "kind": "股份回购",
+      "basis": "公司公告全文镜像；历史承诺和本期累计回购不可相加，不确认实际用贷"
+    },
+    {
+      "code": "603950",
+      "name": "长源东谷",
+      "tags": [
+        "loan"
+      ],
+      "status": "executed",
+      "action": "同一期实际回购进展",
+      "event_date": "2026-12-04",
+      "disclosed": "2026-12-05",
+      "quantity": "320000股（累计）",
+      "cash": "0.093402亿元（累计）",
+      "funding": "同2026年11月20日披露的第二次回购计划；截至12月4日累计934.02万元、32万股。计划1—2亿元，距下限9065.98万元；贷款提款和成交用贷未确认。",
+      "source": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12741298&stockid=603950",
+      "subject": "上市公司",
+      "kind": "股份回购",
+      "basis": "公司公告全文镜像；历史承诺和本期累计回购不可相加，不确认实际用贷"
+    },
+    {
+      "code": "601003",
+      "name": "柳钢股份",
+      "tags": [
+        "loan"
+      ],
+      "status": "executed",
+      "action": "同一期实际回购进展",
+      "event_date": "2026-12-04",
+      "disclosed": "2026-12-05",
+      "quantity": "396000股（累计）",
+      "cash": "0.0119695亿元（累计）",
+      "funding": "12月4日首次回购119.695万元，计划5000万—1亿元，距下限4880.305万元；股权激励；实际用贷未披露。",
+      "source": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12743197&stockid=601003",
+      "subject": "上市公司",
+      "kind": "股份回购",
+      "basis": "公司公告全文镜像；历史承诺和本期累计回购不可相加，不确认实际用贷"
+    },
+    {
+      "code": "002917",
+      "name": "金奥博",
+      "tags": [
+        "loan"
+      ],
+      "status": "executed",
+      "action": "同一期实际回购进展",
+      "event_date": "2026-12-04",
+      "disclosed": "2026-12-05",
+      "quantity": "565800股（累计）",
+      "cash": "0.05000258亿元（累计）",
+      "funding": "12月4日首次回购500.0258万元；计划4000万—8000万元，距下限3499.9742万元；贷款承诺7200万元，成交实际用贷未披露；维护价值用途，非直接注销。",
+      "source": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12743442&stockid=002917",
+      "subject": "上市公司",
+      "kind": "股份回购",
+      "basis": "公司公告全文镜像；历史承诺和本期累计回购不可相加，不确认实际用贷"
+    },
+    {
+      "code": "300906",
+      "name": "日月明",
+      "tags": [
+        "loan"
+      ],
+      "status": "planned",
+      "action": "取得股票回购专项贷款承诺",
+      "event_date": null,
+      "disclosed": "2026-12-04",
+      "quantity": "未核实",
+      "cash": "承诺上限0.432亿元",
+      "funding": "交通银行江西省分行承诺上限4320万元、3年；12月3日董事会通过，实施期3个月，价格上限30元，维护公司价值与股东权益。尚未核实签约、提款及成交。",
+      "source": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12742570&stockid=300906",
+      "subject": "上市公司",
+      "kind": "回购融资承诺",
+      "basis": "公司公告全文镜像，尚非买入"
+    },
+    {
+      "code": "688790",
+      "name": "昂瑞微",
+      "tags": [
+        "loan"
+      ],
+      "status": "planned",
+      "action": "取得股票回购专项贷款承诺",
+      "event_date": null,
+      "disclosed": "2026-12-05",
+      "quantity": "未核实",
+      "cash": "承诺上限1.35亿元",
+      "funding": "中信银行北京分行承诺1.35亿元、3年；11月30日董事会通过，回购价上限108.64元，用于维护公司价值与股东权益；期限待核，尚未核实签约、提款及成交。",
+      "source": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12743003&stockid=688790",
+      "subject": "上市公司",
+      "kind": "回购融资承诺",
+      "basis": "公司公告全文镜像，尚非买入"
     }
   ]
 }
