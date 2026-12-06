@@ -7,8 +7,8 @@ on:
       - '.github/workflows/policy-market.yml'
       - 'a-share-observer/scripts/policy_market.py'
   schedule:
-    # Beijing 16:00 on exchange weekdays, after the primary market collector.
-    - cron: '0 8 * * 1-5'
+    # Beijing 16:07 on exchange weekdays, after the primary market collector.
+    - cron: '7 8 * * 1-5'
 permissions:
   contents: write
 concurrency:
