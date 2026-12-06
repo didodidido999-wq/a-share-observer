@@ -34,3 +34,7 @@
 
 ## 每日全池动态竞争表（2026-12-05）
 每日对当前所有 active 候选应用短期5—20交易日、中期1—6个月两套同口径筛选，比较原重点及新候选；重点数量不固定。完成后写 screening_run（date, previous_date, baseline_date, status=pending/partial/complete, total_candidates, reviewed_count, unreviewed_count, market_as_of, note）及每只股票的 screening（date, short/medium 对象含 status 和有证据时的整数 rank, previous_priority, previous_core_rank, change=new/promoted/demoted/up/down/unchanged/archived/unreviewed/pending, reason, sources）。当日未完成全量时必须 status=partial/pending 并标注准确覆盖数量，未评股票不可按旧名次冒充已核新排序。最新市场日期与政策公告日期分开；不以PCF份额、贷款承诺代替成交。每日同时维护旧记录的变化历史和来源URL；确有证据的新晋、升降/归档变更写 change_log。网站股票机会默认是重点股票动态表，支持按综合/短期/中期名次排序、筛选变化/未评估；线上与 GitHub 各自核验。
+
+## 2026-12-06：全政策候选 API 行情专用管线
+用户反馈：已有 HITHINK_FINANCE_API_KEY，但228/230只候选中仍提示缺最新行情。根因是政策复筛曾仅读取固定300只 `representatives.json` 和 `sector_focus_stocks` 特选样本；全市场10日行情在主更新中已通过Hithink API下载却只用于宽度统计，未提供给全部政策候选。融资风险列表5,585只也不是全量日K，不能用融资报表的价格波动替代有完整价格/成交额的日K。
+新增独立 `scripts/policy_market.py`、`docs/data/policy-market.json` 与工作流 `policy-market.yml`，交易日16:00北京时间用现有GitHub Actions凭据、同一全市场10日Parquet下载按当前 active 候选自动抽取逐股代码、收盘价、1日/5交易日变化和成交额/量比。数据只在源交易日=最近已收盘交易日、原始全市场快照>=3500只、policy当前候选价格覆盖>=85%时写入，失败保持旧数据、标真实缺失，不把停牌/缺数归零；绝不泄漏签名下载地址或凭据。前端严格区分这份即时更新的行情与仍需完整财报、估值和公告核验的综合政策研究：价格覆盖率提升**不等于全池重新评完**，不能因为涨幅强弱自动升降重点；`policy-opportunities.json` 的 `priority`、`core_rank` 与 `screening_run` 须由单独实际研究流程维护。网页行情以 `policy-market.json` 的真实日期为准，缺数展示待核。此变化不改其他板块价格选样口径。

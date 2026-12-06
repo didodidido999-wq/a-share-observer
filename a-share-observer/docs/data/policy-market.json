@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "market_as_of": null,
+  "generated_at": null,
+  "source": "hithink-finance full-market daily-k-10d Parquet",
+  "method": "First full-policy-universe API run pending; no quotes inferred from unrelated representative stocks.",
+  "coverage": {
+    "candidate_count": 0,
+    "latest_close": 0,
+    "one_day_return": 0,
+    "five_day_return": 0,
+    "volume_ratio": 0,
+    "no_target_bar": 0,
+    "ambiguous_code": 0,
+    "upstream_market_stocks": 0
+  },
+  "stocks": []
+}
