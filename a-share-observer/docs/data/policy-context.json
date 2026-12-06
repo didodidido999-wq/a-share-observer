@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-05T14:15:57.021916+00:00",
+  "checked_at": "2026-12-06T13:46:39.019692+00:00",
   "records": [
     {
       "id": "nbs-2026q3-gdp-v1",
@@ -1890,6 +1890,33 @@
       "source_url": "https://www.csrc.gov.cn/csrc/c101981/c7675016/content.shtml",
       "summary": "12月4日公开征求意见，拟规范利用未公开信息交易案件的行政执法，意见反馈截止2027年1月4日。",
       "interpretation": "与内幕交易规则为两份独立草案，尚未实施；只作监管背景，不作为行情或资金方向证据。"
+    },
+    {
+      "id": "mof-20261209-offshore-rmb-bond-tender-plan-v1",
+      "revision": 1,
+      "supersedes": null,
+      "kind": "policy",
+      "source_name": "财政部（香港金管局发布招标公告）",
+      "source_url": "https://www.hkma.gov.hk/media/eng/doc/key-information/press-release/2026/20261203e3a1.pdf",
+      "title": "财政部第六期香港人民币国债计划12月9日招标",
+      "published_at": null,
+      "published_date": "2026-12-03",
+      "published_precision": "date",
+      "availability_boundary": "2026-12-04T00:00:00+08:00",
+      "observed_at": "2026-12-06T13:46:39.019692+00:00",
+      "available_at": "2026-12-06T13:46:39.019692+00:00",
+      "period": "2026-12-09招标，2026-12-11计划交收",
+      "summary": "计划12月9日北京时间9:30至10:30招标，共90亿元人民币；续发2028、2029、2031、2041年到期债券，计划规模分别30、30、20、10亿元，拟12月11日交收。",
+      "metrics": [
+        {
+          "name": "计划招标总额",
+          "value": 90,
+          "unit": "亿元人民币",
+          "basis": "四档离岸人民币国债续发额之和，非中标额"
+        }
+      ],
+      "interpretation": "离岸人民币国债供给安排，仅作背景；与在岸公开市场资金及股票市场资金流分开。",
+      "limitations": "原公告仅列公开日期；9:30至10:30是投标而非公开时间。实际中标和交收尚未发生；发行结果须另核。"
     }
   ],
   "events": [
