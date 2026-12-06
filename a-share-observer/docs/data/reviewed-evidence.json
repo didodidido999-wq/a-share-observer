@@ -648,6 +648,42 @@
       "source_title": "中国巨石回购报告书（2026-084）",
       "note": "11月30日股东会批准同一回购方案，拟回购1.5亿至2.5亿元、价格上限49.15元/股，实施期至2027年2月28日，拟注销。报告书重述11月21日披露的中行桐乡支行不超过2.25亿元、期限不超过3年的专项贷款承诺，不是第二笔授信，亦非提款或成交。报告书落款12月4日，巨潮公告列表日期12月5日，精确公开时刻未核验。",
       "status": "verified"
+    },
+    {
+      "revision": 1,
+      "supersedes": null,
+      "kind": "event",
+      "value": null,
+      "unit": "",
+      "data_date": "2026-12-04",
+      "published_at": null,
+      "observed_at": "2026-12-06T07:42:03+00:00",
+      "status": "verified",
+      "id": "688496-delisting-decision-20261204-v1",
+      "code": "688496.SH",
+      "metric_id": "delisting_decision",
+      "document_date": "2026-12-04",
+      "source_url": "https://www.sse.com.cn/disclosure/announcement/listing/stock/c/c_20261204_10840000.shtml",
+      "source_title": "上交所关于终止清越科技股票上市的公告",
+      "note": "上交所12月4日已决定终止*ST清越上市，依据为截至9月10日连续20个交易日收盘低于1元；不进入退市整理期。公司公告2026-115列明12月11日摘牌；截至核验尚未摘牌。区分交易所已作决定与未来摘牌。未核到精确公开时刻。"
+    },
+    {
+      "revision": 1,
+      "supersedes": null,
+      "kind": "event",
+      "value": null,
+      "unit": "",
+      "data_date": "2026-12-04",
+      "published_at": null,
+      "observed_at": "2026-12-06T07:42:03+00:00",
+      "status": "verified",
+      "id": "600180-below-one-yuan-20261204-v1",
+      "code": "600180.SH",
+      "metric_id": "delisting_price_risk",
+      "document_date": "2026-12-05",
+      "source_url": "https://file.finance.sina.com.cn/211.154.219.97%3A9494/MRGG/CNSESH_STOCK/2026/2026-12/2026-12-05/692B3AD95E-21BAA42DE3D37AD53D74B1A54DC470E5.PDF",
+      "source_title": "*ST瑞茂第六次可能因股价低于1元终止上市风险提示（2026-142）",
+      "note": "公司12月5日公告确认12月4日复牌后收盘0.89元，连续14个实际交易日收盘低于1元，停牌日不计。20个交易日是触发门槛，本公告不是交易所终止上市决定。未核到精确公开时刻。"
     }
   ],
   "catalog": [
