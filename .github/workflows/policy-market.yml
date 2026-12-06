@@ -33,7 +33,7 @@ jobs:
       - name: Verify policy price processing
         env:
           PYTHONPATH: a-share-observer/scripts
-        run: python -m pytest -q a-share-observer/tests/test_policy_market.py
+        run: python -m pytest -q a-share-observer/tests
       - name: Collect from existing hithink-finance API
         env:
           HITHINK_FINANCE_API_KEY: ${{ secrets.HITHINK_FINANCE_API_KEY }}
