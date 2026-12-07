@@ -3681,6 +3681,230 @@
         "formal_rules_unchanged": true
       },
       "hash": "bd7a50414cbd604196958f6a6c6420463eff0dac51f6b3f3ffc3f617fc81a25f"
+    },
+    {
+      "sequence": 61,
+      "previous_hash": "bd7a50414cbd604196958f6a6c6420463eff0dac51f6b3f3ffc3f617fc81a25f",
+      "kind": "forecast",
+      "payload": {
+        "schema_version": 1,
+        "model_version": "breadth-trend-v1",
+        "issued_at": "2026-12-07T07:46:26.218030+00:00",
+        "issued_at_meaning": "generation_time_not_verified_publication",
+        "data_date": "2026-12-07",
+        "kind": "prospective_end_of_day",
+        "benchmark": "000300.SH",
+        "benchmark_name": "沪深300",
+        "reference_close": 3994.11,
+        "primary_horizon": 5,
+        "judgment": "down",
+        "label": "偏弱",
+        "analysis": "截至2026-12-07，沪深300近5个归档交易间隔变化-2.92%，上涨股票占比27.9%。两项同时偏弱，规则辅助结论为偏弱，重点观察宽度修复，而非断言持续下跌。",
+        "probabilities": null,
+        "thresholds_pct": {
+          "1": 0.5,
+          "5": 1.0,
+          "20": 2.0
+        },
+        "targets": [
+          {
+            "horizon": 1,
+            "judgment": "abstain",
+            "role": "辅助观察，不单独预测"
+          },
+          {
+            "horizon": 5,
+            "judgment": "down",
+            "role": "主判断"
+          },
+          {
+            "horizon": 20,
+            "judgment": "abstain",
+            "role": "辅助观察，不单独预测"
+          }
+        ],
+        "evidence": [
+          {
+            "id": "benchmark:2026-12-07",
+            "title": "沪深300价格与近5个归档交易间隔",
+            "date": "2026-12-07",
+            "values": {
+              "close": 3994.11,
+              "pct": -0.291578,
+              "change_5_sessions_pct": -2.921746485445942,
+              "start_date": "2026-11-30",
+              "input_points": [
+                [
+                  "2026-11-30",
+                  4114.32
+                ],
+                [
+                  "2026-12-01",
+                  4082.27
+                ],
+                [
+                  "2026-12-02",
+                  4076.09
+                ],
+                [
+                  "2026-12-03",
+                  4059.93
+                ],
+                [
+                  "2026-12-04",
+                  4005.79
+                ],
+                [
+                  "2026-12-07",
+                  3994.11
+                ]
+              ]
+            },
+            "inference": "价格动量提供趋势证据，不代表趋势必然延续；归档间隔不冒充已经核验的交易日历。",
+            "source": "站内真实日终归档；上游同花顺财经",
+            "available_at": "2026-12-07T15:45:39.026057+08:00",
+            "observed_at": "2026-12-07T07:46:26.218030+00:00",
+            "archive_sha256": "4d9c424b6e836fc9964af452f9f12d5a8d5f58d95d630177e426c374a0bc8ed0",
+            "archive_url": "data/history/2026-12-07.json",
+            "route": {
+              "page": "today",
+              "date": "2026-12-07",
+              "anchor": "market-index-section"
+            }
+          },
+          {
+            "id": "breadth:2026-12-07",
+            "title": "全市场上涨覆盖与中位数",
+            "date": "2026-12-07",
+            "values": {
+              "up": 1556,
+              "down": 3887,
+              "flat": 135,
+              "up_ratio": 0.27895302975977054,
+              "median_pct": -1.604,
+              "turnover_100m": 15851.22
+            },
+            "inference": "宽度反映涨跌是否由少数权重股驱动；弱宽度支持风险警示，也可能接近短期超跌反弹。",
+            "source": "站内真实日终归档；上游同花顺财经",
+            "available_at": "2026-12-07T15:45:39.026057+08:00",
+            "observed_at": "2026-12-07T07:46:26.218030+00:00",
+            "archive_sha256": "4d9c424b6e836fc9964af452f9f12d5a8d5f58d95d630177e426c374a0bc8ed0",
+            "archive_url": "data/history/2026-12-07.json",
+            "route": {
+              "page": "today",
+              "date": "2026-12-07",
+              "anchor": "kpi-grid"
+            }
+          },
+          {
+            "id": "style:2026-12-07",
+            "title": "权重与成长分化",
+            "date": "2026-12-07",
+            "values": {
+              "indices": [
+                {
+                  "name": "中证500",
+                  "code": "000905.SH",
+                  "close": 6354.94,
+                  "pct": -0.936861
+                },
+                {
+                  "name": "上证50",
+                  "code": "000016.SH",
+                  "close": 2822.08,
+                  "pct": -0.021965
+                },
+                {
+                  "name": "创业板指",
+                  "code": "399006.SZ",
+                  "close": 2301.0727,
+                  "pct": -2.252061
+                }
+              ]
+            },
+            "inference": "风格分化是反证检查：权重抗跌不代表多数股票止跌，成长回升也不等于广谱复苏。",
+            "source": "站内真实日终归档；上游同花顺财经",
+            "available_at": "2026-12-07T15:45:39.026057+08:00",
+            "observed_at": "2026-12-07T07:46:26.218030+00:00",
+            "archive_sha256": "4d9c424b6e836fc9964af452f9f12d5a8d5f58d95d630177e426c374a0bc8ed0",
+            "archive_url": "data/history/2026-12-07.json",
+            "route": {
+              "page": "today",
+              "date": "2026-12-07",
+              "anchor": "market-index-section"
+            }
+          }
+        ],
+        "counter_evidence": [
+          "单日极弱宽度可能伴随超跌反弹，不能线性外推。",
+          "重大新政策和海外冲击尚未纳入量化规则，可能改变当前方向。"
+        ],
+        "invalidation": [
+          "上涨覆盖重新超过55%且5个归档间隔动量转正，重新评估偏弱判断。",
+          "上涨覆盖低于45%且动量转负，重新评估偏强判断。",
+          "数据源修订、关键输入缺失或超过4个自然日未更新时停止沿用该判断。"
+        ],
+        "limitations": [
+          "规则辅助研究，未校准概率，未证明预测能力。",
+          "这是盘后数据研究，不是当日14:45可得数据；不回填历史预测。",
+          "宏观、政策、机构持仓和外围代理仅作背景，不冒充本规则的已量化输入。",
+          "指数变化以发出时已知收盘值作研究参照，包含之后开盘跳空；不是可成交策略收益。",
+          "到期评价须核验交易日历，缺失或迟到行情不作零处理。"
+        ],
+        "baseline": {
+          "always_up": "up",
+          "momentum_sign": "down"
+        },
+        "input_hash": "abab936aca5fc6e2195867f071f9ce2683834d68c98ad5796883937c800ed956",
+        "id": "research-20261207T074626Z-db34718a0d"
+      },
+      "hash": "dbaeddf0cb9b2bc38b558541cfc738a9898c908eeca538ddfd22dabedaea2d0a"
+    },
+    {
+      "sequence": 62,
+      "previous_hash": "dbaeddf0cb9b2bc38b558541cfc738a9898c908eeca538ddfd22dabedaea2d0a",
+      "kind": "evaluation",
+      "payload": {
+        "forecast_id": "research-20261130T074136Z-427af788b4",
+        "horizon": 5,
+        "due_date": "2026-12-07",
+        "evaluated_at": "2026-12-07T07:46:26.218030+00:00",
+        "status": "evaluated",
+        "actual_close": 3994.11,
+        "return_pct": -2.921746485445942,
+        "actual_class": "down",
+        "correct": false,
+        "baselines": {
+          "always_up": false,
+          "momentum_sign": false
+        },
+        "source_archive_hash": "4d9c424b6e836fc9964af452f9f12d5a8d5f58d95d630177e426c374a0bc8ed0",
+        "calendar_hash": "a0fbf232f060fb166eb0601fd2abdd13b96d3a801c3d081fedf0bb1926b21316"
+      },
+      "hash": "6cf4dcff3a52f860fcea470ca53d9a02850f01c86ecee921ebfe12bfd406f1ef"
+    },
+    {
+      "sequence": 63,
+      "previous_hash": "6cf4dcff3a52f860fcea470ca53d9a02850f01c86ecee921ebfe12bfd406f1ef",
+      "kind": "evaluation",
+      "payload": {
+        "forecast_id": "research-20261204T074921Z-7c475adbe7",
+        "horizon": 1,
+        "due_date": "2026-12-07",
+        "evaluated_at": "2026-12-07T07:46:26.218030+00:00",
+        "status": "abstained",
+        "actual_close": 3994.11,
+        "return_pct": -0.2915779409304986,
+        "actual_class": "flat",
+        "correct": null,
+        "baselines": {
+          "always_up": false,
+          "momentum_sign": false
+        },
+        "source_archive_hash": "4d9c424b6e836fc9964af452f9f12d5a8d5f58d95d630177e426c374a0bc8ed0",
+        "calendar_hash": "a0fbf232f060fb166eb0601fd2abdd13b96d3a801c3d081fedf0bb1926b21316"
+      },
+      "hash": "bf871dc219b6ecaacdc02fca12fba29b41efc7df89706344d9fcd8d6e723800a"
     }
   ]
 }
