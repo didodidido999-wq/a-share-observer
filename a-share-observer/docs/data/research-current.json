@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-07T07:46:26.218030+00:00",
+  "generated_at": "2026-12-07T07:50:17.166176+00:00",
   "current": {
     "schema_version": 1,
     "model_version": "breadth-trend-v1",
@@ -3918,22 +3918,22 @@
       "forecast_id": "research-20261207T074626Z-db34718a0d",
       "horizon": 1,
       "judgment": "abstain",
-      "due_date": null,
-      "status": "not_activated"
+      "due_date": "2026-12-08",
+      "status": "pending"
     },
     {
       "forecast_id": "research-20261207T074626Z-db34718a0d",
       "horizon": 5,
       "judgment": "down",
-      "due_date": null,
-      "status": "not_activated"
+      "due_date": "2026-12-14",
+      "status": "pending"
     },
     {
       "forecast_id": "research-20261207T074626Z-db34718a0d",
       "horizon": 20,
       "judgment": "abstain",
       "due_date": null,
-      "status": "not_activated"
+      "status": "calendar_missing"
     }
   ],
   "reviews": [
@@ -4002,7 +4002,7 @@
     }
   ],
   "background": {
-    "observed_at": "2026-12-07T07:46:26.218030+00:00",
+    "observed_at": "2026-12-07T07:50:17.166176+00:00",
     "items": [
       {
         "title": "三季度经济：增长与需求分项",
@@ -4877,7 +4877,8 @@
     "research-20261201T074535Z-d9a1ac0351": "2026-12-01T07:50:03.143243+00:00",
     "research-20261202T075102Z-124ba97378": "2026-12-02T08:40:00.334227+00:00",
     "research-20261203T075428Z-83514108b6": "2026-12-03T07:58:13.570841+00:00",
-    "research-20261204T074921Z-7c475adbe7": "2026-12-04T07:52:00.270214+00:00"
+    "research-20261204T074921Z-7c475adbe7": "2026-12-04T07:52:00.270214+00:00",
+    "research-20261207T074626Z-db34718a0d": "2026-12-07T07:50:17.166176+00:00"
   },
   "calendar_status": "verified_file_present",
   "review_policy": "每日记录与核对；每周复盘错误；每月候选版本影子检验。保留原预测，禁止事后调参美化成绩。尚未证明准确率提升。"
