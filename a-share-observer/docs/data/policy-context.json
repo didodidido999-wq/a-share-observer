@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-06T13:46:39.019692+00:00",
+  "checked_at": "2026-12-07T13:50:55.824767+00:00",
   "records": [
     {
       "id": "nbs-2026q3-gdp-v1",
@@ -1917,6 +1917,57 @@
       ],
       "interpretation": "离岸人民币国债供给安排，仅作背景；与在岸公开市场资金及股票市场资金流分开。",
       "limitations": "原公告仅列公开日期；9:30至10:30是投标而非公开时间。实际中标和交收尚未发生；发行结果须另核。"
+    },
+    {
+      "id": "xinhua-20261207-politburo-2027-economy-v1",
+      "revision": 1,
+      "supersedes": null,
+      "kind": "policy",
+      "source_name": "新华网（新华社通稿）",
+      "source_url": "https://www3.xinhuanet.com/politics/20261207/926182fb39e54137b7fe30bed5f37653/c.html",
+      "title": "中央政治局分析研究2027年经济工作",
+      "published_at": "2026-12-07T14:07:33+08:00",
+      "published_date": "2026-12-07",
+      "published_precision": "datetime",
+      "observed_at": "2026-12-07T13:50:55.824767+00:00",
+      "available_at": "2026-12-07T13:50:55.824767+00:00",
+      "period": "2026-12-07会议；部署2027年经济工作",
+      "summary": "会议提出更加积极有效的财政政策、适度宽松的货币政策，把扩大内需和就业优先摆在突出位置，加强政策协调。",
+      "metrics": [],
+      "interpretation": "这是2027年宏观政策方向，不是资金已投放或股市资金已入场。",
+      "limitations": "通稿不提供具体赤字率、降准降息幅度或实施日程；本条晚间留存，不倒填当日14:45研究。"
+    },
+    {
+      "id": "pbc-20261207-overnight-repo-result-v1",
+      "revision": 1,
+      "supersedes": null,
+      "kind": "policy",
+      "source_name": "中国人民银行公开市场业务操作室",
+      "source_url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026120708542411321/index.html",
+      "title": "央行开展3045亿元隔夜逆回购",
+      "published_at": "2026-12-07T09:20:30+08:00",
+      "published_date": "2026-12-07",
+      "published_precision": "datetime",
+      "observed_at": "2026-12-07T13:50:55.824767+00:00",
+      "available_at": "2026-12-07T13:50:55.824767+00:00",
+      "period": "2026-12-07隔夜操作",
+      "summary": "央行以固定利率、数量招标方式进行隔夜逆回购，投标量与中标量均为3045亿元，操作利率1.25%。",
+      "metrics": [
+        {
+          "name": "中标量",
+          "value": 3045,
+          "unit": "亿元",
+          "basis": "公开市场业务公告第237号隔夜操作总额"
+        },
+        {
+          "name": "操作利率",
+          "value": 1.25,
+          "unit": "%",
+          "basis": "隔夜逆回购操作利率"
+        }
+      ],
+      "interpretation": "仅记录已披露的隔夜操作总额与利率。",
+      "limitations": "不等于当日总净投放，不是12月4日8000亿元买断式逆回购结果，也不是股市流入。"
     }
   ],
   "events": [
