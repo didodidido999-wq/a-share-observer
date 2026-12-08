@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-07T13:50:55.824767+00:00",
+  "checked_at": "2026-12-08T13:50:57.129183+00:00",
   "records": [
     {
       "id": "nbs-2026q3-gdp-v1",
@@ -1968,6 +1968,77 @@
       ],
       "interpretation": "仅记录已披露的隔夜操作总额与利率。",
       "limitations": "不等于当日总净投放，不是12月4日8000亿元买断式逆回购结果，也不是股市流入。"
+    },
+    {
+      "revision": 1,
+      "supersedes": null,
+      "kind": "policy",
+      "observed_at": "2026-12-08T13:50:57.129183+00:00",
+      "available_at": "2026-12-08T13:50:57.129183+00:00",
+      "id": "mof-mohrss-20261207-national-social-security-fund-rules-v1",
+      "source_name": "财政部、人力资源社会保障部",
+      "source_url": "https://tfs.mof.gov.cn/caizhengbuling/202612/t20261207_4006050.htm",
+      "title": "全国社保基金境内投资新规将于2027年1月1日施行",
+      "published_at": null,
+      "published_date": "2026-12-07",
+      "published_precision": "date",
+      "availability_boundary": "2026-12-08T00:00:00+08:00",
+      "period": "2026-12-07公开；2027-01-01施行",
+      "summary": "第117号令按成本统一管理境内外投资。第17条第三项把股票、存托凭证、混合型和股票型公募基金、基础设施REITs及上市公司优先股合并计算，上限40%。第19条规定同一管理人对同一发行人证券或同一基金份额上限10%，另受其管理资产总值10%限制；单个组合的证券或基金份额上限仍为5%。",
+      "metrics": [
+        {
+          "name": "第17条第三项组合上限",
+          "value": 40,
+          "unit": "%",
+          "basis": "按成本合计境内外相关资产，不是A股单项比例"
+        },
+        {
+          "name": "第19条单个管理人持有份额上限",
+          "value": 10,
+          "unit": "%",
+          "basis": "以同一发行人证券或同一基金份额计，另受管理资产占比限制"
+        },
+        {
+          "name": "第19条单个投资组合持有份额上限",
+          "value": 5,
+          "unit": "%",
+          "basis": "以同一发行人证券或同一基金份额计"
+        }
+      ],
+      "interpretation": "此前第12号令第28条已对股票和证券投资基金设40%上限，但计算范围不同；第29条的单个管理人同一证券或基金份额上限为5%。新规调整投资范围和集中度管理，不等于新增40%的A股额度。",
+      "limitations": "适用于全国社会保障基金，不等同于地方基本养老保险基金。公开页仅列日期，11月27日是签署日；尚无由此核实的实际增仓、资金流或成交。"
+    },
+    {
+      "revision": 1,
+      "supersedes": null,
+      "kind": "policy",
+      "observed_at": "2026-12-08T13:50:57.129183+00:00",
+      "available_at": "2026-12-08T13:50:57.129183+00:00",
+      "id": "pbc-20261208-overnight-repo-result-v1",
+      "source_name": "中国人民银行公开市场业务操作室",
+      "source_url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026120808504175049/index.html",
+      "title": "央行开展1855亿元隔夜逆回购",
+      "published_at": "2026-12-08T09:20:30+08:00",
+      "published_date": "2026-12-08",
+      "published_precision": "datetime",
+      "period": "2026-12-08隔夜操作",
+      "summary": "公开市场业务公告第238号：隔夜逆回购以固定利率、数量招标开展，投标与中标量均为1855亿元，利率1.25%。",
+      "metrics": [
+        {
+          "name": "中标量",
+          "value": 1855,
+          "unit": "亿元",
+          "basis": "公告第238号隔夜逆回购总额"
+        },
+        {
+          "name": "操作利率",
+          "value": 1.25,
+          "unit": "%",
+          "basis": "隔夜操作利率"
+        }
+      ],
+      "interpretation": "记录当天已披露的操作额及成本。",
+      "limitations": "不是当日净投放；未合并到期资金，也不代表资金进入股市。"
     }
   ],
   "events": [
