@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
-  "as_of": "2026-12-07",
-  "updated_at": "2026-12-07",
+  "as_of": "2026-12-08",
+  "updated_at": "2026-12-08",
   "scope": "人工整理的部分核验观察池；含历史资金证据与单独标识的PCF估算线索，非全量名单、实时持仓或投资评级。",
   "coverage": {
-    "loan": "证监会截至2026-10末902家发行人、1110单公告为回填基准；本文件仅部分候选；11月26日四大行合计超6000亿为合同及额度承诺不同口径，非实际提款；新增案例仍非全量。 12月4日中国证券报援引Wind：11月2日以来超200家公司披露承诺、合计上限超400亿元（非成交，非官方历史902家对账）；https://www.stcn.com/article/detail/4366000.html 。12月6日补录通富微电、臻宝科技承诺与百联股份历史承诺、最新执行。",
+    "loan": "证监会截至2026-10末902家发行人、1110单公告为回填基准；本文件仅部分候选；11月26日四大行合计超6000亿为合同及额度承诺不同口径，非实际提款；新增案例仍非全量。 12月4日中国证券报援引Wind：11月2日以来超200家公司披露承诺、合计上限超400亿元（非成交，非官方历史902家对账）；https://www.stcn.com/article/detail/4366000.html 。12月6日补录通富微电、臻宝科技承诺与百联股份历史承诺、最新执行。 12月7—8日增补6项承诺上限合计4.55亿元，非实际买入；德福科技补核公告全文镜像。",
     "swap": "第三批互换便利已知操作规模1000亿元；逐只股票买入名单未披露",
     "insurance": "仅部分有公开持仓证据的候选，未完成险资全部账户核查",
     "state": "国新诚通等仅部分公开事件",
-    "etf": "历史基准：2026-11-16前十大去重107只。11月23日上市首日PCF媒体估算926只；本池仅含少量具名样本，PCF为申赎篮子估算，不是实仓或实际买入。 11月26日第三方PCF估计股票资产248.2亿元、787只，非真实总持仓；581080、158900、581000已取得第三方镜像申赎基本信息及部分证券数量、现金替代标志，原始交易所清单未成功提取，不入实际成交记录。 12月2日第三方份额：581080 14.20亿份、158900 11.68亿份；非逐股交易。 12月4日第三方PCF基本信息及部分篮子：581080、158900（https://money.finance.sina.com.cn/fund/go.php/vAkFundInfo_JJSGSHCFGXX/q/581080.phtml；https://money.finance.sina.com.cn/fund/go.php/vAkFundInfo_JJSGSHCFGXX/q/158900.phtml）；交易所原始清单仍未取得。581080第三方披露12月4日13.62亿份、当日减少1800万份（https://stock.stockstar.com/RB2026120500004282.shtml）；不等于逐股卖出。；2026-12-07第三方PCF比较有篮子数量变化，158900睿创微纳、腾景科技各新增篮子200股，非真实成交；未取得交易所原始全量清单。"
+    "etf": "历史基准：2026-11-16前十大去重107只。11月23日上市首日PCF媒体估算926只；本池仅含少量具名样本，PCF为申赎篮子估算，不是实仓或实际买入。 11月26日第三方PCF估计股票资产248.2亿元、787只，非真实总持仓；581080、158900、581000已取得第三方镜像申赎基本信息及部分证券数量、现金替代标志，原始交易所清单未成功提取，不入实际成交记录。 12月2日第三方份额：581080 14.20亿份、158900 11.68亿份；非逐股交易。 12月4日第三方PCF基本信息及部分篮子：581080、158900（https://money.finance.sina.com.cn/fund/go.php/vAkFundInfo_JJSGSHCFGXX/q/581080.phtml；https://money.finance.sina.com.cn/fund/go.php/vAkFundInfo_JJSGSHCFGXX/q/158900.phtml）；交易所原始清单仍未取得。581080第三方披露12月4日13.62亿份、当日减少1800万份（https://stock.stockstar.com/RB2026120500004282.shtml）；不等于逐股卖出。；2026-12-07第三方PCF比较有篮子数量变化，158900睿创微纳、腾景科技各新增篮子200股，非真实成交；未取得交易所原始全量清单。 12月7日第三方份额：581080降至13.46亿份（减少1600万份），158900降至10.76亿份（减少1400万份）；非真实逐股卖出。"
   },
   "overview": [
     {
@@ -2315,9 +2315,9 @@
     {
       "code": "301511",
       "name": "德福科技",
-      "source": "https://api3.cls.cn/share/article/2554960?app=&os=android&sv=851",
-      "funding": "权威媒体转述贷款承诺上限1.8亿元；原公告及实际提款待核",
-      "basis": "财联社12月7日转述公司公告，交行九江分行，3年，1.55%；11月27日新计划1—2亿元，维护公司价值及股东权益，非1月已完成旧方案。原始新公告尚未取得，不计实际买入。",
+      "source": "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12744433&stockid=301511",
+      "funding": "公司公告全文镜像：贷款承诺上限1.8亿元；实际签约、提款未知",
+      "basis": "交行九江分行，3年，1.55%，承诺函有效至2027-06-02；11月27日新计划1—2亿元，维护公司价值及股东权益，非1月已完成旧方案。实际成交待核。",
       "tags": [
         "loan"
       ],
@@ -2330,6 +2330,120 @@
       "subject": "上市公司",
       "kind": "公司回购",
       "observed_at": "2026-12-07"
+    },
+    {
+      "code": "603118",
+      "name": "共进股份",
+      "tags": [
+        "loan"
+      ],
+      "status": "loan",
+      "action": "公司回购专项贷款承诺",
+      "event_date": null,
+      "disclosed": "2026-12-08",
+      "quantity": "未知",
+      "cash": "实际成交未确认",
+      "funding": "贷款承诺上限1.8亿元；实际签约、提款及用贷成交未知",
+      "source": "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12745222&stockid=603118",
+      "subject": "上市公司",
+      "kind": "公司回购",
+      "basis": "1.5—2亿；员工持股/激励；中国银行前海蛇口分行3年；公司公告全文镜像；承诺不等于实际买入。",
+      "observed_at": "2026-12-08"
+    },
+    {
+      "code": "603976",
+      "name": "正川股份",
+      "tags": [
+        "loan"
+      ],
+      "status": "loan",
+      "action": "公司回购专项贷款承诺",
+      "event_date": null,
+      "disclosed": "2026-12-08",
+      "quantity": "未知",
+      "cash": "实际成交未确认",
+      "funding": "贷款承诺上限0.9亿元；实际签约、提款及用贷成交未知",
+      "source": "https://static.cninfo.com.cn/finalpage/2026-12-08/1225711971.PDF",
+      "subject": "上市公司",
+      "kind": "公司回购",
+      "basis": "0.5—1亿；员工持股12个月与维护公司价值3个月；中信银行重庆分行≤36个月；公司公告原件；承诺不等于实际买入。",
+      "observed_at": "2026-12-08"
+    },
+    {
+      "code": "300749",
+      "name": "顶固集创",
+      "tags": [
+        "loan"
+      ],
+      "status": "loan",
+      "action": "公司回购专项贷款承诺",
+      "event_date": null,
+      "disclosed": "2026-12-08",
+      "quantity": "未知",
+      "cash": "实际成交未确认",
+      "funding": "贷款承诺上限0.36亿元；实际签约、提款及用贷成交未知",
+      "source": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12745745&stockid=300749",
+      "subject": "上市公司",
+      "kind": "公司回购",
+      "basis": "0.2—0.4亿；股权激励或员工持股；招商银行中山分行≤3年；公司公告全文镜像；承诺不等于实际买入。",
+      "observed_at": "2026-12-08"
+    },
+    {
+      "code": "603790",
+      "name": "雅运股份",
+      "tags": [
+        "loan"
+      ],
+      "status": "loan",
+      "action": "公司回购专项贷款承诺",
+      "event_date": null,
+      "disclosed": "2026-12-08",
+      "quantity": "未知",
+      "cash": "实际成交未确认",
+      "funding": "贷款承诺上限0.5亿元；实际签约、提款及用贷成交未知",
+      "source": "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?CompanyCode=80565771&gather=1&id=12745147",
+      "subject": "上市公司",
+      "kind": "公司回购",
+      "basis": "0.4—0.8亿；员工持股或股权激励；浦发银行嘉定支行3年；公司公告全文镜像；承诺不等于实际买入。",
+      "observed_at": "2026-12-08"
+    },
+    {
+      "code": "300054",
+      "name": "鼎龙股份",
+      "tags": [
+        "loan"
+      ],
+      "status": "loan",
+      "action": "公司回购专项贷款承诺",
+      "event_date": null,
+      "disclosed": "2026-12-08",
+      "quantity": "未知",
+      "cash": "实际成交未确认",
+      "funding": "贷款承诺上限0.45亿元；实际签约、提款及用贷成交未知",
+      "source": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12744691&stockid=300054",
+      "subject": "上市公司",
+      "kind": "公司回购",
+      "basis": "第六期0.3—0.5亿；维护公司价值及股东权益；招商银行武汉分行36个月；公司公告全文镜像；承诺不等于实际买入。",
+      "observed_at": "2026-12-08"
+    },
+    {
+      "code": "300980",
+      "name": "祥源新材",
+      "tags": [
+        "loan"
+      ],
+      "status": "loan",
+      "action": "公司回购专项贷款承诺",
+      "event_date": null,
+      "disclosed": "2026-12-07",
+      "quantity": "未知",
+      "cash": "实际成交未确认",
+      "funding": "贷款承诺上限0.54亿元；实际签约、提款及用贷成交未知",
+      "source": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12745675&stockid=300980",
+      "subject": "上市公司",
+      "kind": "公司回购",
+      "basis": "0.3—0.6亿；出售；中信银行武汉分行≤3年；截至11月30日未成交，后续待核；公司公告全文镜像；承诺不等于实际买入。",
+      "observed_at": "2026-12-08"
     }
   ]
 }
