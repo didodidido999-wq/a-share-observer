@@ -935,9 +935,10 @@
           "volume_ratio": 0.7377121752548632,
           "turnover_100m": 23.33,
           "industry_pct_1d": -0.542335,
-          "industry_pct_5d": null,
-          "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_pct_5d": -1.2736495813366777,
+          "relative_5d": 0.08317339086049147,
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -1159,9 +1160,10 @@
           "volume_ratio": 0.6853181566309566,
           "turnover_100m": 11.873,
           "industry_pct_1d": -0.542335,
-          "industry_pct_5d": null,
-          "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_pct_5d": -1.2736495813366777,
+          "relative_5d": -0.2827706521263518,
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -1399,9 +1401,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -0.542335,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -1.2736495813366777,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -1610,9 +1613,10 @@
           "volume_ratio": 0.7740460624706235,
           "turnover_100m": 14.492,
           "industry_pct_1d": -1.05024,
-          "industry_pct_5d": null,
-          "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_pct_5d": -2.72745747933798,
+          "relative_5d": 2.062676013842124,
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -1824,9 +1828,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -1.05024,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -2.72745747933798,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -2035,9 +2040,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -0.542335,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -1.2736495813366777,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -2281,9 +2287,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -0.113904,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -2.161329777535026,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -2527,9 +2534,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -0.113904,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -2.161329777535026,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -2756,9 +2764,10 @@
           "volume_ratio": 1.1254094525035097,
           "turnover_100m": 11.063,
           "industry_pct_1d": 0.242374,
-          "industry_pct_5d": null,
-          "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_pct_5d": -1.4826522358097338,
+          "relative_5d": 3.832198814540144,
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -3001,9 +3010,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -0.113904,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -2.161329777535026,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -3228,9 +3238,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -0.920264,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -1.8814737016780048,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -3457,9 +3468,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": 0.242374,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -1.4826522358097338,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -3703,9 +3715,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": 0.242374,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -1.4826522358097338,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -3932,9 +3945,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -0.618654,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -1.3640757377608503,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -4143,9 +4157,10 @@
           "volume_ratio": 0.5895722657319677,
           "turnover_100m": 19.377,
           "industry_pct_1d": -0.423071,
-          "industry_pct_5d": null,
-          "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_pct_5d": -6.4650193193738215,
+          "relative_5d": -4.360347585163671,
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -4409,9 +4424,10 @@
           "volume_ratio": 0.7755466405881003,
           "turnover_100m": 79.145,
           "industry_pct_1d": -1.447318,
-          "industry_pct_5d": null,
-          "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_pct_5d": -6.570824760388794,
+          "relative_5d": 0.3584187453511962,
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -4639,9 +4655,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -1.197969,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -3.916645857284562,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -4850,9 +4867,10 @@
           "volume_ratio": 0.5684217515437222,
           "turnover_100m": 8.561,
           "industry_pct_1d": -1.447318,
-          "industry_pct_5d": null,
-          "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_pct_5d": -6.570824760388794,
+          "relative_5d": -1.2902355686788436,
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -5117,9 +5135,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -1.197969,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -3.916645857284562,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -5328,9 +5347,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -1.197969,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -3.916645857284562,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -5579,9 +5599,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -0.978197,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -3.9299375048788443,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -5844,9 +5865,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -1.197969,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -3.916645857284562,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -6143,9 +6165,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -0.063865,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -2.3931246333812606,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -6377,9 +6400,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -0.063865,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -2.3931246333812606,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -6598,9 +6622,10 @@
           "volume_ratio": 0.7858208228090032,
           "turnover_100m": 20.969,
           "industry_pct_1d": 0.946712,
-          "industry_pct_5d": null,
-          "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_pct_5d": 0.9229435912397665,
+          "relative_5d": -3.736496196747996,
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -6817,9 +6842,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -1.162381,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -4.414061872305808,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -7080,9 +7106,10 @@
           "volume_ratio": 0.6832220851974541,
           "turnover_100m": 123.545,
           "industry_pct_1d": -0.915715,
-          "industry_pct_5d": null,
-          "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_pct_5d": -7.034161141667927,
+          "relative_5d": -11.180189558884024,
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -7299,9 +7326,10 @@
           "volume_ratio": 0.6443085593935438,
           "turnover_100m": 113.313,
           "industry_pct_1d": -0.915715,
-          "industry_pct_5d": null,
-          "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_pct_5d": -7.034161141667927,
+          "relative_5d": -13.048729208814091,
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -7527,9 +7555,10 @@
           "volume_ratio": 0.6534271950128279,
           "turnover_100m": 39.579,
           "industry_pct_1d": 1.187712,
-          "industry_pct_5d": null,
-          "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_pct_5d": -1.6603414072945522,
+          "relative_5d": -4.593189666151764,
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -7789,9 +7818,10 @@
           "volume_ratio": 0.8698845243271973,
           "turnover_100m": 54.012,
           "industry_pct_1d": 1.187712,
-          "industry_pct_5d": null,
-          "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_pct_5d": -1.6603414072945522,
+          "relative_5d": -2.7665558343804464,
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -8007,9 +8037,10 @@
           "volume_ratio": 0.9013171909394306,
           "turnover_100m": 50.773,
           "industry_pct_1d": 1.010339,
-          "industry_pct_5d": null,
-          "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_pct_5d": -2.668215636904403,
+          "relative_5d": 1.464490903767901,
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -8244,9 +8275,10 @@
           "volume_ratio": 0.7490989547092809,
           "turnover_100m": 38.326,
           "industry_pct_1d": -0.954648,
-          "industry_pct_5d": null,
-          "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_pct_5d": 5.669162176798892,
+          "relative_5d": -3.4432759443174366,
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -8511,9 +8543,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -1.11088,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -0.7776532496352906,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -8714,9 +8747,10 @@
           "volume_ratio": 0.6883239377920113,
           "turnover_100m": 6.276,
           "industry_pct_1d": -1.11088,
-          "industry_pct_5d": null,
-          "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_pct_5d": -0.7776532496352906,
+          "relative_5d": -0.579513251523267,
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -8920,9 +8954,10 @@
           "volume_ratio": 0.7340828866518498,
           "turnover_100m": 4.492,
           "industry_pct_1d": -1.11088,
-          "industry_pct_5d": null,
-          "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_pct_5d": -0.7776532496352906,
+          "relative_5d": -0.11720133649446574,
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -9125,9 +9160,10 @@
           "volume_ratio": 0.8085082994393757,
           "turnover_100m": 2.942,
           "industry_pct_1d": -1.11088,
-          "industry_pct_5d": null,
-          "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_pct_5d": -0.7776532496352906,
+          "relative_5d": 1.094610460411849,
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -9328,9 +9364,10 @@
           "volume_ratio": 1.1130472458744631,
           "turnover_100m": 11.817,
           "industry_pct_1d": -1.164501,
-          "industry_pct_5d": null,
-          "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_pct_5d": -1.5643298065868727,
+          "relative_5d": 2.972780510812223,
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -9532,9 +9569,10 @@
           "volume_ratio": 0.7529603444764483,
           "turnover_100m": 5.176,
           "industry_pct_1d": -1.164501,
-          "industry_pct_5d": null,
-          "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_pct_5d": -1.5643298065868727,
+          "relative_5d": -0.7062472984273205,
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -9768,9 +9806,10 @@
           "volume_ratio": 0.48434043544067995,
           "turnover_100m": 8.32,
           "industry_pct_1d": -2.19563,
-          "industry_pct_5d": null,
-          "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_pct_5d": -7.618328888253112,
+          "relative_5d": 6.09183981312591,
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -9981,9 +10020,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -0.866455,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -1.4099712728659841,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -10197,9 +10237,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -1.888694,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -1.5803485467461131,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -10396,9 +10437,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -1.360292,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -1.3794650655395868,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -10591,9 +10633,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -1.888694,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -1.5803485467461131,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -10806,9 +10849,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -0.722276,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -1.5816359023500093,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -11003,9 +11047,10 @@
           "volume_ratio": 2.090050027793218,
           "turnover_100m": 2.256,
           "industry_pct_1d": -0.722276,
-          "industry_pct_5d": null,
-          "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_pct_5d": -1.5816359023500093,
+          "relative_5d": 1.0260803467944557,
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -11198,9 +11243,10 @@
           "volume_ratio": 0.9419659365279621,
           "turnover_100m": 8.661,
           "industry_pct_1d": -0.53827,
-          "industry_pct_5d": null,
-          "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_pct_5d": -0.7204874830351926,
+          "relative_5d": -0.4591371818441603,
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -11393,9 +11439,10 @@
           "volume_ratio": 0.740828796272081,
           "turnover_100m": 6.232,
           "industry_pct_1d": -0.53827,
-          "industry_pct_5d": null,
-          "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_pct_5d": -0.7204874830351926,
+          "relative_5d": 0.23661651529325312,
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -11591,9 +11638,10 @@
           "volume_ratio": 1.029391676532192,
           "turnover_100m": 27.129,
           "industry_pct_1d": -1.308125,
-          "industry_pct_5d": null,
-          "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_pct_5d": -1.2182636072940012,
+          "relative_5d": 0.2103442408433187,
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -11791,9 +11839,10 @@
           "volume_ratio": 1.1459361461179625,
           "turnover_100m": 44.119,
           "industry_pct_1d": 0.8467,
-          "industry_pct_5d": null,
-          "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_pct_5d": 0.8427390865030526,
+          "relative_5d": 0.5147269768453588,
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -11991,9 +12040,10 @@
           "volume_ratio": 1.1556939641007185,
           "turnover_100m": 14.77,
           "industry_pct_1d": -0.10898,
-          "industry_pct_5d": null,
-          "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_pct_5d": 0.6500823772771946,
+          "relative_5d": -0.2808061586656585,
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -12219,9 +12269,10 @@
           "volume_ratio": 0.6458813270339568,
           "turnover_100m": 19.85,
           "industry_pct_1d": -1.938537,
-          "industry_pct_5d": null,
-          "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_pct_5d": 0.11525342429248298,
+          "relative_5d": 0.7781874124911159,
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -12406,9 +12457,10 @@
           "volume_ratio": 2.7417160236913722,
           "turnover_100m": 41.106,
           "industry_pct_1d": -1.938537,
-          "industry_pct_5d": null,
-          "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_pct_5d": 0.11525342429248298,
+          "relative_5d": -2.396526926423348,
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -12638,9 +12690,10 @@
           "volume_ratio": 0.7256745707277187,
           "turnover_100m": 8.165,
           "industry_pct_1d": 0.488422,
-          "industry_pct_5d": null,
-          "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_pct_5d": 9.990233553604977,
+          "relative_5d": -5.608314734416786,
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -12836,9 +12889,10 @@
           "volume_ratio": 0.7529580098421342,
           "turnover_100m": 47.677,
           "industry_pct_1d": -1.448084,
-          "industry_pct_5d": null,
-          "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_pct_5d": 3.7219325162270778,
+          "relative_5d": -0.9401430468051641,
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -13023,9 +13077,10 @@
           "volume_ratio": 0.8173322707725619,
           "turnover_100m": 21.743,
           "industry_pct_1d": -1.448084,
-          "industry_pct_5d": null,
-          "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_pct_5d": 3.7219325162270778,
+          "relative_5d": 0.16365841739407472,
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -13211,9 +13266,10 @@
           "volume_ratio": 0.8085778367739276,
           "turnover_100m": 7.066,
           "industry_pct_1d": -2.115669,
-          "industry_pct_5d": null,
-          "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_pct_5d": -2.819086178735586,
+          "relative_5d": 4.623778378454868,
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -13398,9 +13454,10 @@
           "volume_ratio": 0.7034146456655724,
           "turnover_100m": 11.915,
           "industry_pct_1d": -1.384354,
-          "industry_pct_5d": null,
-          "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_pct_5d": -2.043792229050556,
+          "relative_5d": 6.798738272216021,
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -13603,9 +13660,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -1.384354,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -2.043792229050556,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -13792,9 +13850,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -1.384354,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -2.043792229050556,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -14020,9 +14079,10 @@
           "volume_ratio": 1.2003085032732927,
           "turnover_100m": 19.765,
           "industry_pct_1d": -1.221402,
-          "industry_pct_5d": null,
-          "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_pct_5d": -3.320159767975739,
+          "relative_5d": 5.095479907673061,
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -14295,9 +14355,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -1.549725,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -5.683395405435299,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -14548,9 +14609,10 @@
           "volume_ratio": 0.5076839345275088,
           "turnover_100m": 27.611,
           "industry_pct_1d": -2.87068,
-          "industry_pct_5d": null,
-          "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_pct_5d": -12.679618671147585,
+          "relative_5d": 0.3044955530949629,
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -14807,9 +14869,10 @@
           "volume_ratio": 2.0518590208887812,
           "turnover_100m": 50.882,
           "industry_pct_1d": 0.946712,
-          "industry_pct_5d": null,
-          "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_pct_5d": 0.9229435912397665,
+          "relative_5d": 3.5646246319257946,
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -15051,9 +15114,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -1.271507,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -5.333813628147022,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -15287,9 +15351,10 @@
           "volume_ratio": null,
           "turnover_100m": 9.472,
           "industry_pct_1d": -0.394553,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -4.960189711184581,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -15531,9 +15596,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": 0.155306,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -2.801861006137052,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -15765,9 +15831,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -1.459473,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -1.0317817735590706,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -15985,9 +16052,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -1.303662,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -3.507984911513795,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -16227,9 +16295,10 @@
           "volume_ratio": 0.46325170031452456,
           "turnover_100m": 27.572,
           "industry_pct_1d": -2.458621,
-          "industry_pct_5d": null,
-          "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_pct_5d": -8.561284013421066,
+          "relative_5d": -1.9796313818632463,
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -16492,9 +16561,10 @@
           "volume_ratio": 0.6304068230154625,
           "turnover_100m": 35.095,
           "industry_pct_1d": -2.87068,
-          "industry_pct_5d": null,
-          "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_pct_5d": -12.679618671147585,
+          "relative_5d": -2.6098153723213127,
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -16708,9 +16778,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -1.332804,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -3.203653793622596,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -16907,9 +16978,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -2.250382,
-          "industry_pct_5d": null,
+          "industry_pct_5d": 0.7968009796865294,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -17104,9 +17176,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -1.92975,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -0.864937327352644,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -17346,9 +17419,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -1.621447,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -3.200089898168179,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -17541,9 +17615,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -0.886566,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -2.3673137038729086,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -17783,9 +17858,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -0.07651,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -1.424156594749093,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -18034,9 +18110,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -1.72825,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -4.306100652525224,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -18285,9 +18362,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -2.546001,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -8.894916940487462,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -18480,9 +18558,10 @@
           "volume_ratio": 0.7757557063541024,
           "turnover_100m": 6.539,
           "industry_pct_1d": -1.487499,
-          "industry_pct_5d": null,
-          "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_pct_5d": -4.617249865760876,
+          "relative_5d": 6.644899635346125,
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -18713,9 +18792,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -0.394553,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -4.960189711184581,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -18958,9 +19038,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -0.00283216,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -2.0996994154400372,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -19153,9 +19234,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -1.692939,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -2.4417894182123367,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -19397,9 +19479,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -0.733485,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -0.3244288297268416,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -19618,9 +19701,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -0.722276,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -1.5816359023500093,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -19865,9 +19949,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -1.271507,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -5.333813628147022,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -20114,9 +20199,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -0.233475,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -4.922148582915664,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -20372,9 +20458,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -2.87068,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -12.679618671147585,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -20614,9 +20701,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": 0.69902,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -4.677596832718079,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -20893,9 +20981,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -0.381919,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -3.0045230291716463,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -21144,9 +21233,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -0.00283216,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -2.0996994154400372,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -21388,9 +21478,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -2.239428,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -5.8412513834274264,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -21599,9 +21690,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -2.69098,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -0.7155497759932294,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -21827,9 +21919,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -1.60514,
-          "industry_pct_5d": null,
+          "industry_pct_5d": 0.588550474253835,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -22049,9 +22142,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -0.772475,
-          "industry_pct_5d": null,
+          "industry_pct_5d": 1.7369659327251208,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -22294,9 +22388,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -0.021743,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -3.130214754270799,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -22563,9 +22658,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -1.549725,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -5.683395405435299,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -22815,9 +22911,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -0.231317,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -3.124565132980772,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -23057,9 +23154,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -1.197969,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -3.916645857284562,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -23269,9 +23367,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -0.542335,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -1.2736495813366777,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -23454,9 +23553,10 @@
           "volume_ratio": 0.9154431085704481,
           "turnover_100m": 17.071,
           "industry_pct_1d": -0.876427,
-          "industry_pct_5d": null,
-          "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_pct_5d": -2.5496043726545348,
+          "relative_5d": 0.6212297170071546,
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -23640,9 +23740,10 @@
           "volume_ratio": 1.1065935630874395,
           "turnover_100m": 15.541,
           "industry_pct_1d": -0.805292,
-          "industry_pct_5d": null,
-          "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_pct_5d": -0.18256077756353406,
+          "relative_5d": 0.5648545401389926,
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -23818,9 +23919,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -0.12894,
-          "industry_pct_5d": null,
+          "industry_pct_5d": 0.6377557475190754,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -24037,9 +24139,10 @@
           "volume_ratio": 0.6606780643291801,
           "turnover_100m": 2.736,
           "industry_pct_1d": -0.53827,
-          "industry_pct_5d": null,
-          "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_pct_5d": -0.7204874830351926,
+          "relative_5d": 2.7543857881199285,
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -24258,9 +24361,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -0.53827,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -0.7204874830351926,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -24453,9 +24557,10 @@
           "volume_ratio": 0.593400081095412,
           "turnover_100m": 3.805,
           "industry_pct_1d": -1.459473,
-          "industry_pct_5d": null,
-          "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_pct_5d": -1.0317817735590706,
+          "relative_5d": 2.6278529828899666,
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -24649,9 +24754,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -1.459473,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -1.0317817735590706,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -24833,9 +24939,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -1.00724,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -2.0234379252398904,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -25011,9 +25118,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -1.00724,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -2.0234379252398904,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -25211,9 +25319,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -1.11088,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -0.7776532496352906,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -25413,9 +25522,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -0.97973,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -1.6549729789424594,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -25614,9 +25724,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -1.930877,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -6.116586023019188,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -25832,9 +25943,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -1.465838,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -4.340060345457664,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -26089,9 +26201,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -1.447318,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -6.570824760388794,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -26308,9 +26421,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -1.303662,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -3.507984911513795,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -26513,9 +26627,10 @@
           "volume_ratio": 0.5108761506439697,
           "turnover_100m": 5.228,
           "industry_pct_1d": -1.318541,
-          "industry_pct_5d": null,
-          "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_pct_5d": -5.107949345003371,
+          "relative_5d": 0.7726892293964394,
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -26715,9 +26830,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -1.692939,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -2.4417894182123367,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -26961,9 +27077,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -0.00283216,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -2.0996994154400372,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -27218,9 +27335,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -1.094223,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -2.7706137495120076,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -27446,9 +27564,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -0.475759,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -1.2261643569127068,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -27661,9 +27780,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -0.231317,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -3.124565132980772,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -27865,9 +27985,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -1.26968,
-          "industry_pct_5d": null,
+          "industry_pct_5d": 0.027851783784771378,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -28069,9 +28190,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -1.306165,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -2.5256917156177394,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -28295,9 +28417,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -2.291735,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -2.1454806285438277,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -28500,9 +28623,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -1.164501,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -1.5643298065868727,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -28702,9 +28826,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -2.144899,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -2.712289652421296,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -28906,9 +29031,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -0.063865,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -2.3931246333812606,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -29110,9 +29236,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -1.41655,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -3.700196188164273,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -29317,9 +29444,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -1.692939,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -2.4417894182123367,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -29519,9 +29647,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -1.692939,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -2.4417894182123367,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -29721,9 +29850,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -0.113904,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -2.161329777535026,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -29923,9 +30053,10 @@
           "volume_ratio": 1.0030015007503752,
           "turnover_100m": 4.01,
           "industry_pct_1d": -1.164501,
-          "industry_pct_5d": null,
-          "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_pct_5d": -1.5643298065868727,
+          "relative_5d": 4.202219494836279,
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -30125,9 +30256,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -1.650653,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -2.7793482735474773,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -30331,9 +30463,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -1.094223,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -2.7706137495120076,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -30536,9 +30669,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -1.34621,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -1.6251110848113703,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -30738,9 +30872,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -1.692939,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -2.4417894182123367,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -30944,9 +31079,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -0.76128,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -2.825899485710115,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -31148,9 +31284,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -0.978197,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -3.9299375048788443,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -31350,9 +31487,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -1.639051,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -3.193439872338011,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -31555,9 +31693,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -0.231317,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -3.124565132980772,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -31759,9 +31898,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -2.291735,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -2.1454806285438277,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -31963,9 +32103,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -1.473755,
-          "industry_pct_5d": null,
+          "industry_pct_5d": 0.5346948519595829,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -32167,9 +32308,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -1.446384,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -2.7717097795986745,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -32369,9 +32511,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -1.122142,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -1.5726242383887867,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -32571,9 +32714,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -0.423071,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -6.4650193193738215,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -32775,9 +32919,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -1.459473,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -1.0317817735590706,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -32979,9 +33124,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -1.692939,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -2.4417894182123367,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -33181,9 +33327,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -0.00283216,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -2.0996994154400372,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -33383,9 +33530,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -1.094223,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -2.7706137495120076,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -33585,9 +33733,10 @@
           "volume_ratio": 1.1467014907853035,
           "turnover_100m": 15.63,
           "industry_pct_1d": 0.963525,
-          "industry_pct_5d": null,
-          "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_pct_5d": -3.3559624342794137,
+          "relative_5d": 4.109916093713018,
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -33789,9 +33938,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -1.639051,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -3.193439872338011,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -33991,9 +34141,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -1.128894,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -0.9404345711732209,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -34193,9 +34344,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -1.122142,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -1.5726242383887867,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -34397,9 +34549,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -1.893142,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -2.8885418140558006,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -34601,9 +34754,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -0.822491,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -3.5582465036342215,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -34805,9 +34959,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -1.34621,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -1.6251110848113703,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -35009,9 +35164,10 @@
           "volume_ratio": null,
           "turnover_100m": 1.166,
           "industry_pct_1d": -0.233475,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -4.922148582915664,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -35211,9 +35367,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -1.318541,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -5.107949345003371,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -35425,9 +35582,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -1.502058,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -4.920000669995561,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -35630,9 +35788,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -0.53827,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -0.7204874830351926,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -35843,9 +36002,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -1.447318,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -6.570824760388794,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -36055,9 +36215,10 @@
           "volume_ratio": null,
           "turnover_100m": 0.916,
           "industry_pct_1d": -1.34621,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -1.6251110848113703,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -36257,9 +36418,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -1.303662,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -3.507984911513795,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -36464,9 +36626,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": 0.963525,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -3.3559624342794137,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -36668,9 +36831,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -1.458659,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -1.8149700247864664,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -36882,9 +37046,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -1.218047,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -3.856163160583048,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -37093,9 +37258,10 @@
           "volume_ratio": 0.8074052866452148,
           "turnover_100m": 25.945,
           "industry_pct_1d": -1.302079,
-          "industry_pct_5d": null,
-          "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_pct_5d": -6.466960999581972,
+          "relative_5d": 1.886641034646619,
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -37297,9 +37463,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -1.465838,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -4.340060345457664,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -37499,9 +37666,10 @@
           "volume_ratio": null,
           "turnover_100m": 2.155,
           "industry_pct_1d": -1.901898,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -2.9213090102007566,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -37712,9 +37880,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": 0.963525,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -3.3559624342794137,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -37917,9 +38086,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -1.549725,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -5.683395405435299,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -38119,9 +38289,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": 0.545544,
-          "industry_pct_5d": null,
+          "industry_pct_5d": 1.9753166351110574,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -38329,9 +38500,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -0.786641,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -7.775415993708867,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -38533,9 +38705,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -1.863513,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -1.0968263427125091,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -38737,9 +38910,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -0.9621,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -3.0174863131790186,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -38945,9 +39119,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -0.383393,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -1.6040444381563157,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -39151,9 +39326,10 @@
           "volume_ratio": null,
           "turnover_100m": 2.17,
           "industry_pct_1d": -0.00283216,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -2.0996994154400372,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -39364,9 +39540,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -0.539774,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -3.2162583532825306,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -39599,9 +39776,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -0.866455,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -1.4099712728659841,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -39812,9 +39990,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -1.170128,
-          "industry_pct_5d": null,
+          "industry_pct_5d": 1.3821763353669247,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -40016,9 +40195,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -1.271507,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -5.333813628147022,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -40237,9 +40417,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -1.446384,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -2.7717097795986745,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -40444,9 +40625,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -1.41655,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -3.700196188164273,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -40629,9 +40811,10 @@
           "volume_ratio": 2.0503368058664915,
           "turnover_100m": 82.426,
           "industry_pct_1d": -0.886566,
-          "industry_pct_5d": null,
-          "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_pct_5d": -2.3673137038729086,
+          "relative_5d": 2.2738557599476628,
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -40814,9 +40997,10 @@
           "volume_ratio": 1.13810722413975,
           "turnover_100m": 15.102,
           "industry_pct_1d": -0.569353,
-          "industry_pct_5d": null,
-          "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_pct_5d": -3.1288661826390785,
+          "relative_5d": 4.472739700425632,
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -40999,9 +41183,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -1.00724,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -2.0234379252398904,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -41184,9 +41369,10 @@
           "volume_ratio": 0.8107902674763767,
           "turnover_100m": 20.267,
           "industry_pct_1d": -3.852656,
-          "industry_pct_5d": null,
-          "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_pct_5d": 0.2759339966399432,
+          "relative_5d": 3.9020859851947476,
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -41369,9 +41555,10 @@
           "volume_ratio": 0.8595283023939702,
           "turnover_100m": 31.976,
           "industry_pct_1d": -0.876427,
-          "industry_pct_5d": null,
-          "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_pct_5d": -2.5496043726545348,
+          "relative_5d": -0.6372088141586407,
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -41554,9 +41741,10 @@
           "volume_ratio": 1.0227893758880753,
           "turnover_100m": 7.486,
           "industry_pct_1d": -1.308125,
-          "industry_pct_5d": null,
-          "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_pct_5d": -1.2182636072940012,
+          "relative_5d": 0.37994025400058806,
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -41739,9 +41927,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -1.10892,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -2.103603574287516,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -41924,9 +42113,10 @@
           "volume_ratio": 1.2556953417205032,
           "turnover_100m": 14.772,
           "industry_pct_1d": -0.417164,
-          "industry_pct_5d": null,
-          "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_pct_5d": 0.8108006003131996,
+          "relative_5d": -1.8108006003132004,
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -42109,9 +42299,10 @@
           "volume_ratio": 0.8520314220416926,
           "turnover_100m": 18.417,
           "industry_pct_1d": -0.876427,
-          "industry_pct_5d": null,
-          "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_pct_5d": -2.5496043726545348,
+          "relative_5d": -0.9520242918405808,
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -42294,9 +42485,10 @@
           "volume_ratio": 1.433252634925293,
           "turnover_100m": 11.722,
           "industry_pct_1d": -0.805292,
-          "industry_pct_5d": null,
-          "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_pct_5d": -0.18256077756353406,
+          "relative_5d": 4.4991075401534575,
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -42479,9 +42671,10 @@
           "volume_ratio": 0.8008229537366548,
           "turnover_100m": 14.402,
           "industry_pct_1d": 0.8467,
-          "industry_pct_5d": null,
-          "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_pct_5d": 0.8427390865030526,
+          "relative_5d": -1.2009785952031615,
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -42664,9 +42857,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": 0.655663,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -1.6371101031061874,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -42849,9 +43043,10 @@
           "volume_ratio": 1.4075840397692252,
           "turnover_100m": 27.862,
           "industry_pct_1d": -0.07651,
-          "industry_pct_5d": null,
-          "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_pct_5d": -1.424156594749093,
+          "relative_5d": 5.718809609538644,
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -43034,9 +43229,10 @@
           "volume_ratio": 0.6800312304122634,
           "turnover_100m": 12.368,
           "industry_pct_1d": -1.692939,
-          "industry_pct_5d": null,
-          "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_pct_5d": -2.4417894182123367,
+          "relative_5d": 4.5574157273870375,
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -43219,9 +43415,10 @@
           "volume_ratio": 0.9798443909244233,
           "turnover_100m": 28.235,
           "industry_pct_1d": -0.876427,
-          "industry_pct_5d": null,
-          "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_pct_5d": -2.5496043726545348,
+          "relative_5d": -1.1009823287796316,
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -43406,9 +43603,10 @@
           "volume_ratio": 1.0734005127899349,
           "turnover_100m": 18.002,
           "industry_pct_1d": -0.876427,
-          "industry_pct_5d": null,
-          "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_pct_5d": -2.5496043726545348,
+          "relative_5d": 0.5202920840412295,
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -43616,9 +43814,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -0.915715,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -7.034161141667927,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -43824,9 +44023,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -1.197969,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -3.916645857284562,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -44029,9 +44229,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -1.128894,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -0.9404345711732209,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -44236,9 +44437,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -2.250382,
-          "industry_pct_5d": null,
+          "industry_pct_5d": 0.7968009796865294,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -44438,9 +44640,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -0.00283216,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -2.0996994154400372,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -44670,9 +44873,10 @@
           "volume_ratio": 0.43558039158447837,
           "turnover_100m": 4.178,
           "industry_pct_1d": -1.318541,
-          "industry_pct_5d": null,
-          "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_pct_5d": -5.107949345003371,
+          "relative_5d": 0.47612036638103916,
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -44944,9 +45148,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -1.465838,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -4.340060345457664,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -45149,9 +45354,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -1.303662,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -3.507984911513795,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -45354,9 +45560,10 @@
           "volume_ratio": 0.9757809757809759,
           "turnover_100m": 4.448,
           "industry_pct_1d": -1.487499,
-          "industry_pct_5d": null,
-          "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_pct_5d": -4.617249865760876,
+          "relative_5d": 5.44540721565735,
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -45559,9 +45766,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -1.09199,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -4.496610328885009,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -45780,9 +45988,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -1.11088,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -0.7776532496352906,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -45989,9 +46198,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -1.094223,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -2.7706137495120076,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -46200,9 +46410,10 @@
           "volume_ratio": 0.5728353548697009,
           "turnover_100m": 11.448,
           "industry_pct_1d": -2.239428,
-          "industry_pct_5d": null,
-          "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_pct_5d": -5.8412513834274264,
+          "relative_5d": -4.084715164420116,
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -46410,9 +46621,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -0.113904,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -2.161329777535026,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -46618,9 +46830,10 @@
           "volume_ratio": 0.6945770115884828,
           "turnover_100m": 23.723,
           "industry_pct_1d": -1.549725,
-          "industry_pct_5d": null,
-          "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_pct_5d": -5.683395405435299,
+          "relative_5d": -1.2103760116177202,
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -46826,9 +47039,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -1.197969,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -3.916645857284562,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -47031,9 +47245,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -0.381919,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -3.0045230291716463,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -47236,9 +47451,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -1.47392,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -2.8745922142794145,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -47441,9 +47657,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -1.400344,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -6.311750305058206,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -47644,9 +47861,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -1.72825,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -4.306100652525224,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -47849,9 +48067,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -0.618654,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -1.3640757377608503,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -48054,9 +48273,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -1.585167,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -6.142859252671085,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -48276,9 +48496,10 @@
           "volume_ratio": 1.3782598098951986,
           "turnover_100m": 1.131,
           "industry_pct_1d": -2.394452,
-          "industry_pct_5d": null,
-          "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_pct_5d": -3.933922134718204,
+          "relative_5d": 2.0485156704674656,
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -48487,9 +48708,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -2.546001,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -8.894916940487462,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -48692,9 +48914,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -0.714636,
-          "industry_pct_5d": null,
+          "industry_pct_5d": 3.401030324435572,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -48899,9 +49122,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -2.295231,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -0.5538355534806194,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -49110,9 +49334,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -2.277051,
-          "industry_pct_5d": null,
+          "industry_pct_5d": 2.0765928393665645,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -49315,9 +49540,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -2.081185,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -1.908835395470676,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -49522,9 +49748,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -2.295231,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -0.5538355534806194,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -49727,9 +49954,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -1.879996,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -2.842547620053215,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -49932,9 +50160,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -0.732817,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -1.4747244559379924,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -50159,9 +50388,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -1.465838,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -4.340060345457664,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -50343,9 +50573,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -0.394553,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -4.960189711184581,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -50529,9 +50760,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -1.094223,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -2.7706137495120076,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -50705,9 +50937,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -1.447318,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -6.570824760388794,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "prior_baseline_date": "2026-12-06",
@@ -50872,9 +51105,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -0.383393,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -1.6040444381563157,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "quote_checked_at": "2026-12-09",
@@ -51033,9 +51267,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -2.69098,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -0.7155497759932294,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "quote_checked_at": "2026-12-09",
@@ -51193,9 +51428,10 @@
           "volume_ratio": null,
           "turnover_100m": null,
           "industry_pct_1d": -1.893142,
-          "industry_pct_5d": null,
+          "industry_pct_5d": -2.8885418140558006,
           "relative_5d": null,
-          "industry_membership_as_of": "2026-12-07"
+          "industry_membership_as_of": "2026-12-07",
+          "industry_source": "https://github.com/didodidido999-wq/a-share-observer/blob/main/a-share-observer/docs/data/history/2026-12-09.json"
         },
         "market_gate_partial": null,
         "quote_checked_at": "2026-12-09",
@@ -53420,11 +53656,12 @@
         "change": "promoted"
       }
     ],
-    "note": "已按统一证据门槛处理全部236只；短期初筛输入完整236只、通过3只；中期初筛输入完整235只、通过33只。已按可核字段和覆盖门槛更新默认研究重点；未过门槛或证据不足者回观察，旧名次可追溯；仍属初筛。该规则只建立政策研究顺序：API财务是数据商摘录、同业估值为真实行业成分中正估值比较，实际订单及原报告、全部风险尚待逐项核验，不是正式尽调或交易评级。 12月9日最新收盘仅替代行情覆盖70/238，近5日及量比65/238；专用全池行情仍为12月8日，新增2只未评。34只重点为12月8日量化初筛，不是12月9日收盘复筛。 晚间增量补核六项贷款及中国巨石首次成交，新增5只，现243只，12月9日替代行情覆盖70只、5日和量比65只，维持上轮34只规则初筛基准。",
+    "note": "已按统一证据门槛处理全部236只；短期初筛输入完整236只、通过3只；中期初筛输入完整235只、通过33只。已按可核字段和覆盖门槛更新默认研究重点；未过门槛或证据不足者回观察，旧名次可追溯；仍属初筛。该规则只建立政策研究顺序：API财务是数据商摘录、同业估值为真实行业成分中正估值比较，实际订单及原报告、全部风险尚待逐项核验，不是正式尽调或交易评级。 12月9日最新收盘仅替代行情覆盖70/238，近5日及量比65/238；专用全池行情仍为12月8日，新增2只未评。34只重点为12月8日量化初筛，不是12月9日收盘复筛。 晚间增量补核六项贷款及中国巨石首次成交，新增5只，现243只，12月9日替代行情覆盖70只、5日和量比65只，维持上轮34只规则初筛基准。 12月2日至9日板块指数历史及替代个股序列追加核对，最新5日/量比65只、5日相对行业65只；仍不代表完整复筛。",
     "latest_market_as_of": "2026-12-09",
     "latest_market_price_count": 70,
     "latest_market_5d_count": 65,
     "latest_market_industry_1d_count": 236,
-    "latest_session_rule_screened_count": 0
+    "latest_session_rule_screened_count": 0,
+    "latest_relative_industry_5d_count": 65
   }
 }
