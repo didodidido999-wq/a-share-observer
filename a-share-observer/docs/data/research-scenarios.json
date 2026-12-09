@@ -2,7 +2,7 @@
   "schema_version": 1,
   "version": "cross-index-policy-research-v1.1",
   "kind": "scenario_research_not_scored_forecast",
-  "generated_at": "2026-12-09T07:45:59.922377+00:00",
+  "generated_at": "2026-12-09T13:37:21.010012+00:00",
   "data_date": "2026-12-09",
   "headline": "市场广度承压，尚缺广谱修复确认",
   "scenario": "broad_pressure",
@@ -432,7 +432,7 @@
     {
       "current_eligible": false,
       "freshness": "background_only",
-      "age_days": 51.2,
+      "age_days": 51.5,
       "evidence_id": "nbs-2026q3-gdp-v1",
       "title": "三季度经济：增长与需求分项",
       "kind": "statistic",
@@ -513,7 +513,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 29.7,
+      "age_days": 29.9,
       "evidence_id": "nbs-202610-prices-v1",
       "title": "10月物价：消费与生产价格分化",
       "kind": "statistic",
@@ -607,7 +607,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 29.7,
+      "age_days": 29.9,
       "evidence_id": "nbs-202610-prices-comment-v1",
       "title": "统计局解读：能源价格传导",
       "kind": "official_commentary",
@@ -651,7 +651,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 26.7,
+      "age_days": 26.9,
       "evidence_id": "ndrc-20261112-fuel-price-v1",
       "title": "成品油调价：生效日期与传导范围",
       "kind": "policy",
@@ -722,7 +722,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 25.9,
+      "age_days": 26.2,
       "evidence_id": "pbc-202610-financial-statistics-v1",
       "title": "10月金融统计：社融存量与货币增速",
       "kind": "statistic",
@@ -839,7 +839,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 25.3,
+      "age_days": 25.5,
       "evidence_id": "nbs-202611-early-materials-v1",
       "title": "11月上旬生产资料：多数品种旬环比回落",
       "kind": "statistic",
@@ -968,7 +968,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 25.9,
+      "age_days": 26.2,
       "evidence_id": "pbc-20261116-outright-repo-plan-v1",
       "title": "11月16日买断式逆回购：已公告计划，结果待核验",
       "kind": "policy",
@@ -1037,7 +1037,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 23.2,
+      "age_days": 23.5,
       "evidence_id": "nbs-202610-economy-v1",
       "title": "10月经济数据：工业增长，消费偏弱、投资下降",
       "kind": "statistic",
@@ -1154,7 +1154,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 22.3,
+      "age_days": 22.5,
       "evidence_id": "pbc-20261117-overnight-repo-v1",
       "title": "11月17日隔夜逆回购操作结果",
       "kind": "policy",
@@ -1223,7 +1223,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 21.3,
+      "age_days": 21.5,
       "evidence_id": "pbc-20261118-overnight-repo-v1",
       "title": "11月18日隔夜逆回购操作结果",
       "kind": "policy",
@@ -1292,7 +1292,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 29.7,
+      "age_days": 29.9,
       "evidence_id": "mof-20261109-us-tariff-v1",
       "title": "对美加征关税措施：24%税率继续暂停两个月",
       "kind": "policy",
@@ -1363,7 +1363,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 20.3,
+      "age_days": 20.5,
       "evidence_id": "pbc-20261119-overnight-repo-v1",
       "title": "11月19日隔夜逆回购操作结果",
       "kind": "policy",
@@ -1432,7 +1432,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 20.3,
+      "age_days": 20.5,
       "evidence_id": "pbc-20261119-treasury-cash-deposit-v1",
       "title": "11月19日中央国库现金管理第23期招标结果",
       "kind": "policy",
@@ -1501,7 +1501,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 19.3,
+      "age_days": 19.5,
       "evidence_id": "pbc-20261120-overnight-repo-v1",
       "title": "11月20日隔夜逆回购操作结果",
       "kind": "policy",
@@ -1570,7 +1570,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 18.7,
+      "age_days": 18.9,
       "evidence_id": "mof-202610-fiscal-receipts-spending-v1",
       "title": "1–10月财政收支：一般预算与土地收入分化",
       "kind": "statistic",
@@ -1676,7 +1676,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 18.9,
+      "age_days": 19.2,
       "evidence_id": "pbc-202610-financial-market-operations-v1",
       "title": "10月金融市场：银行间资金利率回落",
       "kind": "statistic",
@@ -1769,7 +1769,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 16.3,
+      "age_days": 16.5,
       "evidence_id": "pbc-20261123-overnight-repo-v1",
       "title": "11月23日隔夜逆回购操作结果",
       "kind": "policy",
@@ -1838,7 +1838,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 15.7,
+      "age_days": 15.9,
       "evidence_id": "ndrc-20261120-government-investment-dispatch-v1",
       "title": "发改委调度政府投资项目建设与资金支付",
       "kind": "official_commentary",
@@ -1882,7 +1882,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 15.7,
+      "age_days": 15.9,
       "evidence_id": "ndrc-20261123-eldercare-childcare-plan-v1",
       "title": "四部门印发养老和托育服务体系建设方案",
       "kind": "policy",
@@ -1964,7 +1964,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 15.3,
+      "age_days": 15.5,
       "evidence_id": "pbc-20261124-overnight-repo-v1",
       "title": "11月24日隔夜逆回购操作结果",
       "kind": "policy",
@@ -2033,7 +2033,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 15.3,
+      "age_days": 15.5,
       "evidence_id": "nbs-20261124-material-prices-v1",
       "title": "11月中旬流通领域生产资料价格",
       "kind": "statistic",
@@ -2114,7 +2114,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 15.1,
+      "age_days": 15.3,
       "evidence_id": "pbc-20261124-hk-central-bank-bills-v1",
       "title": "人民银行在香港发行两期央票",
       "kind": "policy",
@@ -2207,7 +2207,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 14.9,
+      "age_days": 15.2,
       "evidence_id": "pbc-20261125-7d-repo-tender-plan-v1",
       "title": "央行预告11月25日5000亿元7天期逆回购",
       "kind": "policy",
@@ -2264,7 +2264,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 14.9,
+      "age_days": 15.2,
       "evidence_id": "pbc-20261125-mlf-tender-plan-v1",
       "title": "央行预告11月25日8000亿元一年期MLF",
       "kind": "policy",
@@ -2321,7 +2321,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 14.3,
+      "age_days": 14.5,
       "evidence_id": "pbc-20261125-overnight-repo-v1",
       "title": "人民银行11月25日开展6170亿元隔夜逆回购",
       "kind": "policy",
@@ -2390,7 +2390,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 13.3,
+      "age_days": 13.5,
       "evidence_id": "pbc-20261126-overnight-repo-v1",
       "title": "人民银行11月26日开展5715亿元隔夜逆回购",
       "kind": "policy",
@@ -2459,7 +2459,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 12.3,
+      "age_days": 12.5,
       "evidence_id": "nbs-20261127-profits-v1",
       "title": "1—10月工业企业利润增长16.0%，行业分化明显",
       "kind": "statistic",
@@ -2624,7 +2624,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 12.1,
+      "age_days": 12.4,
       "evidence_id": "sc-20261127-capital-market-stability-v1",
       "title": "国常会部署资本市场投融资改革与稳市机制",
       "kind": "policy",
@@ -2667,7 +2667,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 11.7,
+      "age_days": 11.9,
       "evidence_id": "csrc-20261127-stability-implementation-v1",
       "title": "证监会部署贯彻11月27日国务院常务会议精神",
       "kind": "official_commentary",
@@ -2711,7 +2711,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 13.3,
+      "age_days": 13.5,
       "evidence_id": "miit-20261126-next-gen-network-v1",
       "title": "三部门印发新一代通信网建设实施方案",
       "kind": "policy",
@@ -2754,7 +2754,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 12.3,
+      "age_days": 12.5,
       "evidence_id": "pbc-20261127-overnight-repo-v1",
       "title": "人民银行11月27日开展7940亿元隔夜逆回购",
       "kind": "policy",
@@ -2823,7 +2823,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 11.7,
+      "age_days": 11.9,
       "evidence_id": "pbc-financial-stability-20261127-v1",
       "title": "央行发布《中国金融稳定报告（2026）》",
       "kind": "official_commentary",
@@ -2867,7 +2867,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 9.3,
+      "age_days": 9.5,
       "evidence_id": "nbs-202611-pmi-v1",
       "title": "11月采购经理指数：生产恢复、新订单仍收缩",
       "kind": "statistic",
@@ -2984,7 +2984,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 9.3,
+      "age_days": 9.5,
       "evidence_id": "pbc-20261130-overnight-repo-v1",
       "title": "人民银行11月30日开展10835亿元隔夜逆回购",
       "kind": "policy",
@@ -3053,7 +3053,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 8.3,
+      "age_days": 8.5,
       "evidence_id": "pbc-20261201-overnight-repo-v1",
       "title": "人民银行12月1日开展13970亿元隔夜逆回购",
       "kind": "policy",
@@ -3122,7 +3122,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 7.7,
+      "age_days": 7.9,
       "evidence_id": "mof-20261201-treasury-cash-deposit-24-result-v2",
       "title": "财政部确认第24期国库现金定存中标1000亿元",
       "kind": "policy",
@@ -3192,7 +3192,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 8.2,
+      "age_days": 8.5,
       "evidence_id": "margin-20261130-first-day-v2",
       "title": "融资保证金新规首日三所融资余额增加572.65亿元",
       "kind": "statistic",
@@ -3261,7 +3261,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 7.3,
+      "age_days": 7.5,
       "evidence_id": "pbc-20261202-overnight-repo-v1",
       "title": "人民银行12月2日开展7060亿元隔夜逆回购",
       "kind": "policy",
@@ -3330,7 +3330,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 6.7,
+      "age_days": 6.9,
       "evidence_id": "margin-20261201-second-day-v2",
       "title": "融资保证金新规第二日融资余额再增155.13亿元",
       "kind": "statistic",
@@ -3412,7 +3412,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 6.9,
+      "age_days": 7.2,
       "evidence_id": "pbc-202611-liquidity-tools-v1",
       "title": "央行公布11月各项工具流动性投放情况",
       "kind": "statistic",
@@ -3541,7 +3541,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 6.3,
+      "age_days": 6.5,
       "evidence_id": "pbc-20261203-overnight-repo-v1",
       "title": "人民银行12月3日开展4510亿元隔夜逆回购",
       "kind": "policy",
@@ -3610,7 +3610,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 6.7,
+      "age_days": 6.9,
       "evidence_id": "ftse-20261202-china-a50-quarterly-review-v1",
       "title": "富时中国A50公告换入及换出各8只，12月21日开盘起生效",
       "kind": "statistic",
@@ -3680,7 +3680,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 6.3,
+      "age_days": 6.5,
       "evidence_id": "margin-20261202-sh-sz-v1",
       "title": "融资保证金新规第三日沪深融资余额增151.64亿元",
       "kind": "statistic",
@@ -3749,7 +3749,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 7.7,
+      "age_days": 7.9,
       "evidence_id": "vpp-market-20261201-v1",
       "title": "虚拟电厂参与电力市场交易工作指引",
       "kind": "policy",
@@ -3793,7 +3793,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 6.7,
+      "age_days": 6.9,
       "evidence_id": "sasac-chem-20261202-v1",
       "title": "国务院国资委组建中国特种化工集团",
       "kind": "policy",
@@ -3837,7 +3837,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 5.3,
+      "age_days": 5.5,
       "evidence_id": "margin-20261203-v1",
       "title": "沪深融资余额继续增加但增量放缓",
       "kind": "statistic",
@@ -3906,7 +3906,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 5.3,
+      "age_days": 5.5,
       "evidence_id": "nbs-materials-202611late-v1",
       "title": "11月下旬重要生产资料价格",
       "kind": "statistic",
@@ -3987,7 +3987,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 4.7,
+      "age_days": 4.9,
       "evidence_id": "grid-open-20261204-v1",
       "title": "电网公平开放监管办法公布",
       "kind": "policy",
@@ -4031,7 +4031,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 5.3,
+      "age_days": 5.5,
       "evidence_id": "pbc-20261204-overnight-repo-v1",
       "title": "人民银行12月4日开展2230亿元隔夜逆回购",
       "kind": "policy",
@@ -4100,7 +4100,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 5.9,
+      "age_days": 6.2,
       "evidence_id": "pbc-20261204-outright-repo-plan-v1",
       "title": "央行预告12月4日开展8000亿元买断式逆回购",
       "kind": "policy",
@@ -4169,7 +4169,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 4.7,
+      "age_days": 4.9,
       "evidence_id": "csrc-20261204-insider-trading-draft-v1",
       "title": "证监会就内幕交易案件行政处罚实施规则征求意见",
       "kind": "policy",
@@ -4213,7 +4213,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 4.7,
+      "age_days": 4.9,
       "evidence_id": "csrc-20261204-undisclosed-information-draft-v1",
       "title": "证监会就利用未公开信息交易案件行政处罚实施规则征求意见",
       "kind": "policy",
@@ -4257,7 +4257,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 5.7,
+      "age_days": 5.9,
       "evidence_id": "mof-20261209-offshore-rmb-bond-tender-plan-v1",
       "title": "财政部第六期香港人民币国债计划12月9日招标",
       "kind": "policy",
@@ -4315,7 +4315,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 2.1,
+      "age_days": 2.3,
       "evidence_id": "xinhua-20261207-politburo-2027-economy-v1",
       "title": "中央政治局分析研究2027年经济工作",
       "kind": "policy",
@@ -4358,7 +4358,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 2.3,
+      "age_days": 2.5,
       "evidence_id": "pbc-20261207-overnight-repo-result-v1",
       "title": "央行开展3045亿元隔夜逆回购",
       "kind": "policy",
@@ -4427,7 +4427,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 1.7,
+      "age_days": 1.9,
       "evidence_id": "mof-mohrss-20261207-national-social-security-fund-rules-v1",
       "title": "全国社保基金境内投资新规将于2027年1月1日施行",
       "kind": "policy",
@@ -4509,7 +4509,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 1.3,
+      "age_days": 1.5,
       "evidence_id": "pbc-20261208-overnight-repo-result-v1",
       "title": "央行开展1855亿元隔夜逆回购",
       "kind": "policy",
@@ -4573,6 +4573,330 @@
         ],
         "interpretation": "记录当天已披露的操作额及成本。",
         "limitations": "不是当日净投放；未合并到期资金，也不代表资金进入股市。"
+      }
+    },
+    {
+      "current_eligible": true,
+      "freshness": "current_review_window",
+      "age_days": 0.5,
+      "evidence_id": "nbs-202611-cpi-v1",
+      "title": "11月CPI同比上涨0.6%",
+      "kind": "statistic",
+      "fact": "全国CPI同比上涨0.6%、环比下降0.2%；核心CPI同比上涨0.8%、环比下降0.1%。",
+      "metrics": [
+        {
+          "name": "CPI同比",
+          "value": 0.6,
+          "unit": "%",
+          "basis": "全国"
+        },
+        {
+          "name": "CPI环比",
+          "value": -0.2,
+          "unit": "%",
+          "basis": "全国"
+        },
+        {
+          "name": "核心CPI同比",
+          "value": 0.8,
+          "unit": "%",
+          "basis": "扣除食品和能源"
+        },
+        {
+          "name": "核心CPI环比",
+          "value": -0.1,
+          "unit": "%",
+          "basis": "扣除食品和能源"
+        }
+      ],
+      "role": "待研究证据",
+      "mechanism": "尚无经人工核验的具体传导规则。",
+      "scenario_effect": "只列为待研究，不自动改变方向。",
+      "counter_evidence": "未研究不等于中性或没有影响。",
+      "watch": "核实政策工具、覆盖对象、生效与执行。",
+      "source_url": "https://www.stats.gov.cn/sj/zxfbhjd/202612/t20261209_1966050.html",
+      "available_at": "2026-12-09T07:41:24+00:00",
+      "published_at": "2026-12-09T09:30:00+08:00",
+      "publication_precision": "datetime",
+      "period": "2026-11",
+      "route": {
+        "page": "policy",
+        "anchor": "nbs-202611-cpi-v1"
+      },
+      "evidence_snapshot": {
+        "revision": 1,
+        "supersedes": null,
+        "kind": "statistic",
+        "observed_at": "2026-12-09T07:41:24+00:00",
+        "available_at": "2026-12-09T07:41:24+00:00",
+        "id": "nbs-202611-cpi-v1",
+        "source_name": "国家统计局",
+        "source_url": "https://www.stats.gov.cn/sj/zxfbhjd/202612/t20261209_1966050.html",
+        "title": "11月CPI同比上涨0.6%",
+        "published_at": "2026-12-09T09:30:00+08:00",
+        "published_date": "2026-12-09",
+        "published_precision": "datetime",
+        "period": "2026-11",
+        "summary": "全国CPI同比上涨0.6%、环比下降0.2%；核心CPI同比上涨0.8%、环比下降0.1%。",
+        "metrics": [
+          {
+            "name": "CPI同比",
+            "value": 0.6,
+            "unit": "%",
+            "basis": "全国"
+          },
+          {
+            "name": "CPI环比",
+            "value": -0.2,
+            "unit": "%",
+            "basis": "全国"
+          },
+          {
+            "name": "核心CPI同比",
+            "value": 0.8,
+            "unit": "%",
+            "basis": "扣除食品和能源"
+          },
+          {
+            "name": "核心CPI环比",
+            "value": -0.1,
+            "unit": "%",
+            "basis": "扣除食品和能源"
+          }
+        ],
+        "interpretation": "CPI同比比上月低0.1个百分点；核心同比持平。",
+        "limitations": "不把单月指数等同消费量、盈利或市场预期。"
+      }
+    },
+    {
+      "current_eligible": true,
+      "freshness": "current_review_window",
+      "age_days": 0.5,
+      "evidence_id": "nbs-202611-ppi-v1",
+      "title": "11月PPI同比上涨5.3%、环比下降0.3%",
+      "kind": "statistic",
+      "fact": "工业出厂价同比上涨5.3%、环比下降0.3%；工业购进价同比上涨8.4%、环比上涨0.4%。",
+      "metrics": [
+        {
+          "name": "PPI同比",
+          "value": 5.3,
+          "unit": "%",
+          "basis": "出厂"
+        },
+        {
+          "name": "PPI环比",
+          "value": -0.3,
+          "unit": "%",
+          "basis": "出厂"
+        },
+        {
+          "name": "购进价格同比",
+          "value": 8.4,
+          "unit": "%",
+          "basis": "工业生产者"
+        },
+        {
+          "name": "购进价格环比",
+          "value": 0.4,
+          "unit": "%",
+          "basis": "工业生产者"
+        }
+      ],
+      "role": "待研究证据",
+      "mechanism": "尚无经人工核验的具体传导规则。",
+      "scenario_effect": "只列为待研究，不自动改变方向。",
+      "counter_evidence": "未研究不等于中性或没有影响。",
+      "watch": "核实政策工具、覆盖对象、生效与执行。",
+      "source_url": "https://www.stats.gov.cn/sj/zxfbhjd/202612/t20261209_1966049.html",
+      "available_at": "2026-12-09T07:41:24+00:00",
+      "published_at": "2026-12-09T09:30:00+08:00",
+      "publication_precision": "datetime",
+      "period": "2026-11",
+      "route": {
+        "page": "policy",
+        "anchor": "nbs-202611-ppi-v1"
+      },
+      "evidence_snapshot": {
+        "revision": 1,
+        "supersedes": null,
+        "kind": "statistic",
+        "observed_at": "2026-12-09T07:41:24+00:00",
+        "available_at": "2026-12-09T07:41:24+00:00",
+        "id": "nbs-202611-ppi-v1",
+        "source_name": "国家统计局",
+        "source_url": "https://www.stats.gov.cn/sj/zxfbhjd/202612/t20261209_1966049.html",
+        "title": "11月PPI同比上涨5.3%、环比下降0.3%",
+        "published_at": "2026-12-09T09:30:00+08:00",
+        "published_date": "2026-12-09",
+        "published_precision": "datetime",
+        "period": "2026-11",
+        "summary": "工业出厂价同比上涨5.3%、环比下降0.3%；工业购进价同比上涨8.4%、环比上涨0.4%。",
+        "metrics": [
+          {
+            "name": "PPI同比",
+            "value": 5.3,
+            "unit": "%",
+            "basis": "出厂"
+          },
+          {
+            "name": "PPI环比",
+            "value": -0.3,
+            "unit": "%",
+            "basis": "出厂"
+          },
+          {
+            "name": "购进价格同比",
+            "value": 8.4,
+            "unit": "%",
+            "basis": "工业生产者"
+          },
+          {
+            "name": "购进价格环比",
+            "value": 0.4,
+            "unit": "%",
+            "basis": "工业生产者"
+          }
+        ],
+        "interpretation": "出厂价同比较10月低0.4个百分点，环比由涨转跌；购进价仍环比上涨。",
+        "limitations": "总体出厂与进价口径不同，不直接用于推断单家公司利润。"
+      }
+    },
+    {
+      "current_eligible": true,
+      "freshness": "current_review_window",
+      "age_days": 0.5,
+      "evidence_id": "pbc-20261209-overnight-repo-result-v1",
+      "title": "央行开展2425亿元隔夜逆回购",
+      "kind": "policy",
+      "fact": "公开市场业务交易公告第239号：隔夜逆回购固定利率、数量招标，投标与中标均为2425亿元，利率1.25%。",
+      "metrics": [
+        {
+          "name": "中标量",
+          "value": 2425,
+          "unit": "亿元",
+          "basis": "第239号隔夜逆回购总额"
+        },
+        {
+          "name": "操作利率",
+          "value": 1.25,
+          "unit": "%",
+          "basis": "隔夜操作利率"
+        }
+      ],
+      "role": "待研究证据",
+      "mechanism": "尚无经人工核验的具体传导规则。",
+      "scenario_effect": "只列为待研究，不自动改变方向。",
+      "counter_evidence": "未研究不等于中性或没有影响。",
+      "watch": "核实政策工具、覆盖对象、生效与执行。",
+      "source_url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026120908491238393/index.html",
+      "available_at": "2026-12-09T07:41:24+00:00",
+      "published_at": "2026-12-09T09:20:30+08:00",
+      "publication_precision": "datetime",
+      "period": "2026-12-09隔夜操作",
+      "route": {
+        "page": "policy",
+        "anchor": "pbc-20261209-overnight-repo-result-v1"
+      },
+      "evidence_snapshot": {
+        "revision": 1,
+        "supersedes": null,
+        "kind": "policy",
+        "observed_at": "2026-12-09T07:41:24+00:00",
+        "available_at": "2026-12-09T07:41:24+00:00",
+        "id": "pbc-20261209-overnight-repo-result-v1",
+        "source_name": "中国人民银行公开市场业务操作室",
+        "source_url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026120908491238393/index.html",
+        "title": "央行开展2425亿元隔夜逆回购",
+        "published_at": "2026-12-09T09:20:30+08:00",
+        "published_date": "2026-12-09",
+        "published_precision": "datetime",
+        "period": "2026-12-09隔夜操作",
+        "summary": "公开市场业务交易公告第239号：隔夜逆回购固定利率、数量招标，投标与中标均为2425亿元，利率1.25%。",
+        "metrics": [
+          {
+            "name": "中标量",
+            "value": 2425,
+            "unit": "亿元",
+            "basis": "第239号隔夜逆回购总额"
+          },
+          {
+            "name": "操作利率",
+            "value": 1.25,
+            "unit": "%",
+            "basis": "隔夜操作利率"
+          }
+        ],
+        "interpretation": "记录当日已披露的操作额和成本。",
+        "limitations": "不是当日净投放，也不是资金进入股市的证据。"
+      }
+    },
+    {
+      "current_eligible": true,
+      "freshness": "current_review_window",
+      "age_days": 0.4,
+      "evidence_id": "cfets-20261209-shibor-v1",
+      "title": "12月9日隔夜Shibor报1.2520%",
+      "kind": "statistic",
+      "fact": "11:00公布隔夜1.2520%、1周1.2710%，较上一日分别下降0.45和0.50个基点。",
+      "metrics": [
+        {
+          "name": "隔夜Shibor",
+          "value": 1.252,
+          "unit": "%",
+          "basis": "年化报价"
+        },
+        {
+          "name": "1周Shibor",
+          "value": 1.271,
+          "unit": "%",
+          "basis": "年化报价"
+        }
+      ],
+      "role": "待研究证据",
+      "mechanism": "尚无经人工核验的具体传导规则。",
+      "scenario_effect": "只列为待研究，不自动改变方向。",
+      "counter_evidence": "未研究不等于中性或没有影响。",
+      "watch": "核实政策工具、覆盖对象、生效与执行。",
+      "source_url": "https://www.chinamoney.com.cn/r/cms/www/chinamoney/data/shibor/shibor.json",
+      "available_at": "2026-12-09T07:41:24+00:00",
+      "published_at": "2026-12-09T11:00:00+08:00",
+      "publication_precision": "datetime",
+      "period": "2026-12-09",
+      "route": {
+        "page": "policy",
+        "anchor": "cfets-20261209-shibor-v1"
+      },
+      "evidence_snapshot": {
+        "revision": 1,
+        "supersedes": null,
+        "kind": "statistic",
+        "observed_at": "2026-12-09T07:41:24+00:00",
+        "available_at": "2026-12-09T07:41:24+00:00",
+        "id": "cfets-20261209-shibor-v1",
+        "source_name": "全国银行间同业拆借中心",
+        "source_url": "https://www.chinamoney.com.cn/r/cms/www/chinamoney/data/shibor/shibor.json",
+        "title": "12月9日隔夜Shibor报1.2520%",
+        "published_at": "2026-12-09T11:00:00+08:00",
+        "published_date": "2026-12-09",
+        "published_precision": "datetime",
+        "period": "2026-12-09",
+        "summary": "11:00公布隔夜1.2520%、1周1.2710%，较上一日分别下降0.45和0.50个基点。",
+        "metrics": [
+          {
+            "name": "隔夜Shibor",
+            "value": 1.252,
+            "unit": "%",
+            "basis": "年化报价"
+          },
+          {
+            "name": "1周Shibor",
+            "value": 1.271,
+            "unit": "%",
+            "basis": "年化报价"
+          }
+        ],
+        "interpretation": "两项均低于前一交易日。",
+        "limitations": "银行间无担保拆借报价，不等同央行回购利率或净投放。"
       }
     }
   ],
@@ -4708,5 +5032,5 @@
       "sha256": "82cc7c7496c74e287c322ae187d6069e7ca94ee579a0b1f03e82e9e86174b1bd"
     }
   ],
-  "input_digest": "9aebff05f3286373c4795ede56dd6cf64904cca6c6ac7f81c7ecdb833a38fc2d"
+  "input_digest": "d521b428ead3ff4477a20adc58af1177cabb59cf6aa3d84299d6a0343608f532"
 }

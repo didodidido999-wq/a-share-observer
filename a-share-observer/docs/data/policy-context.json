@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-09T07:41:24+00:00",
+  "checked_at": "2026-12-09T13:37:20.888285+00:00",
   "records": [
     {
       "id": "nbs-2026q3-gdp-v1",
@@ -2191,6 +2191,63 @@
       ],
       "interpretation": "两项均低于前一交易日。",
       "limitations": "银行间无担保拆借报价，不等同央行回购利率或净投放。"
+    },
+    {
+      "id": "mof-20261209-offshore-rmb-bond-tender-result-v2",
+      "revision": 2,
+      "supersedes": "mof-20261209-offshore-rmb-bond-tender-plan-v1",
+      "kind": "statistic",
+      "source_name": "香港金融管理局（财政部为发行人）",
+      "source_url": "https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/12/20261209-4/",
+      "title": "12月9日香港人民币国债招标结果：四档合计90亿元",
+      "published_at": null,
+      "published_date": "2026-12-09",
+      "published_precision": "date",
+      "availability_boundary": "2026-12-10T00:00:00+08:00",
+      "observed_at": "2026-12-09T13:37:20.888285+00:00",
+      "available_at": "2026-12-10T00:00:00+08:00",
+      "period": "2026-12-09投标；2026-12-11拟发行及交收",
+      "summary": "财政部在港续发四档人民币国债，2年、3年、5年、15年发行额分别为30、30、20、10亿元，合计90亿元；投标额分别为104.19、103.19、72.42、43.53亿元，合计323.33亿元。香港金管局列示发行及交收日为12月11日。",
+      "metrics": [
+        {
+          "name": "四档发行合计",
+          "value": 90,
+          "unit": "亿元人民币",
+          "basis": "官方招标结果；非已交收金额"
+        },
+        {
+          "name": "四档投标合计",
+          "value": 323.33,
+          "unit": "亿元人民币",
+          "basis": "四档投标额相加；非净资金流"
+        },
+        {
+          "name": "2年期发行额",
+          "value": 30,
+          "unit": "亿元人民币",
+          "basis": "续发"
+        },
+        {
+          "name": "3年期发行额",
+          "value": 30,
+          "unit": "亿元人民币",
+          "basis": "续发"
+        },
+        {
+          "name": "5年期发行额",
+          "value": 20,
+          "unit": "亿元人民币",
+          "basis": "续发"
+        },
+        {
+          "name": "15年期发行额",
+          "value": 10,
+          "unit": "亿元人民币",
+          "basis": "续发"
+        }
+      ],
+      "interpretation": "这是财政部离岸国债的实际投标结果，离岸供给和需求参考，不是人民银行票据、在岸净投放或A股增量资金。",
+      "limitations": "官方结果页面只显示日期，未核到精确发布时间；历史可用界限按北京时间次日零时处理。12月11日为公告列示的发行／交收日，本条不证明已交收。"
     }
   ],
   "events": [
