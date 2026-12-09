@@ -2,10 +2,10 @@
   "schema_version": 1,
   "version": "cross-index-policy-research-v1.1",
   "kind": "scenario_research_not_scored_forecast",
-  "generated_at": "2026-12-08T07:44:52.764697+00:00",
-  "data_date": "2026-12-08",
-  "headline": "指数与市场宽度分化，暂不归为单边趋势",
-  "scenario": "mixed",
+  "generated_at": "2026-12-09T07:45:59.922377+00:00",
+  "data_date": "2026-12-09",
+  "headline": "市场广度承压，尚缺广谱修复确认",
+  "scenario": "broad_pressure",
   "policy_conclusion": "需求与成本证据提示行业分化；已生效成品油调价提供局部成本缓和反证。 社融须区分存量增长与累计增量变化，尚不支持直接推断股市增量资金。 旬价为成本分化提供新反证，仍需区分供给和需求原因。 逆回购计划列为后续验证条件，未当作已实施净投放。",
   "strongest_counter_evidence": "单日涨跌与5/20间隔趋势可能不同步，不能线性外推。 已实施的成品油调价可能缓和部分下游成本，限制单边悲观解释。",
   "coverage": "结构判断使用国内指数/市场宽度；政策和统计证据改变情景解释与反证，不转换为未经验证的数值权重。",
@@ -13,31 +13,31 @@
   "signals": [
     {
       "label": "沪深300当日",
-      "value": 0.493977,
+      "value": -0.448199,
       "unit": "%",
       "route": {
         "page": "today",
-        "date": "2026-12-08",
+        "date": "2026-12-09",
         "anchor": "market-index-section"
       }
     },
     {
       "label": "上涨股票占比",
-      "value": 93.8340204337695,
+      "value": 18.351254480286737,
       "unit": "%",
       "route": {
         "page": "today",
-        "date": "2026-12-08",
+        "date": "2026-12-09",
         "anchor": "kpi-grid"
       }
     },
     {
       "label": "上证50当日",
-      "value": -0.060239,
+      "value": 0.11736,
       "unit": "%",
       "route": {
         "page": "today",
-        "date": "2026-12-08",
+        "date": "2026-12-09",
         "anchor": "market-index-section"
       }
     }
@@ -48,37 +48,37 @@
       "name": "沪深300",
       "group": "large",
       "group_label": "权重与大盘",
-      "close": 4013.84,
-      "daily_pct": 0.493977,
+      "close": 3995.85,
+      "daily_pct": -0.448199,
       "changes": {
         "1": {
-          "pct": 0.49397738169454364,
-          "start_date": "2026-12-07",
-          "end_date": "2026-12-08",
+          "pct": -0.44819923066191647,
+          "start_date": "2026-12-08",
+          "end_date": "2026-12-09",
           "status": "observed_archive_intervals"
         },
         "5": {
-          "pct": -1.6762732499320143,
-          "start_date": "2026-12-01",
-          "end_date": "2026-12-08",
+          "pct": -1.968553196813616,
+          "start_date": "2026-12-02",
+          "end_date": "2026-12-09",
           "status": "observed_archive_intervals"
         },
         "20": {
-          "pct": -1.1152691107163881,
-          "start_date": "2026-11-10",
-          "end_date": "2026-12-08",
+          "pct": -1.9594132065333447,
+          "start_date": "2026-11-11",
+          "end_date": "2026-12-09",
           "status": "observed_archive_intervals"
         }
       },
       "route": {
         "page": "today",
-        "date": "2026-12-08",
+        "date": "2026-12-09",
         "anchor": "market-index-section"
       },
       "source_snapshot": {
-        "path": "data/history/2026-12-08.json",
-        "sha256": "9eeb6dc35786ae99dc81ee9d3fe91495945e6c89adabd4ad5c0c8d50b1b90ada",
-        "available_at": "2026-12-08T15:43:52.829499+08:00"
+        "path": "data/history/2026-12-09.json",
+        "sha256": "82cc7c7496c74e287c322ae187d6069e7ca94ee579a0b1f03e82e9e86174b1bd",
+        "available_at": "2026-12-09T15:44:40.995887+08:00"
       }
     },
     {
@@ -86,37 +86,37 @@
       "name": "上证50",
       "group": "large",
       "group_label": "权重与大盘",
-      "close": 2820.38,
-      "daily_pct": -0.060239,
+      "close": 2823.69,
+      "daily_pct": 0.11736,
       "changes": {
         "1": {
-          "pct": -0.06023925615148418,
-          "start_date": "2026-12-07",
-          "end_date": "2026-12-08",
+          "pct": 0.11736007204703469,
+          "start_date": "2026-12-08",
+          "end_date": "2026-12-09",
           "status": "observed_archive_intervals"
         },
         "5": {
-          "pct": -0.7516521567771717,
-          "start_date": "2026-12-01",
-          "end_date": "2026-12-08",
+          "pct": -0.5392743923916865,
+          "start_date": "2026-12-02",
+          "end_date": "2026-12-09",
           "status": "observed_archive_intervals"
         },
         "20": {
-          "pct": 1.7100859731117746,
-          "start_date": "2026-11-10",
-          "end_date": "2026-12-08",
+          "pct": 2.1026634942904465,
+          "start_date": "2026-11-11",
+          "end_date": "2026-12-09",
           "status": "observed_archive_intervals"
         }
       },
       "route": {
         "page": "today",
-        "date": "2026-12-08",
+        "date": "2026-12-09",
         "anchor": "market-index-section"
       },
       "source_snapshot": {
-        "path": "data/history/2026-12-08.json",
-        "sha256": "9eeb6dc35786ae99dc81ee9d3fe91495945e6c89adabd4ad5c0c8d50b1b90ada",
-        "available_at": "2026-12-08T15:43:52.829499+08:00"
+        "path": "data/history/2026-12-09.json",
+        "sha256": "82cc7c7496c74e287c322ae187d6069e7ca94ee579a0b1f03e82e9e86174b1bd",
+        "available_at": "2026-12-09T15:44:40.995887+08:00"
       }
     },
     {
@@ -124,37 +124,37 @@
       "name": "上证指数",
       "group": "large",
       "group_label": "权重与大盘",
-      "close": 3639.59,
-      "daily_pct": 1.082314,
+      "close": 3635.07,
+      "daily_pct": -0.12419,
       "changes": {
         "1": {
-          "pct": 1.082313601546403,
-          "start_date": "2026-12-07",
-          "end_date": "2026-12-08",
+          "pct": -0.12418981258878192,
+          "start_date": "2026-12-08",
+          "end_date": "2026-12-09",
           "status": "observed_archive_intervals"
         },
         "5": {
-          "pct": -0.3730955157367877,
-          "start_date": "2026-12-01",
-          "end_date": "2026-12-08",
+          "pct": -0.8912796911466403,
+          "start_date": "2026-12-02",
+          "end_date": "2026-12-09",
           "status": "observed_archive_intervals"
         },
         "20": {
-          "pct": -0.6586202002336283,
-          "start_date": "2026-11-10",
-          "end_date": "2026-12-08",
+          "pct": -1.2380998956703082,
+          "start_date": "2026-11-11",
+          "end_date": "2026-12-09",
           "status": "observed_archive_intervals"
         }
       },
       "route": {
         "page": "today",
-        "date": "2026-12-08",
+        "date": "2026-12-09",
         "anchor": "market-index-section"
       },
       "source_snapshot": {
-        "path": "data/history/2026-12-08.json",
-        "sha256": "9eeb6dc35786ae99dc81ee9d3fe91495945e6c89adabd4ad5c0c8d50b1b90ada",
-        "available_at": "2026-12-08T15:43:52.829499+08:00"
+        "path": "data/history/2026-12-09.json",
+        "sha256": "82cc7c7496c74e287c322ae187d6069e7ca94ee579a0b1f03e82e9e86174b1bd",
+        "available_at": "2026-12-09T15:44:40.995887+08:00"
       }
     },
     {
@@ -162,37 +162,37 @@
       "name": "中证500",
       "group": "mid",
       "group_label": "中盘与扩散",
-      "close": 6523.39,
-      "daily_pct": 2.650694,
+      "close": 6494.16,
+      "daily_pct": -0.44808,
       "changes": {
         "1": {
-          "pct": 2.6506937909720696,
-          "start_date": "2026-12-07",
-          "end_date": "2026-12-08",
+          "pct": -0.4480799093722787,
+          "start_date": "2026-12-08",
+          "end_date": "2026-12-09",
           "status": "observed_archive_intervals"
         },
         "5": {
-          "pct": 0.4160791581747425,
-          "start_date": "2026-12-01",
-          "end_date": "2026-12-08",
+          "pct": -1.1970472428965317,
+          "start_date": "2026-12-02",
+          "end_date": "2026-12-09",
           "status": "observed_archive_intervals"
         },
         "20": {
-          "pct": -1.8432444713951002,
-          "start_date": "2026-11-10",
-          "end_date": "2026-12-08",
+          "pct": -3.262537277415478,
+          "start_date": "2026-11-11",
+          "end_date": "2026-12-09",
           "status": "observed_archive_intervals"
         }
       },
       "route": {
         "page": "today",
-        "date": "2026-12-08",
+        "date": "2026-12-09",
         "anchor": "market-index-section"
       },
       "source_snapshot": {
-        "path": "data/history/2026-12-08.json",
-        "sha256": "9eeb6dc35786ae99dc81ee9d3fe91495945e6c89adabd4ad5c0c8d50b1b90ada",
-        "available_at": "2026-12-08T15:43:52.829499+08:00"
+        "path": "data/history/2026-12-09.json",
+        "sha256": "82cc7c7496c74e287c322ae187d6069e7ca94ee579a0b1f03e82e9e86174b1bd",
+        "available_at": "2026-12-09T15:44:40.995887+08:00"
       }
     },
     {
@@ -205,32 +205,32 @@
       "changes": {
         "1": {
           "pct": null,
-          "start_date": "2026-12-07",
-          "end_date": "2026-12-08",
+          "start_date": "2026-12-08",
+          "end_date": "2026-12-09",
           "status": "missing"
         },
         "5": {
           "pct": null,
-          "start_date": "2026-12-01",
-          "end_date": "2026-12-08",
+          "start_date": "2026-12-02",
+          "end_date": "2026-12-09",
           "status": "missing"
         },
         "20": {
           "pct": null,
-          "start_date": "2026-11-10",
-          "end_date": "2026-12-08",
+          "start_date": "2026-11-11",
+          "end_date": "2026-12-09",
           "status": "missing"
         }
       },
       "route": {
         "page": "today",
-        "date": "2026-12-08",
+        "date": "2026-12-09",
         "anchor": "market-index-section"
       },
       "source_snapshot": {
-        "path": "data/history/2026-12-08.json",
-        "sha256": "9eeb6dc35786ae99dc81ee9d3fe91495945e6c89adabd4ad5c0c8d50b1b90ada",
-        "available_at": "2026-12-08T15:43:52.829499+08:00"
+        "path": "data/history/2026-12-09.json",
+        "sha256": "82cc7c7496c74e287c322ae187d6069e7ca94ee579a0b1f03e82e9e86174b1bd",
+        "available_at": "2026-12-09T15:44:40.995887+08:00"
       }
     },
     {
@@ -238,37 +238,37 @@
       "name": "创业板指",
       "group": "growth",
       "group_label": "成长与弹性",
-      "close": 2335.8426,
-      "daily_pct": 1.51103,
+      "close": 2304.2911,
+      "daily_pct": -1.350755,
       "changes": {
         "1": {
-          "pct": 1.5110300513321295,
-          "start_date": "2026-12-07",
-          "end_date": "2026-12-08",
+          "pct": -1.3507545414232935,
+          "start_date": "2026-12-08",
+          "end_date": "2026-12-09",
           "status": "observed_archive_intervals"
         },
         "5": {
-          "pct": -5.396692605892872,
-          "start_date": "2026-12-01",
-          "end_date": "2026-12-08",
+          "pct": -7.245871201641762,
+          "start_date": "2026-12-02",
+          "end_date": "2026-12-09",
           "status": "observed_archive_intervals"
         },
         "20": {
-          "pct": -6.3564370296409045,
-          "start_date": "2026-11-10",
-          "end_date": "2026-12-08",
+          "pct": -10.410929387848034,
+          "start_date": "2026-11-11",
+          "end_date": "2026-12-09",
           "status": "observed_archive_intervals"
         }
       },
       "route": {
         "page": "today",
-        "date": "2026-12-08",
+        "date": "2026-12-09",
         "anchor": "market-index-section"
       },
       "source_snapshot": {
-        "path": "data/history/2026-12-08.json",
-        "sha256": "9eeb6dc35786ae99dc81ee9d3fe91495945e6c89adabd4ad5c0c8d50b1b90ada",
-        "available_at": "2026-12-08T15:43:52.829499+08:00"
+        "path": "data/history/2026-12-09.json",
+        "sha256": "82cc7c7496c74e287c322ae187d6069e7ca94ee579a0b1f03e82e9e86174b1bd",
+        "available_at": "2026-12-09T15:44:40.995887+08:00"
       }
     },
     {
@@ -276,37 +276,37 @@
       "name": "科创50",
       "group": "growth",
       "group_label": "成长与弹性",
-      "close": 1366.16,
-      "daily_pct": 2.84484,
+      "close": 1381.0,
+      "daily_pct": 1.086256,
       "changes": {
         "1": {
-          "pct": 2.8448399165895255,
-          "start_date": "2026-12-07",
-          "end_date": "2026-12-08",
+          "pct": 1.0862563682145554,
+          "start_date": "2026-12-08",
+          "end_date": "2026-12-09",
           "status": "observed_archive_intervals"
         },
         "5": {
-          "pct": -0.40242622185932,
-          "start_date": "2026-12-01",
-          "end_date": "2026-12-08",
+          "pct": -1.1976476311760464,
+          "start_date": "2026-12-02",
+          "end_date": "2026-12-09",
           "status": "observed_archive_intervals"
         },
         "20": {
-          "pct": 7.995130511770565,
-          "start_date": "2026-11-10",
-          "end_date": "2026-12-08",
+          "pct": 6.199726233870084,
+          "start_date": "2026-11-11",
+          "end_date": "2026-12-09",
           "status": "observed_archive_intervals"
         }
       },
       "route": {
         "page": "today",
-        "date": "2026-12-08",
+        "date": "2026-12-09",
         "anchor": "market-index-section"
       },
       "source_snapshot": {
-        "path": "data/history/2026-12-08.json",
-        "sha256": "9eeb6dc35786ae99dc81ee9d3fe91495945e6c89adabd4ad5c0c8d50b1b90ada",
-        "available_at": "2026-12-08T15:43:52.829499+08:00"
+        "path": "data/history/2026-12-09.json",
+        "sha256": "82cc7c7496c74e287c322ae187d6069e7ca94ee579a0b1f03e82e9e86174b1bd",
+        "available_at": "2026-12-09T15:44:40.995887+08:00"
       }
     },
     {
@@ -314,37 +314,37 @@
       "name": "深证成指",
       "group": "growth",
       "group_label": "成长与弹性",
-      "close": 10768.1753,
-      "daily_pct": 1.593863,
+      "close": 10667.4506,
+      "daily_pct": -0.935392,
       "changes": {
         "1": {
-          "pct": 1.593862690884018,
-          "start_date": "2026-12-07",
-          "end_date": "2026-12-08",
+          "pct": -0.9353924615250309,
+          "start_date": "2026-12-08",
+          "end_date": "2026-12-09",
           "status": "observed_archive_intervals"
         },
         "5": {
-          "pct": -2.120481435771704,
-          "start_date": "2026-12-01",
-          "end_date": "2026-12-08",
+          "pct": -3.5704892276144373,
+          "start_date": "2026-12-02",
+          "end_date": "2026-12-09",
           "status": "observed_archive_intervals"
         },
         "20": {
-          "pct": -4.210819551609135,
-          "start_date": "2026-11-10",
-          "end_date": "2026-12-08",
+          "pct": -6.34155714899588,
+          "start_date": "2026-11-11",
+          "end_date": "2026-12-09",
           "status": "observed_archive_intervals"
         }
       },
       "route": {
         "page": "today",
-        "date": "2026-12-08",
+        "date": "2026-12-09",
         "anchor": "market-index-section"
       },
       "source_snapshot": {
-        "path": "data/history/2026-12-08.json",
-        "sha256": "9eeb6dc35786ae99dc81ee9d3fe91495945e6c89adabd4ad5c0c8d50b1b90ada",
-        "available_at": "2026-12-08T15:43:52.829499+08:00"
+        "path": "data/history/2026-12-09.json",
+        "sha256": "82cc7c7496c74e287c322ae187d6069e7ca94ee579a0b1f03e82e9e86174b1bd",
+        "available_at": "2026-12-09T15:44:40.995887+08:00"
       }
     },
     {
@@ -352,37 +352,37 @@
       "name": "北证50",
       "group": "other",
       "group_label": "独立市场观察",
-      "close": 825.695,
-      "daily_pct": 3.75425,
+      "close": 815.787,
+      "daily_pct": -1.199959,
       "changes": {
         "1": {
-          "pct": 3.7542503436715613,
-          "start_date": "2026-12-07",
-          "end_date": "2026-12-08",
+          "pct": -1.1999588225676594,
+          "start_date": "2026-12-08",
+          "end_date": "2026-12-09",
           "status": "observed_archive_intervals"
         },
         "5": {
-          "pct": -3.7994607983632855,
-          "start_date": "2026-12-01",
-          "end_date": "2026-12-08",
+          "pct": -7.295667668195483,
+          "start_date": "2026-12-02",
+          "end_date": "2026-12-09",
           "status": "observed_archive_intervals"
         },
         "20": {
-          "pct": -8.511668517053472,
-          "start_date": "2026-11-10",
-          "end_date": "2026-12-08",
+          "pct": -11.645001765395225,
+          "start_date": "2026-11-11",
+          "end_date": "2026-12-09",
           "status": "observed_archive_intervals"
         }
       },
       "route": {
         "page": "today",
-        "date": "2026-12-08",
+        "date": "2026-12-09",
         "anchor": "market-index-section"
       },
       "source_snapshot": {
-        "path": "data/history/2026-12-08.json",
-        "sha256": "9eeb6dc35786ae99dc81ee9d3fe91495945e6c89adabd4ad5c0c8d50b1b90ada",
-        "available_at": "2026-12-08T15:43:52.829499+08:00"
+        "path": "data/history/2026-12-09.json",
+        "sha256": "82cc7c7496c74e287c322ae187d6069e7ca94ee579a0b1f03e82e9e86174b1bd",
+        "available_at": "2026-12-09T15:44:40.995887+08:00"
       }
     }
   ],
@@ -398,10 +398,10 @@
     {
       "id": "mid",
       "label": "中盘与扩散",
-      "state": "strengthening",
+      "state": "weakening",
       "available": 1,
       "expected": 1,
-      "interpretation": "组内5个归档间隔均上涨；仍需市场宽度确认。"
+      "interpretation": "组内5个归档间隔均下跌；观察是否有政策或宽度反证。"
     },
     {
       "id": "broad",
@@ -432,7 +432,7 @@
     {
       "current_eligible": false,
       "freshness": "background_only",
-      "age_days": 50.2,
+      "age_days": 51.2,
       "evidence_id": "nbs-2026q3-gdp-v1",
       "title": "三季度经济：增长与需求分项",
       "kind": "statistic",
@@ -513,7 +513,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 28.7,
+      "age_days": 29.7,
       "evidence_id": "nbs-202610-prices-v1",
       "title": "10月物价：消费与生产价格分化",
       "kind": "statistic",
@@ -607,7 +607,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 28.7,
+      "age_days": 29.7,
       "evidence_id": "nbs-202610-prices-comment-v1",
       "title": "统计局解读：能源价格传导",
       "kind": "official_commentary",
@@ -651,7 +651,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 25.7,
+      "age_days": 26.7,
       "evidence_id": "ndrc-20261112-fuel-price-v1",
       "title": "成品油调价：生效日期与传导范围",
       "kind": "policy",
@@ -722,7 +722,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 24.9,
+      "age_days": 25.9,
       "evidence_id": "pbc-202610-financial-statistics-v1",
       "title": "10月金融统计：社融存量与货币增速",
       "kind": "statistic",
@@ -839,7 +839,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 24.3,
+      "age_days": 25.3,
       "evidence_id": "nbs-202611-early-materials-v1",
       "title": "11月上旬生产资料：多数品种旬环比回落",
       "kind": "statistic",
@@ -968,7 +968,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 24.9,
+      "age_days": 25.9,
       "evidence_id": "pbc-20261116-outright-repo-plan-v1",
       "title": "11月16日买断式逆回购：已公告计划，结果待核验",
       "kind": "policy",
@@ -1037,7 +1037,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 22.2,
+      "age_days": 23.2,
       "evidence_id": "nbs-202610-economy-v1",
       "title": "10月经济数据：工业增长，消费偏弱、投资下降",
       "kind": "statistic",
@@ -1154,7 +1154,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 21.3,
+      "age_days": 22.3,
       "evidence_id": "pbc-20261117-overnight-repo-v1",
       "title": "11月17日隔夜逆回购操作结果",
       "kind": "policy",
@@ -1223,7 +1223,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 20.3,
+      "age_days": 21.3,
       "evidence_id": "pbc-20261118-overnight-repo-v1",
       "title": "11月18日隔夜逆回购操作结果",
       "kind": "policy",
@@ -1292,7 +1292,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 28.7,
+      "age_days": 29.7,
       "evidence_id": "mof-20261109-us-tariff-v1",
       "title": "对美加征关税措施：24%税率继续暂停两个月",
       "kind": "policy",
@@ -1363,7 +1363,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 19.3,
+      "age_days": 20.3,
       "evidence_id": "pbc-20261119-overnight-repo-v1",
       "title": "11月19日隔夜逆回购操作结果",
       "kind": "policy",
@@ -1432,7 +1432,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 19.3,
+      "age_days": 20.3,
       "evidence_id": "pbc-20261119-treasury-cash-deposit-v1",
       "title": "11月19日中央国库现金管理第23期招标结果",
       "kind": "policy",
@@ -1501,7 +1501,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 18.3,
+      "age_days": 19.3,
       "evidence_id": "pbc-20261120-overnight-repo-v1",
       "title": "11月20日隔夜逆回购操作结果",
       "kind": "policy",
@@ -1570,7 +1570,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 17.7,
+      "age_days": 18.7,
       "evidence_id": "mof-202610-fiscal-receipts-spending-v1",
       "title": "1–10月财政收支：一般预算与土地收入分化",
       "kind": "statistic",
@@ -1676,7 +1676,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 17.9,
+      "age_days": 18.9,
       "evidence_id": "pbc-202610-financial-market-operations-v1",
       "title": "10月金融市场：银行间资金利率回落",
       "kind": "statistic",
@@ -1769,7 +1769,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 15.3,
+      "age_days": 16.3,
       "evidence_id": "pbc-20261123-overnight-repo-v1",
       "title": "11月23日隔夜逆回购操作结果",
       "kind": "policy",
@@ -1838,7 +1838,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 14.7,
+      "age_days": 15.7,
       "evidence_id": "ndrc-20261120-government-investment-dispatch-v1",
       "title": "发改委调度政府投资项目建设与资金支付",
       "kind": "official_commentary",
@@ -1882,7 +1882,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 14.7,
+      "age_days": 15.7,
       "evidence_id": "ndrc-20261123-eldercare-childcare-plan-v1",
       "title": "四部门印发养老和托育服务体系建设方案",
       "kind": "policy",
@@ -1964,7 +1964,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 14.3,
+      "age_days": 15.3,
       "evidence_id": "pbc-20261124-overnight-repo-v1",
       "title": "11月24日隔夜逆回购操作结果",
       "kind": "policy",
@@ -2033,7 +2033,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 14.3,
+      "age_days": 15.3,
       "evidence_id": "nbs-20261124-material-prices-v1",
       "title": "11月中旬流通领域生产资料价格",
       "kind": "statistic",
@@ -2114,7 +2114,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 14.1,
+      "age_days": 15.1,
       "evidence_id": "pbc-20261124-hk-central-bank-bills-v1",
       "title": "人民银行在香港发行两期央票",
       "kind": "policy",
@@ -2207,7 +2207,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 13.9,
+      "age_days": 14.9,
       "evidence_id": "pbc-20261125-7d-repo-tender-plan-v1",
       "title": "央行预告11月25日5000亿元7天期逆回购",
       "kind": "policy",
@@ -2264,7 +2264,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 13.9,
+      "age_days": 14.9,
       "evidence_id": "pbc-20261125-mlf-tender-plan-v1",
       "title": "央行预告11月25日8000亿元一年期MLF",
       "kind": "policy",
@@ -2321,7 +2321,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 13.3,
+      "age_days": 14.3,
       "evidence_id": "pbc-20261125-overnight-repo-v1",
       "title": "人民银行11月25日开展6170亿元隔夜逆回购",
       "kind": "policy",
@@ -2390,7 +2390,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 12.3,
+      "age_days": 13.3,
       "evidence_id": "pbc-20261126-overnight-repo-v1",
       "title": "人民银行11月26日开展5715亿元隔夜逆回购",
       "kind": "policy",
@@ -2459,7 +2459,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 11.3,
+      "age_days": 12.3,
       "evidence_id": "nbs-20261127-profits-v1",
       "title": "1—10月工业企业利润增长16.0%，行业分化明显",
       "kind": "statistic",
@@ -2624,7 +2624,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 11.1,
+      "age_days": 12.1,
       "evidence_id": "sc-20261127-capital-market-stability-v1",
       "title": "国常会部署资本市场投融资改革与稳市机制",
       "kind": "policy",
@@ -2667,7 +2667,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 10.7,
+      "age_days": 11.7,
       "evidence_id": "csrc-20261127-stability-implementation-v1",
       "title": "证监会部署贯彻11月27日国务院常务会议精神",
       "kind": "official_commentary",
@@ -2711,7 +2711,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 12.3,
+      "age_days": 13.3,
       "evidence_id": "miit-20261126-next-gen-network-v1",
       "title": "三部门印发新一代通信网建设实施方案",
       "kind": "policy",
@@ -2754,7 +2754,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 11.3,
+      "age_days": 12.3,
       "evidence_id": "pbc-20261127-overnight-repo-v1",
       "title": "人民银行11月27日开展7940亿元隔夜逆回购",
       "kind": "policy",
@@ -2823,7 +2823,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 10.7,
+      "age_days": 11.7,
       "evidence_id": "pbc-financial-stability-20261127-v1",
       "title": "央行发布《中国金融稳定报告（2026）》",
       "kind": "official_commentary",
@@ -2867,7 +2867,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 8.3,
+      "age_days": 9.3,
       "evidence_id": "nbs-202611-pmi-v1",
       "title": "11月采购经理指数：生产恢复、新订单仍收缩",
       "kind": "statistic",
@@ -2984,7 +2984,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 8.3,
+      "age_days": 9.3,
       "evidence_id": "pbc-20261130-overnight-repo-v1",
       "title": "人民银行11月30日开展10835亿元隔夜逆回购",
       "kind": "policy",
@@ -3053,7 +3053,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 7.3,
+      "age_days": 8.3,
       "evidence_id": "pbc-20261201-overnight-repo-v1",
       "title": "人民银行12月1日开展13970亿元隔夜逆回购",
       "kind": "policy",
@@ -3122,7 +3122,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 6.7,
+      "age_days": 7.7,
       "evidence_id": "mof-20261201-treasury-cash-deposit-24-result-v2",
       "title": "财政部确认第24期国库现金定存中标1000亿元",
       "kind": "policy",
@@ -3192,7 +3192,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 7.2,
+      "age_days": 8.2,
       "evidence_id": "margin-20261130-first-day-v2",
       "title": "融资保证金新规首日三所融资余额增加572.65亿元",
       "kind": "statistic",
@@ -3261,7 +3261,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 6.3,
+      "age_days": 7.3,
       "evidence_id": "pbc-20261202-overnight-repo-v1",
       "title": "人民银行12月2日开展7060亿元隔夜逆回购",
       "kind": "policy",
@@ -3330,7 +3330,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 5.7,
+      "age_days": 6.7,
       "evidence_id": "margin-20261201-second-day-v2",
       "title": "融资保证金新规第二日融资余额再增155.13亿元",
       "kind": "statistic",
@@ -3412,7 +3412,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 5.9,
+      "age_days": 6.9,
       "evidence_id": "pbc-202611-liquidity-tools-v1",
       "title": "央行公布11月各项工具流动性投放情况",
       "kind": "statistic",
@@ -3541,7 +3541,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 5.3,
+      "age_days": 6.3,
       "evidence_id": "pbc-20261203-overnight-repo-v1",
       "title": "人民银行12月3日开展4510亿元隔夜逆回购",
       "kind": "policy",
@@ -3610,7 +3610,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 5.7,
+      "age_days": 6.7,
       "evidence_id": "ftse-20261202-china-a50-quarterly-review-v1",
       "title": "富时中国A50公告换入及换出各8只，12月21日开盘起生效",
       "kind": "statistic",
@@ -3680,7 +3680,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 5.3,
+      "age_days": 6.3,
       "evidence_id": "margin-20261202-sh-sz-v1",
       "title": "融资保证金新规第三日沪深融资余额增151.64亿元",
       "kind": "statistic",
@@ -3749,7 +3749,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 6.7,
+      "age_days": 7.7,
       "evidence_id": "vpp-market-20261201-v1",
       "title": "虚拟电厂参与电力市场交易工作指引",
       "kind": "policy",
@@ -3793,7 +3793,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 5.7,
+      "age_days": 6.7,
       "evidence_id": "sasac-chem-20261202-v1",
       "title": "国务院国资委组建中国特种化工集团",
       "kind": "policy",
@@ -3837,7 +3837,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 4.3,
+      "age_days": 5.3,
       "evidence_id": "margin-20261203-v1",
       "title": "沪深融资余额继续增加但增量放缓",
       "kind": "statistic",
@@ -3906,7 +3906,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 4.3,
+      "age_days": 5.3,
       "evidence_id": "nbs-materials-202611late-v1",
       "title": "11月下旬重要生产资料价格",
       "kind": "statistic",
@@ -3987,7 +3987,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 3.7,
+      "age_days": 4.7,
       "evidence_id": "grid-open-20261204-v1",
       "title": "电网公平开放监管办法公布",
       "kind": "policy",
@@ -4031,7 +4031,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 4.3,
+      "age_days": 5.3,
       "evidence_id": "pbc-20261204-overnight-repo-v1",
       "title": "人民银行12月4日开展2230亿元隔夜逆回购",
       "kind": "policy",
@@ -4100,7 +4100,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 4.9,
+      "age_days": 5.9,
       "evidence_id": "pbc-20261204-outright-repo-plan-v1",
       "title": "央行预告12月4日开展8000亿元买断式逆回购",
       "kind": "policy",
@@ -4169,7 +4169,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 3.7,
+      "age_days": 4.7,
       "evidence_id": "csrc-20261204-insider-trading-draft-v1",
       "title": "证监会就内幕交易案件行政处罚实施规则征求意见",
       "kind": "policy",
@@ -4213,7 +4213,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 3.7,
+      "age_days": 4.7,
       "evidence_id": "csrc-20261204-undisclosed-information-draft-v1",
       "title": "证监会就利用未公开信息交易案件行政处罚实施规则征求意见",
       "kind": "policy",
@@ -4257,7 +4257,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 4.7,
+      "age_days": 5.7,
       "evidence_id": "mof-20261209-offshore-rmb-bond-tender-plan-v1",
       "title": "财政部第六期香港人民币国债计划12月9日招标",
       "kind": "policy",
@@ -4315,7 +4315,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 1.1,
+      "age_days": 2.1,
       "evidence_id": "xinhua-20261207-politburo-2027-economy-v1",
       "title": "中央政治局分析研究2027年经济工作",
       "kind": "policy",
@@ -4358,7 +4358,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 1.3,
+      "age_days": 2.3,
       "evidence_id": "pbc-20261207-overnight-repo-result-v1",
       "title": "央行开展3045亿元隔夜逆回购",
       "kind": "policy",
@@ -4423,6 +4423,157 @@
         "interpretation": "仅记录已披露的隔夜操作总额与利率。",
         "limitations": "不等于当日总净投放，不是12月4日8000亿元买断式逆回购结果，也不是股市流入。"
       }
+    },
+    {
+      "current_eligible": true,
+      "freshness": "current_review_window",
+      "age_days": 1.7,
+      "evidence_id": "mof-mohrss-20261207-national-social-security-fund-rules-v1",
+      "title": "全国社保基金境内投资新规将于2027年1月1日施行",
+      "kind": "policy",
+      "fact": "第117号令按成本统一管理境内外投资。第17条第三项把股票、存托凭证、混合型和股票型公募基金、基础设施REITs及上市公司优先股合并计算，上限40%。第19条规定同一管理人对同一发行人证券或同一基金份额上限10%，另受其管理资产总值10%限制；单个组合的证券或基金份额上限为5%。",
+      "metrics": [
+        {
+          "name": "第17条第三项组合上限",
+          "value": 40,
+          "unit": "%",
+          "basis": "按成本合计境内外相关资产，不是A股单项比例"
+        },
+        {
+          "name": "第19条单个管理人持有份额上限",
+          "value": 10,
+          "unit": "%",
+          "basis": "以同一发行人证券或同一基金份额计，另受管理资产占比限制"
+        },
+        {
+          "name": "第19条单个投资组合持有份额上限",
+          "value": 5,
+          "unit": "%",
+          "basis": "以同一发行人证券或同一基金份额计"
+        }
+      ],
+      "role": "待研究证据",
+      "mechanism": "尚无经人工核验的具体传导规则。",
+      "scenario_effect": "只列为待研究，不自动改变方向。",
+      "counter_evidence": "未研究不等于中性或没有影响。",
+      "watch": "核实政策工具、覆盖对象、生效与执行。",
+      "source_url": "https://tfs.mof.gov.cn/caizhengbuling/202612/t20261207_4006050.htm",
+      "available_at": "2026-12-08T13:50:57.129183+00:00",
+      "published_at": null,
+      "publication_precision": "date",
+      "period": "2026-12-07公开；2027-01-01施行",
+      "route": {
+        "page": "policy",
+        "anchor": "mof-mohrss-20261207-national-social-security-fund-rules-v1"
+      },
+      "evidence_snapshot": {
+        "revision": 1,
+        "supersedes": null,
+        "kind": "policy",
+        "observed_at": "2026-12-08T13:50:57.129183+00:00",
+        "available_at": "2026-12-08T13:50:57.129183+00:00",
+        "id": "mof-mohrss-20261207-national-social-security-fund-rules-v1",
+        "source_name": "财政部、人力资源社会保障部",
+        "source_url": "https://tfs.mof.gov.cn/caizhengbuling/202612/t20261207_4006050.htm",
+        "title": "全国社保基金境内投资新规将于2027年1月1日施行",
+        "published_at": null,
+        "published_date": "2026-12-07",
+        "published_precision": "date",
+        "availability_boundary": "2026-12-08T00:00:00+08:00",
+        "period": "2026-12-07公开；2027-01-01施行",
+        "summary": "第117号令按成本统一管理境内外投资。第17条第三项把股票、存托凭证、混合型和股票型公募基金、基础设施REITs及上市公司优先股合并计算，上限40%。第19条规定同一管理人对同一发行人证券或同一基金份额上限10%，另受其管理资产总值10%限制；单个组合的证券或基金份额上限为5%。",
+        "metrics": [
+          {
+            "name": "第17条第三项组合上限",
+            "value": 40,
+            "unit": "%",
+            "basis": "按成本合计境内外相关资产，不是A股单项比例"
+          },
+          {
+            "name": "第19条单个管理人持有份额上限",
+            "value": 10,
+            "unit": "%",
+            "basis": "以同一发行人证券或同一基金份额计，另受管理资产占比限制"
+          },
+          {
+            "name": "第19条单个投资组合持有份额上限",
+            "value": 5,
+            "unit": "%",
+            "basis": "以同一发行人证券或同一基金份额计"
+          }
+        ],
+        "interpretation": "此前第12号令第28条已对股票和证券投资基金设40%上限，但计算范围不同；第29条的单个管理人同一证券或基金份额上限为5%。新规调整投资范围和集中度管理，不等于新增40%的A股额度。",
+        "limitations": "适用于全国社会保障基金，不等同于地方基本养老保险基金。公开页仅列日期，11月27日是签署日；尚无由此核实的实际增仓、资金流或成交。"
+      }
+    },
+    {
+      "current_eligible": true,
+      "freshness": "current_review_window",
+      "age_days": 1.3,
+      "evidence_id": "pbc-20261208-overnight-repo-result-v1",
+      "title": "央行开展1855亿元隔夜逆回购",
+      "kind": "policy",
+      "fact": "公开市场业务公告第238号：隔夜逆回购以固定利率、数量招标开展，投标与中标量均为1855亿元，利率1.25%。",
+      "metrics": [
+        {
+          "name": "中标量",
+          "value": 1855,
+          "unit": "亿元",
+          "basis": "公告第238号隔夜逆回购总额"
+        },
+        {
+          "name": "操作利率",
+          "value": 1.25,
+          "unit": "%",
+          "basis": "隔夜操作利率"
+        }
+      ],
+      "role": "待研究证据",
+      "mechanism": "尚无经人工核验的具体传导规则。",
+      "scenario_effect": "只列为待研究，不自动改变方向。",
+      "counter_evidence": "未研究不等于中性或没有影响。",
+      "watch": "核实政策工具、覆盖对象、生效与执行。",
+      "source_url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026120808504175049/index.html",
+      "available_at": "2026-12-08T13:50:57.129183+00:00",
+      "published_at": "2026-12-08T09:20:30+08:00",
+      "publication_precision": "datetime",
+      "period": "2026-12-08隔夜操作",
+      "route": {
+        "page": "policy",
+        "anchor": "pbc-20261208-overnight-repo-result-v1"
+      },
+      "evidence_snapshot": {
+        "revision": 1,
+        "supersedes": null,
+        "kind": "policy",
+        "observed_at": "2026-12-08T13:50:57.129183+00:00",
+        "available_at": "2026-12-08T13:50:57.129183+00:00",
+        "id": "pbc-20261208-overnight-repo-result-v1",
+        "source_name": "中国人民银行公开市场业务操作室",
+        "source_url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026120808504175049/index.html",
+        "title": "央行开展1855亿元隔夜逆回购",
+        "published_at": "2026-12-08T09:20:30+08:00",
+        "published_date": "2026-12-08",
+        "published_precision": "datetime",
+        "period": "2026-12-08隔夜操作",
+        "summary": "公开市场业务公告第238号：隔夜逆回购以固定利率、数量招标开展，投标与中标量均为1855亿元，利率1.25%。",
+        "metrics": [
+          {
+            "name": "中标量",
+            "value": 1855,
+            "unit": "亿元",
+            "basis": "公告第238号隔夜逆回购总额"
+          },
+          {
+            "name": "操作利率",
+            "value": 1.25,
+            "unit": "%",
+            "basis": "隔夜操作利率"
+          }
+        ],
+        "interpretation": "记录当天已披露的操作额及成本。",
+        "limitations": "不是当日净投放；未合并到期资金，也不代表资金进入股市。"
+      }
     }
   ],
   "scenarios": [
@@ -4451,11 +4602,6 @@
     "未纳入外盘ETF代理为原指数信号；境外时差/汇率/溢价及商品成本传导尚未量化。"
   ],
   "source_manifest": [
-    {
-      "date": "2026-11-10",
-      "available_at": "2026-11-10T18:57:14.771352+08:00",
-      "sha256": "6739a77afa1fd5acfd81b48cd4092b255f1dc52e938f9befb985fd5d82075b01"
-    },
     {
       "date": "2026-11-11",
       "available_at": "2026-11-11T19:04:46.236333+08:00",
@@ -4555,7 +4701,12 @@
       "date": "2026-12-08",
       "available_at": "2026-12-08T15:43:52.829499+08:00",
       "sha256": "9eeb6dc35786ae99dc81ee9d3fe91495945e6c89adabd4ad5c0c8d50b1b90ada"
+    },
+    {
+      "date": "2026-12-09",
+      "available_at": "2026-12-09T15:44:40.995887+08:00",
+      "sha256": "82cc7c7496c74e287c322ae187d6069e7ca94ee579a0b1f03e82e9e86174b1bd"
     }
   ],
-  "input_digest": "2c3aee416bbff790bc2b409f2cb02104ba8874c1cb8a6963cb4eeaac31e9116e"
+  "input_digest": "9aebff05f3286373c4795ede56dd6cf64904cca6c6ac7f81c7ecdb833a38fc2d"
 }
