@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-08T13:50:57.129183+00:00",
+  "checked_at": "2026-12-09T07:41:24+00:00",
   "records": [
     {
       "id": "nbs-2026q3-gdp-v1",
@@ -2039,6 +2039,158 @@
       ],
       "interpretation": "记录当天已披露的操作额及成本。",
       "limitations": "不是当日净投放；未合并到期资金，也不代表资金进入股市。"
+    },
+    {
+      "revision": 1,
+      "supersedes": null,
+      "kind": "statistic",
+      "observed_at": "2026-12-09T07:41:24+00:00",
+      "available_at": "2026-12-09T07:41:24+00:00",
+      "id": "nbs-202611-cpi-v1",
+      "source_name": "国家统计局",
+      "source_url": "https://www.stats.gov.cn/sj/zxfbhjd/202612/t20261209_1966050.html",
+      "title": "11月CPI同比上涨0.6%",
+      "published_at": "2026-12-09T09:30:00+08:00",
+      "published_date": "2026-12-09",
+      "published_precision": "datetime",
+      "period": "2026-11",
+      "summary": "全国CPI同比上涨0.6%、环比下降0.2%；核心CPI同比上涨0.8%、环比下降0.1%。",
+      "metrics": [
+        {
+          "name": "CPI同比",
+          "value": 0.6,
+          "unit": "%",
+          "basis": "全国"
+        },
+        {
+          "name": "CPI环比",
+          "value": -0.2,
+          "unit": "%",
+          "basis": "全国"
+        },
+        {
+          "name": "核心CPI同比",
+          "value": 0.8,
+          "unit": "%",
+          "basis": "扣除食品和能源"
+        },
+        {
+          "name": "核心CPI环比",
+          "value": -0.1,
+          "unit": "%",
+          "basis": "扣除食品和能源"
+        }
+      ],
+      "interpretation": "CPI同比比上月低0.1个百分点；核心同比持平。",
+      "limitations": "不把单月指数等同消费量、盈利或市场预期。"
+    },
+    {
+      "revision": 1,
+      "supersedes": null,
+      "kind": "statistic",
+      "observed_at": "2026-12-09T07:41:24+00:00",
+      "available_at": "2026-12-09T07:41:24+00:00",
+      "id": "nbs-202611-ppi-v1",
+      "source_name": "国家统计局",
+      "source_url": "https://www.stats.gov.cn/sj/zxfbhjd/202612/t20261209_1966049.html",
+      "title": "11月PPI同比上涨5.3%、环比下降0.3%",
+      "published_at": "2026-12-09T09:30:00+08:00",
+      "published_date": "2026-12-09",
+      "published_precision": "datetime",
+      "period": "2026-11",
+      "summary": "工业出厂价同比上涨5.3%、环比下降0.3%；工业购进价同比上涨8.4%、环比上涨0.4%。",
+      "metrics": [
+        {
+          "name": "PPI同比",
+          "value": 5.3,
+          "unit": "%",
+          "basis": "出厂"
+        },
+        {
+          "name": "PPI环比",
+          "value": -0.3,
+          "unit": "%",
+          "basis": "出厂"
+        },
+        {
+          "name": "购进价格同比",
+          "value": 8.4,
+          "unit": "%",
+          "basis": "工业生产者"
+        },
+        {
+          "name": "购进价格环比",
+          "value": 0.4,
+          "unit": "%",
+          "basis": "工业生产者"
+        }
+      ],
+      "interpretation": "出厂价同比较10月低0.4个百分点，环比由涨转跌；购进价仍环比上涨。",
+      "limitations": "总体出厂与进价口径不同，不直接用于推断单家公司利润。"
+    },
+    {
+      "revision": 1,
+      "supersedes": null,
+      "kind": "policy",
+      "observed_at": "2026-12-09T07:41:24+00:00",
+      "available_at": "2026-12-09T07:41:24+00:00",
+      "id": "pbc-20261209-overnight-repo-result-v1",
+      "source_name": "中国人民银行公开市场业务操作室",
+      "source_url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026120908491238393/index.html",
+      "title": "央行开展2425亿元隔夜逆回购",
+      "published_at": "2026-12-09T09:20:30+08:00",
+      "published_date": "2026-12-09",
+      "published_precision": "datetime",
+      "period": "2026-12-09隔夜操作",
+      "summary": "公开市场业务交易公告第239号：隔夜逆回购固定利率、数量招标，投标与中标均为2425亿元，利率1.25%。",
+      "metrics": [
+        {
+          "name": "中标量",
+          "value": 2425,
+          "unit": "亿元",
+          "basis": "第239号隔夜逆回购总额"
+        },
+        {
+          "name": "操作利率",
+          "value": 1.25,
+          "unit": "%",
+          "basis": "隔夜操作利率"
+        }
+      ],
+      "interpretation": "记录当日已披露的操作额和成本。",
+      "limitations": "不是当日净投放，也不是资金进入股市的证据。"
+    },
+    {
+      "revision": 1,
+      "supersedes": null,
+      "kind": "statistic",
+      "observed_at": "2026-12-09T07:41:24+00:00",
+      "available_at": "2026-12-09T07:41:24+00:00",
+      "id": "cfets-20261209-shibor-v1",
+      "source_name": "全国银行间同业拆借中心",
+      "source_url": "https://www.chinamoney.com.cn/r/cms/www/chinamoney/data/shibor/shibor.json",
+      "title": "12月9日隔夜Shibor报1.2520%",
+      "published_at": "2026-12-09T11:00:00+08:00",
+      "published_date": "2026-12-09",
+      "published_precision": "datetime",
+      "period": "2026-12-09",
+      "summary": "11:00公布隔夜1.2520%、1周1.2710%，较上一日分别下降0.45和0.50个基点。",
+      "metrics": [
+        {
+          "name": "隔夜Shibor",
+          "value": 1.252,
+          "unit": "%",
+          "basis": "年化报价"
+        },
+        {
+          "name": "1周Shibor",
+          "value": 1.271,
+          "unit": "%",
+          "basis": "年化报价"
+        }
+      ],
+      "interpretation": "两项均低于前一交易日。",
+      "limitations": "银行间无担保拆借报价，不等同央行回购利率或净投放。"
     }
   ],
   "events": [
@@ -2275,6 +2427,24 @@
       "warning": "旬价不等同PPI、日内现货价格或上市公司利润。无一致预期。",
       "revision": 2,
       "supersedes": "nbs-20261204-materials-v1"
+    },
+    {
+      "id": "nbs-20261209-prices-v2",
+      "title": "11月CPI与PPI",
+      "scheduled_at": "2026-12-09T09:30:00+08:00",
+      "timezone": "Asia/Shanghai",
+      "announced_at": "2025-12-25T09:30:00+08:00",
+      "observed_at": "2026-12-09T07:41:24+00:00",
+      "available_at": "2026-12-09T07:41:24+00:00",
+      "source_url": "https://www.stats.gov.cn/sj/zxfbhjd/202612/t20261209_1966050.html",
+      "status": "released",
+      "plan": "核对消费与生产价格是否继续分化。",
+      "result": "CPI同比+0.6%、环比−0.2%，核心CPI同比+0.8%；PPI同比+5.3%、环比−0.3%。",
+      "result_published_at": "2026-12-09T09:30:00+08:00",
+      "consensus": null,
+      "warning": "实值与前值可核；无可核验一致预期，不填市场预期。",
+      "revision": 2,
+      "supersedes": "nbs-20261209-prices"
     }
   ],
   "watchlist": [
