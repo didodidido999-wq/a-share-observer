@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-09T13:37:20.888285+00:00",
+  "checked_at": "2026-12-09T13:56:48Z",
   "records": [
     {
       "id": "nbs-2026q3-gdp-v1",
@@ -2248,6 +2248,33 @@
       ],
       "interpretation": "这是财政部离岸国债的实际投标结果，离岸供给和需求参考，不是人民银行票据、在岸净投放或A股增量资金。",
       "limitations": "官方结果页面只显示日期，未核到精确发布时间；历史可用界限按北京时间次日零时处理。12月11日为公告列示的发行／交收日，本条不证明已交收。"
+    },
+    {
+      "id": "ndrc-20261209-electricity-retail-rules-v1",
+      "revision": 1,
+      "supersedes": null,
+      "kind": "policy",
+      "source_name": "国家发展改革委、国家能源局、市场监管总局",
+      "source_url": "https://www.ndrc.gov.cn/xxgk/zcfb/ghxwj/202612/t20261208_1410482.html",
+      "title": "三部门修订印发《售电公司管理办法》",
+      "published_at": null,
+      "published_date": "2026-12-09",
+      "published_precision": "date",
+      "availability_boundary": "2026-12-10T00:00:00+08:00",
+      "observed_at": "2026-12-09T13:56:48Z",
+      "available_at": "2026-12-10T00:00:00+08:00",
+      "period": "2026-11-30印发，2027-01-01施行，有效期5年",
+      "summary": "发改能源规〔2026〕1741号，加强零售合同线上交易、履约保障及信用评价。",
+      "metrics": [
+        {
+          "name": "最低履约保障额度",
+          "value": 200,
+          "unit": "万元",
+          "basis": "国家能源局答记者问；动态计提"
+        }
+      ],
+      "interpretation": "售电交易与风控能力、履约资本要求变化；关注地方落地和订单，不能推定股票资金流入。",
+      "limitations": "官网仅标发布日期，历史可用边界保守取次日零时；未确认财政资金或上市公司新增订单。"
     }
   ],
   "events": [
