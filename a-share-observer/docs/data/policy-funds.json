@@ -4,7 +4,7 @@
   "updated_at": "2026-12-09",
   "scope": "人工整理的部分核验观察池；含历史资金证据与单独标识的PCF估算线索，非全量名单、实时持仓或投资评级。",
   "coverage": {
-    "loan": "证监会截至2026-10末902家发行人、1110单公告为回填基准；本文件仅部分候选；11月26日四大行合计超6000亿为合同及额度承诺不同口径，非实际提款；新增案例仍非全量。 12月4日中国证券报援引Wind：11月2日以来超200家公司披露承诺、合计上限超400亿元（非成交，非官方历史902家对账）；https://www.stcn.com/article/detail/4366000.html 。12月6日补录通富微电、臻宝科技承诺与百联股份历史承诺、最新执行。 12月7—8日增补6项承诺上限合计4.55亿元，非实际买入；德福科技补核公告全文镜像。 12月9日核原公告九州一轨1亿元承诺；柘中股份4.5亿元媒体转述暂待原件，不进入已核资金证据。",
+    "loan": "证监会截至2026-10末902家发行人、1110单公告为回填基准；本文件仅部分候选；11月26日四大行合计超6000亿为合同及额度承诺不同口径，非实际提款；新增案例仍非全量。 12月4日中国证券报援引Wind：11月2日以来超200家公司披露承诺、合计上限超400亿元（非成交，非官方历史902家对账）；https://www.stcn.com/article/detail/4366000.html 。12月6日补录通富微电、臻宝科技承诺与百联股份历史承诺、最新执行。 12月7—8日增补6项承诺上限合计4.55亿元，非实际买入；德福科技补核公告全文镜像。 12月9日核原公告九州一轨1亿元承诺；柘中股份4.5亿元媒体转述暂待原件，不进入已核资金证据。 12月9日另补核六项贷款承诺及继峰同计划首次成交；中国巨石实际回购无专项贷证据，不进入专项贷资金线。",
     "swap": "第三批互换便利已知操作规模1000亿元；逐只股票买入名单未披露",
     "insurance": "仅部分有公开持仓证据的候选，未完成险资全部账户核查",
     "state": "国新诚通等仅部分公开事件",
@@ -2462,6 +2462,138 @@
       "subject": "上市公司",
       "kind": "公司回购融资",
       "basis": "巨潮资讯原公告2026-085"
+    },
+    {
+      "code": "600704",
+      "name": "物产中大",
+      "tags": [
+        "loan"
+      ],
+      "status": "loan",
+      "action": "专项贷款承诺",
+      "event_date": null,
+      "disclosed": "2026-12-10",
+      "observed_date": "2026-12-09",
+      "quantity": "未核用贷",
+      "cash": "贷款承诺上限1.8亿元",
+      "funding": "工行杭州；12月8日董事会；公告标12月10日，12月9日公开；签约提款、实际成交未核。",
+      "source": "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?CompanyCode=10000511&gather=1&id=12750717",
+      "subject": "上市公司",
+      "kind": "公司回购融资",
+      "basis": "公司公告原件或全文镜像"
+    },
+    {
+      "code": "603306",
+      "name": "华懋科技",
+      "tags": [
+        "loan"
+      ],
+      "status": "loan",
+      "action": "专项贷款承诺",
+      "event_date": null,
+      "disclosed": "2026-12-10",
+      "observed_date": "2026-12-09",
+      "quantity": "未核用贷",
+      "cash": "贷款承诺上限6.3亿元",
+      "funding": "工行厦门，3年；第二期，与12月4日已完成第一期分离；待股东会审议；公告标12月10日，12月9日公开。",
+      "source": "https://cfi.net.cn/p20261209000607.html",
+      "subject": "上市公司",
+      "kind": "公司回购融资",
+      "basis": "公司公告原件或全文镜像"
+    },
+    {
+      "code": "601615",
+      "name": "明阳智能",
+      "tags": [
+        "loan"
+      ],
+      "status": "loan",
+      "action": "专项贷款承诺",
+      "event_date": null,
+      "disclosed": "2026-12-10",
+      "observed_date": "2026-12-09",
+      "quantity": "未核用贷",
+      "cash": "贷款承诺上限1.35亿元",
+      "funding": "工行中山≤3年；12月7日起3个月；公告标12月10日，12月9日公开；2023计划注销70023484股属历史非本期新买，控股股东比例24.98%→25.78%被动变化。",
+      "source": "https://static.cninfo.com.cn/finalpage/2026-12-10/1225715666.PDF",
+      "subject": "上市公司",
+      "kind": "公司回购融资",
+      "basis": "公司公告原件或全文镜像"
+    },
+    {
+      "code": "300005",
+      "name": "探路者",
+      "tags": [
+        "loan"
+      ],
+      "status": "loan",
+      "action": "专项贷款承诺",
+      "event_date": null,
+      "disclosed": "2026-12-09",
+      "observed_date": "2026-12-09",
+      "quantity": "未核用贷",
+      "cash": "贷款承诺上限0.54亿元",
+      "funding": "兴业北京≤36个月；承诺有效12个月，非回购期限；实际签约提款成交未知。",
+      "source": "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12749899&stockid=300005",
+      "subject": "上市公司",
+      "kind": "公司回购融资",
+      "basis": "公司公告原件或全文镜像"
+    },
+    {
+      "code": "301127",
+      "name": "武汉天源",
+      "tags": [
+        "loan"
+      ],
+      "status": "loan",
+      "action": "专项贷款承诺",
+      "event_date": null,
+      "disclosed": "2026-12-08",
+      "observed_date": "2026-12-09",
+      "quantity": "未核用贷",
+      "cash": "贷款承诺上限0.9亿元",
+      "funding": "浦发武汉≤3年；股东会批准起6个月（批准日期待核）；12月8日公告本轮补核。",
+      "source": "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?CompanyCode=80505309&gather=1&id=12749173",
+      "subject": "上市公司",
+      "kind": "公司回购融资",
+      "basis": "公司公告原件或全文镜像"
+    },
+    {
+      "code": "603997",
+      "name": "继峰股份",
+      "tags": [
+        "loan"
+      ],
+      "status": "loan",
+      "action": "专项贷款承诺",
+      "event_date": null,
+      "disclosed": "2026-12-09",
+      "observed_date": "2026-12-09",
+      "quantity": "未核用贷",
+      "cash": "贷款承诺上限0.9亿元",
+      "funding": "兴业宁波36个月；12月7日首次回购，12月9日披露；用贷未证实。",
+      "source": "https://www.cfi.cn/p20261209000574.html",
+      "subject": "上市公司",
+      "kind": "公司回购融资",
+      "basis": "公司公告原件或全文镜像"
+    },
+    {
+      "code": "603997",
+      "name": "继峰股份",
+      "tags": [
+        "loan"
+      ],
+      "status": "executed",
+      "action": "首次实际回购",
+      "event_date": "2026-12-07",
+      "disclosed": "2026-12-09",
+      "quantity": "1468800股",
+      "cash": "1365.61万元",
+      "funding": "本期贷款承诺已披露，实际使用未知",
+      "source": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12748713&stockid=603997",
+      "subject": "上市公司",
+      "kind": "股份回购",
+      "basis": "公告全文镜像；不与承诺相加"
     }
   ]
 }
