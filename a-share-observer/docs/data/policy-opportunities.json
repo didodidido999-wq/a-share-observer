@@ -20704,15 +20704,20 @@
       "priority": "观察",
       "state": "active",
       "added_at": "2026-11-24",
-      "updated_at": "2026-12-05",
+      "updated_at": "2026-12-09",
       "company_evidence": [
         {
           "date": "2026-12-05",
           "stage": "同一期回购已完成",
           "source": "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?CompanyCode=80198903&gather=1&id=12742632"
+        },
+        {
+          "date": "2026-12-10",
+          "stage": "贷款承诺",
+          "source": "https://cfi.net.cn/p20261209000607.html"
         }
       ],
-      "review": "已确认贷款承诺；中期还要核可转债转换、利润与现金流。\n回购催化失效：12月4日累计成交119984135元，已完成0.6—1.2亿元计划；可转债转换，非注销。实际贷款使用额未披露，剩余计划为零。",
+      "review": "已确认贷款承诺；中期还要核可转债转换、利润与现金流。\n回购催化失效：12月4日累计成交119984135元，已完成0.6—1.2亿元计划；可转债转换，非注销。实际贷款使用额未披露，剩余计划为零。\n2026-12-09：工行厦门，3年；第二期，与12月4日已完成第一期分离；待股东会审议；公告标12月10日，12月9日公开。",
       "buyback_records": [
         {
           "id": "20261102",
@@ -20735,6 +20740,23 @@
           ],
           "remaining_min_100m": 0,
           "remaining_max_100m": 0
+        },
+        {
+          "id": "20261207-company-second",
+          "status": "loan",
+          "date": "2026-12-10",
+          "observed_date": "2026-12-09",
+          "subject": "上市公司",
+          "loan_cap_100m": 6.3,
+          "plan_min_100m": 3.5,
+          "plan_max_100m": 7,
+          "actual_100m": null,
+          "deadline": null,
+          "purpose": "可转债转换、维护价值（拟出售）、激励",
+          "source": "https://cfi.net.cn/p20261209000607.html",
+          "notes": "工行厦门，3年；第二期，与12月4日已完成第一期分离；待股东会审议；公告标12月10日，12月9日公开。",
+          "evidence_level": "公司公告全文或原件",
+          "loan_drawn_100m": null
         }
       ],
       "screening": {
@@ -21212,8 +21234,14 @@
       "state": "active",
       "added_at": "2026-11-24",
       "updated_at": "2026-12-09",
-      "company_evidence": [],
-      "review": "研究初选；尚待逐股核验最新财报、估值、量价、减持及现金流风险\n2026-12-06规则初筛：同业5日相对涨幅1.37百分点；当日/5日涨跌-7.96/0.84%；有效同计划已成交且剩余下限未完成0项；估值PE_TTM 18.92，实际同业正值中位数49.45；已接入风险源无上述触发项，不代表无风险。原公告逐项复核、订单兑现、全部减持计划/问询仍待独立核查。\n2026-12-08规则初筛：同业5日相对涨幅-2.71百分点；当日/5日涨跌-1.33/-9.50%；有效同计划已成交且剩余下限未完成0项；估值PE_TTM 18.67，实际同业正值中位数48.62；已接入风险源无上述触发项，不代表无风险。原公告逐项复核、订单兑现、全部减持计划/问询仍待独立核查。\n2026-12-09规则初筛：同业5日相对涨幅-4.70百分点；当日/5日涨跌1.63/-6.69%；有效同计划已成交且剩余下限未完成0项；估值PE_TTM 18.98，实际同业正值中位数51.80；已接入风险源无上述触发项，不代表无风险。原公告逐项复核、订单兑现、全部减持计划/问询仍待独立核查。",
+      "company_evidence": [
+        {
+          "date": "2026-12-10",
+          "stage": "实际回购",
+          "source": "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12750271&stockid=600176"
+        }
+      ],
+      "review": "研究初选；尚待逐股核验最新财报、估值、量价、减持及现金流风险\n2026-12-06规则初筛：同业5日相对涨幅1.37百分点；当日/5日涨跌-7.96/0.84%；有效同计划已成交且剩余下限未完成0项；估值PE_TTM 18.92，实际同业正值中位数49.45；已接入风险源无上述触发项，不代表无风险。原公告逐项复核、订单兑现、全部减持计划/问询仍待独立核查。\n2026-12-08规则初筛：同业5日相对涨幅-2.71百分点；当日/5日涨跌-1.33/-9.50%；有效同计划已成交且剩余下限未完成0项；估值PE_TTM 18.67，实际同业正值中位数48.62；已接入风险源无上述触发项，不代表无风险。原公告逐项复核、订单兑现、全部减持计划/问询仍待独立核查。\n2026-12-09规则初筛：同业5日相对涨幅-4.70百分点；当日/5日涨跌1.63/-6.69%；有效同计划已成交且剩余下限未完成0项；估值PE_TTM 18.98，实际同业正值中位数51.80；已接入风险源无上述触发项，不代表无风险。原公告逐项复核、订单兑现、全部减持计划/问询仍待独立核查。\n2026-12-09：12月9日首次回购；无已核专项贷款，不计入贷款线；实施期股东会通过起3个月。",
       "buyback_records": [
         {
           "id": "candidate",
@@ -21229,6 +21257,27 @@
           "source": null,
           "notes": "来自此前研究候选，尚无本次逐股原公告核实；不得当作确认贷款、已成交或已持仓。",
           "evidence_level": "待核线索"
+        },
+        {
+          "id": "20261130-company",
+          "status": "executed",
+          "date": "2026-12-10",
+          "observed_date": "2026-12-09",
+          "subject": "上市公司",
+          "loan_cap_100m": null,
+          "plan_min_100m": 1.5,
+          "plan_max_100m": 2.5,
+          "actual_100m": 0.17399396,
+          "deadline": null,
+          "purpose": "维护公司价值，回购结果公告后三年内全部注销",
+          "source": "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12750271&stockid=600176",
+          "notes": "12月9日首次回购；无已核专项贷款，不计入贷款线；实施期股东会通过起3个月。",
+          "evidence_level": "公司公告全文或原件",
+          "loan_drawn_100m": null,
+          "actual_shares": 623200,
+          "actual_as_of": "2026-12-09",
+          "remaining_min_100m": 1.32600604,
+          "remaining_max_100m": 2.32600604
         }
       ],
       "screening": {
@@ -51369,6 +51418,398 @@
         "quote_checked_at": "2026-12-09",
         "latest_session_review_status": "partial"
       }
+    },
+    {
+      "code": "600704",
+      "name": "物产中大",
+      "themes": [
+        "buyback"
+      ],
+      "horizons": [
+        "short",
+        "medium"
+      ],
+      "drivers": [
+        {
+          "theme": "buyback",
+          "logic": "工行杭州；12月8日董事会；公告标12月10日，12月9日公开；签约提款、实际成交未核。"
+        }
+      ],
+      "priority": "观察",
+      "state": "active",
+      "added_at": "2026-12-09",
+      "updated_at": "2026-12-09",
+      "company_evidence": [
+        {
+          "date": "2026-12-10",
+          "stage": "贷款承诺",
+          "source": "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?CompanyCode=10000511&gather=1&id=12750717"
+        }
+      ],
+      "review": "新入观察，统一行情、财务及风险待核。\n2026-12-09：工行杭州；12月8日董事会；公告标12月10日，12月9日公开；签约提款、实际成交未核。",
+      "buyback_records": [
+        {
+          "id": "20261208-company",
+          "status": "loan",
+          "date": "2026-12-10",
+          "observed_date": "2026-12-09",
+          "subject": "上市公司",
+          "loan_cap_100m": 1.8,
+          "plan_min_100m": 1,
+          "plan_max_100m": 2,
+          "actual_100m": null,
+          "deadline": "2027-03-07",
+          "purpose": "维护公司价值及股东权益",
+          "source": "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?CompanyCode=10000511&gather=1&id=12750717",
+          "notes": "工行杭州；12月8日董事会；公告标12月10日，12月9日公开；签约提款、实际成交未核。",
+          "evidence_level": "公司公告全文或原件",
+          "loan_drawn_100m": null
+        }
+      ],
+      "screening": {
+        "date": "2026-12-09",
+        "review_status": "unreviewed",
+        "previous_priority": null,
+        "previous_core_rank": null,
+        "short": {
+          "status": "待核",
+          "rank": null
+        },
+        "medium": {
+          "status": "待核",
+          "rank": null
+        },
+        "change": "new",
+        "reason": "工行杭州；12月8日董事会；公告标12月10日，12月9日公开；签约提款、实际成交未核。",
+        "sources": [
+          "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?CompanyCode=10000511&gather=1&id=12750717"
+        ],
+        "latest_market": {
+          "date": "2026-12-09",
+          "source": null,
+          "close": null,
+          "pct_1d": null,
+          "pct_5d": null,
+          "volume_ratio": null,
+          "turnover_100m": null
+        },
+        "latest_session_review_status": "partial"
+      }
+    },
+    {
+      "code": "601615",
+      "name": "明阳智能",
+      "themes": [
+        "buyback"
+      ],
+      "horizons": [
+        "short",
+        "medium"
+      ],
+      "drivers": [
+        {
+          "theme": "buyback",
+          "logic": "工行中山≤3年；12月7日起3个月；公告标12月10日，12月9日公开；2023计划注销70023484股属历史非本期新买，控股股东比例24.98%→25.78%被动变化。"
+        }
+      ],
+      "priority": "观察",
+      "state": "active",
+      "added_at": "2026-12-09",
+      "updated_at": "2026-12-09",
+      "company_evidence": [
+        {
+          "date": "2026-12-10",
+          "stage": "贷款承诺",
+          "source": "https://static.cninfo.com.cn/finalpage/2026-12-10/1225715666.PDF"
+        }
+      ],
+      "review": "新入观察，统一行情、财务及风险待核。\n2026-12-09：工行中山≤3年；12月7日起3个月；公告标12月10日，12月9日公开；2023计划注销70023484股属历史非本期新买，控股股东比例24.98%→25.78%被动变化。",
+      "buyback_records": [
+        {
+          "id": "20261207-company",
+          "status": "loan",
+          "date": "2026-12-10",
+          "observed_date": "2026-12-09",
+          "subject": "上市公司",
+          "loan_cap_100m": 1.35,
+          "plan_min_100m": 1,
+          "plan_max_100m": 1.5,
+          "actual_100m": null,
+          "deadline": "2027-03-06",
+          "purpose": "维护公司价值及股东权益",
+          "source": "https://static.cninfo.com.cn/finalpage/2026-12-10/1225715666.PDF",
+          "notes": "工行中山≤3年；12月7日起3个月；公告标12月10日，12月9日公开；2023计划注销70023484股属历史非本期新买，控股股东比例24.98%→25.78%被动变化。",
+          "evidence_level": "公司公告全文或原件",
+          "loan_drawn_100m": null
+        }
+      ],
+      "screening": {
+        "date": "2026-12-09",
+        "review_status": "unreviewed",
+        "previous_priority": null,
+        "previous_core_rank": null,
+        "short": {
+          "status": "待核",
+          "rank": null
+        },
+        "medium": {
+          "status": "待核",
+          "rank": null
+        },
+        "change": "new",
+        "reason": "工行中山≤3年；12月7日起3个月；公告标12月10日，12月9日公开；2023计划注销70023484股属历史非本期新买，控股股东比例24.98%→25.78%被动变化。",
+        "sources": [
+          "https://static.cninfo.com.cn/finalpage/2026-12-10/1225715666.PDF"
+        ],
+        "latest_market": {
+          "date": "2026-12-09",
+          "source": null,
+          "close": null,
+          "pct_1d": null,
+          "pct_5d": null,
+          "volume_ratio": null,
+          "turnover_100m": null
+        },
+        "latest_session_review_status": "partial"
+      }
+    },
+    {
+      "code": "300005",
+      "name": "探路者",
+      "themes": [
+        "buyback"
+      ],
+      "horizons": [
+        "short",
+        "medium"
+      ],
+      "drivers": [
+        {
+          "theme": "buyback",
+          "logic": "兴业北京≤36个月；承诺有效12个月，非回购期限；实际签约提款成交未知。"
+        }
+      ],
+      "priority": "观察",
+      "state": "active",
+      "added_at": "2026-12-09",
+      "updated_at": "2026-12-09",
+      "company_evidence": [
+        {
+          "date": "2026-12-09",
+          "stage": "贷款承诺",
+          "source": "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12749899&stockid=300005"
+        }
+      ],
+      "review": "新入观察，统一行情、财务及风险待核。\n2026-12-09：兴业北京≤36个月；承诺有效12个月，非回购期限；实际签约提款成交未知。",
+      "buyback_records": [
+        {
+          "id": "20261203-company",
+          "status": "loan",
+          "date": "2026-12-09",
+          "observed_date": "2026-12-09",
+          "subject": "上市公司",
+          "loan_cap_100m": 0.54,
+          "plan_min_100m": 0.3,
+          "plan_max_100m": 0.6,
+          "actual_100m": null,
+          "deadline": null,
+          "purpose": "维护价值，12个月后出售，逾期未售注销",
+          "source": "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12749899&stockid=300005",
+          "notes": "兴业北京≤36个月；承诺有效12个月，非回购期限；实际签约提款成交未知。",
+          "evidence_level": "公司公告全文或原件",
+          "loan_drawn_100m": null
+        }
+      ],
+      "screening": {
+        "date": "2026-12-09",
+        "review_status": "unreviewed",
+        "previous_priority": null,
+        "previous_core_rank": null,
+        "short": {
+          "status": "待核",
+          "rank": null
+        },
+        "medium": {
+          "status": "待核",
+          "rank": null
+        },
+        "change": "new",
+        "reason": "兴业北京≤36个月；承诺有效12个月，非回购期限；实际签约提款成交未知。",
+        "sources": [
+          "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12749899&stockid=300005"
+        ],
+        "latest_market": {
+          "date": "2026-12-09",
+          "source": null,
+          "close": null,
+          "pct_1d": null,
+          "pct_5d": null,
+          "volume_ratio": null,
+          "turnover_100m": null
+        },
+        "latest_session_review_status": "partial"
+      }
+    },
+    {
+      "code": "301127",
+      "name": "武汉天源",
+      "themes": [
+        "buyback"
+      ],
+      "horizons": [
+        "short",
+        "medium"
+      ],
+      "drivers": [
+        {
+          "theme": "buyback",
+          "logic": "浦发武汉≤3年；股东会批准起6个月（批准日期待核）；12月8日公告本轮补核。"
+        }
+      ],
+      "priority": "观察",
+      "state": "active",
+      "added_at": "2026-12-09",
+      "updated_at": "2026-12-09",
+      "company_evidence": [
+        {
+          "date": "2026-12-08",
+          "stage": "贷款承诺",
+          "source": "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?CompanyCode=80505309&gather=1&id=12749173"
+        }
+      ],
+      "review": "新入观察，统一行情、财务及风险待核。\n2026-12-09：浦发武汉≤3年；股东会批准起6个月（批准日期待核）；12月8日公告本轮补核。",
+      "buyback_records": [
+        {
+          "id": "20261109-company",
+          "status": "loan",
+          "date": "2026-12-08",
+          "observed_date": "2026-12-09",
+          "subject": "上市公司",
+          "loan_cap_100m": 0.9,
+          "plan_min_100m": 0.5,
+          "plan_max_100m": 1,
+          "actual_100m": null,
+          "deadline": null,
+          "purpose": "全部注销减资",
+          "source": "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?CompanyCode=80505309&gather=1&id=12749173",
+          "notes": "浦发武汉≤3年；股东会批准起6个月（批准日期待核）；12月8日公告本轮补核。",
+          "evidence_level": "公司公告全文或原件",
+          "loan_drawn_100m": null
+        }
+      ],
+      "screening": {
+        "date": "2026-12-09",
+        "review_status": "unreviewed",
+        "previous_priority": null,
+        "previous_core_rank": null,
+        "short": {
+          "status": "待核",
+          "rank": null
+        },
+        "medium": {
+          "status": "待核",
+          "rank": null
+        },
+        "change": "new",
+        "reason": "浦发武汉≤3年；股东会批准起6个月（批准日期待核）；12月8日公告本轮补核。",
+        "sources": [
+          "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?CompanyCode=80505309&gather=1&id=12749173"
+        ],
+        "latest_market": {
+          "date": "2026-12-09",
+          "source": null,
+          "close": null,
+          "pct_1d": null,
+          "pct_5d": null,
+          "volume_ratio": null,
+          "turnover_100m": null
+        },
+        "latest_session_review_status": "partial"
+      }
+    },
+    {
+      "code": "603997",
+      "name": "继峰股份",
+      "themes": [
+        "buyback"
+      ],
+      "horizons": [
+        "short",
+        "medium"
+      ],
+      "drivers": [
+        {
+          "theme": "buyback",
+          "logic": "兴业宁波36个月；12月7日首次回购，12月9日披露；用贷未证实。"
+        }
+      ],
+      "priority": "观察",
+      "state": "active",
+      "added_at": "2026-12-09",
+      "updated_at": "2026-12-09",
+      "company_evidence": [
+        {
+          "date": "2026-12-09",
+          "stage": "实际回购",
+          "source": "https://www.cfi.cn/p20261209000574.html"
+        }
+      ],
+      "review": "新入观察，统一行情、财务及风险待核。\n2026-12-09：兴业宁波36个月；12月7日首次回购，12月9日披露；用贷未证实。",
+      "buyback_records": [
+        {
+          "id": "20261204-company",
+          "status": "executed",
+          "date": "2026-12-09",
+          "observed_date": "2026-12-09",
+          "subject": "上市公司",
+          "loan_cap_100m": 0.9,
+          "plan_min_100m": 0.5,
+          "plan_max_100m": 1,
+          "actual_100m": 0.136561,
+          "deadline": "2027-03-03",
+          "purpose": "维护公司价值及股东权益",
+          "source": "https://www.cfi.cn/p20261209000574.html",
+          "notes": "兴业宁波36个月；12月7日首次回购，12月9日披露；用贷未证实。",
+          "evidence_level": "公司公告全文或原件",
+          "loan_drawn_100m": null,
+          "actual_shares": 1468800,
+          "actual_as_of": "2026-12-07",
+          "remaining_min_100m": 0.363439,
+          "remaining_max_100m": 0.863439,
+          "additional_sources": [
+            "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12748713&stockid=603997"
+          ]
+        }
+      ],
+      "screening": {
+        "date": "2026-12-09",
+        "review_status": "unreviewed",
+        "previous_priority": null,
+        "previous_core_rank": null,
+        "short": {
+          "status": "待核",
+          "rank": null
+        },
+        "medium": {
+          "status": "待核",
+          "rank": null
+        },
+        "change": "new",
+        "reason": "兴业宁波36个月；12月7日首次回购，12月9日披露；用贷未证实。",
+        "sources": [
+          "https://www.cfi.cn/p20261209000574.html"
+        ],
+        "latest_market": {
+          "date": "2026-12-09",
+          "source": null,
+          "close": null,
+          "pct_1d": null,
+          "pct_5d": null,
+          "volume_ratio": null,
+          "turnover_100m": null
+        },
+        "latest_session_review_status": "partial"
+      }
     }
   ],
   "change_log": [
@@ -52550,6 +52991,61 @@
           "source": "https://www.dahecube.com/live/906347.html"
         }
       ]
+    },
+    {
+      "date": "2026-12-09",
+      "summary": "补核晚间贷款承诺及首次回购，中国巨石不归专项贷，新增观察待统一复筛。",
+      "changes": [
+        {
+          "code": "600704",
+          "name": "物产中大",
+          "change": "new",
+          "priority": "观察",
+          "source": "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?CompanyCode=10000511&gather=1&id=12750717"
+        },
+        {
+          "code": "603306",
+          "name": "华懋科技",
+          "change": "evidence_upgrade",
+          "priority": "观察",
+          "source": "https://cfi.net.cn/p20261209000607.html"
+        },
+        {
+          "code": "601615",
+          "name": "明阳智能",
+          "change": "new",
+          "priority": "观察",
+          "source": "https://static.cninfo.com.cn/finalpage/2026-12-10/1225715666.PDF"
+        },
+        {
+          "code": "300005",
+          "name": "探路者",
+          "change": "new",
+          "priority": "观察",
+          "source": "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12749899&stockid=300005"
+        },
+        {
+          "code": "301127",
+          "name": "武汉天源",
+          "change": "new",
+          "priority": "观察",
+          "source": "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?CompanyCode=80505309&gather=1&id=12749173"
+        },
+        {
+          "code": "603997",
+          "name": "继峰股份",
+          "change": "new",
+          "priority": "观察",
+          "source": "https://www.cfi.cn/p20261209000574.html"
+        },
+        {
+          "code": "600176",
+          "name": "中国巨石",
+          "change": "evidence_upgrade",
+          "priority": "重点",
+          "source": "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12750271&stockid=600176"
+        }
+      ]
     }
   ],
   "archived": [],
@@ -52638,9 +53134,9 @@
     "previous_date": "2026-12-08",
     "baseline_date": "2026-12-08",
     "status": "partial",
-    "total_candidates": 238,
+    "total_candidates": 243,
     "reviewed_count": 0,
-    "unreviewed_count": 238,
+    "unreviewed_count": 243,
     "research_complete_count": 0,
     "market_as_of": "2026-12-08",
     "market_price_count": 236,
@@ -52924,7 +53420,7 @@
         "change": "promoted"
       }
     ],
-    "note": "已按统一证据门槛处理全部236只；短期初筛输入完整236只、通过3只；中期初筛输入完整235只、通过33只。已按可核字段和覆盖门槛更新默认研究重点；未过门槛或证据不足者回观察，旧名次可追溯；仍属初筛。该规则只建立政策研究顺序：API财务是数据商摘录、同业估值为真实行业成分中正估值比较，实际订单及原报告、全部风险尚待逐项核验，不是正式尽调或交易评级。 12月9日最新收盘仅替代行情覆盖70/238，近5日及量比65/238；专用全池行情仍为12月8日，新增2只未评。34只重点为12月8日量化初筛，不是12月9日收盘复筛。",
+    "note": "已按统一证据门槛处理全部236只；短期初筛输入完整236只、通过3只；中期初筛输入完整235只、通过33只。已按可核字段和覆盖门槛更新默认研究重点；未过门槛或证据不足者回观察，旧名次可追溯；仍属初筛。该规则只建立政策研究顺序：API财务是数据商摘录、同业估值为真实行业成分中正估值比较，实际订单及原报告、全部风险尚待逐项核验，不是正式尽调或交易评级。 12月9日最新收盘仅替代行情覆盖70/238，近5日及量比65/238；专用全池行情仍为12月8日，新增2只未评。34只重点为12月8日量化初筛，不是12月9日收盘复筛。 晚间增量补核六项贷款及中国巨石首次成交，新增5只，现243只，12月9日替代行情覆盖70只、5日和量比65只，维持上轮34只规则初筛基准。",
     "latest_market_as_of": "2026-12-09",
     "latest_market_price_count": 70,
     "latest_market_5d_count": 65,
