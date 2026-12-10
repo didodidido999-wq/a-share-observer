@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-09T13:56:48Z",
+  "checked_at": "2026-12-10T07:43:25.597765+00:00",
   "records": [
     {
       "id": "nbs-2026q3-gdp-v1",
@@ -2275,6 +2275,108 @@
       ],
       "interpretation": "售电交易与风控能力、履约资本要求变化；关注地方落地和订单，不能推定股票资金流入。",
       "limitations": "官网仅标发布日期，历史可用边界保守取次日零时；未确认财政资金或上市公司新增订单。"
+    },
+    {
+      "id": "pbc-20261210-overnight-repo-result-v1",
+      "revision": 1,
+      "supersedes": null,
+      "kind": "policy",
+      "source_name": "中国人民银行公开市场业务操作室",
+      "source_url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026121008502832851/index.html",
+      "title": "央行开展2445亿元隔夜逆回购",
+      "published_at": "2026-12-10T09:20:30+08:00",
+      "published_date": "2026-12-10",
+      "published_precision": "datetime",
+      "observed_at": "2026-12-10T07:43:25.597765+00:00",
+      "available_at": "2026-12-10T07:43:25.597765+00:00",
+      "period": "2026-12-10隔夜操作",
+      "summary": "第240号公告：隔夜逆回购固定利率、数量招标，投标与中标均为2445亿元，利率1.25%。",
+      "metrics": [
+        {
+          "name": "中标量",
+          "value": 2445,
+          "unit": "亿元",
+          "basis": "第240号隔夜逆回购总额"
+        },
+        {
+          "name": "操作利率",
+          "value": 1.25,
+          "unit": "%",
+          "basis": "隔夜"
+        }
+      ],
+      "interpretation": "记录操作金额和利率。",
+      "limitations": "总操作量不等于净投放，更不等同于股市资金流入。"
+    },
+    {
+      "id": "cfets-20261210-shibor-v1",
+      "revision": 1,
+      "supersedes": null,
+      "kind": "statistic",
+      "source_name": "全国银行间同业拆借中心",
+      "source_url": "https://www.chinamoney.com.cn/r/cms/www/chinamoney/data/shibor/shibor.json",
+      "title": "12月10日隔夜Shibor维持1.2520%",
+      "published_at": "2026-12-10T11:00:00+08:00",
+      "published_date": "2026-12-10",
+      "published_precision": "datetime",
+      "observed_at": "2026-12-10T07:43:25.597765+00:00",
+      "available_at": "2026-12-10T07:43:25.597765+00:00",
+      "period": "2026-12-10",
+      "summary": "11:00隔夜报价1.2520%，较前日持平；1周1.2800%，上涨0.90个基点。",
+      "metrics": [
+        {
+          "name": "隔夜Shibor",
+          "value": 1.252,
+          "unit": "%",
+          "basis": "年化报价"
+        },
+        {
+          "name": "1周Shibor",
+          "value": 1.28,
+          "unit": "%",
+          "basis": "年化报价"
+        }
+      ],
+      "interpretation": "一天与一周的报价变化不同。",
+      "limitations": "银行间无担保报价，不等同央行回购利率或净投放。"
+    },
+    {
+      "id": "fed-20261209-target-range-v1",
+      "revision": 1,
+      "supersedes": null,
+      "kind": "policy",
+      "source_name": "美国联邦储备委员会",
+      "source_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+      "title": "美联储加息25个基点至4.00%–4.25%",
+      "published_at": "2026-12-09T14:00:00-05:00",
+      "published_date": "2026-12-09",
+      "published_precision": "datetime",
+      "observed_at": "2026-12-10T07:43:25.597765+00:00",
+      "available_at": "2026-12-10T07:43:25.597765+00:00",
+      "period": "2026-12-09 FOMC（北京时间12月10日03:00发布）",
+      "summary": "联邦公开市场委员会以12票一致同意上调联邦基金利率目标区间25个基点。",
+      "metrics": [
+        {
+          "name": "目标下限",
+          "value": 4,
+          "unit": "%",
+          "basis": "联邦基金利率目标区间"
+        },
+        {
+          "name": "目标上限",
+          "value": 4.25,
+          "unit": "%",
+          "basis": "联邦基金利率目标区间"
+        },
+        {
+          "name": "本次调幅",
+          "value": 25,
+          "unit": "基点",
+          "basis": "FOMC决议"
+        }
+      ],
+      "interpretation": "已公布政策决定，与国债收益率市场报价分别记录。",
+      "limitations": "不等同于下一次会议决定或A股交易信号。"
     }
   ],
   "events": [
