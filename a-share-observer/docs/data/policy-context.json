@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-10T07:43:25.597765+00:00",
+  "checked_at": "2026-12-10T21:56:59+08:00",
   "records": [
     {
       "id": "nbs-2026q3-gdp-v1",
@@ -2377,6 +2377,32 @@
       ],
       "interpretation": "已公布政策决定，与国债收益率市场报价分别记录。",
       "limitations": "不等同于下一次会议决定或A股交易信号。"
+    },
+    {
+      "id": "cewc-20261210-v1",
+      "revision": 1,
+      "supersedes": null,
+      "kind": "policy",
+      "source_name": "新华社",
+      "source_url": "https://www2.xinhuanet.com/politics/20261210/9b680b6d894b41ca8417ce2331720095/c.html",
+      "title": "中央经济工作会议部署2027年经济工作",
+      "published_at": "2026-12-10T18:07:12+08:00",
+      "published_date": "2026-12-10",
+      "published_precision": "datetime",
+      "observed_at": "2026-12-10T21:56:59+08:00",
+      "available_at": "2026-12-10T21:56:59+08:00",
+      "period": "2027年经济工作",
+      "summary": "扩大内需和就业优先；积极财政和适度宽松货币，109项重大工程及六张网，消费更新、AI+、稳市机制。",
+      "metrics": [
+        {
+          "name": "十五五重大工程项目",
+          "value": 109,
+          "unit": "项",
+          "basis": "规划工程项目数量，非已投资项目"
+        }
+      ],
+      "interpretation": "跟踪金融支持、订单及政策具体实施；不预设降准降息日期或规模。",
+      "limitations": "会议部署非已执行融资或逐股成交。"
     }
   ],
   "events": [
