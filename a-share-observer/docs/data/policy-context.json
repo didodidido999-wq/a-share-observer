@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-10T21:56:59+08:00",
+  "checked_at": "2026-12-10T22:13:30+08:00",
   "records": [
     {
       "id": "nbs-2026q3-gdp-v1",
@@ -2403,6 +2403,68 @@
       ],
       "interpretation": "跟踪金融支持、订单及政策具体实施；不预设降准降息日期或规模。",
       "limitations": "会议部署非已执行融资或逐股成交。"
+    },
+    {
+      "id": "bls-202611-us-cpi-v1",
+      "revision": 1,
+      "supersedes": null,
+      "kind": "statistic",
+      "source_name": "美国劳工统计局（BLS）",
+      "source_url": "https://www.bls.gov/news.release/archives/cpi_12102026.pdf",
+      "title": "美国11月CPI环比下降0.1%，核心CPI环比上涨0.2%",
+      "published_at": "2026-12-10T21:30:00+08:00",
+      "published_date": "2026-12-10",
+      "published_precision": "datetime",
+      "observed_at": "2026-12-10T22:13:30+08:00",
+      "available_at": "2026-12-10T22:13:30+08:00",
+      "period": "2026年11月（美国）",
+      "summary": "总体CPI同比上涨3.7%，核心同比上涨2.9%。汽油价格下降是总指数环比转负的主要原因；同期核心CPI和住房价格分项仍在上涨。",
+      "metrics": [
+        {
+          "name": "美国CPI-U环比",
+          "value": -0.1,
+          "unit": "%",
+          "basis": "较上月，经季节调整"
+        },
+        {
+          "name": "美国CPI-U同比",
+          "value": 3.7,
+          "unit": "%",
+          "basis": "较上年同月，未经季节调整"
+        },
+        {
+          "name": "美国核心CPI环比",
+          "value": 0.2,
+          "unit": "%",
+          "basis": "不含食品能源，较上月，经季节调整"
+        },
+        {
+          "name": "美国核心CPI同比",
+          "value": 2.9,
+          "unit": "%",
+          "basis": "不含食品能源，较上年同月，未经季节调整"
+        },
+        {
+          "name": "美国能源价格环比",
+          "value": -4.6,
+          "unit": "%",
+          "basis": "较上月，经季节调整"
+        },
+        {
+          "name": "美国汽油价格环比",
+          "value": -8.6,
+          "unit": "%",
+          "basis": "较上月，经季节调整"
+        },
+        {
+          "name": "美国住房价格分项环比",
+          "value": 0.4,
+          "unit": "%",
+          "basis": "CPI shelter分项，较上月，经季节调整，不是住宅成交价格"
+        }
+      ],
+      "interpretation": "整体通胀降温与核心价格继续上涨并存。把总体通胀、核心通胀和能源波动分开观察，后续用核心价格和利率市场数据交叉核对。",
+      "limitations": "北京时间21:30公布，晚于12月10日A股收盘，不作为当天盘中或冻结判断的依据。CPI不等于PCE，不能据此推断美联储下一次利率决议。"
     }
   ],
   "events": [
@@ -2657,6 +2719,42 @@
       "warning": "实值与前值可核；无可核验一致预期，不填市场预期。",
       "revision": 2,
       "supersedes": "nbs-20261209-prices"
+    },
+    {
+      "id": "nbs-20261215-economy-v1",
+      "title": "中国11月国民经济运行情况",
+      "scheduled_at": "2026-12-15T10:00:00+08:00",
+      "timezone": "Asia/Shanghai",
+      "announced_at": "2025-12-25T09:30:00+08:00",
+      "observed_at": "2026-12-10T22:13:30+08:00",
+      "available_at": "2026-12-10T22:13:30+08:00",
+      "source_url": "https://www.stats.gov.cn/xw/tjxw/tzgg/202512/t20251224_1962137.html",
+      "status": "scheduled",
+      "plan": "核对工业、社零、固定资产投资和地产的分项，区分单月与累计。",
+      "result": null,
+      "result_published_at": null,
+      "consensus": null,
+      "warning": "年度初步日程，可作调整；已排期不代表已公布。",
+      "revision": 1,
+      "supersedes": null
+    },
+    {
+      "id": "bls-20270113-us-cpi-v1",
+      "title": "美国12月CPI公布",
+      "scheduled_at": "2027-01-13T21:30:00+08:00",
+      "timezone": "Asia/Shanghai",
+      "announced_at": "2026-12-10T21:30:00+08:00",
+      "observed_at": "2026-12-10T22:13:30+08:00",
+      "available_at": "2026-12-10T22:13:30+08:00",
+      "source_url": "https://www.bls.gov/news.release/archives/cpi_12102026.pdf",
+      "status": "scheduled",
+      "plan": "BLS排期为美东08:30。分别核对总体和核心的环比、同比及能源贡献。",
+      "result": null,
+      "result_published_at": null,
+      "consensus": null,
+      "warning": "日程可能调整，不代表结果发布。",
+      "revision": 1,
+      "supersedes": null
     }
   ],
   "watchlist": [
