@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-11T07:46:42.163416+00:00",
+  "generated_at": "2026-12-11T07:59:12.550001+00:00",
   "current": {
     "schema_version": 1,
     "model_version": "breadth-trend-v1",
@@ -4893,7 +4893,7 @@
     }
   ],
   "background": {
-    "observed_at": "2026-12-11T07:46:42.163416+00:00",
+    "observed_at": "2026-12-11T07:59:12.550001+00:00",
     "items": [
       {
         "title": "三季度经济：增长与需求分项",
@@ -5888,6 +5888,34 @@
         },
         "data_date": "2026年11月（美国）",
         "available_at": "2026-12-10T22:13:30+08:00"
+      },
+      {
+        "title": "央行开展2560亿元隔夜逆回购",
+        "fact": "央行第241号公告：隔夜逆回购中标2560亿元，利率1.25%。",
+        "analysis": "记录当日公开市场操作规模。",
+        "limitations": "未扣到期及其他工具，不代表净投放或股票买入。",
+        "source_url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026121108493130809/index.html",
+        "evidence_id": "pbc-20261211-overnight-v1",
+        "route": {
+          "page": "policy",
+          "anchor": "pbc-20261211-overnight-v1"
+        },
+        "data_date": "2026-12-11",
+        "available_at": "2026-12-11T07:44:49Z"
+      },
+      {
+        "title": "12月11日隔夜Shibor 1.2550%",
+        "fact": "隔夜1.2550%，升0.30个基点；1周1.2730%，降0.70个基点。",
+        "analysis": "隔夜与一周期报价方向分化。",
+        "limitations": "银行间无担保报价，不等同央行回购利率或净投放。",
+        "source_url": "https://www.chinamoney.com.cn/r/cms/www/chinamoney/data/shibor/shibor.json",
+        "evidence_id": "cfets-20261211-shibor-v1",
+        "route": {
+          "page": "policy",
+          "anchor": "cfets-20261211-shibor-v1"
+        },
+        "data_date": "2026-12-11",
+        "available_at": "2026-12-11T07:44:49Z"
       },
       {
         "title": "中国国债2年收益率",

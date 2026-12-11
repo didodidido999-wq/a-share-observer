@@ -2,7 +2,7 @@
   "schema_version": 1,
   "version": "cross-index-policy-research-v1.1",
   "kind": "scenario_research_not_scored_forecast",
-  "generated_at": "2026-12-11T07:46:44.300680+00:00",
+  "generated_at": "2026-12-11T07:59:14.792101+00:00",
   "data_date": "2026-12-11",
   "headline": "指数与市场宽度分化，暂不归为单边趋势",
   "scenario": "mixed",
@@ -722,7 +722,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 27.9,
+      "age_days": 28.0,
       "evidence_id": "pbc-202610-financial-statistics-v1",
       "title": "10月金融统计：社融存量与货币增速",
       "kind": "statistic",
@@ -968,7 +968,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 27.9,
+      "age_days": 28.0,
       "evidence_id": "pbc-20261116-outright-repo-plan-v1",
       "title": "11月16日买断式逆回购：已公告计划，结果待核验",
       "kind": "policy",
@@ -2207,7 +2207,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 16.9,
+      "age_days": 17.0,
       "evidence_id": "pbc-20261125-7d-repo-tender-plan-v1",
       "title": "央行预告11月25日5000亿元7天期逆回购",
       "kind": "policy",
@@ -3192,7 +3192,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 10.2,
+      "age_days": 10.3,
       "evidence_id": "margin-20261130-first-day-v2",
       "title": "融资保证金新规首日三所融资余额增加572.65亿元",
       "kind": "statistic",
@@ -4100,7 +4100,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 7.9,
+      "age_days": 8.0,
       "evidence_id": "pbc-20261204-outright-repo-plan-v1",
       "title": "央行预告12月4日开展8000亿元买断式逆回购",
       "kind": "policy",
@@ -5421,6 +5421,144 @@
         "interpretation": "整体通胀降温与核心价格继续上涨并存。把总体通胀、核心通胀和能源波动分开观察，后续用核心价格和利率市场数据交叉核对。",
         "limitations": "北京时间21:30公布，晚于12月10日A股收盘，不作为当天盘中或冻结判断的依据。CPI不等于PCE，不能据此推断美联储下一次利率决议。"
       }
+    },
+    {
+      "current_eligible": true,
+      "freshness": "current_review_window",
+      "age_days": 0.3,
+      "evidence_id": "pbc-20261211-overnight-v1",
+      "title": "央行开展2560亿元隔夜逆回购",
+      "kind": "policy",
+      "fact": "央行第241号公告：隔夜逆回购中标2560亿元，利率1.25%。",
+      "metrics": [
+        {
+          "name": "隔夜逆回购中标量",
+          "value": 2560,
+          "unit": "亿元",
+          "basis": "当日隔夜操作总量"
+        },
+        {
+          "name": "隔夜操作利率",
+          "value": 1.25,
+          "unit": "%",
+          "basis": "中标利率"
+        }
+      ],
+      "role": "待研究证据",
+      "mechanism": "尚无经人工核验的具体传导规则。",
+      "scenario_effect": "只列为待研究，不自动改变方向。",
+      "counter_evidence": "未研究不等于中性或没有影响。",
+      "watch": "核实政策工具、覆盖对象、生效与执行。",
+      "source_url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026121108493130809/index.html",
+      "available_at": "2026-12-11T07:44:49Z",
+      "published_at": "2026-12-11T09:20:30+08:00",
+      "publication_precision": "datetime",
+      "period": "2026-12-11",
+      "route": {
+        "page": "policy",
+        "anchor": "pbc-20261211-overnight-v1"
+      },
+      "evidence_snapshot": {
+        "id": "pbc-20261211-overnight-v1",
+        "revision": 1,
+        "supersedes": null,
+        "kind": "policy",
+        "source_name": "中国人民银行",
+        "source_url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026121108493130809/index.html",
+        "title": "央行开展2560亿元隔夜逆回购",
+        "published_at": "2026-12-11T09:20:30+08:00",
+        "published_date": "2026-12-11",
+        "published_precision": "datetime",
+        "observed_at": "2026-12-11T07:44:49Z",
+        "available_at": "2026-12-11T07:44:49Z",
+        "period": "2026-12-11",
+        "summary": "央行第241号公告：隔夜逆回购中标2560亿元，利率1.25%。",
+        "metrics": [
+          {
+            "name": "隔夜逆回购中标量",
+            "value": 2560,
+            "unit": "亿元",
+            "basis": "当日隔夜操作总量"
+          },
+          {
+            "name": "隔夜操作利率",
+            "value": 1.25,
+            "unit": "%",
+            "basis": "中标利率"
+          }
+        ],
+        "interpretation": "记录当日公开市场操作规模。",
+        "limitations": "未扣到期及其他工具，不代表净投放或股票买入。"
+      }
+    },
+    {
+      "current_eligible": true,
+      "freshness": "current_review_window",
+      "age_days": 0.2,
+      "evidence_id": "cfets-20261211-shibor-v1",
+      "title": "12月11日隔夜Shibor 1.2550%",
+      "kind": "statistic",
+      "fact": "隔夜1.2550%，升0.30个基点；1周1.2730%，降0.70个基点。",
+      "metrics": [
+        {
+          "name": "隔夜Shibor",
+          "value": 1.255,
+          "unit": "%",
+          "basis": "年化报价"
+        },
+        {
+          "name": "1周Shibor",
+          "value": 1.273,
+          "unit": "%",
+          "basis": "年化报价"
+        }
+      ],
+      "role": "待研究证据",
+      "mechanism": "尚无经人工核验的具体传导规则。",
+      "scenario_effect": "只列为待研究，不自动改变方向。",
+      "counter_evidence": "未研究不等于中性或没有影响。",
+      "watch": "核实政策工具、覆盖对象、生效与执行。",
+      "source_url": "https://www.chinamoney.com.cn/r/cms/www/chinamoney/data/shibor/shibor.json",
+      "available_at": "2026-12-11T07:44:49Z",
+      "published_at": "2026-12-11T11:00:00+08:00",
+      "publication_precision": "datetime",
+      "period": "2026-12-11",
+      "route": {
+        "page": "policy",
+        "anchor": "cfets-20261211-shibor-v1"
+      },
+      "evidence_snapshot": {
+        "id": "cfets-20261211-shibor-v1",
+        "revision": 1,
+        "supersedes": null,
+        "kind": "statistic",
+        "source_name": "全国银行间同业拆借中心",
+        "source_url": "https://www.chinamoney.com.cn/r/cms/www/chinamoney/data/shibor/shibor.json",
+        "title": "12月11日隔夜Shibor 1.2550%",
+        "published_at": "2026-12-11T11:00:00+08:00",
+        "published_date": "2026-12-11",
+        "published_precision": "datetime",
+        "observed_at": "2026-12-11T07:44:49Z",
+        "available_at": "2026-12-11T07:44:49Z",
+        "period": "2026-12-11",
+        "summary": "隔夜1.2550%，升0.30个基点；1周1.2730%，降0.70个基点。",
+        "metrics": [
+          {
+            "name": "隔夜Shibor",
+            "value": 1.255,
+            "unit": "%",
+            "basis": "年化报价"
+          },
+          {
+            "name": "1周Shibor",
+            "value": 1.273,
+            "unit": "%",
+            "basis": "年化报价"
+          }
+        ],
+        "interpretation": "隔夜与一周期报价方向分化。",
+        "limitations": "银行间无担保报价，不等同央行回购利率或净投放。"
+      }
     }
   ],
   "scenarios": [
@@ -5555,5 +5693,5 @@
       "sha256": "df93eeffd74244d4b76aaed58597c7341b709c7d6d73beb5de6519583f2a0d8b"
     }
   ],
-  "input_digest": "0be0d8b864ff0f73abc070e693dd0189aee3a5a9956c47f801dfd55c82676698"
+  "input_digest": "8e5f57c83c481ad1f9d478be7537bf13476f646916afe7d1aaaedd750e42bb0d"
 }
