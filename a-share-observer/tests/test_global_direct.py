@@ -188,6 +188,30 @@ def test_sc_future_daily_is_not_wti_and_preserves_real_session(tmp_path, monkeyp
     assert g.crude_sc(caller=caller, today=day)["file_changed"] is False
 
 
+
+def test_sc_continuous_ignores_intraday_bar_from_early_job(tmp_path, monkeypatch):
+    monkeypatch.setattr(g, "OUT", tmp_path)
+    prev, cur = date(2026, 6, 10), date(2026, 6, 11)
+    queries = []
+    def caller(path, params):
+        if path.endswith("tickers/search"):
+            return {"item":[{"thscode":"SC00.INE","name":"原油连续","asset_type":"futures"}]}
+        queries.append(params)
+        return {"item":[{"timestamp":g._date_ms(prev), "close_price":591},
+                        {"timestamp":g._date_ms(cur), "close_price":569.2}]}
+    p = tmp_path / "sc_crude_continuous.json"
+    g.crude_sc(caller=caller, now=datetime(2026,6,11,7,29,59,tzinfo=timezone.utc))
+    assert queries[-1]["end"] == g._date_ms(cur) - 1
+    prior = json.loads(p.read_text("utf-8"))["rows"]
+    assert [x['date'] for x in prior] == ["2026-06-10"]
+
+    g.crude_sc(caller=caller, now=datetime(2026,6,11,7,30,tzinfo=timezone.utc))
+    post = json.loads(p.read_text("utf-8"))["rows"]
+    assert post[:-1] == prior
+    assert post[-1]["date"] == "2026-06-11"
+    assert post[-1]["value"] == 569.2
+
+
 def test_treasury_spread_uses_us_market_timezone(tmp_path, monkeypatch):
     monkeypatch.setattr(g, "OUT", tmp_path)
     g.write_series("ust_10y2y", "spread", "treasury_spread", "bp", "treasury", [{"date":"2026-06-10", "value":25}])

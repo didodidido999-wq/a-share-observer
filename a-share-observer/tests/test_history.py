@@ -3,6 +3,7 @@ from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
 import history
 import pandas as pd
+import pytest
 
 
 def test_start_date_is_june_10_2026():
@@ -37,6 +38,30 @@ def test_historical_day_merge_preserves_original_non_null(tmp_path,monkeypatch):
     assert record['market']['up']==2400 and record['market']['flat']==100
     assert len(record['sectors'])==1 and record['sectors'][0]['pct']==1.2
     assert record['sectors'][0]['close']==101
+
+
+
+@pytest.mark.parametrize('codes', [[], ['600001.SH'], ['600001.SH', '600003.SH']])
+def test_retry_cannot_overwrite_partial_feedback_with_a_missing_stock(tmp_path,monkeypatch,codes):
+    monkeypatch.setattr(history,'HISTORY',tmp_path)
+    day='2026-12-01'
+    def feedback(codes):
+        return {'date':day,'reference_date':'2026-11-30','price_basis':'none (unadjusted daily close/open)',
+                'limit_up':{'sample_size':len(codes),'samples':[{'code':c} for c in codes]}}
+    prior=feedback(['600001.SH','600002.SH'])
+    path=history.archive_path(day)
+    quality={'next_day_feedback':{'status':'partial','items_count':2}}
+    history.write_json(path,{'date':day,'next_day_feedback':prior,'quality_manifest':quality})
+    before=path.read_bytes()
+    with pytest.raises(ValueError, match='lost verified coverage'):
+        history.merge_day(day,{'next_day_feedback':feedback(codes),
+                               'quality_manifest':{'next_day_feedback':{'items_count':len(codes)}}})
+    assert path.read_bytes()==before
+    grown=feedback(['600001.SH','600002.SH','600003.SH'])
+    after=history.merge_day(day,{'next_day_feedback':grown,
+                                 'quality_manifest':{'next_day_feedback':{'status':'complete','items_count':3}}})
+    assert after['next_day_feedback']==grown
+    assert after['quality_manifest']['next_day_feedback']['items_count']==3
 
 
 def test_range_manifest_and_latest10_only(tmp_path,monkeypatch):

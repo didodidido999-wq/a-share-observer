@@ -65,9 +65,39 @@ def archive_path(day):
     return HISTORY / (day + '.json')
 
 
+def feedback_keeps_coverage(old, new):
+    """An automated retry must not discard a previously paired event."""
+    if not isinstance(old, dict):
+        return True
+    if not isinstance(new, dict):
+        return False
+    if any(old.get(key) and old[key] != new.get(key)
+           for key in ('date', 'reference_date', 'price_basis')):
+        return False
+    for kind in ('limit_up', 'limit_down', 'limit_break'):
+        prior = old.get(kind)
+        if not isinstance(prior, dict) or not prior.get('sample_size'):
+            continue
+        current = new.get(kind)
+        if not isinstance(current, dict) or (current.get('sample_size') or 0) < prior['sample_size']:
+            return False
+        prior_codes = {item['code'] for item in prior.get('samples', []) or []
+                       if isinstance(item, dict) and item.get('code')}
+        new_codes = {item['code'] for item in current.get('samples', []) or []
+                     if isinstance(item, dict) and item.get('code')}
+        if not prior_codes <= new_codes:
+            return False
+    return True
+
+
 def merge_day(day, additions):
     """Preserve prior known values on partial retries; never replace values with null."""
     prev = read_json(archive_path(day), {'date': day})
+    if ('next_day_feedback' in additions
+            and not feedback_keeps_coverage(prev.get('next_day_feedback'), additions['next_day_feedback'])):
+        # Reject the whole retry before touching feedback, its quality timestamp
+        # or other archive fields. v3_feedback can retry on a later provider dump.
+        raise ValueError(f'{day} next-day feedback retry lost verified coverage')
     merged = dict(prev)
     merged['date'] = day
     for field in ('market', 'limits'):
