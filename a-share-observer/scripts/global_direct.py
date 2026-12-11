@@ -16,6 +16,7 @@ from xml.etree import ElementTree as ET
 
 import requests
 import update as hithink
+from closed_market import COLLECTION_READY_TIME
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "docs/data/global/series"
@@ -164,10 +165,19 @@ def _date_ms(day):
     return hithink.since_ms(day)
 
 
-def etfs(caller=None, today=None):
-    """Use already-configured HITHINK API only. Never show proxy as native index."""
+def etfs(caller=None, today=None, now=None):
+    """Collect closed domestic ETF sessions, never an unfinished daily bar.
+
+    Some providers include a current session in the 1d endpoint during trade.
+    An explicit today supplies the maximum date for a historical replay.
+    """
     caller = caller or hithink.client_get
-    today = today or datetime.now(SHANGHAI).date()
+    clock = now or datetime.now(SHANGHAI)
+    if clock.tzinfo is None:
+        raise ValueError("ETF collection clock must be timezone-aware")
+    clock = clock.astimezone(SHANGHAI)
+    latest = clock.date() - timedelta(days=clock.time() < COLLECTION_READY_TIME)
+    today = min(today, latest) if today is not None else latest
     if today < START:
         return {"updated": 0, "verified": 0, "failed": []}
     updated, verified, failed = 0, 0, []

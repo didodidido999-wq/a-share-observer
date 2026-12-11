@@ -1,7 +1,7 @@
 """Offline contract tests: no API key and no market-data requests are used."""
 import json
 import sys
-from datetime import date
+from datetime import date, datetime, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
@@ -95,6 +95,38 @@ def test_etf_proxy_keeps_own_session_date_and_identity(tmp_path, monkeypatch):
     second = g.etfs(caller=caller, today=date(2026, 6, 11))
     assert second["updated"] == 0
     assert len([k for k, _ in calls if k == "/api/meta/tickers/search"]) == 1
+
+
+
+def test_etf_excludes_intraday_daily_row_when_schedule_runs_early(tmp_path, monkeypatch):
+    monkeypatch.setattr(g, "OUT", tmp_path)
+    monkeypatch.setattr(g, "ETF_CANDIDATES", (
+        ("gold_etf", "518880.SH", "A股上市黄金 ETF代理"),))
+    prev, cur = date(2026, 6, 10), date(2026, 6, 11)
+    requests = []
+
+    def caller(path, params):
+        if path.endswith("tickers/search"):
+            return {"item": [{"thscode": "518880.SH", "asset_type": "fund-etf",
+                              "name": "华安黄金ETF"}]}
+        requests.append(params)
+        # Provider returns the unfinished bar even when the end bound excludes it.
+        return {"item": [
+            {"date_ms": g._date_ms(prev), "close_price": 7.709},
+            {"date_ms": g._date_ms(cur), "close_price": 7.473},
+        ]}
+
+    output = tmp_path / "gold_etf.json"
+    g.etfs(caller=caller, today=cur, now=datetime(2026, 6, 11, 7, 29, 59, tzinfo=timezone.utc))
+    assert requests[-1]["end"] == g._date_ms(cur) - 1
+    early = json.loads(output.read_text("utf-8"))["rows"]
+    assert [row["date"] for row in early] == ["2026-06-10"]
+
+    g.etfs(caller=caller, now=datetime(2026, 6, 11, 7, 30, tzinfo=timezone.utc))
+    late = json.loads(output.read_text("utf-8"))["rows"]
+    assert late[:-1] == early
+    assert late[-1]["date"] == "2026-06-11"
+    assert late[-1]["value"] == 7.473
 
 
 def test_identity_mismatch_must_not_publish_fake_data(tmp_path, monkeypatch):
