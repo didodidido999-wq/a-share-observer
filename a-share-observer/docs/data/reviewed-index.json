@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-11T04:28:21.647883+00:00",
+  "generated_at": "2026-12-11T07:44:49.810074+00:00",
   "by_code": {
     "000656.SZ": [
       {
@@ -444,6 +444,25 @@
         "note": "12月9日收盘0.77元，连续17个实际交易日低于1元，连续20个交易日是面值退市触发门槛。本公告不是交易所终止上市决定。停牌日不计；财务退市风险、立案及庭外重组各为不同事项。公告落款12月10日，发行人精确公开时刻未核到。",
         "status": "verified",
         "available_at": "2026-12-10T07:43:25.597765+00:00"
+      },
+      {
+        "revision": 1,
+        "supersedes": null,
+        "kind": "event",
+        "value": null,
+        "unit": "",
+        "data_date": "2026-12-10",
+        "document_date": "2026-12-11",
+        "published_at": null,
+        "observed_at": "2026-12-11T07:44:49Z",
+        "status": "verified",
+        "id": "600180-below-one-yuan-20261210-v1",
+        "code": "600180.SH",
+        "metric_id": "delisting_price_risk",
+        "source_url": "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?CompanyCode=10000142&gather=1&id=12752945",
+        "source_title": "瑞茂通第十次面值退市风险提示（2026-148）",
+        "note": "12月10日收盘0.69元，连续18个交易日低于1元。公司提示即使随后两日均涨停也将触及交易类强制退市条件；公告不是交易所终止上市决定。公告落款12月11日，公开时刻未核。",
+        "available_at": "2026-12-11T07:44:49+00:00"
       }
     ],
     "603398.SH": [
@@ -797,6 +816,25 @@
         "note": "12月9日收盘0.68元，总市值3.03亿元，连续17个交易日低于5亿元。公司称随后即使3个交易日均涨停，也将触及连续20日市值不足5亿元的强制退市条件；该公告不是交易所终止上市决定。公告落款12月10日，发行人精确公开时刻未核到。",
         "status": "verified",
         "available_at": "2026-12-10T07:43:25.597765+00:00"
+      },
+      {
+        "revision": 1,
+        "supersedes": null,
+        "kind": "event",
+        "value": null,
+        "unit": "",
+        "data_date": "2026-12-10",
+        "document_date": "2026-12-11",
+        "published_at": null,
+        "observed_at": "2026-12-11T07:44:49Z",
+        "status": "verified",
+        "id": "603359-below-cap-delisting-warning-20261210-v1",
+        "code": "603359.SH",
+        "metric_id": "delisting_risk_warning",
+        "source_url": "https://static.cninfo.com.cn/finalpage/2026-12-11/1225719394.PDF#page=1",
+        "source_title": "东珠生态第十次市值退市风险提示（2026-079）",
+        "note": "12月10日收盘0.61元，总市值2.72亿元，连续18个交易日低于5亿元。公司提示即使随后两日均涨停也将触及交易类强制退市条件；公告不是交易所终止上市决定。公告落款12月11日，公开时刻未核。",
+        "available_at": "2026-12-11T07:44:49+00:00"
       }
     ],
     "688387.SH": [

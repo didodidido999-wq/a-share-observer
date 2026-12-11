@@ -882,6 +882,42 @@
       "source_title": "迪威迅叠加实施其他风险警示（2026-043）",
       "note": "公司12月9日公告称，因重要银行账户冻结，自12月10日叠加实施其他风险警示，不停牌、简称仍为ST迪威迅、日涨跌幅仍为20%。87个账户被冻结，实际冻结3,138,293.98元（净资产的5.38%）；申请冻结约12,528.63万元，不等于实际冻结。发行人精确公开时刻未核到。",
       "status": "verified"
+    },
+    {
+      "revision": 1,
+      "supersedes": null,
+      "kind": "event",
+      "value": null,
+      "unit": "",
+      "data_date": "2026-12-10",
+      "document_date": "2026-12-11",
+      "published_at": null,
+      "observed_at": "2026-12-11T07:44:49Z",
+      "status": "verified",
+      "id": "603359-below-cap-delisting-warning-20261210-v1",
+      "code": "603359.SH",
+      "metric_id": "delisting_risk_warning",
+      "source_url": "https://static.cninfo.com.cn/finalpage/2026-12-11/1225719394.PDF#page=1",
+      "source_title": "东珠生态第十次市值退市风险提示（2026-079）",
+      "note": "12月10日收盘0.61元，总市值2.72亿元，连续18个交易日低于5亿元。公司提示即使随后两日均涨停也将触及交易类强制退市条件；公告不是交易所终止上市决定。公告落款12月11日，公开时刻未核。"
+    },
+    {
+      "revision": 1,
+      "supersedes": null,
+      "kind": "event",
+      "value": null,
+      "unit": "",
+      "data_date": "2026-12-10",
+      "document_date": "2026-12-11",
+      "published_at": null,
+      "observed_at": "2026-12-11T07:44:49Z",
+      "status": "verified",
+      "id": "600180-below-one-yuan-20261210-v1",
+      "code": "600180.SH",
+      "metric_id": "delisting_price_risk",
+      "source_url": "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?CompanyCode=10000142&gather=1&id=12752945",
+      "source_title": "瑞茂通第十次面值退市风险提示（2026-148）",
+      "note": "12月10日收盘0.69元，连续18个交易日低于1元。公司提示即使随后两日均涨停也将触及交易类强制退市条件；公告不是交易所终止上市决定。公告落款12月11日，公开时刻未核。"
     }
   ],
   "catalog": [
