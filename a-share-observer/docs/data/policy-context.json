@@ -2538,16 +2538,17 @@
       "source_name": "国家能源局",
       "source_url": "https://www.nea.gov.cn/20261211/4238af637ed34e2d97665acd6ffee027/c.html",
       "title": "新型储能项目管理规范公开征求意见",
-      "published_at": "2026-12-11",
+      "published_at": null,
       "published_date": "2026-12-11",
       "published_precision": "date",
       "observed_at": "2026-12-11T13:50:45Z",
-      "available_at": "2026-12-11T13:50:45Z",
+      "available_at": "2026-12-12T00:00:00+08:00",
       "period": "2026-12-11起30日内",
       "summary": "修订2021年暂行规范，征求意见，制发日期12月7日，官网12月11日公开。",
       "metrics": [],
       "interpretation": "备案、规划建设、并网运行及监督规范化；观察项目库、年度建设计划、真实招标及设备订单。",
-      "limitations": "征求意见稿非正式施行，未披露新资金或个股买入；截止日需以实际公告解释为准。"
+      "limitations": "征求意见稿非正式施行，未披露新资金或个股买入；截止日需以实际公告解释为准。 官网日期精度，历史可用边界保守取次日零时。",
+      "availability_boundary": "2026-12-12T00:00:00+08:00"
     },
     {
       "id": "state-council-20261211-implementation-v1",
@@ -2557,16 +2558,17 @@
       "source_name": "国家林草局转载新华社",
       "source_url": "https://www.forestry.gov.cn/lyj/1/szxx/20261211/700460.html",
       "title": "国常会部署中央经济工作会议落实",
-      "published_at": "2026-12-11",
+      "published_at": null,
       "published_date": "2026-12-11",
       "published_precision": "date",
       "observed_at": "2026-12-11T13:50:45Z",
-      "available_at": "2026-12-11T13:50:45Z",
+      "available_at": "2026-12-12T00:00:00+08:00",
       "period": "2026-12-11",
       "summary": "明确要求部门形成具体工作清单、协调推进和靠前落实已明确举措。",
       "metrics": [],
       "interpretation": "由会议方向进入具体政策执行研究，重点验证部委细则、预算和项目。",
-      "limitations": "未提供新的实际股票买入、财政投放规模或确定实施日期。"
+      "limitations": "未提供新的实际股票买入、财政投放规模或确定实施日期。 官网日期精度，历史可用边界保守取次日零时。",
+      "availability_boundary": "2026-12-12T00:00:00+08:00"
     }
   ],
   "events": [
