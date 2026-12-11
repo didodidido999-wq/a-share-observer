@@ -165,19 +165,20 @@ def _date_ms(day):
     return hithink.since_ms(day)
 
 
-def etfs(caller=None, today=None, now=None):
-    """Collect closed domestic ETF sessions, never an unfinished daily bar.
-
-    Some providers include a current session in the 1d endpoint during trade.
-    An explicit today supplies the maximum date for a historical replay.
-    """
-    caller = caller or hithink.client_get
+def closed_domestic_through(today=None, now=None):
+    """Cap the source's dated bars to sessions eligible for post-close capture."""
     clock = now or datetime.now(SHANGHAI)
     if clock.tzinfo is None:
-        raise ValueError("ETF collection clock must be timezone-aware")
+        raise ValueError("Domestic collection clock must be timezone-aware")
     clock = clock.astimezone(SHANGHAI)
     latest = clock.date() - timedelta(days=clock.time() < COLLECTION_READY_TIME)
-    today = min(today, latest) if today is not None else latest
+    return min(today, latest) if today is not None else latest
+
+
+def etfs(caller=None, today=None, now=None):
+    """Collect closed domestic ETF sessions, never an unfinished daily bar."""
+    caller = caller or hithink.client_get
+    today = closed_domestic_through(today, now)
     if today < START:
         return {"updated": 0, "verified": 0, "failed": []}
     updated, verified, failed = 0, 0, []
@@ -227,15 +228,17 @@ def etfs(caller=None, today=None, now=None):
     return {"updated": updated, "verified": verified, "failed": failed}
 
 
-def crude_sc(caller=None, today=None):
+def crude_sc(caller=None, today=None, now=None):
     """Verify identity then load domestic SC crude continuous daily bars.
 
     SC00.INE was returned by a real meta search on 2026-10-28. Its daily
     endpoint is still capability-gated: if unavailable, retain no fake data.
     """
     caller = caller or hithink.client_get
-    today = today or datetime.now(SHANGHAI).date()
+    today = closed_domestic_through(today, now)
     code = "SC00.INE"
+    if today < START:
+        return {"status": "no_current_bars", "code": code}
     try:
         identity = caller("/api/meta/tickers/search", {"q": code, "limit": 10})
         exact = [x for x in identity.get("item", [])
