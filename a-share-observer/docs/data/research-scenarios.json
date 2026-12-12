@@ -2,7 +2,7 @@
   "schema_version": 1,
   "version": "cross-index-policy-research-v1.1",
   "kind": "scenario_research_not_scored_forecast",
-  "generated_at": "2026-12-12T02:21:35.228002+00:00",
+  "generated_at": "2026-12-12T02:32:38.190604+00:00",
   "data_date": "2026-12-11",
   "headline": "指数与市场宽度分化，暂不归为单边趋势",
   "scenario": "mixed",
@@ -1154,7 +1154,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 25.0,
+      "age_days": 25.1,
       "evidence_id": "pbc-20261117-overnight-repo-v1",
       "title": "11月17日隔夜逆回购操作结果",
       "kind": "policy",
@@ -1223,7 +1223,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 24.0,
+      "age_days": 24.1,
       "evidence_id": "pbc-20261118-overnight-repo-v1",
       "title": "11月18日隔夜逆回购操作结果",
       "kind": "policy",
@@ -1363,7 +1363,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 23.0,
+      "age_days": 23.1,
       "evidence_id": "pbc-20261119-overnight-repo-v1",
       "title": "11月19日隔夜逆回购操作结果",
       "kind": "policy",
@@ -1501,7 +1501,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 22.0,
+      "age_days": 22.1,
       "evidence_id": "pbc-20261120-overnight-repo-v1",
       "title": "11月20日隔夜逆回购操作结果",
       "kind": "policy",
@@ -1769,7 +1769,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 19.0,
+      "age_days": 19.1,
       "evidence_id": "pbc-20261123-overnight-repo-v1",
       "title": "11月23日隔夜逆回购操作结果",
       "kind": "policy",
@@ -1964,7 +1964,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 18.0,
+      "age_days": 18.1,
       "evidence_id": "pbc-20261124-overnight-repo-v1",
       "title": "11月24日隔夜逆回购操作结果",
       "kind": "policy",
@@ -2114,7 +2114,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 17.8,
+      "age_days": 17.9,
       "evidence_id": "pbc-20261124-hk-central-bank-bills-v1",
       "title": "人民银行在香港发行两期央票",
       "kind": "policy",
@@ -2321,7 +2321,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 17.0,
+      "age_days": 17.1,
       "evidence_id": "pbc-20261125-overnight-repo-v1",
       "title": "人民银行11月25日开展6170亿元隔夜逆回购",
       "kind": "policy",
@@ -2390,7 +2390,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 16.0,
+      "age_days": 16.1,
       "evidence_id": "pbc-20261126-overnight-repo-v1",
       "title": "人民银行11月26日开展5715亿元隔夜逆回购",
       "kind": "policy",
@@ -2754,7 +2754,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 15.0,
+      "age_days": 15.1,
       "evidence_id": "pbc-20261127-overnight-repo-v1",
       "title": "人民银行11月27日开展7940亿元隔夜逆回购",
       "kind": "policy",
@@ -2984,7 +2984,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 12.0,
+      "age_days": 12.1,
       "evidence_id": "pbc-20261130-overnight-repo-v1",
       "title": "人民银行11月30日开展10835亿元隔夜逆回购",
       "kind": "policy",
@@ -3053,7 +3053,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 11.0,
+      "age_days": 11.1,
       "evidence_id": "pbc-20261201-overnight-repo-v1",
       "title": "人民银行12月1日开展13970亿元隔夜逆回购",
       "kind": "policy",
@@ -3261,7 +3261,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 10.0,
+      "age_days": 10.1,
       "evidence_id": "pbc-20261202-overnight-repo-v1",
       "title": "人民银行12月2日开展7060亿元隔夜逆回购",
       "kind": "policy",
@@ -3541,7 +3541,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 9.0,
+      "age_days": 9.1,
       "evidence_id": "pbc-20261203-overnight-repo-v1",
       "title": "人民银行12月3日开展4510亿元隔夜逆回购",
       "kind": "policy",
@@ -4031,7 +4031,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 8.0,
+      "age_days": 8.1,
       "evidence_id": "pbc-20261204-overnight-repo-v1",
       "title": "人民银行12月4日开展2230亿元隔夜逆回购",
       "kind": "policy",
@@ -4257,7 +4257,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 4.8,
+      "age_days": 4.9,
       "evidence_id": "xinhua-20261207-politburo-2027-economy-v1",
       "title": "中央政治局分析研究2027年经济工作",
       "kind": "policy",
@@ -4300,7 +4300,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 5.0,
+      "age_days": 5.1,
       "evidence_id": "pbc-20261207-overnight-repo-result-v1",
       "title": "央行开展3045亿元隔夜逆回购",
       "kind": "policy",
@@ -4451,7 +4451,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 4.0,
+      "age_days": 4.1,
       "evidence_id": "pbc-20261208-overnight-repo-result-v1",
       "title": "央行开展1855亿元隔夜逆回购",
       "kind": "policy",
@@ -4706,7 +4706,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 3.0,
+      "age_days": 3.1,
       "evidence_id": "pbc-20261209-overnight-repo-result-v1",
       "title": "央行开展2425亿元隔夜逆回购",
       "kind": "policy",
@@ -5020,7 +5020,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 2.0,
+      "age_days": 2.1,
       "evidence_id": "pbc-20261210-overnight-repo-result-v1",
       "title": "央行开展2445亿元隔夜逆回购",
       "kind": "policy",
@@ -5425,7 +5425,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 1.0,
+      "age_days": 1.1,
       "evidence_id": "pbc-20261211-overnight-v1",
       "title": "央行开展2560亿元隔夜逆回购",
       "kind": "policy",
@@ -5911,5 +5911,5 @@
       "sha256": "e38bcd7b0cb28d92b1753f1fc4bcfa1d71f8671f82a3ec16560bc8a2566b58b9"
     }
   ],
-  "input_digest": "427dd312823896f1f4b0162bbc6bb3808553fc80c6443dbfa05a77cf46df49a1"
+  "input_digest": "74e9d729a1f348c3d0e64927630a608be82b68ade5c43336c68aaab8aca678bc"
 }
