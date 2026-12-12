@@ -23,7 +23,7 @@ def data(tmp_path):
         indices=[{'code':code,'name':code,'close':4000-n*5,'pct':pct} for code,pct in zip(codes,pcts) if code!='000510.CSI' or n>=19]
         row={'date':date,'generated_at':date+'T18:00:00+08:00','indices':indices,'market':{'up':763,'down':4750,'flat':58}}
         (tmp_path/'history'/f'{date}.json').write_text(json.dumps(row))
-    common={'published_at':'2026-11-09T10:00:00+08:00','available_at':'2026-11-15T09:00:00Z','title':'fixture','summary':'fixture facts','source_url':'https://example.com/fixture','period':'2026-10'}
+    common={'published_at':'2026-11-09T10:00:00+08:00','available_at':'2026-11-15T09:00:00Z','observed_at':'2026-11-15T09:00:00Z','title':'fixture','summary':'fixture facts','source_url':'https://example.com/fixture','period':'2026-10'}
     records=[dict(common,id='demand',kind='statistic',metrics=[{'name':'前三季度固定资产投资同比','value':-7.2}]),
              dict(common,id='price',kind='statistic',metrics=[{'name':'CPI同比','value':.7},{'name':'PPI同比','value':5.7}]),
              dict(common,id='fuel',kind='policy',effective_at='2026-11-13T00:00:00+08:00',metrics=[{'name':'汽油调价','value':-645},{'name':'柴油调价','value':-625}]),

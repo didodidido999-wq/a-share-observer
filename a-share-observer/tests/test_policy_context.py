@@ -60,3 +60,17 @@ class QuarantineTests(unittest.TestCase):
   self.assertGreaterEqual(m.timestamp(good['available_at']),m.timestamp(good['observed_at']))
   with self.assertRaisesRegex(ValueError,'Do not fabricate publication timestamp'):
    m.append(data,{'checked_at':data['checked_at'],'records':[{**bad,'id':'new-invalid-record'}]})
+
+ def test_backdated_archive_cannot_be_used_as_evidence(self):
+  data=json.loads((P/'docs/data/policy-context.json').read_text())
+  bad=next(r for r in data['records'] if r['id']=='sse-20261211-property-bonds-v1')
+  good=next(r for r in data['records'] if r.get('supersedes')==bad['id'])
+  self.assertTrue(m.is_quarantined_record(bad))
+  self.assertFalse(m.is_quarantined_record({**bad,'summary':'edited'}))
+  m.validate(data)
+  self.assertEqual(m.visible_policy_records([bad,good],m.timestamp('2026-12-12T12:00:00+08:00')),[])
+  self.assertEqual(m.visible_policy_records([bad,good],m.timestamp(good['observed_at'])),[good])
+  malformed={**bad,'id':'another-bad-record'}
+  with self.assertRaisesRegex(ValueError,'Backdated availability'):
+   m.append(data,{'checked_at':data['checked_at'],'records':[malformed]})
+  self.assertEqual(m.visible_policy_records([malformed],m.timestamp(good['observed_at'])),[])

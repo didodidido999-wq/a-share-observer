@@ -7,6 +7,7 @@ import math
 from datetime import datetime, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
+from policy_context import visible_policy_records
 
 VERSION = 'breadth-trend-v1'
 THRESHOLDS = {1: 0.5, 5: 1.0, 20: 2.0}  # percent, fixed before outcomes
@@ -165,9 +166,8 @@ def evaluate(forecast, rows, calendar, now):
 def background(data, now):
     result=[]
     policy=read(data/'policy-context.json', {})
-    for item in policy.get('records', []):
-        if item.get('available_at') and stamp(item['available_at']) <= now:
-            result.append({'title':item['title'], 'fact':item['summary'], 'analysis':item.get('interpretation',''), 'limitations':item.get('limitations',''), 'source_url':item.get('source_url'), 'evidence_id':item['id'], 'route':{'page':'policy','anchor':item['id']}, 'data_date':item.get('period'), 'available_at':item['available_at']})
+    for item in visible_policy_records(policy.get('records', []), now):
+        result.append({'title':item['title'], 'fact':item['summary'], 'analysis':item.get('interpretation',''), 'limitations':item.get('limitations',''), 'source_url':item.get('source_url'), 'evidence_id':item['id'], 'route':{'page':'policy','anchor':item['id']}, 'data_date':item.get('period'), 'available_at':item['available_at']})
     macro=read(data/'risk-macro.json', {})
     if macro.get('updated_at') and stamp(macro['updated_at']) <= now:
         for item in macro.get('macro', []):
