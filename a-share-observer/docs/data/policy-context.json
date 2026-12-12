@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-11T14:10:43+00:00",
+  "checked_at": "2026-12-12T13:35:16Z",
   "records": [
     {
       "id": "nbs-2026q3-gdp-v1",
@@ -2626,6 +2626,26 @@
       "metrics": [],
       "interpretation": "作为中期金融开放背景，继续看监管细则、具体产品与获批业务。",
       "limitations": "中期规划不是即时开放、个股受益兑现或外资流入。官网仅列公开日期，历史可用边界保守取次日零时。",
+      "availability_boundary": "2026-12-12T00:00:00+08:00"
+    },
+    {
+      "id": "sse-20261211-property-bonds-v1",
+      "revision": 1,
+      "supersedes": null,
+      "kind": "policy",
+      "source_name": "上海证券交易所",
+      "source_url": "https://big5.sse.com.cn/site/cht/www.sse.com.cn/lawandrules/sselawsrules2025/bond/review/c/c_20261211_10840546.shtml",
+      "title": "房地产企业发行公司债券有关事项通知",
+      "published_at": null,
+      "published_date": "2026-12-11",
+      "published_precision": "date",
+      "observed_at": "2026-12-12T13:35:16Z",
+      "available_at": "2026-12-12T00:00:00+08:00",
+      "period": "2026-12-11起",
+      "summary": "上证发〔2026〕114号发布并生效；住宅开发企业新增期限3年以上债券应分期偿还，到期剩余不超过50%，补流不超过募集额20%。",
+      "metrics": [],
+      "interpretation": "债券融资制度优化，研究真实发行、利率与偿债能力。",
+      "limitations": "不等于资金已到账或股价利好。官网仅列日期，历史可用边界保守取次日零时。",
       "availability_boundary": "2026-12-12T00:00:00+08:00"
     }
   ],
