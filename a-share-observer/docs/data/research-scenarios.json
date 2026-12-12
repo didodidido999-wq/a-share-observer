@@ -2,7 +2,7 @@
   "schema_version": 1,
   "version": "cross-index-policy-research-v1.1",
   "kind": "scenario_research_not_scored_forecast",
-  "generated_at": "2026-12-12T00:45:01.389366+00:00",
+  "generated_at": "2026-12-12T00:56:07.499991+00:00",
   "data_date": "2026-12-11",
   "headline": "指数与市场宽度分化，暂不归为单边趋势",
   "scenario": "mixed",
@@ -432,7 +432,7 @@
     {
       "current_eligible": false,
       "freshness": "background_only",
-      "age_days": 53.9,
+      "age_days": 54.0,
       "evidence_id": "nbs-2026q3-gdp-v1",
       "title": "三季度经济：增长与需求分项",
       "kind": "statistic",
@@ -1037,7 +1037,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 25.9,
+      "age_days": 26.0,
       "evidence_id": "nbs-202610-economy-v1",
       "title": "10月经济数据：工业增长，消费偏弱、投资下降",
       "kind": "statistic",
@@ -2264,7 +2264,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 17.6,
+      "age_days": 17.7,
       "evidence_id": "pbc-20261125-mlf-tender-plan-v1",
       "title": "央行预告11月25日8000亿元一年期MLF",
       "kind": "policy",
@@ -2624,7 +2624,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 14.8,
+      "age_days": 14.9,
       "evidence_id": "sc-20261127-capital-market-stability-v1",
       "title": "国常会部署资本市场投融资改革与稳市机制",
       "kind": "policy",
@@ -5911,5 +5911,5 @@
       "sha256": "e38bcd7b0cb28d92b1753f1fc4bcfa1d71f8671f82a3ec16560bc8a2566b58b9"
     }
   ],
-  "input_digest": "a63b67b2a71e8933c585c9e5339fd8057067ecced81db52a282ea7bc41241dd1"
+  "input_digest": "b2ccbef9cf6272ca9efd62321e675149cdd1d1e8953d0368adf6f7d8e86bbb27"
 }
