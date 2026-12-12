@@ -43,3 +43,37 @@ def test_peer_benchmark_keeps_negative_as_observed_and_checks_coverage():
     assert financial('城商行')
     vals.pop(members[0])
     assert peer_record('a','制造业',members,vals,'pe_ttm','2026-11-30','2026-12-06')['median'] is None
+
+
+def test_financial_collection_uses_unambiguous_identity_with_no_current_bar():
+    from policy_financials import financial_candidate_symbols
+    d='2026-12-11'
+    codes=['60000'+str(i) for i in range(7)]
+    rows=[{'code':c,'symbol':c+'.SH','date':d,'close':10,'status':'observed'} for c in codes]
+    rows[-1].update(date=None,close=None,status='no_target_bar_not_equal_to_suspension')
+    market={'market_as_of':d,'stocks':rows}
+    assert financial_candidate_symbols(codes,market,d)==[c+'.SH' for c in codes]
+    with pytest.raises(ValueError,match='stale'):
+        financial_candidate_symbols(codes,market,'2026-12-14')
+    with pytest.raises(ValueError,match='rows mismatch'):
+        financial_candidate_symbols(codes,{**market,'stocks':rows[:-1]},d)
+    with pytest.raises(ValueError,match='invalid or ambiguous'):
+        financial_candidate_symbols(codes,{**market,'stocks':rows[:-1]+[dict(rows[-1],symbol='600004.SH')]},d)
+    with pytest.raises(ValueError,match='invalid policy quote'):
+        financial_candidate_symbols(codes,{**market,'stocks':rows[:-1]+[dict(rows[-1],close=10)]},d)
+    twice=rows[:-2]+[dict(rows[-2],date=None,close=None,status=rows[-1]['status']),rows[-1]]
+    with pytest.raises(ValueError,match='below 85%'):
+        financial_candidate_symbols(codes,{**market,'stocks':twice},d)
+
+
+def test_no_valid_same_session_quote_stays_unranked_in_both_horizons():
+    d='2026-12-11'; c='600001'
+    policy={'stocks':[{'code':c,'name':'样本','themes':[]}],'themes':[],'events':[]}
+    fin={'market_as_of':d,'stocks':[{'code':c,'financial_facts':{'parent_net_profit':3,'recurring_profit':2}}]}
+    for lacks in [{'date':None,'status':'no_target_bar_not_equal_to_suspension'},
+                  {'date':'2026-12-10','status':'observed','close':10,'pct_5d':9}]:
+        out,short,medium=make_screen(policy,{'market_as_of':d,'stocks':[{'code':c,**lacks}]},fin,d)
+        r=out[c]
+        assert not short and not medium and not r['short_ready'] and not r['medium_ready']
+        assert r['short']['price_close'] is None and r['short']['price_change_5d_pct'] is None
+        assert '无当日有效行情' in r['short']['status'] and '无当日有效行情' in r['medium']['status']

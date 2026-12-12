@@ -220,18 +220,43 @@ def risk_facts(symbol,asof,market_date,unlock,unlock_error):
             'upcoming_unlocks':unlock,'unlock_error':unlock_error,'risk_source':RISK_URL,
             'note':'已接入风险源是部分披露，不代表已穷尽减持计划、监管、信用风险。'}
 
+def financial_candidate_symbols(codes, market, expected):
+    """Resolve finance identities without pretending a missing trade is a price."""
+    if market.get('market_as_of')!=expected:
+        raise ValueError('stale policy quote data')
+    if not codes or len(codes)!=len(set(codes)):
+        raise ValueError('empty or duplicate policy candidate')
+    records=market['stocks']
+    by_code={r['code']:r for r in records}
+    if len(by_code)!=len(records) or set(codes)!=set(by_code):
+        raise ValueError('policy market candidate rows mismatch')
+    absent_fields=('date','close','open','high','low','volume','turnover_100m','pct_1d','pct_5d','volume_ratio_5d')
+    symbols=[]
+    observed=0
+    for code in codes:
+        r=by_code[code]
+        sym=r.get('symbol')
+        if not isinstance(sym,str) or not re.fullmatch(r'\d{6}\.(SH|SZ|BJ)',sym) or sym[:6]!=code:
+            raise ValueError('invalid or ambiguous policy symbol')
+        status=r.get('status')
+        close=num(r.get('close'))
+        if status=='observed' and r.get('date')==expected and close is not None and close>0:
+            observed+=1
+        elif not (status=='no_target_bar_not_equal_to_suspension' and all(r.get(k) is None for k in absent_fields)):
+            raise ValueError('invalid policy quote status or date')
+        symbols.append(sym)
+    if observed<math.ceil(len(codes)*.85):
+        raise ValueError('policy quote coverage below 85%; keep previous screen')
+    return symbols
+
+
 def main():
     now=datetime.now(api.TZ);asof=now.date().isoformat()
     policy=read(POLICY); market=read(MARKET)
     expected=read(DATA/'dates.json')['latest']
-    if market.get('market_as_of')!=expected:raise ValueError('stale policy quote data')
     candidates=[s for s in policy['stocks'] if s.get('state')!='archived']
     codes=[s['code'] for s in candidates]
-    if len(codes)!=len(set(codes)):raise ValueError('duplicate policy candidate')
-    market_rows={x['code']:x for x in market['stocks'] if x.get('status')=='observed' and x.get('date')==expected}
-    if set(codes)-set(market_rows):raise ValueError('policy market not complete for candidate set')
-    syms=[market_rows[c]['symbol'] for c in codes]
-    if len(syms)!=len(set(syms)) or not all(re.fullmatch(r'\d{6}\.(SH|SZ|BJ)',s) for s in syms):raise ValueError('invalid symbols')
+    syms=financial_candidate_symbols(codes,market,expected)
     prev=read(OUT,{})
     report_year=date.fromisoformat(expected).year
     year_ends=[f'{year}-12-31' for year in range(report_year-3,report_year)]

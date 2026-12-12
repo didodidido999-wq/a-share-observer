@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-12T04:20:04.556572+00:00",
+  "generated_at": "2026-12-12T07:50:24.208998+00:00",
   "by_code": {
     "000656.SZ": [
       {
@@ -463,6 +463,25 @@
         "source_title": "瑞茂通第十次面值退市风险提示（2026-148）",
         "note": "12月10日收盘0.69元，连续18个交易日低于1元。公司提示即使随后两日均涨停也将触及交易类强制退市条件；公告不是交易所终止上市决定。公告落款12月11日，公开时刻未核。",
         "available_at": "2026-12-11T07:44:49+00:00"
+      },
+      {
+        "id": "600180-below-one-yuan-20261211-v1",
+        "revision": 1,
+        "supersedes": null,
+        "code": "600180.SH",
+        "kind": "event",
+        "metric_id": "delisting_price_risk",
+        "value": null,
+        "unit": "",
+        "data_date": "2026-12-11",
+        "document_date": "2026-12-12",
+        "published_at": null,
+        "observed_at": "2026-12-12T07:50:24.155886+00:00",
+        "source_url": "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12756051&stockid=600180",
+        "source_title": "瑞茂通第十一次面值退市风险提示（2026-149）",
+        "note": "发行人公告：12月11日收0.62元，连续19个交易日低于1元。公司提示即使下一交易日涨停仍会触及交易类强制退市阈值；不是交易所终止上市决定。 原公告时分未采用；不回填盘中可用性。",
+        "status": "verified",
+        "available_at": "2026-12-12T07:50:24.155886+00:00"
       }
     ],
     "603398.SH": [
@@ -835,6 +854,25 @@
         "source_title": "东珠生态第十次市值退市风险提示（2026-079）",
         "note": "12月10日收盘0.61元，总市值2.72亿元，连续18个交易日低于5亿元。公司提示即使随后两日均涨停也将触及交易类强制退市条件；公告不是交易所终止上市决定。公告落款12月11日，公开时刻未核。",
         "available_at": "2026-12-11T07:44:49+00:00"
+      },
+      {
+        "id": "603359-below-cap-delisting-warning-20261211-v1",
+        "revision": 1,
+        "supersedes": null,
+        "code": "603359.SH",
+        "kind": "event",
+        "metric_id": "delisting_risk_warning",
+        "value": null,
+        "unit": "",
+        "data_date": "2026-12-11",
+        "document_date": "2026-12-12",
+        "published_at": null,
+        "observed_at": "2026-12-12T07:50:24.155886+00:00",
+        "source_url": "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?CompanyCode=80192842&gather=1&id=12755465",
+        "source_title": "东珠生态第十一次市值退市风险提示（2026-081）",
+        "note": "发行人公告：12月11日收0.55元，收盘总市值2.45亿元，连续19个交易日低于5亿元。公司提示即使下一交易日涨停仍会触及交易类强制退市阈值；不是交易所终止上市决定。 原公告时分未采用；不回填盘中可用性。",
+        "status": "verified",
+        "available_at": "2026-12-12T07:50:24.155886+00:00"
       }
     ],
     "688387.SH": [
@@ -898,6 +936,111 @@
         "note": "公司12月9日公告称，因重要银行账户冻结，自12月10日叠加实施其他风险警示，不停牌、简称仍为ST迪威迅、日涨跌幅仍为20%。87个账户被冻结，实际冻结3,138,293.98元（净资产的5.38%）；申请冻结约12,528.63万元，不等于实际冻结。发行人精确公开时刻未核到。",
         "status": "verified",
         "available_at": "2026-12-10T07:43:25.597765+00:00"
+      }
+    ],
+    "688130.SH": [
+      {
+        "id": "688130-20261211-major-violation-delisting-risk-v1",
+        "revision": 1,
+        "supersedes": null,
+        "code": "688130.SH",
+        "kind": "event",
+        "metric_id": "delisting_risk_warning",
+        "value": null,
+        "unit": "",
+        "data_date": "2026-12-11",
+        "document_date": "2026-12-12",
+        "published_at": null,
+        "observed_at": "2026-12-12T07:50:24.155886+00:00",
+        "source_url": "https://static.cninfo.com.cn/finalpage/2026-12-12/1225722923.PDF#page=1",
+        "source_title": "晶华微首次重大违法强制退市风险提示（2026-035）",
+        "note": "12月11日收到浙江证监局行政处罚事先告知书，可能触及重大违法强制退市。公告安排12月14日停牌一天，12月15日起复牌并实施退市风险警示，简称*ST晶华，日涨跌幅限制仍为20%。尚非行政处罚决定或交易所终止上市决定。 原公告时分未采用；不回填盘中可用性。",
+        "status": "verified",
+        "available_at": "2026-12-12T07:50:24.155886+00:00"
+      }
+    ],
+    "002717.SZ": [
+      {
+        "id": "002717-20261212-delisting-and-delist-date-v1",
+        "revision": 1,
+        "supersedes": null,
+        "code": "002717.SZ",
+        "kind": "event",
+        "metric_id": "delisting_decision",
+        "value": null,
+        "unit": "",
+        "data_date": "2026-12-12",
+        "document_date": "2026-12-12",
+        "published_at": null,
+        "observed_at": "2026-12-12T07:50:24.155886+00:00",
+        "source_url": "https://static.cninfo.com.cn/finalpage/2026-12-12/1225722896.PDF#page=1",
+        "source_title": "岭南股份关于股票和可转债终止上市暨摘牌公告",
+        "note": "深交所11月27日已决定终止股票002717及岭南转债128044上市，公告列明12月14日摘牌，不进入退市整理期。摘牌是公告安排，本次核查时尚未发生；债券摘牌不消灭持有人依法享有的本息债权。 原公告时分未采用；不回填盘中可用性。",
+        "status": "verified",
+        "available_at": "2026-12-12T07:50:24.155886+00:00"
+      }
+    ],
+    "002305.SZ": [
+      {
+        "id": "002305-20261212-delisting-warning-removal-plan-v1",
+        "revision": 1,
+        "supersedes": null,
+        "code": "002305.SZ",
+        "kind": "event",
+        "metric_id": "delisting_risk_warning_change",
+        "value": null,
+        "unit": "",
+        "data_date": "2026-12-12",
+        "document_date": "2026-12-12",
+        "published_at": null,
+        "observed_at": "2026-12-12T07:50:24.155886+00:00",
+        "source_url": "https://static.cninfo.com.cn/finalpage/2026-12-12/1225722908.PDF#page=1",
+        "source_title": "南国置业撤销退市风险警示及继续实施其他风险警示（2026-043）",
+        "note": "公告安排12月14日停牌一天、12月15日开市复牌并撤销退市风险警示，其他风险警示保留，简称由*ST南置改为ST南置，日涨跌幅限制仍为10%。不表示全面摘帽，也不提前作为已生效。 原公告时分未采用；不回填盘中可用性。",
+        "status": "verified",
+        "available_at": "2026-12-12T07:50:24.155886+00:00"
+      }
+    ],
+    "600735.SH": [
+      {
+        "id": "600735-20261212-other-risk-status-v1",
+        "revision": 1,
+        "supersedes": null,
+        "code": "600735.SH",
+        "kind": "event",
+        "metric_id": "other_risk_warning",
+        "value": null,
+        "unit": "",
+        "data_date": "2026-12-12",
+        "document_date": "2026-12-12",
+        "published_at": null,
+        "observed_at": "2026-12-12T07:50:24.155886+00:00",
+        "source_url": "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12757875&stockid=600735",
+        "source_title": "新华锦其他风险警示事项进展公告",
+        "note": "公司重申原关联方资金占用已解决、对应部分其他风险警示已撤销；2025年内部控制审计否定意见对应的警示仍在，公司另提示2026年财报可能出现非标审计意见。不能将资金占用整改等同于全部摘帽。 原公告时分未采用；不回填盘中可用性。",
+        "status": "verified",
+        "available_at": "2026-12-12T07:50:24.155886+00:00"
+      }
+    ],
+    "301611.SZ": [
+      {
+        "id": "301611-20261211-confirmed-suspension-v1",
+        "revision": 1,
+        "supersedes": null,
+        "code": "301611.SZ",
+        "kind": "event",
+        "metric_id": "trading_suspension",
+        "value": null,
+        "unit": "",
+        "data_date": "2026-12-11",
+        "document_date": "2026-12-10",
+        "published_at": null,
+        "observed_at": "2026-12-12T07:50:24.155886+00:00",
+        "source_url": "https://static.cninfo.com.cn/finalpage/2026-12-11/1225719328.PDF#page=1",
+        "source_title": "珂玛科技重组筹划停牌公告（2026-082）",
+        "note": "股票301611和珂玛转债123267自12月11日开市起停牌，筹划取得沈阳晶润控制权。公告中的12月24日前披露、条件性最迟12月25日复牌属于后续安排，并非已完成重组或确认的实际复牌时间。 原公告时分未采用；不回填盘中可用性。",
+        "status": "verified",
+        "available_at": "2026-12-12T07:50:24.155886+00:00"
       }
     ]
   },
