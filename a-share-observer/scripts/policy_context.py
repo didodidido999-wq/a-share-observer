@@ -14,14 +14,35 @@ def timestamp(value):
         raise ValueError('Timezone required')
     return result
 
+_QUARANTINED = {
+    'margin-20261201-second-day-v1':'7a67103d50fd349af751d1ba171bbba87998d950a114aecca8d8f566f963abe8',
+    'sse-20261211-property-bonds-v1':'ad6a1ffc52dd4654b229b36209fe17e813513fc161178b3b17960dc629de1e74',
+}
+
+
 def is_quarantined_record(record):
-    """Keep the exact malformed source row in the audit ledger, never as evidence."""
-    if record.get('id') != 'margin-20261201-second-day-v1':
+    """Keep exact malformed archived rows in the audit ledger, never as evidence."""
+    expected=_QUARANTINED.get(record.get('id'))
+    if not expected:
         return False
-    encoded = json.dumps(record, ensure_ascii=False, sort_keys=True, separators=(',', ':')).encode()
-    return hashlib.sha256(encoded).hexdigest() == (
-        '7a67103d50fd349af751d1ba171bbba87998d950a114aecca8d8f566f963abe8'
-    )
+    encoded=json.dumps(record,ensure_ascii=False,sort_keys=True,separators=(',',':')).encode()
+    return hashlib.sha256(encoded).hexdigest()==expected
+
+
+def visible_policy_records(records, now):
+    """Fail closed on temporal mismatches; a source day is not our retention time."""
+    visible=[]
+    for r in records:
+        if is_quarantined_record(r):
+            continue
+        bound=r.get('published_at') or (r.get('availability_boundary') if r.get('published_precision')=='date' else None)
+        try:
+            if max(timestamp(bound),timestamp(r.get('observed_at'))) <= timestamp(r.get('available_at')) <= now:
+                visible.append(r)
+        except (TypeError,ValueError):
+            continue
+    superseded={r['supersedes'] for r in visible if r.get('supersedes')}
+    return [r for r in visible if r['id'] not in superseded]
 
 
 def validate(data):

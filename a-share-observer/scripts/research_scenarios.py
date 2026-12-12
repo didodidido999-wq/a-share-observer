@@ -4,7 +4,7 @@ import json
 from datetime import datetime, timezone
 from pathlib import Path
 from research_ledger import read, stamp, digest, finite, load_archives, CN
-from policy_context import is_quarantined_record
+from policy_context import visible_policy_records
 
 VERSION = 'cross-index-policy-research-v1.1'
 GROUPS = [('large','权重与大盘',['000300.SH','000016.SH','000001.SH']),
@@ -15,18 +15,7 @@ GROUPS = [('large','权重与大盘',['000300.SH','000016.SH','000001.SH']),
 
 
 def policy_available(records, now):
-    visible=[]
-    for r in records:
-        if is_quarantined_record(r):
-            continue
-        available=r.get('available_at')
-        boundary=r.get('published_at') or r.get('availability_boundary')
-        if not available or not boundary:
-            continue
-        if stamp(available)<=now and stamp(boundary)<=now:
-            visible.append(r)
-    superseded={r.get('supersedes') for r in visible if r.get('supersedes')}
-    return [r for r in visible if r['id'] not in superseded]
+    return visible_policy_records(records, now)
 
 
 def index_matrix(rows):

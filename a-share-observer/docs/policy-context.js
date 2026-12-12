@@ -2,7 +2,11 @@
 'use strict';
 const ms=v=>typeof v==='string'&&/T.*(?:Z|[+-]\d\d:\d\d)$/.test(v)?Date.parse(v):NaN;
 function cutoff(day){return ms(day+'T14:45:00+08:00');}
-function eligible(r,at){const publicBound=ms(r.published_at||r.announced_at||(r.published_precision==='date'?r.availability_boundary:null));return Number.isFinite(publicBound)&&Number.isFinite(ms(r.available_at))&&publicBound<=ms(r.available_at)&&ms(r.available_at)<=at;}
+function eligible(r,at){
+ const publicBound=ms(r.published_at||r.announced_at||(r.published_precision==='date'?r.availability_boundary:null));
+ const observed=ms(r.observed_at),available=ms(r.available_at);
+ return Number.isFinite(publicBound)&&Number.isFinite(observed)&&Number.isFinite(available)&&Math.max(publicBound,observed)<=available&&available<=at;
+}
 function visible(records,at){const rows=records.filter(r=>eligible(r,at)),sup=new Set(rows.map(r=>r.supersedes).filter(Boolean));return rows.filter(r=>!sup.has(r.id));}
 function bucket(event,at,days){const t=ms(event.scheduled_at);return Number.isFinite(t)&&t>=at&&t<=at+days*86400000;}
 function recentlyDue(event,at,days=7){const t=ms(event.scheduled_at);return Number.isFinite(t)&&t<at&&t>=at-days*86400000;}

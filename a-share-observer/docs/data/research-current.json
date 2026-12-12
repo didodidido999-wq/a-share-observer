@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-12T02:32:35.644437+00:00",
+  "generated_at": "2026-12-12T13:48:06.421370+00:00",
   "current": {
     "schema_version": 1,
     "model_version": "breadth-trend-v1",
@@ -4922,7 +4922,7 @@
     }
   ],
   "background": {
-    "observed_at": "2026-12-12T02:32:35.644437+00:00",
+    "observed_at": "2026-12-12T13:48:06.421370+00:00",
     "items": [
       {
         "title": "三季度经济：增长与需求分项",
@@ -5401,20 +5401,6 @@
         "available_at": "2026-11-30T14:03:33Z"
       },
       {
-        "title": "财政部计划12月1日招标第24期国库现金定存",
-        "fact": "第24期中央国库现金管理商业银行定期存款计划为1000亿元，12月1日北京时间9:00至9:30招标，当日起息，2027年2月2日到期。",
-        "analysis": "是中央国库现金管理的商业银行定期存款安排，应与央行隔夜逆回购按工具区分。",
-        "limitations": "本通知只有计划，不代表已招标、已投放或股票资金。财政部网页只列发布日期。",
-        "source_url": "https://gks.mof.gov.cn/gongzuodongtai/202611/t20261126_4005436.htm",
-        "evidence_id": "mof-20261201-treasury-cash-deposit-24-plan-v1",
-        "route": {
-          "page": "policy",
-          "anchor": "mof-20261201-treasury-cash-deposit-24-plan-v1"
-        },
-        "data_date": "2026-12-01至2027-02-02，2个月",
-        "available_at": "2026-11-30T14:03:33Z"
-      },
-      {
         "title": "人民银行12月1日开展13970亿元隔夜逆回购",
         "fact": "人民银行以固定利率、数量招标开展隔夜逆回购，投标量和中标量均为13970亿元，操作利率1.25%。",
         "analysis": "隔夜、七天及中期操作按期限单列。",
@@ -5427,20 +5413,6 @@
         },
         "data_date": "2026-12-01，隔夜期",
         "available_at": "2026-12-01T07:41:01Z"
-      },
-      {
-        "title": "融资保证金新规首日三所融资余额增加572.65亿元",
-        "fact": "沪深北交易所融资余额21715.15亿元，较上日增加572.65亿元。上交所11357.98亿元（+296.11），深交所10282.96亿元（+273.72），北交所74.21亿元（+2.82）。",
-        "analysis": "融资政策实施首日出现融资余额大幅增加；尚不足以确定全部新增由政策导致。",
-        "limitations": "媒体转述交易所数据，尚未逐所独立下载；融资客户交易不是国家队或互换便利实际买入。",
-        "source_url": "https://xinwen.bjd.com.cn/content/s6b0e28bde4b0e42f8f038fe4.html",
-        "evidence_id": "margin-20261130-first-day-v1",
-        "route": {
-          "page": "policy",
-          "anchor": "margin-20261130-first-day-v1"
-        },
-        "data_date": "2026-11-30",
-        "available_at": "2026-12-01T13:05:40Z"
       },
       {
         "title": "财政部确认第24期国库现金定存中标1000亿元",
@@ -5483,20 +5455,6 @@
         },
         "data_date": "2026-12-02，隔夜期",
         "available_at": "2026-12-02T07:41:34Z"
-      },
-      {
-        "title": "融资保证金新规第二日融资余额再增155.13亿元",
-        "fact": "沪深北两融余额22171.78亿元，较前日增156.63亿元；融资余额21870.30亿元，较前日增155.13亿元。",
-        "analysis": "第二个交易日融资余额继续增加但增速较首日收窄；不能归因全部于保证金调整。",
-        "limitations": "媒体转述，未逐所独立下载。非国家队或互换便利直接买入；不可与两融余额增量混用。",
-        "source_url": "https://finance.sina.com.cn/roll/2026-12-02/doc-inkasyrq9472173.shtml",
-        "evidence_id": "margin-20261201-second-day-v1",
-        "route": {
-          "page": "policy",
-          "anchor": "margin-20261201-second-day-v1"
-        },
-        "data_date": "2026-12-01",
-        "available_at": "2026-12-02T13:58:17.594Z"
       },
       {
         "title": "融资保证金新规第二日融资余额再增155.13亿元",
@@ -5693,20 +5651,6 @@
         },
         "data_date": "2026-12-04发布；征求意见至2027-01-04",
         "available_at": "2026-12-05T14:15:57.021916+00:00"
-      },
-      {
-        "title": "财政部第六期香港人民币国债计划12月9日招标",
-        "fact": "计划12月9日北京时间9:30至10:30招标，共90亿元人民币；续发2028、2029、2031、2041年到期债券，计划规模分别30、30、20、10亿元，拟12月11日交收。",
-        "analysis": "离岸人民币国债供给安排，仅作背景；与在岸公开市场资金及股票市场资金流分开。",
-        "limitations": "原公告仅列公开日期；9:30至10:30是投标而非公开时间。实际中标和交收尚未发生；发行结果须另核。",
-        "source_url": "https://www.hkma.gov.hk/media/eng/doc/key-information/press-release/2026/20261203e3a1.pdf",
-        "evidence_id": "mof-20261209-offshore-rmb-bond-tender-plan-v1",
-        "route": {
-          "page": "policy",
-          "anchor": "mof-20261209-offshore-rmb-bond-tender-plan-v1"
-        },
-        "data_date": "2026-12-09招标，2026-12-11计划交收",
-        "available_at": "2026-12-06T13:46:39.019692+00:00"
       },
       {
         "title": "中央政治局分析研究2027年经济工作",
@@ -6017,12 +5961,82 @@
         "available_at": "2026-12-12T00:00:00+08:00"
       },
       {
+        "title": "11月26日汽柴油标准品调价",
+        "fact": "汽油、柴油标准品价格每吨分别下调440元、425元，11月26日24时生效。",
+        "analysis": "用于区分国内成品油成本与国际原油行情；实际采购降幅、库存与品类组合仍需核验。",
+        "limitations": "这是已生效的历史调价，不是12月的新降价；不是ICE布伦特价格。 官网只列发布日期，未采用未证实的时分。",
+        "source_url": "https://www.ndrc.gov.cn/xwdt/xwfb/202611/t20261126_1409082.html",
+        "evidence_id": "ndrc-20261126-fuel-price-v1",
+        "route": {
+          "page": "policy",
+          "anchor": "ndrc-20261126-fuel-price-v1"
+        },
+        "data_date": "自2026-11-26日24时起",
+        "available_at": "2026-12-12T13:46:58+00:00"
+      },
+      {
+        "title": "12月10日国内成品油价格不调整",
+        "fact": "发改委核算本次调价金额每吨不足50元，汽柴油维持原价格；未调金额纳入下一次调价时累加或冲抵。",
+        "analysis": "沿用11月26日调价后的国内价格，不把国际原油后续下跌当成当天国内降价。",
+        "limitations": "无新的成品油成本变化；下一次调价金额和方向未公布。 官网只列发布日期，未采用未证实的时分。",
+        "source_url": "https://www.ndrc.gov.cn/xwdt/xwfb/202612/t20261210_1410525.html",
+        "evidence_id": "ndrc-20261210-fuel-no-adjustment-v1",
+        "route": {
+          "page": "policy",
+          "anchor": "ndrc-20261210-fuel-no-adjustment-v1"
+        },
+        "data_date": "2026-12-10价格窗口",
+        "available_at": "2026-12-12T13:46:58+00:00"
+      },
+      {
+        "title": "发展改革委部署2027年工作",
+        "fact": "会议提出进一步扩大内需，推进“两重”“两新”，加快“十五五”109项重大工程和六张网建设，并推进服务业扩能和算电协同。",
+        "analysis": "工程规划、实施细则、招标、订单和利润应分开验证。这一条是部委工作部署。",
+        "limitations": "109是整个规划中的重大工程数，不是2027年新增开工或已拨付数；通稿未披露新的金额与执行日期。 官网只列发布日期，未采用未证实的时分。",
+        "source_url": "https://www.ndrc.gov.cn/xwdt/xwfb/202612/t20261211_1410533.html",
+        "evidence_id": "ndrc-20261211-2027-work-plan-v1",
+        "route": {
+          "page": "policy",
+          "anchor": "ndrc-20261211-2027-work-plan-v1"
+        },
+        "data_date": "2027年部署；会议于12月10日至11日召开",
+        "available_at": "2026-12-12T13:46:58+00:00"
+      },
+      {
+        "title": "12月16日国库现金定存两期拟招标",
+        "fact": "第25期拟于09:00—09:30招标500亿元、21天，2027年1月6日到期；第26期拟于09:50—10:20招标1000亿元、1个月，2027年1月13日到期。通知落款11月25日，官网公开日12月11日。",
+        "analysis": "后续分别以官方中标量、利率和实际到期安排判断银行体系影响；不与逆回购额度直接相加。",
+        "limitations": "1500亿元是计划规模，不是实际中标、净投放或股市资金，不能据落款倒填观测。 官网只列发布日期，未采用未证实的时分。",
+        "source_url": "https://gks.mof.gov.cn/gongzuodongtai/202612/t20261211_4006318.htm",
+        "evidence_id": "mof-20261216-treasury-cash-25-26-plan-v1",
+        "route": {
+          "page": "policy",
+          "anchor": "mof-20261216-treasury-cash-25-26-plan-v1"
+        },
+        "data_date": "2026-12-16招标和起息（计划）",
+        "available_at": "2026-12-12T13:46:58+00:00"
+      },
+      {
+        "title": "房地产企业发行公司债券有关事项通知",
+        "fact": "上证发〔2026〕114号12月11日发布并自发布之日起施行。住宅开发企业新增发行期限在3年以上的债券应分期偿还，到期未偿余额不高于50%；补充住宅项目流动资金部分不超募集额20%。",
+        "analysis": "债券融资制度优化，研究真实发行、利率与偿债能力。",
+        "limitations": "规则生效不代表实际发行、资金到账或股价利好。原版可用时间早于站内留存，保留原行供审计；以本次复核留存时间为可用时间，不补造原文时分。",
+        "source_url": "https://big5.sse.com.cn/site/cht/www.sse.com.cn/lawandrules/sselawsrules2025/bond/review/c/c_20261211_10840546.shtml",
+        "evidence_id": "sse-20261211-property-bonds-v2",
+        "route": {
+          "page": "policy",
+          "anchor": "sse-20261211-property-bonds-v2"
+        },
+        "data_date": "2026-12-11起",
+        "available_at": "2026-12-12T13:48:03+00:00"
+      },
+      {
         "title": "中国国债2年收益率",
-        "fact": "1.1218%",
+        "fact": "1.1093%",
         "analysis": "资金价格影响估值折现及融资成本；利率下行也可能反映需求偏弱，不能单向解释为股市利好。",
         "limitations": "短历史、公布时刻未核验；仅当前背景，不纳入方向规则或历史14:45回放。",
         "source_url": "https://data.eastmoney.com/cjsj/zmgzsyl.html",
-        "data_date": "2026-12-10",
+        "data_date": "2026-12-11",
         "route": {
           "page": "macro",
           "anchor": "risk-macro-section"
@@ -6030,11 +6044,11 @@
       },
       {
         "title": "中国国债10年收益率",
-        "fact": "1.5245%",
+        "fact": "1.5173%",
         "analysis": "资金价格影响估值折现及融资成本；利率下行也可能反映需求偏弱，不能单向解释为股市利好。",
         "limitations": "短历史、公布时刻未核验；仅当前背景，不纳入方向规则或历史14:45回放。",
         "source_url": "https://data.eastmoney.com/cjsj/zmgzsyl.html",
-        "data_date": "2026-12-10",
+        "data_date": "2026-12-11",
         "route": {
           "page": "macro",
           "anchor": "risk-macro-section"

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-12T13:35:16Z",
+  "checked_at": "2026-12-12T13:48:03+00:00",
   "records": [
     {
       "id": "nbs-2026q3-gdp-v1",
@@ -2647,6 +2647,133 @@
       "interpretation": "债券融资制度优化，研究真实发行、利率与偿债能力。",
       "limitations": "不等于资金已到账或股价利好。官网仅列日期，历史可用边界保守取次日零时。",
       "availability_boundary": "2026-12-12T00:00:00+08:00"
+    },
+    {
+      "id": "ndrc-20261126-fuel-price-v1",
+      "revision": 1,
+      "supersedes": null,
+      "kind": "policy",
+      "title": "11月26日汽柴油标准品调价",
+      "source_name": "国家发展改革委价格司",
+      "source_url": "https://www.ndrc.gov.cn/xwdt/xwfb/202611/t20261126_1409082.html",
+      "published_at": null,
+      "published_date": "2026-11-26",
+      "published_precision": "date",
+      "availability_boundary": "2026-11-27T00:00:00+08:00",
+      "observed_at": "2026-12-12T13:46:58+00:00",
+      "available_at": "2026-12-12T13:46:58+00:00",
+      "period": "自2026-11-26日24时起",
+      "summary": "汽油、柴油标准品价格每吨分别下调440元、425元，11月26日24时生效。",
+      "interpretation": "用于区分国内成品油成本与国际原油行情；实际采购降幅、库存与品类组合仍需核验。",
+      "limitations": "这是已生效的历史调价，不是12月的新降价；不是ICE布伦特价格。 官网只列发布日期，未采用未证实的时分。",
+      "metrics": [
+        {
+          "name": "汽油调价",
+          "value": -440,
+          "unit": "元/吨",
+          "basis": "标准品"
+        },
+        {
+          "name": "柴油调价",
+          "value": -425,
+          "unit": "元/吨",
+          "basis": "标准品"
+        }
+      ],
+      "effective_at": "2026-11-27T00:00:00+08:00"
+    },
+    {
+      "id": "ndrc-20261210-fuel-no-adjustment-v1",
+      "revision": 1,
+      "supersedes": null,
+      "kind": "policy",
+      "title": "12月10日国内成品油价格不调整",
+      "source_name": "国家发展改革委价格司",
+      "source_url": "https://www.ndrc.gov.cn/xwdt/xwfb/202612/t20261210_1410525.html",
+      "published_at": null,
+      "published_date": "2026-12-10",
+      "published_precision": "date",
+      "availability_boundary": "2026-12-11T00:00:00+08:00",
+      "observed_at": "2026-12-12T13:46:58+00:00",
+      "available_at": "2026-12-12T13:46:58+00:00",
+      "period": "2026-12-10价格窗口",
+      "summary": "发改委核算本次调价金额每吨不足50元，汽柴油维持原价格；未调金额纳入下一次调价时累加或冲抵。",
+      "interpretation": "沿用11月26日调价后的国内价格，不把国际原油后续下跌当成当天国内降价。",
+      "limitations": "无新的成品油成本变化；下一次调价金额和方向未公布。 官网只列发布日期，未采用未证实的时分。",
+      "metrics": []
+    },
+    {
+      "id": "ndrc-20261211-2027-work-plan-v1",
+      "revision": 1,
+      "supersedes": null,
+      "kind": "policy",
+      "title": "发展改革委部署2027年工作",
+      "source_name": "国家发展改革委政研室",
+      "source_url": "https://www.ndrc.gov.cn/xwdt/xwfb/202612/t20261211_1410533.html",
+      "published_at": null,
+      "published_date": "2026-12-11",
+      "published_precision": "date",
+      "availability_boundary": "2026-12-12T00:00:00+08:00",
+      "observed_at": "2026-12-12T13:46:58+00:00",
+      "available_at": "2026-12-12T13:46:58+00:00",
+      "period": "2027年部署；会议于12月10日至11日召开",
+      "summary": "会议提出进一步扩大内需，推进“两重”“两新”，加快“十五五”109项重大工程和六张网建设，并推进服务业扩能和算电协同。",
+      "interpretation": "工程规划、实施细则、招标、订单和利润应分开验证。这一条是部委工作部署。",
+      "limitations": "109是整个规划中的重大工程数，不是2027年新增开工或已拨付数；通稿未披露新的金额与执行日期。 官网只列发布日期，未采用未证实的时分。",
+      "metrics": []
+    },
+    {
+      "id": "mof-20261216-treasury-cash-25-26-plan-v1",
+      "revision": 1,
+      "supersedes": null,
+      "kind": "policy",
+      "title": "12月16日国库现金定存两期拟招标",
+      "source_name": "财政部国库司",
+      "source_url": "https://gks.mof.gov.cn/gongzuodongtai/202612/t20261211_4006318.htm",
+      "published_at": null,
+      "published_date": "2026-12-11",
+      "published_precision": "date",
+      "availability_boundary": "2026-12-12T00:00:00+08:00",
+      "observed_at": "2026-12-12T13:46:58+00:00",
+      "available_at": "2026-12-12T13:46:58+00:00",
+      "period": "2026-12-16招标和起息（计划）",
+      "summary": "第25期拟于09:00—09:30招标500亿元、21天，2027年1月6日到期；第26期拟于09:50—10:20招标1000亿元、1个月，2027年1月13日到期。通知落款11月25日，官网公开日12月11日。",
+      "interpretation": "后续分别以官方中标量、利率和实际到期安排判断银行体系影响；不与逆回购额度直接相加。",
+      "limitations": "1500亿元是计划规模，不是实际中标、净投放或股市资金，不能据落款倒填观测。 官网只列发布日期，未采用未证实的时分。",
+      "metrics": [
+        {
+          "name": "第25期计划存款量",
+          "value": 500,
+          "unit": "亿元",
+          "basis": "计划招标量"
+        },
+        {
+          "name": "第26期计划存款量",
+          "value": 1000,
+          "unit": "亿元",
+          "basis": "计划招标量"
+        }
+      ]
+    },
+    {
+      "id": "sse-20261211-property-bonds-v2",
+      "revision": 2,
+      "supersedes": "sse-20261211-property-bonds-v1",
+      "kind": "policy",
+      "source_name": "上海证券交易所",
+      "source_url": "https://big5.sse.com.cn/site/cht/www.sse.com.cn/lawandrules/sselawsrules2025/bond/review/c/c_20261211_10840546.shtml",
+      "title": "房地产企业发行公司债券有关事项通知",
+      "published_at": null,
+      "published_date": "2026-12-11",
+      "published_precision": "date",
+      "observed_at": "2026-12-12T13:48:03+00:00",
+      "available_at": "2026-12-12T13:48:03+00:00",
+      "period": "2026-12-11起",
+      "summary": "上证发〔2026〕114号12月11日发布并自发布之日起施行。住宅开发企业新增发行期限在3年以上的债券应分期偿还，到期未偿余额不高于50%；补充住宅项目流动资金部分不超募集额20%。",
+      "metrics": [],
+      "interpretation": "债券融资制度优化，研究真实发行、利率与偿债能力。",
+      "limitations": "规则生效不代表实际发行、资金到账或股价利好。原版可用时间早于站内留存，保留原行供审计；以本次复核留存时间为可用时间，不补造原文时分。",
+      "availability_boundary": "2026-12-12T00:00:00+08:00"
     }
   ],
   "events": [
@@ -2935,6 +3062,42 @@
       "result_published_at": null,
       "consensus": null,
       "warning": "日程可能调整，不代表结果发布。",
+      "revision": 1,
+      "supersedes": null
+    },
+    {
+      "id": "nbs-20261214-materials-v1",
+      "title": "12月上旬流通领域重要生产资料价格",
+      "scheduled_at": "2026-12-14T09:30:00+08:00",
+      "timezone": "Asia/Shanghai",
+      "announced_at": "2025-12-25T09:30:00+08:00",
+      "observed_at": "2026-12-12T13:46:58+00:00",
+      "available_at": "2026-12-12T13:46:58+00:00",
+      "source_url": "https://www.stats.gov.cn/xw/tjxw/tzgg/202512/t20251224_1962137.html",
+      "status": "scheduled",
+      "plan": "跟踪主要原材料本旬价格变化，区分流通价格、企业采购成本和期货。",
+      "result": null,
+      "result_published_at": null,
+      "consensus": null,
+      "warning": "统计局初步日程，可调整。只记录预告，不提前填入结果。",
+      "revision": 1,
+      "supersedes": null
+    },
+    {
+      "id": "nbs-20261215-70city-home-prices-v1",
+      "title": "11月商品住宅销售价格指数",
+      "scheduled_at": "2026-12-15T09:30:00+08:00",
+      "timezone": "Asia/Shanghai",
+      "announced_at": "2025-12-25T09:30:00+08:00",
+      "observed_at": "2026-12-12T13:46:58+00:00",
+      "available_at": "2026-12-12T13:46:58+00:00",
+      "source_url": "https://www.stats.gov.cn/xw/tjxw/tzgg/202512/t20251224_1962137.html",
+      "status": "scheduled",
+      "plan": "区分新房、二手房，逐层看城市分布与环比；与10:00发布的地产开发和销售数据分开。",
+      "result": null,
+      "result_published_at": null,
+      "consensus": null,
+      "warning": "统计局初步日程，可调整。只记录预告，不提前填入结果。",
       "revision": 1,
       "supersedes": null
     }
