@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "as_of": "2026-12-11",
-  "updated_at": "2026-12-11",
+  "as_of": "2026-12-12",
+  "updated_at": "2026-12-12",
   "scope": "人工整理的部分核验观察池；含历史资金证据与单独标识的PCF估算线索，非全量名单、实时持仓或投资评级。",
   "coverage": {
-    "loan": "证监会截至2026-10末902家发行人、1110单公告为回填基准；本文件仅部分候选；11月26日四大行合计超6000亿为合同及额度承诺不同口径，非实际提款；新增案例仍非全量。 12月4日中国证券报援引Wind：11月2日以来超200家公司披露承诺、合计上限超400亿元（非成交，非官方历史902家对账）；https://www.stcn.com/article/detail/4366000.html 。12月6日补录通富微电、臻宝科技承诺与百联股份历史承诺、最新执行。 12月7—8日增补6项承诺上限合计4.55亿元，非实际买入；德福科技补核公告全文镜像。 12月9日核原公告九州一轨1亿元承诺；柘中股份4.5亿元媒体转述暂待原件，不进入已核资金证据。 12月9日另补核六项贷款承诺及继峰同计划首次成交；中国巨石实际回购无专项贷证据，不进入专项贷资金线。 12月10日补核柘中公告全文、东阳光12月8日承诺，以及学大教育、淮北矿业、广东宏大新披露；华盛锂电、金杨精密、东材科技首次成交，用贷未证实。 12月11日新增腾远钴业、联诚精密、天赐材料3项贷款承诺共3.6亿元；补核奥特维11月28日1.08亿元承诺与12月11日首次回购543.21万元，实际用贷未知；普通自有资金回购不入此资金线。",
+    "loan": "证监会截至2026-10末902家发行人、1110单公告为回填基准；本文件仅部分候选；11月26日四大行合计超6000亿为合同及额度承诺不同口径，非实际提款；新增案例仍非全量。 12月4日中国证券报援引Wind：11月2日以来超200家公司披露承诺、合计上限超400亿元（非成交，非官方历史902家对账）；https://www.stcn.com/article/detail/4366000.html 。12月6日补录通富微电、臻宝科技承诺与百联股份历史承诺、最新执行。 12月7—8日增补6项承诺上限合计4.55亿元，非实际买入；德福科技补核公告全文镜像。 12月9日核原公告九州一轨1亿元承诺；柘中股份4.5亿元媒体转述暂待原件，不进入已核资金证据。 12月9日另补核六项贷款承诺及继峰同计划首次成交；中国巨石实际回购无专项贷证据，不进入专项贷资金线。 12月10日补核柘中公告全文、东阳光12月8日承诺，以及学大教育、淮北矿业、广东宏大新披露；华盛锂电、金杨精密、东材科技首次成交，用贷未证实。 12月11日新增腾远钴业、联诚精密、天赐材料3项贷款承诺共3.6亿元；补核奥特维11月28日1.08亿元承诺与12月11日首次回购543.21万元，实际用贷未知；普通自有资金回购不入此资金线。 12月12日补核12月8—12日10项贷款证据共16.09亿元（含已签合同1.8亿元），非实际放款；君禾此前自有资金增持、润泽此前增持及昌红两期实际回购单列；用贷分项未知。",
     "swap": "第三批互换便利已知操作规模1000亿元；逐只股票买入名单未披露",
     "insurance": "仅部分有公开持仓证据的候选，未完成险资全部账户核查",
     "state": "国新诚通等仅部分公开事件",
@@ -2841,6 +2841,272 @@
       "subject": "上市公司",
       "kind": "股份回购",
       "basis": "公司公告全文镜像；实际成交不等同专项贷款成交"
+    },
+    {
+      "code": "300442",
+      "name": "润泽科技",
+      "tags": [
+        "loan"
+      ],
+      "status": "loan",
+      "action": "专项贷款承诺",
+      "event_date": null,
+      "disclosed": "2026-12-10",
+      "observed_date": "2026-12-12",
+      "quantity": null,
+      "cash": "承诺上限7亿元",
+      "funding": "建行廊坊分行，36个月；10月16—23日已增持4161200股，金额及贷款实际使用待核。",
+      "source": "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12751619&stockid=300442",
+      "subject": "京津冀润泽（廊坊）数字信息有限公司（控股股东）",
+      "kind": "股东增持融资",
+      "basis": "公司披露；非实际提款或买入"
+    },
+    {
+      "code": "300442",
+      "name": "润泽科技",
+      "tags": [
+        "loan"
+      ],
+      "status": "executed",
+      "action": "同计划历史增持补核",
+      "event_date": "2026-10-23",
+      "disclosed": "2026-12-10",
+      "observed_date": "2026-12-12",
+      "quantity": "4161200股",
+      "cash": "金额待核",
+      "funding": "建行廊坊分行，36个月；10月16—23日已增持4161200股，金额及贷款实际使用待核。",
+      "source": "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12751619&stockid=300442",
+      "subject": "京津冀润泽（廊坊）数字信息有限公司（控股股东）",
+      "kind": "股东增持",
+      "basis": "实际成交；贷款使用按公告分项，未知不推算"
+    },
+    {
+      "code": "000623",
+      "name": "吉林敖东",
+      "tags": [
+        "loan"
+      ],
+      "status": "loan",
+      "action": "已签订回购专项借款合同",
+      "event_date": null,
+      "disclosed": "2026-12-10",
+      "observed_date": "2026-12-12",
+      "quantity": null,
+      "cash": "签约1.8亿元",
+      "funding": "农行敦化市支行，已签订1.8亿元借款合同，期限3年，非实际提款；价格≤23元。",
+      "source": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12751256&stockid=000623",
+      "subject": "上市公司",
+      "kind": "公司回购融资",
+      "basis": "公司披露；非实际提款或买入"
+    },
+    {
+      "code": "000568",
+      "name": "泸州老窖",
+      "tags": [
+        "loan"
+      ],
+      "status": "loan",
+      "action": "专项贷款承诺",
+      "event_date": null,
+      "disclosed": "2026-12-10",
+      "observed_date": "2026-12-12",
+      "quantity": null,
+      "cash": "承诺上限0.9亿元",
+      "funding": "工行泸州分行，3年，≤实际增持额90%；控股股东直接26.05%，合计表决权50.99%；尚未核成交。",
+      "source": "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?CompanyCode=10000910&gather=1&id=12750325",
+      "subject": "泸州老窖集团（控股股东）",
+      "kind": "股东增持融资",
+      "basis": "公司披露；非实际提款或买入"
+    },
+    {
+      "code": "300752",
+      "name": "隆利科技",
+      "tags": [
+        "loan"
+      ],
+      "status": "loan",
+      "action": "专项贷款承诺",
+      "event_date": null,
+      "disclosed": "2026-12-09",
+      "observed_date": "2026-12-12",
+      "quantity": null,
+      "cash": "承诺上限0.36亿元",
+      "funding": "建行深圳龙华支行，≤3年，价格≤15.61元。",
+      "source": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12751125&stockid=300752",
+      "subject": "上市公司",
+      "kind": "公司回购融资",
+      "basis": "公司披露；非实际提款或买入"
+    },
+    {
+      "code": "688095",
+      "name": "福昕软件",
+      "tags": [
+        "loan"
+      ],
+      "status": "loan",
+      "action": "专项贷款承诺",
+      "event_date": null,
+      "disclosed": "2026-12-09",
+      "observed_date": "2026-12-12",
+      "quantity": null,
+      "cash": "承诺上限0.36亿元",
+      "funding": "第四期；兴业银行福州分行，3年，价格≤83.94元。",
+      "source": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12748711&stockid=688095",
+      "subject": "上市公司",
+      "kind": "公司回购融资",
+      "basis": "公司披露；非实际提款或买入"
+    },
+    {
+      "code": "600237",
+      "name": "铜峰电子",
+      "tags": [
+        "loan"
+      ],
+      "status": "loan",
+      "action": "专项贷款承诺",
+      "event_date": null,
+      "disclosed": "2026-12-09",
+      "observed_date": "2026-12-12",
+      "quantity": null,
+      "cash": "承诺上限2.7亿元",
+      "funding": "中行铜陵分行，控股股东直接持有24.05%；贷款额度见公告及证券时报索引；提款成交待核。",
+      "source": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12747206&stockid=600237",
+      "subject": "铜陵中旭产业投资有限公司（控股股东）",
+      "kind": "股东增持融资",
+      "basis": "公司披露；非实际提款或买入"
+    },
+    {
+      "code": "603617",
+      "name": "君禾股份",
+      "tags": [
+        "loan"
+      ],
+      "status": "loan",
+      "action": "专项贷款承诺",
+      "event_date": null,
+      "disclosed": "2026-12-08",
+      "observed_date": "2026-12-12",
+      "quantity": null,
+      "cash": "承诺上限0.45亿元",
+      "funding": "农行宁波明州支行，3年；截至11月25日实际增持1945.16万元、3551000股，均为自有资金；本次贷款后续用贷未知。",
+      "source": "https://static.cninfo.com.cn/finalpage/2026-12-08/1225710730.PDF",
+      "subject": "宁波君禾控股集团有限公司（控股股东）",
+      "kind": "股东增持融资",
+      "basis": "公司披露；非实际提款或买入"
+    },
+    {
+      "code": "603617",
+      "name": "君禾股份",
+      "tags": [
+        "loan"
+      ],
+      "status": "executed",
+      "action": "同计划历史增持补核",
+      "event_date": "2026-11-25",
+      "disclosed": "2026-11-26",
+      "observed_date": "2026-12-12",
+      "quantity": "3551000股",
+      "cash": "1945.1600万元",
+      "funding": "农行宁波明州支行，3年；截至11月25日实际增持1945.16万元、3551000股，均为自有资金；本次贷款后续用贷未知。",
+      "source": "https://www.cfi.net.cn/p20261125000706.html",
+      "subject": "宁波君禾控股集团有限公司（控股股东）",
+      "kind": "股东增持",
+      "basis": "实际成交；贷款使用按公告分项，未知不推算"
+    },
+    {
+      "code": "002772",
+      "name": "众兴菌业",
+      "tags": [
+        "loan"
+      ],
+      "status": "loan",
+      "action": "专项贷款承诺",
+      "event_date": null,
+      "disclosed": "2026-12-12",
+      "observed_date": "2026-12-12",
+      "quantity": null,
+      "cash": "承诺上限0.9亿元",
+      "funding": "工行甘肃省分行，3年，股东会通过后12个月，价格≤11.45元。",
+      "source": "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12755944&stockid=002772",
+      "subject": "上市公司",
+      "kind": "公司回购融资",
+      "basis": "公司披露；非实际提款或买入"
+    },
+    {
+      "code": "688719",
+      "name": "爱科赛博",
+      "tags": [
+        "loan"
+      ],
+      "status": "loan",
+      "action": "专项贷款承诺",
+      "event_date": null,
+      "disclosed": "2026-12-12",
+      "observed_date": "2026-12-12",
+      "quantity": null,
+      "cash": "承诺上限0.72亿元",
+      "funding": "招行西安分行，3年，承诺有效1年；12月10日起6个月内增持。",
+      "source": "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12757478&stockid=688719",
+      "subject": "西安博智汇企业咨询服务有限合伙企业（持股5%以上股东）",
+      "kind": "股东增持融资",
+      "basis": "公司披露；非实际提款或买入"
+    },
+    {
+      "code": "603038",
+      "name": "华立股份",
+      "tags": [
+        "loan"
+      ],
+      "status": "loan",
+      "action": "专项贷款承诺",
+      "event_date": null,
+      "disclosed": "2026-12-11",
+      "observed_date": "2026-12-12",
+      "quantity": null,
+      "cash": "承诺上限0.9亿元",
+      "funding": "中信银行苏州分行，≤36个月，且≤实际回购额90%。",
+      "source": "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12753641&stockid=603038",
+      "subject": "上市公司",
+      "kind": "公司回购融资",
+      "basis": "公司披露；非实际提款或买入"
+    },
+    {
+      "code": "300151",
+      "name": "昌红科技",
+      "tags": [
+        "loan"
+      ],
+      "status": "executed",
+      "action": "第二期首次实际回购",
+      "event_date": "2026-12-11",
+      "disclosed": "2026-12-12",
+      "observed_date": "2026-12-12",
+      "quantity": "675000股",
+      "cash": "1111.6675万元",
+      "funding": "第二期11月24日董事会通过，价格≤23.33元；首次实际回购1111.6675万元、675000股；两期合并公告明确自有资金及专项贷款，未披露本期独立贷款额及实际用贷分配。",
+      "source": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12756044&stockid=300151",
+      "subject": "上市公司",
+      "kind": "公司回购",
+      "basis": "实际成交；贷款使用按公告分项，未知不推算"
+    },
+    {
+      "code": "300151",
+      "name": "昌红科技",
+      "tags": [
+        "loan"
+      ],
+      "status": "executed",
+      "action": "第一期回购进展",
+      "event_date": "2026-12-11",
+      "disclosed": "2026-12-12",
+      "observed_date": "2026-12-12",
+      "quantity": "6411000股（累计）",
+      "cash": "10000.219102万元（累计）",
+      "funding": "较12月4日增加1665.362162万元；两期总资金含专项贷，分期用贷金额未知。",
+      "source": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12756044&stockid=300151",
+      "subject": "上市公司",
+      "kind": "股份回购",
+      "basis": "公司公告全文镜像，分期记录"
     }
   ]
 }
