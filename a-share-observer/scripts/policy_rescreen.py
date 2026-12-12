@@ -62,6 +62,10 @@ def make_screen(policy,market,fin,asof):
     out={}; short=[]; medium=[]
     for s in active:
         c=s['code']; q=m[c]; row=f[c]; a=row.get('financial_facts',{}); val=row.get('valuation') or {}; ind=row.get('industry') or {}; risk=row.get('risk') or {}
+        close=num(q.get('close'))
+        quote_observed=q.get('status')=='observed' and q.get('date')==md and close is not None and close>0
+        if not quote_observed:
+            q={'status':q.get('status')}
         bank=financial(ind.get('industry_name'))
         latest=row.get('latest_report') or {}; profit=num(a.get('parent_net_profit')); recurring=num(a.get('recurring_profit'))
         cash=num(a.get('operating_cashflow')); roe=num(a.get('roe_pct')); revenue_growth=num(a.get('revenue_yoy_pct')); earnings_growth=num(a.get('recurring_profit_yoy_pct'))
@@ -97,7 +101,7 @@ def make_screen(policy,market,fin,asof):
         else:float_cap=None
         rem=max((p['remaining_min_100m'] for p in plans),default=None)
         rem_ratio=100*divide(rem,float_cap) if divide(rem,float_cap) is not None else None
-        short_ready=bool(q.get('date')==md and all(v is not None for v in (ret,ret1,vol,turn,relative,profit,recurring)) and
+        short_ready=bool(quote_observed and all(v is not None for v in (ret,ret1,vol,turn,relative,profit,recurring)) and
                          (bank or cash is not None) and val_ok and risk_known)
         blocked=bool(risk_flags)
         previous_recurring=num((row.get('prior_same_period',{}).get('supplemental_f10') or {}).get('recurring_profit'))
@@ -109,7 +113,11 @@ def make_screen(policy,market,fin,asof):
         mid_pass=mid_ready and not blocked and bool(links) and peer_med is not None and multiple>0 and profit>0 and recurring>0 and roe>0 and revenue_growth>0 and earnings_growth is not None and earnings_growth>0 and a.get('annual_positive_recurring_profit_years')==3 and (bank or a.get('annual_positive_cashflow_years',0)>=2)
         sstate='短期规则初筛通过' if short_pass else '短期待核（数据未齐）' if not short_ready else '短期观察（未通过证据/量价/风险门槛）'
         mstate='中期财务+政策关联初筛通过，订单待核' if mid_pass else '中期待核（财务/估值/风险未齐）' if not mid_ready else '中期观察（未通过财务/风险/政策门槛）'
-        facts={'market_date':md,'financial_report_end':latest.get('report_end'),'relative_industry_5d_pct':relative,
+        if not quote_observed:
+            sstate='短期未评估（无当日有效行情）'
+            mstate='中期未评估（无当日有效行情）'
+        facts={'market_date':md,'market_quote_observed':quote_observed,'market_quote_status':q.get('status'),
+               'financial_report_end':latest.get('report_end'),'relative_industry_5d_pct':relative,
                'industry':ind.get('industry_name'),'industry_date':ind.get('member_date'),'market_pct_5d':ret,'market_pct_1d':ret1,
                'turnover_100m':turn,'turnover_ratio':vol,'active_buyback_plans':plans,'remaining_min_float_cap_pct':rem_ratio,
                'valuation_metric':'PB_MRQ' if bank else 'PE_TTM','valuation':multiple,'valuation_metadata_date':stamp,
@@ -170,6 +178,8 @@ def apply(policy,market,fin,asof):
                 +'有效同计划已成交且剩余下限未完成'+str(len(f['active_buyback_plans']))+'项；估值'+f['valuation_metric']+' '+ptext(f['valuation'])+'，实际同业正值中位数'+ptext(f['peer_sample_median'])+'；'
                 +('风险：'+'；'.join(f['risk_flags']) if f['risk_flags'] else '已接入风险源无上述触发项，不代表无风险')
                 +'。原公告逐项复核、订单兑现、全部减持计划/问询仍待独立核查。')
+        if not f['market_quote_observed']:
+            reason='无当日有效行情，短期和中期均未评估；'+reason
         r['short']['technical_rank']=techrank.get(c)
         r['short']['rank_basis']='短期研究门槛通过后，先按已成交同计划证据及剩余下限/流通市值、再按行业相对强度排序；不是收益预测'
         if (p,rank)!=(new_p,new_rank):s['review']=str(s.get('review') or '')+'\n'+asof+'规则初筛：'+reason
