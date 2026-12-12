@@ -2,7 +2,7 @@
   "schema_version": 1,
   "version": "cross-index-policy-research-v1.1",
   "kind": "scenario_research_not_scored_forecast",
-  "generated_at": "2026-12-12T01:58:54.599320+00:00",
+  "generated_at": "2026-12-12T02:10:32.747813+00:00",
   "data_date": "2026-12-11",
   "headline": "指数与市场宽度分化，暂不归为单边趋势",
   "scenario": "mixed",
@@ -3680,7 +3680,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 9.0,
+      "age_days": 9.1,
       "evidence_id": "margin-20261202-sh-sz-v1",
       "title": "融资保证金新规第三日沪深融资余额增151.64亿元",
       "kind": "statistic",
@@ -3837,7 +3837,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 8.0,
+      "age_days": 8.1,
       "evidence_id": "margin-20261203-v1",
       "title": "沪深融资余额继续增加但增量放缓",
       "kind": "statistic",
@@ -5911,5 +5911,5 @@
       "sha256": "e38bcd7b0cb28d92b1753f1fc4bcfa1d71f8671f82a3ec16560bc8a2566b58b9"
     }
   ],
-  "input_digest": "5eaa017edf2cfb0ff8811d5f1117dc96cfdb49aa880a37319ee3ce6fcd2f0740"
+  "input_digest": "427dd312823896f1f4b0162bbc6bb3808553fc80c6443dbfa05a77cf46df49a1"
 }
