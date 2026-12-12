@@ -2,7 +2,7 @@
   "schema_version": 1,
   "version": "cross-index-policy-research-v1.1",
   "kind": "scenario_research_not_scored_forecast",
-  "generated_at": "2026-12-12T00:56:07.499991+00:00",
+  "generated_at": "2026-12-12T01:10:20.654453+00:00",
   "data_date": "2026-12-11",
   "headline": "指数与市场宽度分化，暂不归为单边趋势",
   "scenario": "mixed",
@@ -5158,7 +5158,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 2.2,
+      "age_days": 2.3,
       "evidence_id": "fed-20261209-target-range-v1",
       "title": "美联储加息25个基点至4.00%–4.25%",
       "kind": "policy",
@@ -5911,5 +5911,5 @@
       "sha256": "e38bcd7b0cb28d92b1753f1fc4bcfa1d71f8671f82a3ec16560bc8a2566b58b9"
     }
   ],
-  "input_digest": "b2ccbef9cf6272ca9efd62321e675149cdd1d1e8953d0368adf6f7d8e86bbb27"
+  "input_digest": "3e155210f035e8b49fc3536db7600cebd32591109a2a9c470bca42264ed98e29"
 }
