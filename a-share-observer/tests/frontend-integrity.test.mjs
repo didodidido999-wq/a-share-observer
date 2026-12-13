@@ -17,3 +17,13 @@ function repContext(selected){const els=new Map();function element(){return {val
 test('stale representative line is replaced with explicit last-date empty state',()=>{const {ctx,calls}=repContext('2026-11-14');vm.runInContext(fn('representatives.js','summaries'),ctx);ctx.summaries();assert.equal(calls[0][0],'empty');assert.match(calls[0][2],/所选 2026-11-14 尚无/);assert.match(calls[0][2],/截至 2026-11-13/);assert.equal(calls.filter(c=>c[0]==='chart').length,0);});
 test('fresh representative line still renders, repeated date switch clears stale plot',()=>{const {ctx,calls}=repContext('2026-11-13');vm.runInContext(fn('representatives.js','summaries'),ctx);ctx.summaries();assert.equal(calls[0][0],'chart');ctx.$('rep-date').value='2026-11-14';ctx.summaries();assert.equal(calls.at(-1)[0],'empty');ctx.$('rep-date').value='2026-11-13';ctx.summaries();assert.equal(calls.at(-1)[0],'chart');});
 test('representative status discloses actual cutoff instead of selected stale date',()=>{const {ctx}=repContext('2026-11-14');ctx.summaries=()=>{};vm.runInContext(fn('representatives.js','redraw'),ctx);ctx.redraw();assert.match(ctx.$('rep-status').textContent,/所选日无行情，已有数据截至 2026-11-13/);});
+
+test('sector market status compares all limit-ups with all limit-downs',()=>{
+ const ctx={};vm.createContext(ctx);vm.runInContext(fn('v3.js','sectorMarketStatus'),ctx);
+ const simple={limits:{total:61,non_st:57},limit_down_events:Array(12),limit_break_events:Array(15)};
+ assert.equal(ctx.sectorMarketStatus(simple),'涨停（含ST） 61只 · 跌停 12只 · 炸板 15只');
+ assert.equal(ctx.sectorMarketStatus({limits:{non_st:57},limit_down_events:[]}),'涨停（含ST） — · 跌停 0只 · 炸板 —');
+ const quality_manifest={limit_down_events:{status:'partial'},limit_break_events:{status:'not_collected'}};
+ assert.equal(ctx.sectorMarketStatus({...simple,quality_manifest}),'涨停（含ST） 61只 · 跌停 ≥12只 · 炸板 —');
+ assert.equal(ctx.sectorMarketStatus({...simple,limit_down_events:[],quality_manifest}),'涨停（含ST） 61只 · 跌停 — · 炸板 —');
+});
