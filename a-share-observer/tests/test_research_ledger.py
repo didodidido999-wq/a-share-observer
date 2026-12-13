@@ -1,10 +1,11 @@
-import importlib.util
+import sys
 import json
 from datetime import datetime, timezone
 from pathlib import Path
 
-spec=importlib.util.spec_from_file_location('research_ledger',Path(__file__).parents[1]/'scripts/research_ledger.py')
-r=importlib.util.module_from_spec(spec);spec.loader.exec_module(r)
+# Match the scripts directory used by the workflow's direct CLI invocation.
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
+import research_ledger as r
 NOW=datetime(2026,11,15,10,tzinfo=timezone.utc)
 
 def rows():
