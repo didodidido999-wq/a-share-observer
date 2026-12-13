@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-12T13:48:03+00:00",
+  "checked_at": "2026-12-13T13:48:34+00:00",
   "records": [
     {
       "id": "nbs-2026q3-gdp-v1",
@@ -2774,6 +2774,79 @@
       "interpretation": "债券融资制度优化，研究真实发行、利率与偿债能力。",
       "limitations": "规则生效不代表实际发行、资金到账或股价利好。原版可用时间早于站内留存，保留原行供审计；以本次复核留存时间为可用时间，不补造原文时分。",
       "availability_boundary": "2026-12-12T00:00:00+08:00"
+    },
+    {
+      "revision": 1,
+      "supersedes": null,
+      "kind": "policy",
+      "published_at": null,
+      "published_precision": "date",
+      "availability_boundary": "2026-12-13T00:00:00+08:00",
+      "observed_at": "2026-12-13T13:48:34+00:00",
+      "available_at": "2026-12-13T13:48:34+00:00",
+      "metrics": [],
+      "id": "mof-20261212-cewc-implementation-v1",
+      "title": "财政部党组部署2027年财政政策",
+      "source_name": "财政部新闻办公室",
+      "source_url": "https://m.mof.gov.cn/czxw/202612/t20261212_4006396.htm",
+      "published_date": "2026-12-12",
+      "period": "2027年部署；会议12月11日",
+      "summary": "保持适当财政赤字、债务与支出强度，发行超长期特别国债支持两重两新，地方专项债用于项目建设、补充政府性基金财力及清欠；适当提高养老金。",
+      "interpretation": "跟踪正式预算、发行、拨付及订单回款。",
+      "limitations": "未公布具体额度、配套实施日期或股票买入。"
+    },
+    {
+      "revision": 1,
+      "supersedes": null,
+      "kind": "policy",
+      "published_at": null,
+      "published_precision": "date",
+      "availability_boundary": "2026-12-12T00:00:00+08:00",
+      "observed_at": "2026-12-13T13:48:34+00:00",
+      "available_at": "2026-12-13T13:48:34+00:00",
+      "metrics": [],
+      "id": "csrc-shandong-20261211-buyback-guidance-v1",
+      "title": "山东辖区上市公司回购增持座谈会",
+      "source_name": "山东证监局",
+      "source_url": "https://www.csrc.gov.cn/shandong/c100809/c7676879/content.shtml",
+      "published_date": "2026-12-11",
+      "period": "12月11日公开；会议具体日未披露",
+      "summary": "部门联合解读回购增持再贷款政策及专用账户、信息披露要求，银企对接。",
+      "interpretation": "核参会企业未来贷款承诺、提款与成交。",
+      "limitations": "无具名新增贷款或实际成交数据。"
+    },
+    {
+      "revision": 1,
+      "supersedes": null,
+      "kind": "policy",
+      "published_at": null,
+      "published_precision": "date",
+      "availability_boundary": "2026-11-28T00:00:00+08:00",
+      "observed_at": "2026-12-13T13:48:34+00:00",
+      "available_at": "2026-12-13T13:48:34+00:00",
+      "metrics": [
+        {
+          "name": "深证成指更换样本",
+          "value": 30,
+          "unit": "只",
+          "basis": "指数公告"
+        },
+        {
+          "name": "创业板指更换样本",
+          "value": 7,
+          "unit": "只",
+          "basis": "指数公告"
+        }
+      ],
+      "id": "szse-20261214-index-rebalance-v1",
+      "title": "深市四项主要指数12月14日定期调样",
+      "source_name": "深圳证券交易所",
+      "source_url": "https://www.szse.cn/www/disclosure/notice/t20261127_624123.html",
+      "published_date": "2026-11-27",
+      "period": "2026-12-14实施",
+      "summary": "深证成指、创业板指、深证100、创业板50分别更换30、7、10、5只样本；德福科技调入创业板指。",
+      "interpretation": "被动指数跟踪调整事件，不是主动ETF或互换便利实际买入。",
+      "limitations": "仅确认调样日期与名单；不推算真实买盘，历史可用时间按本次留存。"
     }
   ],
   "events": [
