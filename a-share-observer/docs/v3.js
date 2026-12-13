@@ -252,6 +252,17 @@ function sortHeatSectors(arr,metric,sort){
    return (ascending?av-bv:bv-av)||a.name.localeCompare(b.name,'zh');
  });
 }
+function sectorMarketStatus(daily){
+ const formatted=count=>count==null?'—':count+'只';
+ const pool=key=>{
+  const rows=daily[key],status=daily.quality_manifest?.[key]?.status;
+  if(!Array.isArray(rows))return '—';
+  if(!status||status==='complete')return formatted(rows.length);
+  return status==='partial'&&rows.length?'≥'+formatted(rows.length):'—';
+ };
+ return '涨停（含ST） '+formatted(daily.limits?.total)+' · 跌停 '+pool('limit_down_events')+
+        ' · 炸板 '+pool('limit_break_events');
+}
 function renderSectors(){
  window.MarketScopeStartup?.render({state});
  window.MarketScopeThemes?.render({state,loadRange});
@@ -315,12 +326,10 @@ function renderSectors(){
  }else noChart('sector-chart','对应指标暂无可计算的折线记录；数据缺失不连线。');
  $('sector-metric-status').textContent='曲线严格对应当前前10卡片，随指标、日期、板块类型及搜索变化；缺失日期断线。';
 
- const daily=snapshot(state.selected),l=daily.limits||{},
-  down=daily.limit_down_events,breaks=daily.limit_break_events,quality=daily.quality_manifest||{};
+ const daily=snapshot(state.selected),quality=daily.quality_manifest||{};
  const status=cleared('sector-market-status');
  status.append(text('strong','全市场 · '+state.selected));
- status.append(text('span','涨停 '+(l.non_st??'—')+'只 · 跌停 '+(Array.isArray(down)?down.length:'—')+
-        '只 · 炸板 '+(Array.isArray(breaks)?breaks.length:'—')+'只'));
+ status.append(text('span',sectorMarketStatus(daily)));
  if(quality.limit_down_events?.status==='partial')
    status.append(text('span','跌停池部分完整 · ≥为已知下限'));
  const example=all[0]&&sectorValue(state.selected,all[0].code);
