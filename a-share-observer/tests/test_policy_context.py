@@ -74,3 +74,14 @@ class QuarantineTests(unittest.TestCase):
   with self.assertRaisesRegex(ValueError,'Backdated availability'):
    m.append(data,{'checked_at':data['checked_at'],'records':[malformed]})
   self.assertEqual(m.visible_policy_records([malformed],m.timestamp(good['observed_at'])),[])
+
+ def test_consumption_tax_date_only_error_is_immutable_and_superseded(self):
+  data=json.loads((P/'docs/data/policy-context.json').read_text())
+  bad=next(r for r in data['records'] if r['id']=='mof-20261214-consumption-tax-v1')
+  good=next(r for r in data['records'] if r.get('supersedes')==bad['id'])
+  self.assertTrue(m.is_quarantined_record(bad))
+  self.assertFalse(m.is_quarantined_record({**bad,'period':'modified'}))
+  self.assertEqual(m.visible_policy_records([bad,good],m.timestamp('2026-12-14T15:00:00+08:00')),[])
+  self.assertEqual(m.visible_policy_records([bad,good],m.timestamp(good['observed_at'])),[good])
+  with self.assertRaisesRegex(ValueError,'Do not fabricate publication timestamp'):
+   m.append(data,{'checked_at':data['checked_at'],'records':[{**bad,'id':'unrelated-malformed-date'}]})

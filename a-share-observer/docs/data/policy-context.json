@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-14T13:53:07Z",
+  "checked_at": "2026-12-14T14:01:29+00:00",
   "records": [
     {
       "id": "nbs-2026q3-gdp-v1",
@@ -2951,6 +2951,228 @@
       "interpretation": "政策方向强化，待核央行操作及具名实际成交。",
       "limitations": "未公布新金额或逐股成交，不可倒填盘中。",
       "metrics": []
+    },
+    {
+      "id": "pbc-20261214-overnight-repo-result-v1",
+      "revision": 1,
+      "supersedes": null,
+      "kind": "statistic",
+      "title": "央行完成3190亿元隔夜逆回购",
+      "source_name": "中国人民银行公开市场业务操作室",
+      "source_url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026121408532275763/index.html",
+      "published_at": "2026-12-14T09:20:30+08:00",
+      "published_date": "2026-12-14",
+      "published_precision": "datetime",
+      "observed_at": "2026-12-14T14:01:29+00:00",
+      "available_at": "2026-12-14T14:01:29+00:00",
+      "period": "2026-12-14隔夜操作",
+      "summary": "固定利率1.25%，投标和中标规模均3190亿元，一级交易商需求全额满足。",
+      "interpretation": "随后核对同期限操作结果、同期到期规模和资金利率；银行间流动性与股票资金分开。",
+      "limitations": "3190亿元为中标总额，不是已核验净投放，也不是股票买入。",
+      "metrics": [
+        {
+          "name": "实际中标规模",
+          "value": 3190,
+          "unit": "亿元",
+          "basis": "交易公告第242号"
+        },
+        {
+          "name": "操作利率",
+          "value": 1.25,
+          "unit": "%",
+          "basis": "隔夜逆回购"
+        }
+      ]
+    },
+    {
+      "id": "pbc-20261215-outright-repo-plan-v1",
+      "revision": 1,
+      "supersedes": null,
+      "kind": "policy",
+      "title": "央行预告12月15日5000亿元买断式逆回购",
+      "source_name": "中国人民银行公开市场业务操作室",
+      "source_url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/5492845/2026121416245447712/index.html",
+      "published_at": "2026-12-14T17:00:00+08:00",
+      "published_date": "2026-12-14",
+      "published_precision": "datetime",
+      "observed_at": "2026-12-14T14:01:29+00:00",
+      "available_at": "2026-12-14T14:01:29+00:00",
+      "period": "拟于2026-12-15操作，182天",
+      "summary": "第25号公告：12月15日拟开展5000亿元买断式逆回购，期限6个月（182天），到期日2027年6月15日，遇假日顺延。",
+      "interpretation": "随后核对同期限操作结果、同期到期规模和资金利率；银行间流动性与股票资金分开。",
+      "limitations": "这是招标预告。没有操作日的实际成交、利率或到期规模，不把计划总额当作已落地净投放或股票买入。",
+      "metrics": [
+        {
+          "name": "计划操作规模",
+          "value": 5000,
+          "unit": "亿元",
+          "basis": "招标公告第25号，不是实际成交"
+        },
+        {
+          "name": "期限",
+          "value": 182,
+          "unit": "天",
+          "basis": "6个月"
+        }
+      ]
+    },
+    {
+      "id": "pbc-20261215-14d-repo-plan-v1",
+      "revision": 1,
+      "supersedes": null,
+      "kind": "policy",
+      "title": "央行另预告12月15日4000亿元14天期逆回购",
+      "source_name": "中国人民银行公开市场业务操作室",
+      "source_url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/5492845/2026121416260650053/index.html",
+      "published_at": "2026-12-14T17:00:00+08:00",
+      "published_date": "2026-12-14",
+      "published_precision": "datetime",
+      "observed_at": "2026-12-14T14:01:29+00:00",
+      "available_at": "2026-12-14T14:01:29+00:00",
+      "period": "拟于2026-12-15操作，14天",
+      "summary": "第26号公告：另以固定数量、利率招标、多重价位中标方式开展4000亿元、14天期逆回购。与5000亿元买断式安排是两份公告。",
+      "interpretation": "随后核对同期限操作结果、同期到期规模和资金利率；银行间流动性与股票资金分开。",
+      "limitations": "这是招标预告。没有操作日的实际成交、利率或到期规模，不把计划总额当作已落地净投放或股票买入。",
+      "metrics": [
+        {
+          "name": "计划操作规模",
+          "value": 4000,
+          "unit": "亿元",
+          "basis": "招标公告第26号，不是实际成交"
+        },
+        {
+          "name": "期限",
+          "value": 14,
+          "unit": "天",
+          "basis": "与6个月买断式工具不同"
+        }
+      ]
+    },
+    {
+      "id": "csrc-20261214-cewc-capital-market-v2",
+      "revision": 2,
+      "supersedes": "csrc-20261214-cewc-v1",
+      "kind": "policy",
+      "title": "证监会部署稳市、两项结构性工具与投融资改革",
+      "source_name": "中国证监会",
+      "source_url": "https://www.csrc.gov.cn/csrc/c100028/c7677230/content.shtml",
+      "published_at": "2026-12-14T17:24:56+08:00",
+      "published_date": "2026-12-14",
+      "published_precision": "datetime",
+      "observed_at": "2026-12-14T14:01:29+00:00",
+      "available_at": "2026-12-14T14:01:29+00:00",
+      "period": "12月14日公布的工作部署",
+      "summary": "证监会提出健全稳市机制，支持中央汇金发挥类平准基金功能，用好两项结构性货币政策工具，鼓励分红回购增持，并推进两创板、再融资、并购重组等改革。",
+      "interpretation": "跟踪央行及监管部门的工具通知、实际操作与主体披露；仅表态不计入已确认的A股资金流。",
+      "limitations": "这是工作部署，并未公布新增操作额度、中央汇金实际买入、具体执行时间或生效细则。",
+      "metrics": []
+    },
+    {
+      "id": "mof-20261214-consumption-tax-v2",
+      "revision": 2,
+      "supersedes": "mof-20261214-consumption-tax-v1",
+      "kind": "policy",
+      "title": "三部门调整部分消费税征收环节",
+      "source_name": "财政部、海关总署、税务总局",
+      "source_url": "https://szs.mof.gov.cn/zhengcefabu/202612/t20261214_4006479.htm",
+      "published_at": "2026-12-14T14:13:00+08:00",
+      "published_date": "2026-12-14",
+      "published_precision": "datetime",
+      "observed_at": "2026-12-14T14:01:29+00:00",
+      "available_at": "2026-12-14T14:01:29+00:00",
+      "period": "2027-01-01起",
+      "summary": "2026年第31号公告调整部分税目：小汽车、摩托车、游艇及贵重首饰和珠宝玉石改在零售环节征收；列明二手销售不征收，另设进口和存货过渡安排。",
+      "interpretation": "按商品、制造或进口日期和企业销售结构核对税负与现金流，不从税收时点变化直接推断盈利或股市资金。",
+      "limitations": "原文另有其他税目、范围和过渡规定；不能将同一规则套用所有产品或提前认定生效。",
+      "metrics": [],
+      "effective_at": "2027-01-01T00:00:00+08:00"
+    },
+    {
+      "id": "nbs-20261214-materials-stat-v1",
+      "revision": 1,
+      "supersedes": null,
+      "kind": "statistic",
+      "title": "12月上旬流通领域重要生产资料价格",
+      "source_name": "国家统计局",
+      "source_url": "https://www.stats.gov.cn/sj/zxfbhjd/202612/t20261214_1966062.html",
+      "published_at": "2026-12-14T09:30:00+08:00",
+      "published_date": "2026-12-14",
+      "published_precision": "datetime",
+      "observed_at": "2026-12-14T14:01:29+00:00",
+      "available_at": "2026-12-14T14:01:29+00:00",
+      "period": "2026年12月上旬对11月下旬",
+      "summary": "全国流通领域50种重要生产资料较11月下旬19涨、24跌、7平；螺纹钢−0.2%、电解铜+3.0%、铝锭−2.6%、液化天然气−4.5%、普通动力型磷酸铁锂−0.1%。电解铜99512.5元/吨。",
+      "interpretation": "价格变化继续分化，分别结合库存、销量和采购成本核对，不能从铜价上涨推断整体成本同步增加。",
+      "limitations": "旬环比是批发和销售价格的期比变化，不是PPI、期货结算价或企业利润。",
+      "metrics": [
+        {
+          "name": "价格上涨品种",
+          "value": 19,
+          "unit": "种",
+          "basis": "50种监测"
+        },
+        {
+          "name": "价格下降品种",
+          "value": 24,
+          "unit": "种",
+          "basis": "50种监测"
+        },
+        {
+          "name": "价格持平品种",
+          "value": 7,
+          "unit": "种",
+          "basis": "50种监测"
+        },
+        {
+          "name": "螺纹钢旬环比",
+          "value": -0.2,
+          "unit": "%",
+          "basis": "Φ20mm HRB400E"
+        },
+        {
+          "name": "电解铜旬环比",
+          "value": 3.0,
+          "unit": "%",
+          "basis": "1#"
+        },
+        {
+          "name": "铝锭旬环比",
+          "value": -2.6,
+          "unit": "%",
+          "basis": "A00"
+        },
+        {
+          "name": "液化天然气旬环比",
+          "value": -4.5,
+          "unit": "%",
+          "basis": "LNG"
+        },
+        {
+          "name": "磷酸铁锂旬环比",
+          "value": -0.1,
+          "unit": "%",
+          "basis": "普通动力型"
+        }
+      ]
+    },
+    {
+      "id": "mfa-20261214-g20-arrival-v2",
+      "revision": 2,
+      "supersedes": "mfa-20261213-g20-departure-v1",
+      "kind": "official_commentary",
+      "title": "外交部确认中国代表团抵达迈阿密G20峰会",
+      "source_name": "外交部",
+      "source_url": "https://www.fmprc.gov.cn/web/zyxw/202612/t20261214_12078996.shtml",
+      "published_at": "2026-12-14T07:01:00+08:00",
+      "published_date": "2026-12-14",
+      "published_precision": "datetime",
+      "observed_at": "2026-12-14T14:01:29+00:00",
+      "available_at": "2026-12-14T14:01:29+00:00",
+      "period": "当地时间2026-12-13上午抵达，12月14日北京时间披露",
+      "summary": "外交部确认中国代表团已抵达迈阿密出席G20峰会。",
+      "interpretation": "等待正式会议结果、共同文件及主管部门后续执行公告。",
+      "limitations": "只确认行程进展，不代表峰会成果、关税或投资政策已发生变化。",
+      "metrics": []
     }
   ],
   "events": [
@@ -3277,6 +3499,24 @@
       "warning": "统计局初步日程，可调整。只记录预告，不提前填入结果。",
       "revision": 1,
       "supersedes": null
+    },
+    {
+      "id": "nbs-20261214-materials-v2",
+      "title": "12月上旬流通领域重要生产资料价格",
+      "scheduled_at": "2026-12-14T09:30:00+08:00",
+      "timezone": "Asia/Shanghai",
+      "announced_at": "2025-12-25T09:30:00+08:00",
+      "observed_at": "2026-12-14T14:01:29+00:00",
+      "available_at": "2026-12-14T14:01:29+00:00",
+      "source_url": "https://www.stats.gov.cn/sj/zxfbhjd/202612/t20261214_1966062.html",
+      "status": "released",
+      "plan": "跟踪主要原材料本旬价格变化，区分流通价格、企业采购成本和期货。",
+      "result": "全国流通领域50种重要生产资料较11月下旬19涨、24跌、7平；螺纹钢−0.2%、电解铜+3.0%、铝锭−2.6%、液化天然气−4.5%、普通动力型磷酸铁锂−0.1%。电解铜99512.5元/吨。",
+      "result_published_at": "2026-12-14T09:30:00+08:00",
+      "consensus": null,
+      "warning": "经官方原文核实为流通价格；不等同日内现货、企业采购价或盈利，无一致预期。",
+      "revision": 2,
+      "supersedes": "nbs-20261214-materials-v1"
     }
   ],
   "watchlist": [
