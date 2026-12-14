@@ -2,7 +2,7 @@
   "schema_version": 1,
   "version": "cross-index-policy-research-v1.1",
   "kind": "scenario_research_not_scored_forecast",
-  "generated_at": "2026-12-14T08:42:25.661885+00:00",
+  "generated_at": "2026-12-14T08:53:23.660305+00:00",
   "data_date": "2026-12-14",
   "headline": "指数与市场宽度分化，暂不归为单边趋势",
   "scenario": "mixed",
@@ -1676,7 +1676,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 23.9,
+      "age_days": 24.0,
       "evidence_id": "pbc-202610-financial-market-operations-v1",
       "title": "10月金融市场：银行间资金利率回落",
       "kind": "statistic",
@@ -3412,7 +3412,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 11.9,
+      "age_days": 12.0,
       "evidence_id": "pbc-202611-liquidity-tools-v1",
       "title": "央行公布11月各项工具流动性投放情况",
       "kind": "statistic",
@@ -6487,5 +6487,5 @@
       "sha256": "0f63a86df1b9b581cc8a8625ec6491a0a6b4b1bcdbe88eb25229324bdf17b19b"
     }
   ],
-  "input_digest": "6ebe9f941db015bb1514c3603a795424051ae4b276a242187083fb6200a47369"
+  "input_digest": "d2dfc3e13ce34a00abce75f264a3dbca3ad575407b0e3c9e9e689c66d0ed7bc7"
 }
