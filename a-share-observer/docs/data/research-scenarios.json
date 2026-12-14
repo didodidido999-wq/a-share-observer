@@ -6522,7 +6522,7 @@
       "current_eligible": true,
       "freshness": "current_review_window",
       "age_days": 0.2,
-      "evidence_id": "csrc-20261214-cewc-capital-market-v1",
+      "evidence_id": "csrc-20261214-cewc-capital-market-v2",
       "title": "证监会部署稳市、两项结构性工具与投融资改革",
       "kind": "policy",
       "fact": "证监会提出健全稳市机制，支持中央汇金发挥类平准基金功能，用好两项结构性货币政策工具，鼓励分红回购增持，并推进两创板、再融资、并购重组等改革。",
@@ -6539,12 +6539,12 @@
       "period": "12月14日公布的工作部署",
       "route": {
         "page": "policy",
-        "anchor": "csrc-20261214-cewc-capital-market-v1"
+        "anchor": "csrc-20261214-cewc-capital-market-v2"
       },
       "evidence_snapshot": {
-        "id": "csrc-20261214-cewc-capital-market-v1",
-        "revision": 1,
-        "supersedes": null,
+        "id": "csrc-20261214-cewc-capital-market-v2",
+        "revision": 2,
+        "supersedes": "csrc-20261214-cewc-v1",
         "kind": "policy",
         "title": "证监会部署稳市、两项结构性工具与投融资改革",
         "source_name": "中国证监会",
@@ -6559,6 +6559,50 @@
         "interpretation": "跟踪央行及监管部门的工具通知、实际操作与主体披露；仅表态不计入已确认的A股资金流。",
         "limitations": "这是工作部署，并未公布新增操作额度、中央汇金实际买入、具体执行时间或生效细则。",
         "metrics": []
+      }
+    },
+    {
+      "current_eligible": true,
+      "freshness": "current_review_window",
+      "age_days": 0.3,
+      "evidence_id": "mof-20261214-consumption-tax-v2",
+      "title": "三部门调整部分消费税征收环节",
+      "kind": "policy",
+      "fact": "2026年第31号公告调整部分税目：小汽车、摩托车、游艇及贵重首饰和珠宝玉石改在零售环节征收；列明二手销售不征收，另设进口和存货过渡安排。",
+      "metrics": [],
+      "role": "待研究证据",
+      "mechanism": "尚无经人工核验的具体传导规则。",
+      "scenario_effect": "只列为待研究，不自动改变方向。",
+      "counter_evidence": "未研究不等于中性或没有影响。",
+      "watch": "核实政策工具、覆盖对象、生效与执行。",
+      "source_url": "https://szs.mof.gov.cn/zhengcefabu/202612/t20261214_4006479.htm",
+      "available_at": "2026-12-14T14:01:29+00:00",
+      "published_at": "2026-12-14T14:13:00+08:00",
+      "publication_precision": "datetime",
+      "period": "2027-01-01起",
+      "route": {
+        "page": "policy",
+        "anchor": "mof-20261214-consumption-tax-v2"
+      },
+      "evidence_snapshot": {
+        "id": "mof-20261214-consumption-tax-v2",
+        "revision": 2,
+        "supersedes": "mof-20261214-consumption-tax-v1",
+        "kind": "policy",
+        "title": "三部门调整部分消费税征收环节",
+        "source_name": "财政部、海关总署、税务总局",
+        "source_url": "https://szs.mof.gov.cn/zhengcefabu/202612/t20261214_4006479.htm",
+        "published_at": "2026-12-14T14:13:00+08:00",
+        "published_date": "2026-12-14",
+        "published_precision": "datetime",
+        "observed_at": "2026-12-14T14:01:29+00:00",
+        "available_at": "2026-12-14T14:01:29+00:00",
+        "period": "2027-01-01起",
+        "summary": "2026年第31号公告调整部分税目：小汽车、摩托车、游艇及贵重首饰和珠宝玉石改在零售环节征收；列明二手销售不征收，另设进口和存货过渡安排。",
+        "interpretation": "按商品、制造或进口日期和企业销售结构核对税负与现金流，不从税收时点变化直接推断盈利或股市资金。",
+        "limitations": "原文另有其他税目、范围和过渡规定；不能将同一规则套用所有产品或提前认定生效。",
+        "metrics": [],
+        "effective_at": "2027-01-01T00:00:00+08:00"
       }
     },
     {
@@ -6878,5 +6922,5 @@
       "sha256": "0f63a86df1b9b581cc8a8625ec6491a0a6b4b1bcdbe88eb25229324bdf17b19b"
     }
   ],
-  "input_digest": "845ef65659784db9f6f09180049e45cb11c963327525e79762fb496f6263109b"
+  "input_digest": "78e85e59844cf2b208189809b24acb2935d1328154ed0137377f032f277bceb3"
 }

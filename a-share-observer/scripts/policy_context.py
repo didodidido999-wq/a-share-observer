@@ -15,6 +15,7 @@ def timestamp(value):
     return result
 
 _QUARANTINED = {
+    'mof-20261214-consumption-tax-v1':'6b49553597dee562139bf4feca2e46f3bdd406e5a7e5fa7c954063583b3f71c0',
     'margin-20261201-second-day-v1':'7a67103d50fd349af751d1ba171bbba87998d950a114aecca8d8f566f963abe8',
     'sse-20261211-property-bonds-v1':'ad6a1ffc52dd4654b229b36209fe17e813513fc161178b3b17960dc629de1e74',
 }
