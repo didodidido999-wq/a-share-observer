@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-13T14:11:51+00:00",
+  "checked_at": "2026-12-14T13:53:07Z",
   "records": [
     {
       "id": "nbs-2026q3-gdp-v1",
@@ -2912,6 +2912,44 @@
       "summary": "外交部于12月13日上午确认中方已启程赴美国迈阿密出席G20领导人峰会。",
       "interpretation": "后续只依据正式公报及主管部门文件核对贸易、投资或政策执行变化。",
       "limitations": "只确认出访启程，不代表峰会已形成成果、关税已改变或任何协定已生效。",
+      "metrics": []
+    },
+    {
+      "id": "mof-20261214-consumption-tax-v1",
+      "revision": 1,
+      "supersedes": null,
+      "kind": "policy",
+      "title": "三部门调整部分消费税征收环节",
+      "source_name": "财政部、海关总署、税务总局",
+      "source_url": "https://szs.mof.gov.cn/zhengcefabu/202612/t20261214_4006479.htm",
+      "published_at": "2026-12-14",
+      "published_date": "2026-12-14",
+      "published_precision": "date",
+      "observed_at": "2026-12-14T13:53:07Z",
+      "available_at": "2026-12-14T13:53:07Z",
+      "period": "2027-01-01起",
+      "summary": "2026年第31号公告，小汽车、摩托车、游艇、贵重首饰及珠宝玉石改零售环节征收；二手相关交易不征收，设过渡条款。",
+      "interpretation": "核终端售价、税负转嫁、存货和现金流；并非确定利好。",
+      "limitations": "具体公司盈利影响待核；非直接股票资金。",
+      "metrics": []
+    },
+    {
+      "id": "csrc-20261214-cewc-v1",
+      "revision": 1,
+      "supersedes": null,
+      "kind": "official_commentary",
+      "title": "证监会部署中央经济工作会议落实",
+      "source_name": "证监会（21财经转载）",
+      "source_url": "https://m.21jingji.com/article/20261214/herald/b82530e555e62aeed8323fd5deb22f05.html",
+      "published_at": "2026-12-14T17:40:00+08:00",
+      "published_date": "2026-12-14",
+      "published_precision": "minute",
+      "observed_at": "2026-12-14T13:53:07Z",
+      "available_at": "2026-12-14T13:53:07Z",
+      "period": "2026-12-14",
+      "summary": "加力发挥国家队稳市作用，支持中央汇金类平准基金功能，充分使用两项结构性工具、支持中长期资金入市。",
+      "interpretation": "政策方向强化，待核央行操作及具名实际成交。",
+      "limitations": "未公布新金额或逐股成交，不可倒填盘中。",
       "metrics": []
     }
   ],
