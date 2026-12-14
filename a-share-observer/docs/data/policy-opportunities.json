@@ -68717,6 +68717,96 @@
         "short_inputs_complete": false,
         "medium_inputs_complete": false
       }
+    },
+    {
+      "code": "300712",
+      "name": "永福股份",
+      "themes": [
+        "buyback",
+        "grid"
+      ],
+      "horizons": [
+        "short",
+        "medium"
+      ],
+      "drivers": [
+        {
+          "theme": "buyback",
+          "logic": "同计划首次实际回购，未达下限"
+        },
+        {
+          "theme": "grid",
+          "logic": "电力设计及工程业务，订单待核"
+        }
+      ],
+      "priority": "观察",
+      "state": "active",
+      "added_at": "2026-12-14",
+      "updated_at": "2026-12-14",
+      "company_evidence": [
+        {
+          "date": "2026-12-01",
+          "observed_date": "2026-12-14",
+          "stage": "专项贷款承诺",
+          "source": "https://static.cninfo.com.cn/finalpage/2026-12-01/1225699640.PDF"
+        },
+        {
+          "date": "2026-12-14",
+          "observed_date": "2026-12-14",
+          "stage": "首次实际回购",
+          "source": "https://stock.cfi.cn/p20261213000204.html"
+        }
+      ],
+      "review": "2026-12-11首次回购13.5万股、222.2768万元，兴业银行福州分行9000万元承诺，实际用贷未知；待统一数据和订单风险核验。",
+      "buyback_records": [
+        {
+          "id": "20261127-company",
+          "status": "executed",
+          "date": "2026-12-14",
+          "observed_date": "2026-12-14",
+          "loan_announcement_date": "2026-12-01",
+          "subject": "上市公司",
+          "loan_cap_100m": 0.9,
+          "loan_signed_100m": null,
+          "loan_drawn_100m": null,
+          "plan_min_100m": 0.5,
+          "plan_max_100m": 1,
+          "actual_100m": 0.02222768,
+          "actual_shares": 135000,
+          "actual_as_of": "2026-12-11",
+          "deadline": "2027-11-27",
+          "remaining_min_100m": 0.47777232,
+          "remaining_max_100m": 0.97777232,
+          "purpose": "员工持股或股权激励",
+          "source": "https://stock.cfi.cn/p20261213000204.html",
+          "additional_sources": [
+            "https://static.cninfo.com.cn/finalpage/2026-12-01/1225699640.PDF"
+          ],
+          "notes": "12月1日历史贷款承诺，期限3年；首次实际成交不代表使用贷款。截止日按董事会日起12个月推算。",
+          "evidence_level": "公司公告全文及巨潮索引"
+        }
+      ],
+      "screening": {
+        "date": "2026-12-14",
+        "checked_at": "2026-12-14",
+        "market_as_of": "2026-12-11",
+        "review_status": "unreviewed",
+        "previous_priority": null,
+        "previous_core_rank": null,
+        "short": {
+          "status": "本轮未评估",
+          "rank": null
+        },
+        "medium": {
+          "status": "本轮未评估",
+          "rank": null
+        },
+        "change": "new",
+        "reason": "新增候选尚无统一快照",
+        "short_inputs_complete": false,
+        "medium_inputs_complete": false,
+        "preliminary_core_rank": null
+      }
     }
   ],
   "change_log": [
@@ -70809,6 +70899,18 @@
           "source": "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12759939&stockid=600309"
         }
       ]
+    },
+    {
+      "date": "2026-12-14",
+      "summary": "补核永福股份12月11日首次实际回购，12月14日披露。",
+      "changes": [
+        {
+          "code": "300712",
+          "change": "new",
+          "priority": "观察",
+          "source": "https://stock.cfi.cn/p20261213000204.html"
+        }
+      ]
     }
   ],
   "archived": [],
@@ -70897,9 +70999,9 @@
     "previous_date": "2026-12-13",
     "baseline_date": "2026-12-13",
     "status": "partial",
-    "total_candidates": 267,
+    "total_candidates": 268,
     "reviewed_count": 0,
-    "unreviewed_count": 267,
+    "unreviewed_count": 268,
     "research_complete_count": 0,
     "market_as_of": "2026-12-11",
     "market_price_count": 250,
@@ -70930,7 +71032,7 @@
     "formal_core_updated": false,
     "rule_version": "policy-research-v2",
     "changes": [],
-    "note": "12月14日专用行情及财务仍为12月11日251只快照；代表股及当日行业焦点补充收盘75/267只，完整5日量价67只，行业相对66只，技术子条件通过6只；未完成当日统一重筛，不以旧36只冒充新排名。新增或补核4只研究候选，雅运实际回购和个人立案风险、万华方案升级；证监会部署及消费税政策新增。",
+    "note": "12月14日专用行情及财务仍为12月11日251只快照；代表股及当日行业焦点补充收盘75/268只，完整5日量价67只，行业相对66只，技术子条件通过6只；未完成当日统一重筛，不以旧36只冒充新排名。新增或补核4只研究候选，雅运实际回购和个人立案风险、万华方案升级；证监会部署及消费税政策新增。 另补核永福股份首次回购，新增1只待核。",
     "new_candidates_after_screen": [
       "000623",
       "000568",
@@ -70947,7 +71049,8 @@
       "001210",
       "600653",
       "002985",
-      "300926"
+      "300926",
+      "300712"
     ],
     "screened_universe_count": 0,
     "partial_supplemental_market_count": 75,
