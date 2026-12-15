@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-15T07:50:24.188205+00:00",
+  "generated_at": "2026-12-15T08:46:22.321970+00:00",
   "current": {
     "schema_version": 1,
     "model_version": "breadth-trend-v1",
@@ -5376,7 +5376,7 @@
     }
   ],
   "background": {
-    "observed_at": "2026-12-15T07:50:24.188205+00:00",
+    "observed_at": "2026-12-15T08:46:22.321970+00:00",
     "items": [
       {
         "title": "三季度经济：增长与需求分项",
@@ -6654,11 +6654,11 @@
       },
       {
         "title": "中国国债2年收益率",
-        "fact": "1.1093%",
+        "fact": "1.0995%",
         "analysis": "资金价格影响估值折现及融资成本；利率下行也可能反映需求偏弱，不能单向解释为股市利好。",
         "limitations": "短历史、公布时刻未核验；仅当前背景，不纳入方向规则或历史14:45回放。",
         "source_url": "https://data.eastmoney.com/cjsj/zmgzsyl.html",
-        "data_date": "2026-12-11",
+        "data_date": "2026-12-14",
         "route": {
           "page": "macro",
           "anchor": "risk-macro-section"
@@ -6666,11 +6666,11 @@
       },
       {
         "title": "中国国债10年收益率",
-        "fact": "1.5173%",
+        "fact": "1.5077%",
         "analysis": "资金价格影响估值折现及融资成本；利率下行也可能反映需求偏弱，不能单向解释为股市利好。",
         "limitations": "短历史、公布时刻未核验；仅当前背景，不纳入方向规则或历史14:45回放。",
         "source_url": "https://data.eastmoney.com/cjsj/zmgzsyl.html",
-        "data_date": "2026-12-11",
+        "data_date": "2026-12-14",
         "route": {
           "page": "macro",
           "anchor": "risk-macro-section"
@@ -6678,11 +6678,11 @@
       },
       {
         "title": "Shibor隔夜",
-        "fact": "1.255%",
+        "fact": "1.252%",
         "analysis": "资金价格影响估值折现及融资成本；利率下行也可能反映需求偏弱，不能单向解释为股市利好。",
         "limitations": "短历史、公布时刻未核验；仅当前背景，不纳入方向规则或历史14:45回放。",
         "source_url": "https://data.eastmoney.com/shibor/shibor.aspx",
-        "data_date": "2026-12-11",
+        "data_date": "2026-12-15",
         "route": {
           "page": "macro",
           "anchor": "risk-macro-section"
@@ -6690,11 +6690,11 @@
       },
       {
         "title": "Shibor1周",
-        "fact": "1.273%",
+        "fact": "1.288%",
         "analysis": "资金价格影响估值折现及融资成本；利率下行也可能反映需求偏弱，不能单向解释为股市利好。",
         "limitations": "短历史、公布时刻未核验；仅当前背景，不纳入方向规则或历史14:45回放。",
         "source_url": "https://data.eastmoney.com/shibor/shibor.aspx",
-        "data_date": "2026-12-11",
+        "data_date": "2026-12-15",
         "route": {
           "page": "macro",
           "anchor": "risk-macro-section"
