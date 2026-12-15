@@ -2,7 +2,7 @@
   "schema_version": 1,
   "version": "cross-index-policy-research-v1.1",
   "kind": "scenario_research_not_scored_forecast",
-  "generated_at": "2026-12-15T08:46:25.425527+00:00",
+  "generated_at": "2026-12-15T08:59:27.218739+00:00",
   "data_date": "2026-12-15",
   "headline": "市场广度承压，尚缺广谱修复确认",
   "scenario": "broad_pressure",
@@ -1676,7 +1676,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 24.9,
+      "age_days": 25.0,
       "evidence_id": "pbc-202610-financial-market-operations-v1",
       "title": "10月金融市场：银行间资金利率回落",
       "kind": "statistic",
@@ -3412,7 +3412,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 12.9,
+      "age_days": 13.0,
       "evidence_id": "pbc-202611-liquidity-tools-v1",
       "title": "央行公布11月各项工具流动性投放情况",
       "kind": "statistic",
@@ -5239,7 +5239,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 4.9,
+      "age_days": 5.0,
       "evidence_id": "cewc-20261210-v1",
       "title": "中央经济工作会议部署2027年经济工作",
       "kind": "policy",
@@ -6922,5 +6922,5 @@
       "sha256": "a5edde68a124cddab07437fa48cf06416144a988f8b80afa27f5e6fa3a09dfda"
     }
   ],
-  "input_digest": "9f543268c4827c55c3c2207f7785ab5540cbdec9ac8062427864a2c095f3f1e0"
+  "input_digest": "8c6349711c4cae073009dc1db0b17edc48929d94c37f388daf64de12e4603351"
 }
