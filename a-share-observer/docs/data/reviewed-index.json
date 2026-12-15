@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-14T07:47:35.351675+00:00",
+  "generated_at": "2026-12-15T07:47:43.135836+00:00",
   "by_code": {
     "000656.SZ": [
       {
@@ -40,6 +40,25 @@
         "note": "截至12月11日，连续13个交易日收盘低于1元。连续20个交易日才触发该交易类退市条件；不是交易所终止上市决定。指定平台披露日期为12月14日，未核实公开时分。",
         "status": "verified",
         "available_at": "2026-12-14T07:47:35.235518+00:00"
+      },
+      {
+        "id": "000656-below-one-yuan-20261214-v1",
+        "revision": 1,
+        "supersedes": null,
+        "code": "000656.SZ",
+        "kind": "event",
+        "metric_id": "delisting_price_risk",
+        "value": null,
+        "unit": "",
+        "data_date": "2026-12-14",
+        "published_at": null,
+        "observed_at": "2026-12-15T07:47:43.084637+00:00",
+        "document_date": "2026-12-15",
+        "source_url": "https://static.cninfo.com.cn/finalpage/2026-12-15/1225726312.PDF",
+        "source_title": "金科股份公告 2026-094：第六次风险提示",
+        "note": "截至 12 月 14 日连续 14 个交易日收盘低于 1 元；仍为风险提示，非退市决定。原文仅确认公告日期，不填实际发布时刻。",
+        "status": "verified",
+        "available_at": "2026-12-15T07:47:43.084637+00:00"
       }
     ],
     "688300.SH": [
@@ -520,6 +539,44 @@
         "note": "发行人公告：12月11日收0.62元，连续19个交易日低于1元。公司提示即使下一交易日涨停仍会触及交易类强制退市阈值；不是交易所终止上市决定。 原公告时分未采用；不回填盘中可用性。 本版以指定披露平台原件替代转载链接，原事实与日期不变。",
         "status": "verified",
         "available_at": "2026-12-14T07:47:35.235518+00:00"
+      },
+      {
+        "id": "600180-delisting-prior-notice-20261214-v1",
+        "revision": 1,
+        "supersedes": null,
+        "code": "600180.SH",
+        "kind": "event",
+        "metric_id": "delisting_risk_warning",
+        "value": null,
+        "unit": "",
+        "data_date": "2026-12-14",
+        "published_at": null,
+        "observed_at": "2026-12-15T07:47:43.084637+00:00",
+        "document_date": "2026-12-15",
+        "source_url": "https://static.cninfo.com.cn/finalpage/2026-12-15/1225726008.PDF",
+        "source_title": "*ST 瑞茂 公告 2026-152：收到终止上市事先告知书",
+        "note": "截至 12 月 14 日连续 20 个交易日收盘价低于 1 元；公司当日收到上交所终止上市事先告知书，可在收到后 5 个交易日内申请听证；非终止上市正式决定。",
+        "status": "verified",
+        "available_at": "2026-12-15T07:47:43.084637+00:00"
+      },
+      {
+        "id": "600180-trading-suspension-20261215-v1",
+        "revision": 1,
+        "supersedes": null,
+        "code": "600180.SH",
+        "kind": "event",
+        "metric_id": "trading_suspension",
+        "value": null,
+        "unit": "",
+        "data_date": "2026-12-15",
+        "published_at": null,
+        "observed_at": "2026-12-15T07:47:43.084637+00:00",
+        "document_date": "2026-12-15",
+        "source_url": "https://static.cninfo.com.cn/finalpage/2026-12-15/1225724728.PDF",
+        "source_title": "*ST 瑞茂 公告 2026-150：触及交易类强制退市风险提示暨停牌",
+        "note": "12 月 14 日收盘 0.56 元，连续 20 个交易日收盘价低于 1 元；12 月 15 日起开市停牌，尚不是摘牌。",
+        "status": "verified",
+        "available_at": "2026-12-15T07:47:43.084637+00:00"
       }
     ],
     "603398.SH": [
@@ -930,6 +987,44 @@
         "note": "发行人公告：12月11日收0.55元，收盘总市值2.45亿元，连续19个交易日低于5亿元。公司提示即使下一交易日涨停仍会触及交易类强制退市阈值；不是交易所终止上市决定。 原公告时分未采用；不回填盘中可用性。 本版以指定披露平台原件替代转载链接，原事实与日期不变。",
         "status": "verified",
         "available_at": "2026-12-14T07:47:35.235518+00:00"
+      },
+      {
+        "id": "603359-delisting-prior-notice-20261214-v1",
+        "revision": 1,
+        "supersedes": null,
+        "code": "603359.SH",
+        "kind": "event",
+        "metric_id": "delisting_risk_warning",
+        "value": null,
+        "unit": "",
+        "data_date": "2026-12-14",
+        "published_at": null,
+        "observed_at": "2026-12-15T07:47:43.084637+00:00",
+        "document_date": "2026-12-15",
+        "source_url": "https://static.cninfo.com.cn/finalpage/2026-12-15/1225726306.PDF",
+        "source_title": "*ST 东珠 公告 2026-084：收到终止上市事先告知书",
+        "note": "截至 12 月 14 日连续 20 个交易日收盘总市值低于 5 亿元；公司当日收到上交所终止上市事先告知书，可在收到后 5 个交易日内申请听证；非终止上市正式决定。",
+        "status": "verified",
+        "available_at": "2026-12-15T07:47:43.084637+00:00"
+      },
+      {
+        "id": "603359-trading-suspension-20261215-v1",
+        "revision": 1,
+        "supersedes": null,
+        "code": "603359.SH",
+        "kind": "event",
+        "metric_id": "trading_suspension",
+        "value": null,
+        "unit": "",
+        "data_date": "2026-12-15",
+        "published_at": null,
+        "observed_at": "2026-12-15T07:47:43.084637+00:00",
+        "document_date": "2026-12-15",
+        "source_url": "https://static.cninfo.com.cn/finalpage/2026-12-15/1225725258.PDF",
+        "source_title": "*ST 东珠 公告 2026-082：触及交易类强制退市风险提示暨停牌",
+        "note": "12 月 14 日收盘 0.50 元、总市值 2.23 亿元，连续 20 个交易日收盘总市值低于 5 亿元；12 月 15 日起开市停牌，尚不是摘牌。",
+        "status": "verified",
+        "available_at": "2026-12-15T07:47:43.084637+00:00"
       }
     ],
     "688387.SH": [
@@ -1119,6 +1214,29 @@
         "note": "12月11日收盘0.99元，首次低于1元。连续20个交易日低于1元才触发该交易类退市条件；与此前定期发布的退市风险提示分开。指定平台披露日期为12月14日，未核实公开时分，不等于已决定终止上市。",
         "status": "verified",
         "available_at": "2026-12-14T07:47:35.235518+00:00"
+      }
+    ],
+    "600938.SH": [
+      {
+        "id": "600938-20261209-controller-increase-completed-v1",
+        "revision": 1,
+        "supersedes": null,
+        "code": "600938.SH",
+        "kind": "event",
+        "metric_id": "shareholder_increase_progress",
+        "value": null,
+        "unit": "",
+        "data_date": "2026-12-09",
+        "published_at": null,
+        "observed_at": "2026-12-15T07:47:43.084637+00:00",
+        "document_date": "2026-12-11",
+        "source_url": "https://static.cninfo.com.cn/finalpage/2026-12-12/1225721843.PDF",
+        "source_title": "中国海油公告 2026-033：实际控制人增持实施完毕",
+        "note": "中国海油集团自 2025 年 4 月 9 日至 2026 年 12 月 9 日累计实增：A 股 3,892,120 股、130,003,510.40 元；港股 106,588,000 股、1,880,355,699.71 元；费用不计。合计 2,010,359,210.11 元，为跨市场累计执行金额，不是当日 A 股资金，也不是中国石油 601857。公告落款 12 月 11 日，巨潮归档 12 月 12 日，确切公开时间未写入。",
+        "status": "verified",
+        "entity": "中国海洋石油集团有限公司",
+        "action_scope": "A 股与港股分别披露；累计实际增持并完成计划",
+        "available_at": "2026-12-15T07:47:43.084637+00:00"
       }
     ]
   },
