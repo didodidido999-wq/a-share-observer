@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-16T05:04:46.010822+00:00",
+  "generated_at": "2026-12-16T07:45:09.694723+00:00",
   "by_code": {
     "000656.SZ": [
       {
@@ -59,6 +59,25 @@
         "note": "截至 12 月 14 日连续 14 个交易日收盘低于 1 元；仍为风险提示，非退市决定。原文仅确认公告日期，不填实际发布时刻。",
         "status": "verified",
         "available_at": "2026-12-15T07:47:43.084637+00:00"
+      },
+      {
+        "id": "000656-below-one-yuan-20261215-v1",
+        "code": "000656.SZ",
+        "metric_id": "delisting_price_risk",
+        "revision": 1,
+        "supersedes": null,
+        "kind": "event",
+        "value": null,
+        "unit": "",
+        "data_date": "2026-12-15",
+        "document_date": "2026-12-16",
+        "published_at": null,
+        "observed_at": "2026-12-16T07:45:09.636454+00:00",
+        "source_url": "https://static.cninfo.com.cn/finalpage/2026-12-16/1225728982.PDF",
+        "source_title": "金科股份 2026-095：第七次面值退市风险提示",
+        "note": "截至12月15日连续15个交易日收盘低于1元。公司公告为风险提示，不是交易所的终止上市决定。",
+        "status": "verified",
+        "available_at": "2026-12-16T07:45:09.636454+00:00"
       }
     ],
     "688300.SH": [
@@ -1237,6 +1256,29 @@
         "entity": "中国海洋石油集团有限公司",
         "action_scope": "A 股与港股分别披露；累计实际增持并完成计划",
         "available_at": "2026-12-15T07:47:43.084637+00:00"
+      }
+    ],
+    "002146.SZ": [
+      {
+        "id": "002146-20261216-officer-increase-completion-v1",
+        "code": "002146.SZ",
+        "metric_id": "shareholder_increase_progress",
+        "revision": 1,
+        "supersedes": null,
+        "kind": "event",
+        "value": null,
+        "unit": "",
+        "data_date": "2026-12-16",
+        "document_date": "2026-12-16",
+        "published_at": null,
+        "observed_at": "2026-12-16T07:45:09.636454+00:00",
+        "source_url": "https://static.cninfo.com.cn/finalpage/2026-12-16/1225728986.PDF",
+        "source_title": "荣盛发展临2026-130：部分董事和高级管理人员增持完成",
+        "note": "截至结果披露，六名董事及高级管理人员通过集中竞价累计增持7,077,214股，占总股本0.1627%，合计6,012,547元，达到600万元计划下限。是个人累计买入，不是机构资金或当日流量；未证明专项贷款资金。",
+        "status": "verified",
+        "entity": "荣盛发展部分董事及高级管理人员",
+        "action_scope": "深交所A股集中竞价，2026年11月18日开始计划的累计执行",
+        "available_at": "2026-12-16T07:45:09.636454+00:00"
       }
     ]
   },
