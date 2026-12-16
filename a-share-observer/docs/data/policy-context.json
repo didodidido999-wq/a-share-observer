@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-15T13:52:19+00:00",
+  "checked_at": "2026-12-16T13:42:36+00:00",
   "records": [
     {
       "id": "nbs-2026q3-gdp-v1",
@@ -3362,6 +3362,124 @@
       "interpretation": "区分第一阶段发言、研究报告和峰会共同文件；等待可执行的政策文本。",
       "limitations": "不当作共同宣言或新关税、投资措施生效。",
       "metrics": []
+    },
+    {
+      "id": "mof-20261216-treasury-deposit-25-result-v1",
+      "revision": 1,
+      "supersedes": null,
+      "kind": "statistic",
+      "title": "中央国库现金定存第25期中标500亿元",
+      "source_name": "财政部国库司",
+      "source_url": "https://gks.mof.gov.cn/gongzuodongtai/202612/t20261216_4006732.htm",
+      "published_date": "2026-12-16",
+      "published_at": null,
+      "published_precision": "date",
+      "observed_at": "2026-12-16T13:42:36+00:00",
+      "available_at": "2026-12-17T00:00:00+08:00",
+      "period": "2026-12-16第25期",
+      "summary": "21天，实际中标500亿元，14家银行中标，2027年1月6日到期。",
+      "interpretation": "计划量已由结果确认；多重价格招标，不推断统一中标利率。",
+      "limitations": "这是国库现金商业银行定存中标总量，不是扣除到期后的净投放，不代表股票流入。",
+      "metrics": [
+        {
+          "name": "实际中标量",
+          "value": 500,
+          "unit": "亿元",
+          "basis": "第25期结果"
+        },
+        {
+          "name": "期限",
+          "value": 21,
+          "unit": "天",
+          "basis": "第25期"
+        }
+      ],
+      "availability_boundary": "2026-12-17T00:00:00+08:00"
+    },
+    {
+      "id": "mof-20261216-treasury-deposit-26-result-v1",
+      "revision": 1,
+      "supersedes": null,
+      "kind": "statistic",
+      "title": "中央国库现金定存第26期中标1000亿元",
+      "source_name": "财政部国库司",
+      "source_url": "https://gks.mof.gov.cn/gongzuodongtai/202612/t20261216_4006733.htm",
+      "published_date": "2026-12-16",
+      "published_at": null,
+      "published_precision": "date",
+      "observed_at": "2026-12-16T13:42:36+00:00",
+      "available_at": "2026-12-17T00:00:00+08:00",
+      "period": "2026-12-16第26期",
+      "summary": "1个月，实际中标1000亿元，23家银行中标，中标利率1.30%，2027年1月13日到期。",
+      "interpretation": "计划量已由结果确认；利率仅对应本期定存。",
+      "limitations": "这是国库现金商业银行定存中标总量，不是扣除到期后的净投放，不代表股票流入。",
+      "metrics": [
+        {
+          "name": "实际中标量",
+          "value": 1000,
+          "unit": "亿元",
+          "basis": "第26期结果"
+        },
+        {
+          "name": "中标利率",
+          "value": 1.3,
+          "unit": "%",
+          "basis": "单一价格招标"
+        }
+      ],
+      "availability_boundary": "2026-12-17T00:00:00+08:00"
+    },
+    {
+      "id": "pbc-20261216-overnight-repo-result-v1",
+      "revision": 1,
+      "supersedes": null,
+      "kind": "statistic",
+      "title": "央行12月16日隔夜逆回购中标535亿元",
+      "source_name": "中国人民银行公开市场业务操作室",
+      "source_url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026121608502130845/index.html",
+      "published_date": "2026-12-16",
+      "published_at": "2026-12-16T09:20:30+08:00",
+      "published_precision": "datetime",
+      "observed_at": "2026-12-16T13:42:36+00:00",
+      "available_at": "2026-12-16T13:42:36+00:00",
+      "period": "2026-12-16隔夜",
+      "summary": "第244号公告：隔夜逆回购投标和中标量均535亿元，操作利率1.25%。",
+      "interpretation": "与同期到期及资金利率分开观察。",
+      "limitations": "隔夜总中标量并非净投放，不是其他期限的操作执行证明，也不是股票流入。",
+      "metrics": [
+        {
+          "name": "实际中标量",
+          "value": 535,
+          "unit": "亿元",
+          "basis": "隔夜"
+        },
+        {
+          "name": "操作利率",
+          "value": 1.25,
+          "unit": "%",
+          "basis": "隔夜"
+        }
+      ]
+    },
+    {
+      "id": "g20-20261215-doral-declaration-v1",
+      "revision": 1,
+      "supersedes": null,
+      "kind": "official_commentary",
+      "title": "迈阿密G20发布《多拉尔宣言》",
+      "source_name": "美国白宫",
+      "source_url": "https://www.whitehouse.gov/presidential-actions/2026/12/doral-declaration/",
+      "published_date": "2026-12-15",
+      "published_at": null,
+      "published_precision": "date",
+      "observed_at": "2026-12-16T13:42:36+00:00",
+      "available_at": "2026-12-16T13:42:36+00:00",
+      "period": "迈阿密当地2026-12-15",
+      "summary": "宣言讨论增长、能源与电网、关键矿产供应链和创新。",
+      "interpretation": "与中方第一阶段发言分列；跟踪各国落实条文及时间。",
+      "limitations": "联合文本不等于关税、出口限制或采购计划已生效；页面仅列美国当地日期。",
+      "metrics": [],
+      "availability_boundary": "2026-12-16T00:00:00+08:00"
     }
   ],
   "events": [
