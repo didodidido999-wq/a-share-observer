@@ -2,7 +2,7 @@
   "schema_version": 1,
   "version": "cross-index-policy-research-v1.1",
   "kind": "scenario_research_not_scored_forecast",
-  "generated_at": "2026-12-16T08:47:42.461838+00:00",
+  "generated_at": "2026-12-16T08:59:41.469263+00:00",
   "data_date": "2026-12-16",
   "headline": "指数与市场宽度分化，暂不归为单边趋势",
   "scenario": "mixed",
@@ -1676,7 +1676,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 25.9,
+      "age_days": 26.0,
       "evidence_id": "pbc-202610-financial-market-operations-v1",
       "title": "10月金融市场：银行间资金利率回落",
       "kind": "statistic",
@@ -3412,7 +3412,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 13.9,
+      "age_days": 14.0,
       "evidence_id": "pbc-202611-liquidity-tools-v1",
       "title": "央行公布11月各项工具流动性投放情况",
       "kind": "statistic",
@@ -5239,7 +5239,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 5.9,
+      "age_days": 6.0,
       "evidence_id": "cewc-20261210-v1",
       "title": "中央经济工作会议部署2027年经济工作",
       "kind": "policy",
@@ -7282,5 +7282,5 @@
       "sha256": "091beac86514bca7b1a83ffd9db8316f7d476dabaa15c1044977b79b569a46f1"
     }
   ],
-  "input_digest": "1eb05e85f5d959467dff8ed8ff559e2df6fedfb712c1196996abdf2ebc3899b0"
+  "input_digest": "9350fb103ade3df56b9925ff64a5f408300e25641866ed734930537ee16956b0"
 }
