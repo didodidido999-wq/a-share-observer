@@ -2,7 +2,7 @@
   "schema_version": 1,
   "version": "cross-index-policy-research-v1.1",
   "kind": "scenario_research_not_scored_forecast",
-  "generated_at": "2026-12-17T14:33:42.845795+00:00",
+  "generated_at": "2026-12-17T14:45:18.112413+00:00",
   "data_date": "2026-12-17",
   "headline": "市场广度承压，尚缺广谱修复确认",
   "scenario": "broad_pressure",
@@ -839,7 +839,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 33.5,
+      "age_days": 33.6,
       "evidence_id": "nbs-202611-early-materials-v1",
       "title": "11月上旬生产资料：多数品种旬环比回落",
       "kind": "statistic",
@@ -2033,7 +2033,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 23.5,
+      "age_days": 23.6,
       "evidence_id": "nbs-20261124-material-prices-v1",
       "title": "11月中旬流通领域生产资料价格",
       "kind": "statistic",
@@ -2459,7 +2459,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 20.5,
+      "age_days": 20.6,
       "evidence_id": "nbs-20261127-profits-v1",
       "title": "1—10月工业企业利润增长16.0%，行业分化明显",
       "kind": "statistic",
@@ -2867,7 +2867,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 17.5,
+      "age_days": 17.6,
       "evidence_id": "nbs-202611-pmi-v1",
       "title": "11月采购经理指数：生产恢复、新订单仍收缩",
       "kind": "statistic",
@@ -3906,7 +3906,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 13.5,
+      "age_days": 13.6,
       "evidence_id": "nbs-materials-202611late-v1",
       "title": "11月下旬重要生产资料价格",
       "kind": "statistic",
@@ -4520,7 +4520,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 8.5,
+      "age_days": 8.6,
       "evidence_id": "nbs-202611-cpi-v1",
       "title": "11月CPI同比上涨0.6%",
       "kind": "statistic",
@@ -4613,7 +4613,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 8.5,
+      "age_days": 8.6,
       "evidence_id": "nbs-202611-ppi-v1",
       "title": "11月PPI同比上涨5.3%、环比下降0.3%",
       "kind": "statistic",
@@ -5296,7 +5296,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 7.0,
+      "age_days": 7.1,
       "evidence_id": "bls-202611-us-cpi-v1",
       "title": "美国11月CPI环比下降0.1%，核心CPI环比上涨0.2%",
       "kind": "statistic",
@@ -6564,7 +6564,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 3.3,
+      "age_days": 3.4,
       "evidence_id": "mof-20261214-consumption-tax-v2",
       "title": "三部门调整部分消费税征收环节",
       "kind": "policy",
@@ -6608,7 +6608,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 3.5,
+      "age_days": 3.6,
       "evidence_id": "nbs-20261214-materials-stat-v1",
       "title": "12月上旬流通领域重要生产资料价格",
       "kind": "statistic",
@@ -6854,7 +6854,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 2.5,
+      "age_days": 2.6,
       "evidence_id": "nbs-20261215-70city-home-prices-stat-v1",
       "title": "11月一线新房与二手住宅价格方向不一",
       "kind": "statistic",
@@ -7109,7 +7109,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 2.6,
+      "age_days": 2.7,
       "evidence_id": "mfa-20261215-g20-first-session-v3",
       "title": "迈阿密G20第一阶段会议讲话",
       "kind": "official_commentary",
@@ -7604,5 +7604,5 @@
       "sha256": "eaac200e02e34c1d667af6e1af3de2df6c4f8a079dc326667e4d9bd7c0092ac8"
     }
   ],
-  "input_digest": "b194150e6bd17646f926f66e4b02a641e540bef0a2d57df01937b9563ca6a4ec"
+  "input_digest": "580b9fb13a7de00f63e1e975fc2ad6bddc42a76be7fe6b5b7c220c9bdcf62eec"
 }
