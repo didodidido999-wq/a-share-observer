@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-16T13:42:36+00:00",
+  "checked_at": "2026-12-17T14:26:45.984Z",
   "records": [
     {
       "id": "nbs-2026q3-gdp-v1",
@@ -3480,6 +3480,104 @@
       "limitations": "联合文本不等于关税、出口限制或采购计划已生效；页面仅列美国当地日期。",
       "metrics": [],
       "availability_boundary": "2026-12-16T00:00:00+08:00"
+    },
+    {
+      "id": "pbc-20261217-overnight-repo-result-v1",
+      "revision": 1,
+      "supersedes": null,
+      "kind": "statistic",
+      "title": "央行12月17日隔夜逆回购中标2625亿元",
+      "source_name": "中国人民银行公开市场业务操作室",
+      "source_url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026121708493232826/index.html",
+      "published_date": "2026-12-17",
+      "published_at": "2026-12-17T09:20:30+08:00",
+      "published_precision": "datetime",
+      "observed_at": "2026-12-17T14:26:45.984Z",
+      "available_at": "2026-12-17T14:26:45.984Z",
+      "period": "2026-12-17",
+      "summary": "第245号公告：隔夜逆回购投标和中标均为2625亿元，操作利率1.25%。",
+      "interpretation": "与到期量、期限和资金利率分开观察。",
+      "limitations": "操作总额不是净投放、其他期限执行或A股资金流入。",
+      "metrics": [
+        {
+          "name": "实际中标量",
+          "value": 2625,
+          "unit": "亿元",
+          "basis": "隔夜"
+        },
+        {
+          "name": "操作利率",
+          "value": 1.25,
+          "unit": "%",
+          "basis": "隔夜"
+        }
+      ]
+    },
+    {
+      "id": "boe-20261217-bank-rate-v1",
+      "revision": 1,
+      "supersedes": null,
+      "kind": "policy",
+      "title": "英国央行维持银行利率4%",
+      "source_name": "英格兰银行",
+      "source_url": "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/december-2026/",
+      "published_date": "2026-12-17",
+      "published_at": null,
+      "published_precision": "date",
+      "availability_boundary": "2026-12-18T00:00:00+08:00",
+      "observed_at": "2026-12-17T14:26:45.984Z",
+      "available_at": "2026-12-18T00:00:00+08:00",
+      "period": "2026-12-17",
+      "summary": "货币政策委员会5票支持维持4%，4票支持加息25基点至4.25%。",
+      "interpretation": "英国金融条件及能源传导的外部背景。",
+      "limitations": "不是中国货币政策、A股资金流向或下次利率决定；公告仅确认发布日期。",
+      "metrics": [
+        {
+          "name": "银行利率",
+          "value": 4,
+          "unit": "%",
+          "basis": "决议维持"
+        }
+      ]
+    },
+    {
+      "id": "ecb-20261217-key-rates-v1",
+      "revision": 1,
+      "supersedes": null,
+      "kind": "policy",
+      "title": "欧洲央行决定上调三项利率25基点",
+      "source_name": "欧洲中央银行",
+      "source_url": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261217~97b834c192.en.html",
+      "published_date": "2026-12-17",
+      "published_at": null,
+      "published_precision": "date",
+      "availability_boundary": "2026-12-18T00:00:00+08:00",
+      "observed_at": "2026-12-17T14:26:45.984Z",
+      "available_at": "2026-12-18T00:00:00+08:00",
+      "period": "2026-12-17",
+      "summary": "欧洲央行决定自12月23日起将存款便利、主要再融资、边际贷款利率升至2.75%、2.90%、3.15%。",
+      "interpretation": "欧洲金融条件和能源通胀传导的外部背景。",
+      "limitations": "12月17日是决定日，尚未到新利率生效日；不能直接推出A股或行业方向。",
+      "metrics": [
+        {
+          "name": "存款便利利率",
+          "value": 2.75,
+          "unit": "%",
+          "basis": "12月23日生效"
+        },
+        {
+          "name": "主要再融资利率",
+          "value": 2.9,
+          "unit": "%",
+          "basis": "12月23日生效"
+        },
+        {
+          "name": "边际贷款利率",
+          "value": 3.15,
+          "unit": "%",
+          "basis": "12月23日生效"
+        }
+      ]
     }
   ],
   "events": [
