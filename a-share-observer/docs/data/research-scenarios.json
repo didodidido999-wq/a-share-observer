@@ -2,7 +2,7 @@
   "schema_version": 1,
   "version": "cross-index-policy-research-v1.1",
   "kind": "scenario_research_not_scored_forecast",
-  "generated_at": "2026-12-17T08:41:20.121645+00:00",
+  "generated_at": "2026-12-17T08:53:31.627614+00:00",
   "data_date": "2026-12-17",
   "headline": "市场广度承压，尚缺广谱修复确认",
   "scenario": "broad_pressure",
@@ -1676,7 +1676,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 26.9,
+      "age_days": 27.0,
       "evidence_id": "pbc-202610-financial-market-operations-v1",
       "title": "10月金融市场：银行间资金利率回落",
       "kind": "statistic",
@@ -3412,7 +3412,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 14.9,
+      "age_days": 15.0,
       "evidence_id": "pbc-202611-liquidity-tools-v1",
       "title": "央行公布11月各项工具流动性投放情况",
       "kind": "statistic",
@@ -7535,5 +7535,5 @@
       "sha256": "eaac200e02e34c1d667af6e1af3de2df6c4f8a079dc326667e4d9bd7c0092ac8"
     }
   ],
-  "input_digest": "cffeae4a5c988c8d9129fbc2d6513ea02f37e6484f4760b2468b6e3bdf8e5a53"
+  "input_digest": "f4af1a034b24bf7f5d9cb6bd3b39db89b2b5fc9e141267529be7e58736ff4766"
 }
