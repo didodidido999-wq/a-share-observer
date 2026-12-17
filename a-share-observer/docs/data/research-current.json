@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-17T08:53:28.756119+00:00",
+  "generated_at": "2026-12-17T14:33:39.417542+00:00",
   "current": {
     "schema_version": 1,
     "model_version": "breadth-trend-v1",
@@ -5796,7 +5796,7 @@
     }
   ],
   "background": {
-    "observed_at": "2026-12-17T08:53:28.756119+00:00",
+    "observed_at": "2026-12-17T14:33:39.417542+00:00",
     "items": [
       {
         "title": "三季度经济：增长与需求分项",
@@ -7183,6 +7183,20 @@
         },
         "data_date": "迈阿密当地2026-12-15",
         "available_at": "2026-12-16T13:42:36+00:00"
+      },
+      {
+        "title": "央行12月17日隔夜逆回购中标2625亿元",
+        "fact": "第245号公告：隔夜逆回购投标和中标均为2625亿元，操作利率1.25%。",
+        "analysis": "与到期量、期限和资金利率分开观察。",
+        "limitations": "操作总额不是净投放、其他期限执行或A股资金流入。",
+        "source_url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026121708493232826/index.html",
+        "evidence_id": "pbc-20261217-overnight-repo-result-v1",
+        "route": {
+          "page": "policy",
+          "anchor": "pbc-20261217-overnight-repo-result-v1"
+        },
+        "data_date": "2026-12-17",
+        "available_at": "2026-12-17T14:26:45.984Z"
       },
       {
         "title": "中国国债2年收益率",
