@@ -2,7 +2,7 @@
   "schema_version": 1,
   "version": "cross-index-policy-research-v1.1",
   "kind": "scenario_research_not_scored_forecast",
-  "generated_at": "2026-12-18T15:18:03.236115+00:00",
+  "generated_at": "2026-12-18T15:30:27.057480+00:00",
   "data_date": "2026-12-18",
   "headline": "权重相对抗跌，市场多数股票仍承压",
   "scenario": "defensive_divergence",
@@ -2264,7 +2264,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 24.2,
+      "age_days": 24.3,
       "evidence_id": "pbc-20261125-mlf-tender-plan-v1",
       "title": "央行预告11月25日8000亿元一年期MLF",
       "kind": "policy",
@@ -5158,7 +5158,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 8.8,
+      "age_days": 8.9,
       "evidence_id": "fed-20261209-target-range-v1",
       "title": "美联储加息25个基点至4.00%–4.25%",
       "kind": "policy",
@@ -6521,7 +6521,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 4.2,
+      "age_days": 4.3,
       "evidence_id": "csrc-20261214-cewc-capital-market-v2",
       "title": "证监会部署稳市、两项结构性工具与投融资改革",
       "kind": "policy",
@@ -7895,5 +7895,5 @@
       "sha256": "0a639c7d3093a9952fdbced8c1b103a948e337cf95065ce8b2a2b5d4a9d345af"
     }
   ],
-  "input_digest": "d095c0251079ab290ca3aaf536b12a7c49d64051d7dd9b113ccc25a4953e5a80"
+  "input_digest": "7b8d780bd50d7522c15b9663a08fb1150edb17d96293f321e514fe4030a04f41"
 }
