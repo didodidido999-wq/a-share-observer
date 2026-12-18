@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-18T08:54:31.232331+00:00",
+  "generated_at": "2026-12-18T14:15:08.525467+00:00",
   "current": {
     "schema_version": 1,
     "model_version": "breadth-trend-v1",
@@ -6006,7 +6006,7 @@
     }
   ],
   "background": {
-    "observed_at": "2026-12-18T08:54:31.232331+00:00",
+    "observed_at": "2026-12-18T14:15:08.525467+00:00",
     "items": [
       {
         "title": "三季度经济：增长与需求分项",
@@ -7435,6 +7435,34 @@
         },
         "data_date": "2026-12-17",
         "available_at": "2026-12-18T00:00:00+08:00"
+      },
+      {
+        "title": "央行12月18日隔夜逆回购中标2465亿元",
+        "fact": "第246号公告：隔夜逆回购投标和中标均为2465亿元，操作利率1.25%。",
+        "analysis": "与到期量、期限和资金利率分开观察。",
+        "limitations": "操作总额不是净投放，不能视为A股流入。",
+        "source_url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026121808511469362/index.html",
+        "evidence_id": "pbc-20261218-overnight-repo-result-v1",
+        "route": {
+          "page": "policy",
+          "anchor": "pbc-20261218-overnight-repo-result-v1"
+        },
+        "data_date": "2026-12-18",
+        "available_at": "2026-12-18T13:38:09.278325+00:00"
+      },
+      {
+        "title": "台湾央行决定上调三项政策利率12.5基点",
+        "fact": "三项政策利率分别升至2.125%、2.50%、4.375%，12月18日生效；选择性房贷管制调整另列于公告。",
+        "analysis": "地区资金价格背景；利率决定与房贷措施分开看。",
+        "limitations": "不据此推断A股资金流向；原文仅提供发布日期。",
+        "source_url": "https://www.cbc.gov.tw/en/cp-448-197377-c4caa-2.html",
+        "evidence_id": "cbc-tw-20261217-policy-rates-v1",
+        "route": {
+          "page": "policy",
+          "anchor": "cbc-tw-20261217-policy-rates-v1"
+        },
+        "data_date": "2026-12-17",
+        "available_at": "2026-12-18T13:38:09.278325+00:00"
       },
       {
         "title": "中国国债2年收益率",
