@@ -2,7 +2,7 @@
   "schema_version": 1,
   "version": "cross-index-policy-research-v1.1",
   "kind": "scenario_research_not_scored_forecast",
-  "generated_at": "2026-12-18T08:41:59.233353+00:00",
+  "generated_at": "2026-12-18T08:54:33.735028+00:00",
   "data_date": "2026-12-18",
   "headline": "权重相对抗跌，市场多数股票仍承压",
   "scenario": "defensive_divergence",
@@ -1676,7 +1676,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 27.9,
+      "age_days": 28.0,
       "evidence_id": "pbc-202610-financial-market-operations-v1",
       "title": "10月金融市场：银行间资金利率回落",
       "kind": "statistic",
@@ -3412,7 +3412,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 15.9,
+      "age_days": 16.0,
       "evidence_id": "pbc-202611-liquidity-tools-v1",
       "title": "央行公布11月各项工具流动性投放情况",
       "kind": "statistic",
@@ -7744,5 +7744,5 @@
       "sha256": "0a639c7d3093a9952fdbced8c1b103a948e337cf95065ce8b2a2b5d4a9d345af"
     }
   ],
-  "input_digest": "00ebc71cbe4e4fdf7e3e3531ed56752b8d5546b8259e7d1cda6b89e60a3a62b3"
+  "input_digest": "226e9ac82475fe292781c7f960eec5983026ab82671cd48d7256ade6c9d27fe3"
 }
