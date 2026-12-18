@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-18T15:53:10.177818+00:00",
+  "generated_at": "2026-12-18T16:04:53.438929+00:00",
   "current": {
     "schema_version": 1,
     "model_version": "breadth-trend-v1",
@@ -6006,7 +6006,7 @@
     }
   ],
   "background": {
-    "observed_at": "2026-12-18T15:53:10.177818+00:00",
+    "observed_at": "2026-12-18T16:04:53.438929+00:00",
     "items": [
       {
         "title": "三季度经济：增长与需求分项",
@@ -7463,6 +7463,20 @@
         },
         "data_date": "2026-12-17",
         "available_at": "2026-12-18T13:38:09.278325+00:00"
+      },
+      {
+        "title": "日本央行决定将隔夜拆借利率目标引导至约1.50%",
+        "fact": "以7比2通过新操作指引：无担保隔夜拆借利率约1.50%，补充存款工具利率1.50%，基本贷款利率1.75%，均自12月21日起生效。",
+        "analysis": "观察日元、日债及外部融资条件；不是A股自动方向信号。",
+        "limitations": "12月18日为决定日，不当作新利率已生效；原文仅提供发布日期。",
+        "source_url": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261218a.pdf",
+        "evidence_id": "boj-20261218-money-market-guideline-v1",
+        "route": {
+          "page": "policy",
+          "anchor": "boj-20261218-money-market-guideline-v1"
+        },
+        "data_date": "2026-12-18",
+        "available_at": "2026-12-19T00:00:00+08:00"
       },
       {
         "title": "中国国债2年收益率",
