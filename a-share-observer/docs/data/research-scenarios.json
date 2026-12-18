@@ -2,7 +2,7 @@
   "schema_version": 1,
   "version": "cross-index-policy-research-v1.1",
   "kind": "scenario_research_not_scored_forecast",
-  "generated_at": "2026-12-18T15:04:38.648290+00:00",
+  "generated_at": "2026-12-18T15:18:03.236115+00:00",
   "data_date": "2026-12-18",
   "headline": "权重相对抗跌，市场多数股票仍承压",
   "scenario": "defensive_divergence",
@@ -432,7 +432,7 @@
     {
       "current_eligible": false,
       "freshness": "background_only",
-      "age_days": 60.5,
+      "age_days": 60.6,
       "evidence_id": "nbs-2026q3-gdp-v1",
       "title": "三季度经济：增长与需求分项",
       "kind": "statistic",
@@ -1037,7 +1037,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 32.5,
+      "age_days": 32.6,
       "evidence_id": "nbs-202610-economy-v1",
       "title": "10月经济数据：工业增长，消费偏弱、投资下降",
       "kind": "statistic",
@@ -2624,7 +2624,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 21.4,
+      "age_days": 21.5,
       "evidence_id": "sc-20261127-capital-market-stability-v1",
       "title": "国常会部署资本市场投融资改革与稳市机制",
       "kind": "policy",
@@ -3192,7 +3192,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 17.5,
+      "age_days": 17.6,
       "evidence_id": "margin-20261130-first-day-v2",
       "title": "融资保证金新规首日三所融资余额增加572.65亿元",
       "kind": "statistic",
@@ -6749,7 +6749,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 3.5,
+      "age_days": 3.6,
       "evidence_id": "nbs-20261215-economy-stat-v1",
       "title": "11月经济运行数据",
       "kind": "statistic",
@@ -6947,7 +6947,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 3.5,
+      "age_days": 3.6,
       "evidence_id": "nbs-20261215-property-investment-stat-v1",
       "title": "1—11月房地产开发与销售",
       "kind": "statistic",
@@ -7895,5 +7895,5 @@
       "sha256": "0a639c7d3093a9952fdbced8c1b103a948e337cf95065ce8b2a2b5d4a9d345af"
     }
   ],
-  "input_digest": "f810273275a36d1fe47d470be59f7e97a1c0c9844ae4b79838f9ef8f1f6218ef"
+  "input_digest": "d095c0251079ab290ca3aaf536b12a7c49d64051d7dd9b113ccc25a4953e5a80"
 }
