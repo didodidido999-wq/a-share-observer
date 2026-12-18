@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-17T14:26:45.984Z",
+  "checked_at": "2026-12-18T13:38:09.278325+00:00",
   "records": [
     {
       "id": "nbs-2026q3-gdp-v1",
@@ -3578,6 +3578,116 @@
           "basis": "12月23日生效"
         }
       ]
+    },
+    {
+      "id": "pbc-20261218-overnight-repo-result-v1",
+      "revision": 1,
+      "supersedes": null,
+      "kind": "statistic",
+      "title": "央行12月18日隔夜逆回购中标2465亿元",
+      "source_name": "中国人民银行公开市场业务操作室",
+      "source_url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026121808511469362/index.html",
+      "published_date": "2026-12-18",
+      "published_at": "2026-12-18T09:20:30+08:00",
+      "published_precision": "datetime",
+      "observed_at": "2026-12-18T13:38:09.278325+00:00",
+      "period": "2026-12-18",
+      "summary": "第246号公告：隔夜逆回购投标和中标均为2465亿元，操作利率1.25%。",
+      "interpretation": "与到期量、期限和资金利率分开观察。",
+      "limitations": "操作总额不是净投放，不能视为A股流入。",
+      "metrics": [
+        {
+          "name": "实际中标量",
+          "value": 2465,
+          "unit": "亿元",
+          "basis": "隔夜"
+        },
+        {
+          "name": "操作利率",
+          "value": 1.25,
+          "unit": "%",
+          "basis": "隔夜"
+        }
+      ],
+      "available_at": "2026-12-18T13:38:09.278325+00:00"
+    },
+    {
+      "id": "cbc-tw-20261217-policy-rates-v1",
+      "revision": 1,
+      "supersedes": null,
+      "kind": "policy",
+      "title": "台湾央行决定上调三项政策利率12.5基点",
+      "source_name": "台湾央行",
+      "source_url": "https://www.cbc.gov.tw/en/cp-448-197377-c4caa-2.html",
+      "published_date": "2026-12-17",
+      "published_at": null,
+      "published_precision": "date",
+      "availability_boundary": "2026-12-18T00:00:00+08:00",
+      "observed_at": "2026-12-18T13:38:09.278325+00:00",
+      "period": "2026-12-17",
+      "summary": "三项政策利率分别升至2.125%、2.50%、4.375%，12月18日生效；选择性房贷管制调整另列于公告。",
+      "interpretation": "地区资金价格背景；利率决定与房贷措施分开看。",
+      "limitations": "不据此推断A股资金流向；原文仅提供发布日期。",
+      "metrics": [
+        {
+          "name": "重贴现率",
+          "value": 2.125,
+          "unit": "%",
+          "basis": "12月18日生效"
+        },
+        {
+          "name": "担保放款融通利率",
+          "value": 2.5,
+          "unit": "%",
+          "basis": "12月18日生效"
+        },
+        {
+          "name": "短期融通利率",
+          "value": 4.375,
+          "unit": "%",
+          "basis": "12月18日生效"
+        }
+      ],
+      "available_at": "2026-12-18T13:38:09.278325+00:00"
+    },
+    {
+      "id": "boj-20261218-money-market-guideline-v1",
+      "revision": 1,
+      "supersedes": null,
+      "kind": "policy",
+      "title": "日本央行决定将隔夜拆借利率目标引导至约1.50%",
+      "source_name": "日本银行",
+      "source_url": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261218a.pdf",
+      "published_date": "2026-12-18",
+      "published_at": null,
+      "published_precision": "date",
+      "availability_boundary": "2026-12-19T00:00:00+08:00",
+      "observed_at": "2026-12-18T13:38:09.278325+00:00",
+      "period": "2026-12-18",
+      "summary": "以7比2通过新操作指引：无担保隔夜拆借利率约1.50%，补充存款工具利率1.50%，基本贷款利率1.75%，均自12月21日起生效。",
+      "interpretation": "观察日元、日债及外部融资条件；不是A股自动方向信号。",
+      "limitations": "12月18日为决定日，不当作新利率已生效；原文仅提供发布日期。",
+      "metrics": [
+        {
+          "name": "无担保隔夜拆借利率目标",
+          "value": 1.5,
+          "unit": "%",
+          "basis": "约；12月21日起"
+        },
+        {
+          "name": "补充存款工具利率",
+          "value": 1.5,
+          "unit": "%",
+          "basis": "12月21日起"
+        },
+        {
+          "name": "基本贷款利率",
+          "value": 1.75,
+          "unit": "%",
+          "basis": "12月21日起"
+        }
+      ],
+      "available_at": "2026-12-19T00:00:00+08:00"
     }
   ],
   "events": [
