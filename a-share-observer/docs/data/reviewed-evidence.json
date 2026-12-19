@@ -1302,6 +1302,24 @@
       "published_at": null,
       "observed_at": "2026-12-17T07:42:28+00:00",
       "status": "verified"
+    },
+    {
+      "id": "600567-below-one-yuan-20261218-v1",
+      "code": "600567.SH",
+      "metric_id": "delisting_price_risk",
+      "revision": 1,
+      "supersedes": null,
+      "kind": "event",
+      "value": null,
+      "unit": "",
+      "data_date": "2026-12-18",
+      "document_date": "2026-12-19",
+      "published_at": null,
+      "observed_at": "2026-12-19T07:37:09Z",
+      "source_url": "https://static.cninfo.com.cn/finalpage/2026-12-19/1225735247.PDF",
+      "source_title": "山鹰国际 临2026-095：第三次面值退市风险提示",
+      "note": "公司披露12月18日收盘0.86元/股，连续11个交易日收盘低于1元。这是发行人风险提示，不是停牌或交易所终止上市决定。",
+      "status": "verified"
     }
   ],
   "catalog": [
