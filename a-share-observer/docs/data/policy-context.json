@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-18T13:38:09.278325+00:00",
+  "checked_at": "2026-12-19T14:07:48.882562+00:00",
   "records": [
     {
       "id": "nbs-2026q3-gdp-v1",
@@ -3688,6 +3688,83 @@
         }
       ],
       "available_at": "2026-12-19T00:00:00+08:00"
+    },
+    {
+      "revision": 1,
+      "supersedes": null,
+      "published_at": null,
+      "published_precision": "date",
+      "published_date": "2026-12-18",
+      "availability_boundary": "2026-12-19T00:00:00+08:00",
+      "observed_at": "2026-12-19T14:07:48.882562+00:00",
+      "available_at": "2026-12-19T14:07:48.882562+00:00",
+      "id": "mof-202611-fiscal-receipts-spending-v1",
+      "title": "1–11月财政收支：一般预算与土地收入分化",
+      "kind": "statistic",
+      "source_url": "https://gks.mof.gov.cn/tongjishuju/202612/t20261218_4006919.htm",
+      "source_name": "财政部国库司",
+      "period": "2026年1–11月",
+      "summary": "全国一般公共预算收入209592亿元、同比增长4.5%；支出250293亿元、增长0.7%。土地出让收入同比下降22.5%；证券交易印花税2675亿元、增长44.2%。",
+      "metrics": [
+        {
+          "name": "全国一般公共预算收入同比",
+          "value": 4.5,
+          "unit": "%",
+          "basis": "1–11月累计同比"
+        },
+        {
+          "name": "全国一般公共预算支出同比",
+          "value": 0.7,
+          "unit": "%",
+          "basis": "1–11月累计同比"
+        },
+        {
+          "name": "全国政府性基金预算收入同比",
+          "value": -13.7,
+          "unit": "%",
+          "basis": "1–11月累计同比"
+        },
+        {
+          "name": "国有土地使用权出让收入同比",
+          "value": -22.5,
+          "unit": "%",
+          "basis": "1–11月累计同比"
+        },
+        {
+          "name": "证券交易印花税",
+          "value": 2675,
+          "unit": "亿元",
+          "basis": "1–11月累计额"
+        },
+        {
+          "name": "证券交易印花税同比",
+          "value": 44.2,
+          "unit": "%",
+          "basis": "1–11月累计同比"
+        }
+      ],
+      "interpretation": "一般预算收入和土地出让收入仍分化；累计同比与单月变化分开看。",
+      "limitations": "统计不是新增财政措施；证券交易印花税不等于股票净流入。原网页只有公布日期。"
+    },
+    {
+      "revision": 1,
+      "supersedes": null,
+      "published_at": null,
+      "published_precision": "date",
+      "published_date": "2026-12-18",
+      "availability_boundary": "2026-12-19T00:00:00+08:00",
+      "observed_at": "2026-12-19T14:07:48.882562+00:00",
+      "available_at": "2026-12-19T14:07:48.882562+00:00",
+      "id": "csrc-20261217-capital-market-roundtable-v1",
+      "title": "证监会就资本市场投融资改革等听取意见",
+      "kind": "policy",
+      "source_url": "https://www.csrc.gov.cn/csrc/c100028/c7678684/content.shtml",
+      "source_name": "中国证监会",
+      "period": "2026年12月17日召开；12月18日公开",
+      "summary": "吴清召开座谈会。与会者建议完善稳市机制、中长期资金长周期考核，引导分红回购增持，深化再融资及并购重组改革。",
+      "metrics": [],
+      "interpretation": "看后续正式规则、适用范围和实施披露；不把会议建议计为已落地措施。",
+      "limitations": "通报未公布新增规则、生效日期、资金承诺或实际交易。原网页只有公布日期。"
     }
   ],
   "events": [
