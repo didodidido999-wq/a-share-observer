@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-18T16:04:53.438929+00:00",
+  "generated_at": "2026-12-19T14:43:16.237492+00:00",
   "current": {
     "schema_version": 1,
     "model_version": "breadth-trend-v1",
@@ -6006,7 +6006,7 @@
     }
   ],
   "background": {
-    "observed_at": "2026-12-18T16:04:53.438929+00:00",
+    "observed_at": "2026-12-19T14:43:16.237492+00:00",
     "items": [
       {
         "title": "三季度经济：增长与需求分项",
@@ -7479,12 +7479,40 @@
         "available_at": "2026-12-19T00:00:00+08:00"
       },
       {
+        "title": "1–11月财政收支：一般预算与土地收入分化",
+        "fact": "全国一般公共预算收入209592亿元、同比增长4.5%；支出250293亿元、增长0.7%。土地出让收入同比下降22.5%；证券交易印花税2675亿元、增长44.2%。",
+        "analysis": "一般预算收入和土地出让收入仍分化；累计同比与单月变化分开看。",
+        "limitations": "统计不是新增财政措施；证券交易印花税不等于股票净流入。原网页只有公布日期。",
+        "source_url": "https://gks.mof.gov.cn/tongjishuju/202612/t20261218_4006919.htm",
+        "evidence_id": "mof-202611-fiscal-receipts-spending-v1",
+        "route": {
+          "page": "policy",
+          "anchor": "mof-202611-fiscal-receipts-spending-v1"
+        },
+        "data_date": "2026年1–11月",
+        "available_at": "2026-12-19T14:07:48.882562+00:00"
+      },
+      {
+        "title": "证监会就资本市场投融资改革等听取意见",
+        "fact": "吴清召开座谈会。与会者建议完善稳市机制、中长期资金长周期考核，引导分红回购增持，深化再融资及并购重组改革。",
+        "analysis": "看后续正式规则、适用范围和实施披露；不把会议建议计为已落地措施。",
+        "limitations": "通报未公布新增规则、生效日期、资金承诺或实际交易。原网页只有公布日期。",
+        "source_url": "https://www.csrc.gov.cn/csrc/c100028/c7678684/content.shtml",
+        "evidence_id": "csrc-20261217-capital-market-roundtable-v1",
+        "route": {
+          "page": "policy",
+          "anchor": "csrc-20261217-capital-market-roundtable-v1"
+        },
+        "data_date": "2026年12月17日召开；12月18日公开",
+        "available_at": "2026-12-19T14:07:48.882562+00:00"
+      },
+      {
         "title": "中国国债2年收益率",
-        "fact": "1.0551%",
+        "fact": "1.0632%",
         "analysis": "资金价格影响估值折现及融资成本；利率下行也可能反映需求偏弱，不能单向解释为股市利好。",
         "limitations": "短历史、公布时刻未核验；仅当前背景，不纳入方向规则或历史14:45回放。",
         "source_url": "https://data.eastmoney.com/cjsj/zmgzsyl.html",
-        "data_date": "2026-12-17",
+        "data_date": "2026-12-18",
         "route": {
           "page": "macro",
           "anchor": "risk-macro-section"
@@ -7492,11 +7520,11 @@
       },
       {
         "title": "中国国债10年收益率",
-        "fact": "1.4908%",
+        "fact": "1.5054%",
         "analysis": "资金价格影响估值折现及融资成本；利率下行也可能反映需求偏弱，不能单向解释为股市利好。",
         "limitations": "短历史、公布时刻未核验；仅当前背景，不纳入方向规则或历史14:45回放。",
         "source_url": "https://data.eastmoney.com/cjsj/zmgzsyl.html",
-        "data_date": "2026-12-17",
+        "data_date": "2026-12-18",
         "route": {
           "page": "macro",
           "anchor": "risk-macro-section"
@@ -7504,11 +7532,11 @@
       },
       {
         "title": "Shibor隔夜",
-        "fact": "1.2751%",
+        "fact": "1.316%",
         "analysis": "资金价格影响估值折现及融资成本；利率下行也可能反映需求偏弱，不能单向解释为股市利好。",
         "limitations": "短历史、公布时刻未核验；仅当前背景，不纳入方向规则或历史14:45回放。",
         "source_url": "https://data.eastmoney.com/shibor/shibor.aspx",
-        "data_date": "2026-12-17",
+        "data_date": "2026-12-18",
         "route": {
           "page": "macro",
           "anchor": "risk-macro-section"
@@ -7516,11 +7544,11 @@
       },
       {
         "title": "Shibor1周",
-        "fact": "1.29%",
+        "fact": "1.331%",
         "analysis": "资金价格影响估值折现及融资成本；利率下行也可能反映需求偏弱，不能单向解释为股市利好。",
         "limitations": "短历史、公布时刻未核验；仅当前背景，不纳入方向规则或历史14:45回放。",
         "source_url": "https://data.eastmoney.com/shibor/shibor.aspx",
-        "data_date": "2026-12-17",
+        "data_date": "2026-12-18",
         "route": {
           "page": "macro",
           "anchor": "risk-macro-section"
