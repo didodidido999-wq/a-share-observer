@@ -1320,6 +1320,24 @@
       "source_title": "山鹰国际 临2026-095：第三次面值退市风险提示",
       "note": "公司披露12月18日收盘0.86元/股，连续11个交易日收盘低于1元。这是发行人风险提示，不是停牌或交易所终止上市决定。",
       "status": "verified"
+    },
+    {
+      "id": "002482-20261217-buyback-second-plan-first-execution-v1",
+      "revision": 1,
+      "supersedes": null,
+      "code": "002482.SZ",
+      "kind": "event",
+      "metric_id": "buyback_plan_progress",
+      "value": null,
+      "unit": "",
+      "data_date": "2026-12-17",
+      "document_date": "2026-12-18",
+      "published_at": null,
+      "observed_at": "2026-12-20T07:38:55.971494+00:00",
+      "source_url": "https://static.cninfo.com.cn/finalpage/2026-12-18/1225732522.PDF",
+      "source_title": "广田集团第二期回购股份首次回购暨进展公告（2026-053）",
+      "note": "12月17日第二期方案首次集中竞价回购76,405,800股，占总股本2.04%，成交0.96至1.00元/股。公告明细表列75,472,239.40元（不含费用），原文确认本笔为公司自有资金，不作回购专项贷款执行或宽基资金入市的证据；二期成交不与一期重复计算。公告落款12月18日，精确公开时刻未核验。",
+      "status": "verified"
     }
   ],
   "catalog": [
