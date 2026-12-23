@@ -2,7 +2,7 @@
   "schema_version": 1,
   "version": "cross-index-policy-research-v1.1",
   "kind": "scenario_research_not_scored_forecast",
-  "generated_at": "2026-12-23T07:49:48.109764+00:00",
+  "generated_at": "2026-12-23T08:13:09.322709+00:00",
   "data_date": "2026-12-23",
   "headline": "权重相对抗跌，市场多数股票仍承压",
   "scenario": "defensive_divergence",
@@ -77,8 +77,8 @@
       },
       "source_snapshot": {
         "path": "data/history/2026-12-23.json",
-        "sha256": "07aaadc78a7a23eb453565f9f53619ebe04d5c1641e40bf54be5e0acc2b84631",
-        "available_at": "2026-12-23T15:48:57.774747+08:00"
+        "sha256": "2356e7bec5b93930141bd0f34a0f5e2ca0fc46fd65c014590fa8921082504771",
+        "available_at": "2026-12-23T16:12:12.042462+08:00"
       }
     },
     {
@@ -115,8 +115,8 @@
       },
       "source_snapshot": {
         "path": "data/history/2026-12-23.json",
-        "sha256": "07aaadc78a7a23eb453565f9f53619ebe04d5c1641e40bf54be5e0acc2b84631",
-        "available_at": "2026-12-23T15:48:57.774747+08:00"
+        "sha256": "2356e7bec5b93930141bd0f34a0f5e2ca0fc46fd65c014590fa8921082504771",
+        "available_at": "2026-12-23T16:12:12.042462+08:00"
       }
     },
     {
@@ -153,8 +153,8 @@
       },
       "source_snapshot": {
         "path": "data/history/2026-12-23.json",
-        "sha256": "07aaadc78a7a23eb453565f9f53619ebe04d5c1641e40bf54be5e0acc2b84631",
-        "available_at": "2026-12-23T15:48:57.774747+08:00"
+        "sha256": "2356e7bec5b93930141bd0f34a0f5e2ca0fc46fd65c014590fa8921082504771",
+        "available_at": "2026-12-23T16:12:12.042462+08:00"
       }
     },
     {
@@ -191,8 +191,8 @@
       },
       "source_snapshot": {
         "path": "data/history/2026-12-23.json",
-        "sha256": "07aaadc78a7a23eb453565f9f53619ebe04d5c1641e40bf54be5e0acc2b84631",
-        "available_at": "2026-12-23T15:48:57.774747+08:00"
+        "sha256": "2356e7bec5b93930141bd0f34a0f5e2ca0fc46fd65c014590fa8921082504771",
+        "available_at": "2026-12-23T16:12:12.042462+08:00"
       }
     },
     {
@@ -229,8 +229,8 @@
       },
       "source_snapshot": {
         "path": "data/history/2026-12-23.json",
-        "sha256": "07aaadc78a7a23eb453565f9f53619ebe04d5c1641e40bf54be5e0acc2b84631",
-        "available_at": "2026-12-23T15:48:57.774747+08:00"
+        "sha256": "2356e7bec5b93930141bd0f34a0f5e2ca0fc46fd65c014590fa8921082504771",
+        "available_at": "2026-12-23T16:12:12.042462+08:00"
       }
     },
     {
@@ -267,8 +267,8 @@
       },
       "source_snapshot": {
         "path": "data/history/2026-12-23.json",
-        "sha256": "07aaadc78a7a23eb453565f9f53619ebe04d5c1641e40bf54be5e0acc2b84631",
-        "available_at": "2026-12-23T15:48:57.774747+08:00"
+        "sha256": "2356e7bec5b93930141bd0f34a0f5e2ca0fc46fd65c014590fa8921082504771",
+        "available_at": "2026-12-23T16:12:12.042462+08:00"
       }
     },
     {
@@ -305,8 +305,8 @@
       },
       "source_snapshot": {
         "path": "data/history/2026-12-23.json",
-        "sha256": "07aaadc78a7a23eb453565f9f53619ebe04d5c1641e40bf54be5e0acc2b84631",
-        "available_at": "2026-12-23T15:48:57.774747+08:00"
+        "sha256": "2356e7bec5b93930141bd0f34a0f5e2ca0fc46fd65c014590fa8921082504771",
+        "available_at": "2026-12-23T16:12:12.042462+08:00"
       }
     },
     {
@@ -343,8 +343,8 @@
       },
       "source_snapshot": {
         "path": "data/history/2026-12-23.json",
-        "sha256": "07aaadc78a7a23eb453565f9f53619ebe04d5c1641e40bf54be5e0acc2b84631",
-        "available_at": "2026-12-23T15:48:57.774747+08:00"
+        "sha256": "2356e7bec5b93930141bd0f34a0f5e2ca0fc46fd65c014590fa8921082504771",
+        "available_at": "2026-12-23T16:12:12.042462+08:00"
       }
     },
     {
@@ -381,8 +381,8 @@
       },
       "source_snapshot": {
         "path": "data/history/2026-12-23.json",
-        "sha256": "07aaadc78a7a23eb453565f9f53619ebe04d5c1641e40bf54be5e0acc2b84631",
-        "available_at": "2026-12-23T15:48:57.774747+08:00"
+        "sha256": "2356e7bec5b93930141bd0f34a0f5e2ca0fc46fd65c014590fa8921082504771",
+        "available_at": "2026-12-23T16:12:12.042462+08:00"
       }
     }
   ],
@@ -432,7 +432,7 @@
     {
       "current_eligible": false,
       "freshness": "background_only",
-      "age_days": 65.2,
+      "age_days": 65.3,
       "evidence_id": "nbs-2026q3-gdp-v1",
       "title": "三季度经济：增长与需求分项",
       "kind": "statistic",
@@ -1037,7 +1037,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 37.2,
+      "age_days": 37.3,
       "evidence_id": "nbs-202610-economy-v1",
       "title": "10月经济数据：工业增长，消费偏弱、投资下降",
       "kind": "statistic",
@@ -2264,7 +2264,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 28.9,
+      "age_days": 29.0,
       "evidence_id": "pbc-20261125-mlf-tender-plan-v1",
       "title": "央行预告11月25日8000亿元一年期MLF",
       "kind": "policy",
@@ -2624,7 +2624,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 26.1,
+      "age_days": 26.2,
       "evidence_id": "sc-20261127-capital-market-stability-v1",
       "title": "国常会部署资本市场投融资改革与稳市机制",
       "kind": "policy",
@@ -3192,7 +3192,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 22.2,
+      "age_days": 22.3,
       "evidence_id": "margin-20261130-first-day-v2",
       "title": "融资保证金新规首日三所融资余额增加572.65亿元",
       "kind": "statistic",
@@ -5158,7 +5158,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 13.5,
+      "age_days": 13.6,
       "evidence_id": "fed-20261209-target-range-v1",
       "title": "美联储加息25个基点至4.00%–4.25%",
       "kind": "policy",
@@ -5651,7 +5651,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 11.8,
+      "age_days": 11.9,
       "evidence_id": "pbc-20261211-cewc-implementation-v1",
       "title": "央行部署2027年货币政策及稳市工作",
       "kind": "policy",
@@ -6521,7 +6521,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 8.9,
+      "age_days": 9.0,
       "evidence_id": "csrc-20261214-cewc-capital-market-v2",
       "title": "证监会部署稳市、两项结构性工具与投融资改革",
       "kind": "policy",
@@ -6749,7 +6749,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 8.2,
+      "age_days": 8.3,
       "evidence_id": "nbs-20261215-economy-stat-v1",
       "title": "11月经济运行数据",
       "kind": "statistic",
@@ -6947,7 +6947,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 8.2,
+      "age_days": 8.3,
       "evidence_id": "nbs-20261215-property-investment-stat-v1",
       "title": "1—11月房地产开发与销售",
       "kind": "statistic",
@@ -8135,9 +8135,9 @@
     },
     {
       "date": "2026-12-23",
-      "available_at": "2026-12-23T15:48:57.774747+08:00",
-      "sha256": "07aaadc78a7a23eb453565f9f53619ebe04d5c1641e40bf54be5e0acc2b84631"
+      "available_at": "2026-12-23T16:12:12.042462+08:00",
+      "sha256": "2356e7bec5b93930141bd0f34a0f5e2ca0fc46fd65c014590fa8921082504771"
     }
   ],
-  "input_digest": "1dd8b859a08c1041a2be6c273b3410b2c83309f05d9522eb21eb26337bf4d92c"
+  "input_digest": "811555deb8e55475f5d9ea20c0467786b365ce375b28cd14ecc4635024fd7359"
 }
