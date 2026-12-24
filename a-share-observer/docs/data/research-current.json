@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-24T15:28:38.475211+00:00",
+  "generated_at": "2026-12-24T15:40:27.155657+00:00",
   "current": {
     "schema_version": 1,
     "model_version": "breadth-trend-v1",
@@ -6453,8 +6453,8 @@
       "forecast_id": "research-20261204T074921Z-7c475adbe7",
       "horizon": 20,
       "judgment": "abstain",
-      "due_date": null,
-      "status": "calendar_missing"
+      "due_date": "2027-01-04",
+      "status": "pending"
     },
     {
       "forecast_id": "research-20261207T074626Z-db34718a0d",
@@ -6474,8 +6474,8 @@
       "forecast_id": "research-20261207T074626Z-db34718a0d",
       "horizon": 20,
       "judgment": "abstain",
-      "due_date": null,
-      "status": "calendar_missing"
+      "due_date": "2027-01-05",
+      "status": "pending"
     },
     {
       "forecast_id": "research-20261208T074449Z-25a9adf194",
@@ -6495,8 +6495,8 @@
       "forecast_id": "research-20261208T074449Z-25a9adf194",
       "horizon": 20,
       "judgment": "abstain",
-      "due_date": null,
-      "status": "calendar_missing"
+      "due_date": "2027-01-06",
+      "status": "pending"
     },
     {
       "forecast_id": "research-20261209T074556Z-9389a92bce",
@@ -6846,7 +6846,7 @@
     }
   ],
   "background": {
-    "observed_at": "2026-12-24T15:28:38.475211+00:00",
+    "observed_at": "2026-12-24T15:40:27.155657+00:00",
     "items": [
       {
         "title": "三季度经济：增长与需求分项",
@@ -8345,6 +8345,20 @@
         },
         "data_date": "2026年12月17日召开；12月18日公开",
         "available_at": "2026-12-19T14:07:48.882562+00:00"
+      },
+      {
+        "title": "12月中旬生产资料价格：32种下降",
+        "fact": "50种重要生产资料15涨、32跌、3平；电解铜94941.7元/吨，旬环比−4.6%，铝锭19943.3元/吨，−9.7%；LNG−3.2%、柴油−3.1%、动力型磷酸铁锂+1.0%。",
+        "analysis": "工业品多数下降可能缓释部分下游成本，也可能反映需求偏弱；结合实际销量、采购及工业利润验证。",
+        "limitations": "流通价格不等同PPI、期货、日内现货报价或企业利润；仅描述本旬变化。",
+        "source_url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261223_1966146.html",
+        "evidence_id": "nbs-20261224-materials-v1",
+        "route": {
+          "page": "policy",
+          "anchor": "nbs-20261224-materials-v1"
+        },
+        "data_date": "2026年12月中旬，相比上旬",
+        "available_at": "2026-12-24T15:33:16Z"
       },
       {
         "title": "中国国债2年收益率",

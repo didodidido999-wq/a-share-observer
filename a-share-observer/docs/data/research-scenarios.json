@@ -2,7 +2,7 @@
   "schema_version": 1,
   "version": "cross-index-policy-research-v1.1",
   "kind": "scenario_research_not_scored_forecast",
-  "generated_at": "2026-12-24T15:28:40.947181+00:00",
+  "generated_at": "2026-12-24T15:40:29.789541+00:00",
   "data_date": "2026-12-24",
   "headline": "指数与市场宽度分化，暂不归为单边趋势",
   "scenario": "mixed",
@@ -8005,6 +8005,171 @@
         "interpretation": "看后续正式规则、适用范围和实施披露；不把会议建议计为已落地措施。",
         "limitations": "通报未公布新增规则、生效日期、资金承诺或实际交易。原网页只有公布日期。"
       }
+    },
+    {
+      "current_eligible": true,
+      "freshness": "current_review_window",
+      "age_days": 0.6,
+      "evidence_id": "nbs-20261224-materials-v1",
+      "title": "12月中旬生产资料价格：32种下降",
+      "kind": "statistic",
+      "fact": "50种重要生产资料15涨、32跌、3平；电解铜94941.7元/吨，旬环比−4.6%，铝锭19943.3元/吨，−9.7%；LNG−3.2%、柴油−3.1%、动力型磷酸铁锂+1.0%。",
+      "metrics": [
+        {
+          "name": "价格上涨品种",
+          "value": 15,
+          "unit": "种",
+          "basis": "50种监测产品"
+        },
+        {
+          "name": "价格下降品种",
+          "value": 32,
+          "unit": "种",
+          "basis": "50种监测产品"
+        },
+        {
+          "name": "价格持平品种",
+          "value": 3,
+          "unit": "种",
+          "basis": "50种监测产品"
+        },
+        {
+          "name": "电解铜旬环比",
+          "value": -4.6,
+          "unit": "%",
+          "basis": "1#"
+        },
+        {
+          "name": "铝锭旬环比",
+          "value": -9.7,
+          "unit": "%",
+          "basis": "A00"
+        },
+        {
+          "name": "电解铜价格",
+          "value": 94941.7,
+          "unit": "元/吨",
+          "basis": "1#"
+        },
+        {
+          "name": "铝锭价格",
+          "value": 19943.3,
+          "unit": "元/吨",
+          "basis": "A00"
+        },
+        {
+          "name": "LNG旬环比",
+          "value": -3.2,
+          "unit": "%",
+          "basis": "流通价格"
+        },
+        {
+          "name": "柴油旬环比",
+          "value": -3.1,
+          "unit": "%",
+          "basis": "0#国VI"
+        },
+        {
+          "name": "磷酸铁锂旬环比",
+          "value": 1.0,
+          "unit": "%",
+          "basis": "普通动力型"
+        }
+      ],
+      "role": "待研究证据",
+      "mechanism": "尚无经人工核验的具体传导规则。",
+      "scenario_effect": "只列为待研究，不自动改变方向。",
+      "counter_evidence": "未研究不等于中性或没有影响。",
+      "watch": "核实政策工具、覆盖对象、生效与执行。",
+      "source_url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261223_1966146.html",
+      "available_at": "2026-12-24T15:33:16Z",
+      "published_at": "2026-12-24T09:30:00+08:00",
+      "publication_precision": "datetime",
+      "period": "2026年12月中旬，相比上旬",
+      "route": {
+        "page": "policy",
+        "anchor": "nbs-20261224-materials-v1"
+      },
+      "evidence_snapshot": {
+        "revision": 1,
+        "supersedes": null,
+        "observed_at": "2026-12-24T15:33:16Z",
+        "available_at": "2026-12-24T15:33:16Z",
+        "id": "nbs-20261224-materials-v1",
+        "title": "12月中旬生产资料价格：32种下降",
+        "kind": "statistic",
+        "source_url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261223_1966146.html",
+        "source_name": "国家统计局",
+        "published_at": "2026-12-24T09:30:00+08:00",
+        "published_precision": "datetime",
+        "published_date": "2026-12-24",
+        "period": "2026年12月中旬，相比上旬",
+        "summary": "50种重要生产资料15涨、32跌、3平；电解铜94941.7元/吨，旬环比−4.6%，铝锭19943.3元/吨，−9.7%；LNG−3.2%、柴油−3.1%、动力型磷酸铁锂+1.0%。",
+        "metrics": [
+          {
+            "name": "价格上涨品种",
+            "value": 15,
+            "unit": "种",
+            "basis": "50种监测产品"
+          },
+          {
+            "name": "价格下降品种",
+            "value": 32,
+            "unit": "种",
+            "basis": "50种监测产品"
+          },
+          {
+            "name": "价格持平品种",
+            "value": 3,
+            "unit": "种",
+            "basis": "50种监测产品"
+          },
+          {
+            "name": "电解铜旬环比",
+            "value": -4.6,
+            "unit": "%",
+            "basis": "1#"
+          },
+          {
+            "name": "铝锭旬环比",
+            "value": -9.7,
+            "unit": "%",
+            "basis": "A00"
+          },
+          {
+            "name": "电解铜价格",
+            "value": 94941.7,
+            "unit": "元/吨",
+            "basis": "1#"
+          },
+          {
+            "name": "铝锭价格",
+            "value": 19943.3,
+            "unit": "元/吨",
+            "basis": "A00"
+          },
+          {
+            "name": "LNG旬环比",
+            "value": -3.2,
+            "unit": "%",
+            "basis": "流通价格"
+          },
+          {
+            "name": "柴油旬环比",
+            "value": -3.1,
+            "unit": "%",
+            "basis": "0#国VI"
+          },
+          {
+            "name": "磷酸铁锂旬环比",
+            "value": 1.0,
+            "unit": "%",
+            "basis": "普通动力型"
+          }
+        ],
+        "interpretation": "工业品多数下降可能缓释部分下游成本，也可能反映需求偏弱；结合实际销量、采购及工业利润验证。",
+        "limitations": "流通价格不等同PPI、期货、日内现货报价或企业利润；仅描述本旬变化。"
+      }
     }
   ],
   "scenarios": [
@@ -8139,5 +8304,5 @@
       "sha256": "46142eaf856fc9d2567ec2d24914588c6e4a49e1b0c2e28e2779671d65f27b89"
     }
   ],
-  "input_digest": "7a0bf91e4bc2b6c6642f389e36b872452ecf088fd0673439661c8fb1f9c35235"
+  "input_digest": "8e5a2f492da05509c210e55e8263aa4853116ad2e98fe205715cb2a10a79f30a"
 }
