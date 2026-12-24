@@ -12,3 +12,11 @@ test('kind switches all displayed groups and legacy metrics; old industry favori
 test('startup filters use model helper and report unknown evidence without changing header counts',async()=>{const{c,get}=await setup();let opts;c.SectorStartupModel.filterMembers=(m,t,end,o)=>{opts=o;return{members:t.members,pending:2};};get('startup-recent').value='3';get('startup-strong').checked=true;get('startup-not-up').checked=true;c.window.MarketScopeStartup.tab('sector');await c.window.MarketScopeStartup.render({state:{selected:'2026-11-17'}});assert.equal(opts.recentDays,3);assert.equal(opts.relativePositive,true);assert.equal(opts.notLimitUp,true);assert.match(text(get('startup-status')),/2 项股板块记录筛选证据不足/);assert.match(text(get('startup-matrix')),/≥1/);});
 
 test("inactive table filters stay hidden despite flex control styling",()=>{const css=fs.readFileSync(new URL("../docs/sector-startup.css",import.meta.url),"utf8");assert.match(css,/\.startup-controls \.startup-table-control\[hidden\]\s*\{\s*display:\s*none/);});
+
+test('packed startup response is decoded before evaluation and rendered',async()=>{
+ let decoded=false;const packed={...model,transfer_encoding:'member-dictionary-v1'};
+ const {c,get}=await setup(async()=>({ok:true,arrayBuffer:async()=>new TextEncoder().encode(JSON.stringify(packed)).buffer}));
+ c.SectorStartupModel.decodeTransfer=input=>{assert.equal(input.transfer_encoding,'member-dictionary-v1');decoded=true;return model;};
+ c.SectorStartupModel.evaluate=input=>{assert.equal(input,model);return model;};
+ c.window.MarketScopeStartup.tab('sector');await c.window.MarketScopeStartup.render({state:{selected:'2026-11-17'}});assert.equal(decoded,true);assert.match(text(get('startup-matrix')),/行业甲/);
+});
