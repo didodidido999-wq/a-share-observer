@@ -1338,6 +1338,24 @@
       "source_title": "广田集团第二期回购股份首次回购暨进展公告（2026-053）",
       "note": "12月17日第二期方案首次集中竞价回购76,405,800股，占总股本2.04%，成交0.96至1.00元/股。公告明细表列75,472,239.40元（不含费用），原文确认本笔为公司自有资金，不作回购专项贷款执行或宽基资金入市的证据；二期成交不与一期重复计算。公告落款12月18日，精确公开时刻未核验。",
       "status": "verified"
+    },
+    {
+      "id": "600807-20261224-bank-account-freeze-risk-warning-v1",
+      "revision": 1,
+      "supersedes": null,
+      "code": "600807.SH",
+      "kind": "event",
+      "metric_id": "other_risk_warning",
+      "value": null,
+      "unit": "",
+      "data_date": "2026-12-24",
+      "document_date": "2026-12-24",
+      "published_at": null,
+      "observed_at": "2026-12-24T07:50:13.170654+00:00",
+      "source_url": "https://static.cninfo.com.cn/finalpage/2026-12-24/1225741964.PDF",
+      "source_title": "济高发展 临2026-047：关于实施其他风险警示暨停牌的公告",
+      "note": "发行人披露公司银行账户累计冻结67,097.89万元，占最近一期经审计货币资金余额82.41%；公告载明12月24日停牌一天，拟自12月25日复牌并实施其他风险警示，简称ST高发。不是退市决定；复牌实际发生情况尚待核验。精确公布时刻未核验。",
+      "status": "verified"
     }
   ],
   "catalog": [
