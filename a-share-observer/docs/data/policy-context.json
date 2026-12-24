@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-19T14:07:48.882562+00:00",
+  "checked_at": "2026-12-24T15:33:16Z",
   "records": [
     {
       "id": "nbs-2026q3-gdp-v1",
@@ -3765,6 +3765,106 @@
       "metrics": [],
       "interpretation": "看后续正式规则、适用范围和实施披露；不把会议建议计为已落地措施。",
       "limitations": "通报未公布新增规则、生效日期、资金承诺或实际交易。原网页只有公布日期。"
+    },
+    {
+      "revision": 1,
+      "supersedes": null,
+      "observed_at": "2026-12-24T15:33:16Z",
+      "available_at": "2026-12-24T15:33:16Z",
+      "id": "nbs-20261224-materials-v1",
+      "title": "12月中旬生产资料价格：32种下降",
+      "kind": "statistic",
+      "source_url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261223_1966146.html",
+      "source_name": "国家统计局",
+      "published_at": "2026-12-24T09:30:00+08:00",
+      "published_precision": "datetime",
+      "published_date": "2026-12-24",
+      "period": "2026年12月中旬，相比上旬",
+      "summary": "50种重要生产资料15涨、32跌、3平；电解铜94941.7元/吨，旬环比−4.6%，铝锭19943.3元/吨，−9.7%；LNG−3.2%、柴油−3.1%、动力型磷酸铁锂+1.0%。",
+      "metrics": [
+        {
+          "name": "价格上涨品种",
+          "value": 15,
+          "unit": "种",
+          "basis": "50种监测产品"
+        },
+        {
+          "name": "价格下降品种",
+          "value": 32,
+          "unit": "种",
+          "basis": "50种监测产品"
+        },
+        {
+          "name": "价格持平品种",
+          "value": 3,
+          "unit": "种",
+          "basis": "50种监测产品"
+        },
+        {
+          "name": "电解铜旬环比",
+          "value": -4.6,
+          "unit": "%",
+          "basis": "1#"
+        },
+        {
+          "name": "铝锭旬环比",
+          "value": -9.7,
+          "unit": "%",
+          "basis": "A00"
+        },
+        {
+          "name": "电解铜价格",
+          "value": 94941.7,
+          "unit": "元/吨",
+          "basis": "1#"
+        },
+        {
+          "name": "铝锭价格",
+          "value": 19943.3,
+          "unit": "元/吨",
+          "basis": "A00"
+        },
+        {
+          "name": "LNG旬环比",
+          "value": -3.2,
+          "unit": "%",
+          "basis": "流通价格"
+        },
+        {
+          "name": "柴油旬环比",
+          "value": -3.1,
+          "unit": "%",
+          "basis": "0#国VI"
+        },
+        {
+          "name": "磷酸铁锂旬环比",
+          "value": 1.0,
+          "unit": "%",
+          "basis": "普通动力型"
+        }
+      ],
+      "interpretation": "工业品多数下降可能缓释部分下游成本，也可能反映需求偏弱；结合实际销量、采购及工业利润验证。",
+      "limitations": "流通价格不等同PPI、期货、日内现货报价或企业利润；仅描述本旬变化。"
+    },
+    {
+      "revision": 1,
+      "supersedes": null,
+      "observed_at": "2026-12-24T15:33:16Z",
+      "available_at": "2026-12-25T00:00:00+08:00",
+      "id": "csrc-pbc-20261224-coordination-v1",
+      "title": "央行与证监会会谈：优化中央汇金类平准基金功能",
+      "kind": "policy",
+      "source_url": "https://www.csrc.gov.cn/csrc/c100028/c7679746/content.shtml",
+      "source_name": "中国证监会（来源：中国人民银行）",
+      "published_at": null,
+      "published_precision": "date",
+      "published_date": "2026-12-24",
+      "availability_boundary": "2026-12-25T00:00:00+08:00",
+      "period": "2026年12月24日会谈",
+      "summary": "潘功胜与吴清会谈，讨论更好利用支持资本市场的两项工具、优化中央汇金类平准基金功能、充足流动性保障、稳市机制、资本市场改革和债券互联互通与监管协调。",
+      "metrics": [],
+      "interpretation": "属于稳市工具与监管协调的政策方向证据；后续跟踪正式规则、适用条件及实名执行主体实际交易披露。",
+      "limitations": "通报没有新增买入金额、标的、执行日或已完成净买入的确认；仅有公开日期，不虚构具体发布时间。"
     }
   ],
   "events": [
@@ -4145,6 +4245,60 @@
       "warning": "经国家统计局原文核验；不填无可靠来源的一致预期。",
       "revision": 2,
       "supersedes": "nbs-20261215-70city-home-prices-v1"
+    },
+    {
+      "revision": 1,
+      "supersedes": null,
+      "observed_at": "2026-12-24T15:33:16Z",
+      "available_at": "2026-12-24T15:33:16Z",
+      "id": "nbs-20261224-materials-event-v1",
+      "title": "12月中旬流通领域重要生产资料价格",
+      "scheduled_at": "2026-12-24T09:30:00+08:00",
+      "timezone": "Asia/Shanghai",
+      "announced_at": "2025-12-25T09:30:00+08:00",
+      "source_url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261223_1966146.html",
+      "status": "released",
+      "plan": "核对主要原材料旬价变化。",
+      "result": "50种监测产品15涨32跌3平；铜−4.6%、铝−9.7%。",
+      "result_published_at": "2026-12-24T09:30:00+08:00",
+      "consensus": null,
+      "warning": "年度日程为初步计划；以正式结果与实际披露时间核验，不填未经核实的一致预期。"
+    },
+    {
+      "revision": 1,
+      "supersedes": null,
+      "observed_at": "2026-12-24T15:33:16Z",
+      "available_at": "2026-12-24T15:33:16Z",
+      "id": "nbs-20261227-profits-v1",
+      "title": "11月工业经济效益月度报告",
+      "scheduled_at": "2026-12-27T09:30:00+08:00",
+      "timezone": "Asia/Shanghai",
+      "announced_at": "2025-12-25T09:30:00+08:00",
+      "source_url": "https://www.stats.gov.cn/xw/tjxw/tzgg/202512/t20251224_1962137.html",
+      "status": "scheduled",
+      "plan": "核对工业利润分行业、累计与当月口径。",
+      "result": null,
+      "result_published_at": null,
+      "consensus": null,
+      "warning": "年度日程为初步计划；以正式结果与实际披露时间核验，不填未经核实的一致预期。"
+    },
+    {
+      "revision": 1,
+      "supersedes": null,
+      "observed_at": "2026-12-24T15:33:16Z",
+      "available_at": "2026-12-24T15:33:16Z",
+      "id": "nbs-20261231-pmi-v1",
+      "title": "12月采购经理指数",
+      "scheduled_at": "2026-12-31T09:30:00+08:00",
+      "timezone": "Asia/Shanghai",
+      "announced_at": "2025-12-25T09:30:00+08:00",
+      "source_url": "https://www.stats.gov.cn/xw/tjxw/tzgg/202512/t20251224_1962137.html",
+      "status": "scheduled",
+      "plan": "核对制造业、非制造业及综合PMI和供需分项。",
+      "result": null,
+      "result_published_at": null,
+      "consensus": null,
+      "warning": "年度日程为初步计划；以正式结果与实际披露时间核验，不填未经核实的一致预期。"
     }
   ],
   "watchlist": [
