@@ -2,7 +2,7 @@
   "schema_version": 1,
   "version": "cross-index-policy-research-v1.1",
   "kind": "scenario_research_not_scored_forecast",
-  "generated_at": "2026-12-24T15:01:59.281034+00:00",
+  "generated_at": "2026-12-24T15:13:41.627197+00:00",
   "data_date": "2026-12-24",
   "headline": "指数与市场宽度分化，暂不归为单边趋势",
   "scenario": "mixed",
@@ -432,7 +432,7 @@
     {
       "current_eligible": false,
       "freshness": "background_only",
-      "age_days": 66.5,
+      "age_days": 66.6,
       "evidence_id": "nbs-2026q3-gdp-v1",
       "title": "三季度经济：增长与需求分项",
       "kind": "statistic",
@@ -1037,7 +1037,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 38.5,
+      "age_days": 38.6,
       "evidence_id": "nbs-202610-economy-v1",
       "title": "10月经济数据：工业增长，消费偏弱、投资下降",
       "kind": "statistic",
@@ -2624,7 +2624,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 27.4,
+      "age_days": 27.5,
       "evidence_id": "sc-20261127-capital-market-stability-v1",
       "title": "国常会部署资本市场投融资改革与稳市机制",
       "kind": "policy",
@@ -3192,7 +3192,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 23.5,
+      "age_days": 23.6,
       "evidence_id": "margin-20261130-first-day-v2",
       "title": "融资保证金新规首日三所融资余额增加572.65亿元",
       "kind": "statistic",
@@ -5651,7 +5651,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 13.1,
+      "age_days": 13.2,
       "evidence_id": "pbc-20261211-cewc-implementation-v1",
       "title": "央行部署2027年货币政策及稳市工作",
       "kind": "policy",
@@ -6749,7 +6749,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 9.5,
+      "age_days": 9.6,
       "evidence_id": "nbs-20261215-economy-stat-v1",
       "title": "11月经济运行数据",
       "kind": "statistic",
@@ -6947,7 +6947,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 9.5,
+      "age_days": 9.6,
       "evidence_id": "nbs-20261215-property-investment-stat-v1",
       "title": "1—11月房地产开发与销售",
       "kind": "statistic",
@@ -8139,5 +8139,5 @@
       "sha256": "46142eaf856fc9d2567ec2d24914588c6e4a49e1b0c2e28e2779671d65f27b89"
     }
   ],
-  "input_digest": "dc5dab6249c469decbf851b58a6aa8ce8056cbb5ed520331ede0d60971ce8ad3"
+  "input_digest": "0b01deeb3782143cc6bf31dcee57f422de83738cf8507e58186dfc54568ce26d"
 }
