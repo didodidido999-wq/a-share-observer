@@ -151,5 +151,23 @@ function filterMembers(model,sector,end,{recentDays=0,relativePositive=false,not
  }
  return {members,pending,total:candidates.length};
 }
-root.SectorStartupModel={prepare,evaluate,evaluateStock,build:(input,options={})=>evaluate(prepare(input,options),options),membersAt,performance,filterMembers,limitMembersAt};
+// Transfer-only dictionary for repeated admission metadata. The full model is
+// restored before evaluation; no dates, records, nulls or price precision are dropped.
+const transferEncoding='member-dictionary-v1';
+function encodeTransfer(base){
+ const fields=[...new Set(base.industries.flatMap(t=>t.limit_members.flatMap(m=>Object.keys(m))))].sort(),strings=[],lookup=new Map();
+ const intern=v=>{if(v===null)return null;if(typeof v!=='string')throw Error('Unrecognized admission metadata type');if(!lookup.has(v)){lookup.set(v,strings.length);strings.push(v);}return lookup.get(v);};
+ const industries=base.industries.map(t=>({...t,limit_members:t.limit_members.map(m=>fields.map(k=>Object.hasOwn(m,k)?intern(m[k]):-1))}));
+ return {...base,industries,transfer_encoding:transferEncoding,member_dictionary:{fields,strings}};
+}
+function decodeTransfer(packed){
+ if(!packed?.transfer_encoding)return packed; // legacy indices remain readable
+ if(packed.transfer_encoding!==transferEncoding)throw Error('Unknown startup transfer encoding');
+ const {fields,strings}=packed.member_dictionary||{};
+ if(!Array.isArray(fields)||!fields.every(k=>typeof k==='string')||new Set(fields).size!==fields.length||!Array.isArray(strings)||!strings.every(v=>typeof v==='string'))throw Error('Invalid admission dictionary');
+ const {transfer_encoding,member_dictionary,...base}=packed;
+ const decode=row=>{if(!Array.isArray(row)||row.length!==fields.length)throw Error('Invalid admission row');return Object.fromEntries(row.flatMap((v,i)=>{if(v===-1)return [];if(v===null)return [[fields[i],null]];if(!Number.isInteger(v)||v<0||v>=strings.length)throw Error('Invalid admission dictionary reference');return [[fields[i],strings[v]]];}));};
+ return {...base,industries:base.industries.map(t=>({...t,limit_members:t.limit_members.map(decode)}))};
+}
+root.SectorStartupModel={prepare,evaluate,evaluateStock,encodeTransfer,decodeTransfer,build:(input,options={})=>evaluate(prepare(input,options),options),membersAt,performance,filterMembers,limitMembersAt};
 })(globalThis);
