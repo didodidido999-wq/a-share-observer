@@ -2,7 +2,7 @@
   "schema_version": 1,
   "version": "cross-index-policy-research-v1.1",
   "kind": "scenario_research_not_scored_forecast",
-  "generated_at": "2026-12-26T15:19:01.496742+00:00",
+  "generated_at": "2026-12-26T15:31:26.195049+00:00",
   "data_date": "2026-12-25",
   "headline": "权重相对抗跌，市场多数股票仍承压",
   "scenario": "defensive_divergence",
@@ -5158,7 +5158,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 16.8,
+      "age_days": 16.9,
       "evidence_id": "fed-20261209-target-range-v1",
       "title": "美联储加息25个基点至4.00%–4.25%",
       "kind": "policy",
@@ -6521,7 +6521,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 12.2,
+      "age_days": 12.3,
       "evidence_id": "csrc-20261214-cewc-capital-market-v2",
       "title": "证监会部署稳市、两项结构性工具与投融资改革",
       "kind": "policy",
@@ -8348,5 +8348,5 @@
       "sha256": "2ff8bfda5671a43d3ba9d8e3c2af1555527f312a8e07156405d688c79aade15c"
     }
   ],
-  "input_digest": "e321e6b9f961b8aaecc089069be5931c1725c16e5e8ce2e990701d9b1d138573"
+  "input_digest": "973702328a99c0823ea9f47d2474d62a4b7118837c2b2317beea56a36c81b553"
 }
