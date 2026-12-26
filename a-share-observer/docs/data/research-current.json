@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-25T16:44:54.588282+00:00",
+  "generated_at": "2026-12-26T15:18:57.741489+00:00",
   "current": {
     "schema_version": 1,
     "model_version": "breadth-trend-v1",
@@ -7056,7 +7056,7 @@
     }
   ],
   "background": {
-    "observed_at": "2026-12-25T16:44:54.588282+00:00",
+    "observed_at": "2026-12-26T15:18:57.741489+00:00",
     "items": [
       {
         "title": "三季度经济：增长与需求分项",
@@ -8586,11 +8586,11 @@
       },
       {
         "title": "中国国债2年收益率",
-        "fact": "1.1195%",
+        "fact": "1.121%",
         "analysis": "资金价格影响估值折现及融资成本；利率下行也可能反映需求偏弱，不能单向解释为股市利好。",
         "limitations": "短历史、公布时刻未核验；仅当前背景，不纳入方向规则或历史14:45回放。",
         "source_url": "https://data.eastmoney.com/cjsj/zmgzsyl.html",
-        "data_date": "2026-12-24",
+        "data_date": "2026-12-25",
         "route": {
           "page": "macro",
           "anchor": "risk-macro-section"
@@ -8598,11 +8598,11 @@
       },
       {
         "title": "中国国债10年收益率",
-        "fact": "1.5367%",
+        "fact": "1.5497%",
         "analysis": "资金价格影响估值折现及融资成本；利率下行也可能反映需求偏弱，不能单向解释为股市利好。",
         "limitations": "短历史、公布时刻未核验；仅当前背景，不纳入方向规则或历史14:45回放。",
         "source_url": "https://data.eastmoney.com/cjsj/zmgzsyl.html",
-        "data_date": "2026-12-24",
+        "data_date": "2026-12-25",
         "route": {
           "page": "macro",
           "anchor": "risk-macro-section"
@@ -8614,7 +8614,7 @@
         "analysis": "资金价格影响估值折现及融资成本；利率下行也可能反映需求偏弱，不能单向解释为股市利好。",
         "limitations": "短历史、公布时刻未核验；仅当前背景，不纳入方向规则或历史14:45回放。",
         "source_url": "https://data.eastmoney.com/shibor/shibor.aspx",
-        "data_date": "2026-12-24",
+        "data_date": "2026-12-25",
         "route": {
           "page": "macro",
           "anchor": "risk-macro-section"
@@ -8622,11 +8622,11 @@
       },
       {
         "title": "Shibor1周",
-        "fact": "1.26%",
+        "fact": "1.2905%",
         "analysis": "资金价格影响估值折现及融资成本；利率下行也可能反映需求偏弱，不能单向解释为股市利好。",
         "limitations": "短历史、公布时刻未核验；仅当前背景，不纳入方向规则或历史14:45回放。",
         "source_url": "https://data.eastmoney.com/shibor/shibor.aspx",
-        "data_date": "2026-12-24",
+        "data_date": "2026-12-25",
         "route": {
           "page": "macro",
           "anchor": "risk-macro-section"
