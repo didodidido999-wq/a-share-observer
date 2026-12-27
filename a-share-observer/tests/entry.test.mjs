@@ -12,21 +12,24 @@ const hex = n => randomBytes(n).toString('hex');
 // Only replace the storage import. Exercise the same Request/Response code as production.
 const mock = `
 const stores = new Map();
+export const io = {get:0,list:0,set:0};
 function getStore({name}) {
   if (!stores.has(name)) stores.set(name, new Map());
   const store = stores.get(name);
   return {
     async get(k, {type}) {
+      io.get++;
       const data = store.get(k);
       if (data === undefined) return null;
       if (type === 'arrayBuffer') return data.slice(0);
       const text = new TextDecoder().decode(data);
       return type === 'text' ? text : JSON.parse(text);
     },
-    async set(k, bytes) { store.set(k, bytes.slice(0)); },
-    async setJSON(k, data) { store.set(k, new TextEncoder().encode(JSON.stringify(data)).buffer); },
+    async set(k, bytes) { io.set++;store.set(k, bytes.slice(0)); },
+    async setJSON(k, data) { io.set++;store.set(k, new TextEncoder().encode(JSON.stringify(data)).buffer); },
     async list({prefix}) {
-      return { blobs: [...store.keys()].filter(k => k.startsWith(prefix)).map(key => ({key})) };
+      io.list++;
+      return { blobs: [...store.keys()].filter(k => k.startsWith(prefix)).slice(0,2).map(key => ({key})) };
     }
   };
 }
@@ -35,9 +38,10 @@ function getStore({name}) {
 async function fixture() {
   assert.match(source, blobImport);
   const module = Buffer.from(source.replace(blobImport, mock)).toString('base64');
-  const {onRequest} = await import('data:text/javascript;base64,' + module + '#' + hex(6));
+  const {onRequest,io} = await import('data:text/javascript;base64,' + module + '#' + hex(6));
   const config = {admin: hex(32), secret: hex(32)};
-  const env = {MD_CONFIG: JSON.stringify(config)};
+  const publisher={authorization:'Bearer '+hex(32)};
+  const env = {MD_CONFIG: JSON.stringify(config),MD_PUBLISH_TOKEN:publisher.authorization.slice(7)};
   const origin = 'https://example.invalid';
   const admin = {authorization: 'Bearer ' + config.admin};
 
@@ -63,7 +67,13 @@ async function fixture() {
     const set = login.headers.get('set-cookie');
     for (const attr of ['Secure', 'HttpOnly', 'SameSite=Strict']) assert.ok(set.includes(attr));
     const headers = {cookie: set.split(';')[0]};
-    return {id, get: route => call(route, {headers}), async save(value) {
+    async function post(route, body, session) {
+      const html = await (await call('view',{headers})).text();
+      const token = session ?? html.match(/window\.MD_SESSION\s*=\s*"([^"]+)"/)?.[1];
+      assert.ok(token);
+      return call(route,{method:'POST',headers:{...headers,'X-MD-Session':token},body});
+    }
+    return {id, post, head:route=>call(route,{method:'HEAD',headers}), get: route => call(route, {headers}), async save(value) {
       const html = await (await call('view', {headers})).text();
       const sid = html.match(/window\.MD_SESSION\s*=\s*"([^"]+)"/)?.[1];
       assert.ok(sid);
@@ -73,25 +83,42 @@ async function fixture() {
     }};
   }
 
-  async function publish() {
+  const stage = async (release, name, content) => {
+    const body=Buffer.from(content);
+    const sha=createHash('sha256').update(body).digest('hex');
+    const response=await call('admin/stage/'+release+'/'+name,
+        {method:'PUT',headers:{...admin,'x-content-sha256':sha},body});
+    const receipt=response.ok?(await response.clone().json()).receipt:undefined;
+    return {response,record:{sha,size:body.length},receipt};
+  };
+  const activate = ({release, manifest, previous, macro, receipts}) =>
+    call('admin/activate', {headers:admin,body:{release,manifest,previous,macro,receipts}});
+  const restore = (release,previous) => call('admin/restore',{headers:admin,body:{release,previous}});
+  const status = async () => (await call('admin/status',{headers:admin})).json();
+  async function publish({previous, readers, pending=false, signed=!!previous}={}) {
     const release = 'r20261225-' + hex(6);
     const manifest = {};
-    const assets = {'quotes-00.bin': hex(20), 'cycle-00.bin': hex(20)};
+    const receipts = signed ? {} : undefined;
+    const assets = previous ? Object.fromEntries([
+      'brief-00.bin','hot-00.bin','snap-00.bin','groups-00.bin','recent-00.bin',
+      'k-000.bin','k-001.bin','scan-00.bin'
+    ].map(file=>[file,hex(20)])) : {'quotes-00.bin':hex(20),'cycle-00.bin':hex(20)};
+    if (readers) assets['macro-00.bin']=hex(20);
     const files = {...assets, 'index.html': '<html><head><!--MD_SESSION--></head><body>table</body></html>',
       'guide.html': 'guide', 'quotes-01.bin': 'unlisted'};
     for (const [name, content] of Object.entries(files)) {
-      const body = Buffer.from(content);
-      const sha = createHash('sha256').update(body).digest('hex');
-      const r = await call('admin/stage/' + release + '/' + name,
-        {method: 'PUT', headers: {...admin, 'x-content-sha256': sha}, body});
-      assert.equal(r.status, 200);
-      if (name !== 'quotes-01.bin') manifest[name] = {sha, size: body.length};
+      const {response,record,receipt}=await stage(release,name,content);
+      assert.equal(response.status,200);
+      if(name==='quotes-01.bin')continue;
+      manifest[name]=record;
+      if(signed)receipts[name]=receipt;
     }
-    const activation = await call('admin/activate', {headers: admin, body: {release, manifest}});
-    assert.equal(activation.status, 200);
-    return {release, assets};
+    const macro=readers?{readers, meta:{schema:1,sha256:hex(32),r5:hex(32),marks:{notes:[],symbols:[]}}}:undefined;
+    const rc={release,manifest,assets,previous,macro,receipts};
+    if(!pending)assert.equal((await activate(rc)).status,200);
+    return rc;
   }
-  return {user, publish};
+  return {user,publish,activate,stage,restore,status,call,io,publisher};
 }
 
 function noStore(response) {
@@ -149,4 +176,238 @@ test('rotating a login invalidates the previous session and preserves preference
   const view = await next.get('view');
   assert.equal(view.status, 200);
   assert.ok((await view.text()).includes(saved));
+});
+
+const bookmarks=['MarketDesk.macro.v1.symbols','MarketDesk.macro.v1.notes'];
+const asset=(r,n='macro-00.bin')=>'assets/'+r.release+'/'+n;
+const page=async user=>{const res=await user.get('view');assert.equal(res.status,200);noStore(res);return res.text()};
+async function expectMacro(person,rc,allowed) {
+ const html=await page(person);
+ assert.ok(html.includes(rc.release));
+ assert.equal(html.includes('window.MD_MACRO_META='),allowed);
+ assert.equal(html.includes('macro-00.bin'),allowed);
+ if(rc.macro)assert.equal(html.includes(rc.macro.meta.sha256),allowed);
+ const [get,head]=await Promise.all([person.get(asset(rc)),person.head(asset(rc))]);
+ for(const r of [get,head]){
+   noStore(r);
+   assert.equal(r.status,allowed?200:404);
+ }
+ if(allowed)assert.equal((await head.arrayBuffer()).byteLength,0);
+ else assert.ok(!(await head.text()).includes(rc.assets["macro-00.bin"]));
+ if(allowed)assert.equal(await get.text(),rc.assets['macro-00.bin']);
+ else assert.ok(!(await get.text()).includes(rc.assets['macro-00.bin']));
+}
+
+test('limited macro audience gets metadata, payload and writable personal bookmarks only on the active release',async()=>{
+ const {user,publish,call}=await fixture();
+ const a=await user(),b=await user();
+ const base=await publish();
+ const draft=await publish({previous:base.release,readers:[a.id]});
+ await Promise.all([expectMacro(a,draft,true),expectMacro(b,draft,false)]);
+ assert.equal((await call(asset(draft))).status,401);
+ const flags=bookmarks.map(()=>hex(16));
+ for(const [i,key] of bookmarks.entries()){
+   assert.equal((await a.post('prefs',{key,value:flags[i]})).status,200);
+   assert.equal((await b.post('prefs',{key,value:hex(16)})).status,401);
+ }
+ const [own,other]=await Promise.all([page(a),page(b)]);
+ for(const flag of flags){assert.ok(own.includes(flag));assert.ok(!other.includes(flag))}
+ assert.ok(!own.includes(b.id));assert.ok(!other.includes(a.id));
+});
+
+test('all authenticated readers see same macro data, private notes still differ and are hidden on rollback',async()=>{
+ const {user,publish,restore}=await fixture();
+ const a=await user(),b=await user();
+ const base=await publish();
+ const one=await publish({previous:base.release,readers:'all'});
+ await Promise.all([expectMacro(a,one,true),expectMacro(b,one,true)]);
+ const flags=[hex(16),hex(16)];
+ for(const [i,p] of [a,b].entries())assert.equal((await p.post('prefs',{key:bookmarks[1],value:flags[i]})).status,200);
+ for(const [i,p] of [a,b].entries()){
+   const html=await page(p);
+   assert.ok(html.includes(flags[i]));assert.ok(!html.includes(flags[1-i]));
+ }
+ const two=await publish({previous:one.release,readers:[b.id]});
+ await Promise.all([expectMacro(a,two,false),expectMacro(b,two,true)]);
+ assert.ok(!(await page(a)).includes(flags[0]));
+ for(const p of [a,b]){
+   assert.equal((await p.get(asset(one))).status,404);
+   assert.equal((await p.get(asset(one,'snap-00.bin'))).status,200);
+ }
+ assert.equal((await a.post('prefs',{key:bookmarks[1],value:hex(9)})).status,401);
+ assert.equal((await restore(base.release,two.release)).status,200);
+ await Promise.all([expectMacro(a,base,false),expectMacro(b,base,false)]);
+ assert.equal((await b.get(asset(two))).status,404);
+ assert.equal((await b.post('prefs',{key:bookmarks[1],value:hex(9)})).status,401);
+ assert.ok(!(await page(b)).includes(flags[1]));
+ assert.equal((await restore(two.release,base.release)).status,200);
+ await Promise.all([expectMacro(a,two,false),expectMacro(b,two,true)]);
+ assert.ok((await page(b)).includes(flags[1]));
+ assert.equal((await restore(one.release,two.release)).status,200);
+ assert.ok((await page(a)).includes(flags[0]));
+});
+
+test('logout expires the browser cookie and following requests without it lose access',async()=>{
+ const {call,publish,user}=await fixture();
+ const base=await publish();
+ const current=await publish({previous:base.release,readers:'all'});
+ const person=await user();
+ assert.notEqual((await person.post('logout',undefined,hex(24))).status,200);
+ const result=await person.post('logout');
+ assert.equal(result.status,200);noStore(result);
+ const cookie=result.headers.get('set-cookie');
+ assert.match(cookie,/^md_session=; /);
+ assert.match(cookie,/Max-Age=0/);
+ assert.match(cookie,/HttpOnly/);
+ assert.equal((await call('view')).status,303);
+ for(const file of ['macro-00.bin','brief-00.bin','k-000.bin']){
+   assert.equal((await call(asset(current,file))).status,401);
+ }
+});
+
+test('only published immutable releases can be served or restored; truncated two-item lists still activate complete builds',async()=>{
+ const {user,publish,activate,restore,stage,status,call}=await fixture();
+ const a=await user();
+ const base=await publish();
+ const next=await publish({previous:base.release,readers:[a.id],pending:true,signed:false});
+ for(const file of Object.keys(next.assets))assert.equal((await a.get(asset(next,file))).status,404);
+ assert.equal((await restore(next.release,base.release)).status,404);
+ assert.equal((await call('admin/activate',{body:next})).status,401);
+ assert.equal((await call('admin/restore',{body:{release:next.release,previous:base.release}})).status,401);
+ assert.equal((await a.post('admin/restore',{release:next.release,previous:base.release})).status,401);
+ assert.equal((await call('admin/status')).status,401);
+ const changed={...next.manifest};
+ delete changed['recent-00.bin'];
+ assert.equal((await activate({...next,manifest:changed})).status,400);
+ const incomplete={...next.manifest,'k-002.bin':{sha:hex(32),size:1}};
+ assert.equal((await activate({...next,manifest:incomplete})).status,409);
+ const invalid={...next.manifest,'k-000.bin':{sha:hex(32),size:1}};
+ assert.equal((await activate({...next,manifest:invalid})).status,409);
+ for(const readers of [[],[hex(24)],'everyone',null]){
+   assert.equal((await activate({...next,macro:{...next.macro,readers}})).status,400);
+ }
+ assert.equal((await status()).current.release,base.release);
+ assert.equal((await activate(next)).status,200);
+ assert.equal((await status()).current.release,next.release);
+ assert.equal((await activate(next)).status,409);
+ assert.equal((await stage(next.release,'k-000.bin',hex(4))).response.status,409);
+ for(const [file,bytes] of Object.entries(next.assets)){
+   const r=await a.get(asset(next,file));
+   assert.equal(r.status,200);assert.equal(await r.text(),bytes);
+ }
+ assert.equal((await a.get(asset(next,'quotes-01.bin'))).status,404);
+});
+
+test('a stale previous release cannot replace the current release during activation or rollback',async()=>{
+ const {publish,activate,restore,status}=await fixture();
+ const old=await publish();
+ const stale=await publish({previous:old.release,pending:true});
+ const active=await publish({previous:old.release,readers:'all'});
+ assert.equal((await activate(stale)).status,409);
+ assert.equal((await restore(old.release,old.release)).status,409);
+ assert.equal((await status()).current.release,active.release);
+ assert.equal((await activate({...stale,previous:active.release})).status,200);
+ assert.equal((await restore(active.release,old.release)).status,409);
+ assert.equal((await status()).current.release,stale.release);
+});
+
+test('two simultaneous activations against the same revision must not both succeed in one worker',async()=>{
+ const {publish,activate,status}=await fixture();
+ const base=await publish();
+ const drafts=await Promise.all([true,false].map(()=>publish({previous:base.release,pending:true})));
+ const replies=await Promise.all(drafts.map(activate));
+ assert.deepEqual(replies.map(r=>r.status).sort(),[200,409]);
+ assert.equal((await status()).current.release,drafts[replies.findIndex(r=>r.ok)].release);
+});
+
+test('concurrent restores to a classic or on-demand release have one winner in the same worker',async()=>{
+ const {publish,restore,status}=await fixture();
+ const classic=await publish();
+ const lazy=await publish({previous:classic.release,readers:'all'});
+ const current=await publish({previous:lazy.release});
+ const targets=[classic,lazy];
+ const replies=await Promise.all(targets.map(r=>restore(r.release,current.release)));
+ assert.deepEqual(replies.map(r=>r.status).sort(),[200,409]);
+ assert.equal((await status()).current.release,targets[replies.findIndex(r=>r.ok)].release);
+});
+
+test('a credential update preserves personal macro selections and blocks the previous login across release types',async()=>{
+ const {user,publish}=await fixture();
+ const classic=await publish(),a=await user();
+ const lazy=await publish({previous:classic.release,readers:[a.id]});
+ const note=hex(16);
+ assert.equal((await a.post('prefs',{key:bookmarks[1],value:note})).status,200);
+ const next=await user(a);
+ for(const link of [asset(classic,'quotes-00.bin'),asset(lazy),asset(lazy,'brief-00.bin'),'guide']){
+   assert.equal((await a.get(link)).status,401);
+   assert.equal((await next.get(link)).status,200);
+ }
+ assert.equal((await a.get('view')).status,303);
+ assert.ok((await page(next)).includes(note));
+});
+
+test('stage retries are idempotent and receipts are bound to one exact draft, file and byte count', async()=>{
+ const {publish,activate,stage,status,user}=await fixture();
+ const a=await user();
+ const base=await publish();
+ const r=await publish({previous:base.release,pending:true,readers:[a.id]});
+ const file='k-000.bin',name='k-001.bin',v=r.assets[file];
+ const retry=await stage(r.release,file,v);
+ assert.equal(retry.response.status,200);
+ assert.match(retry.receipt,/^[a-f0-9]{64}$/);
+ assert.equal(retry.receipt,r.receipts[file]);
+ assert.equal((await stage(r.release,file,hex(20))).response.status,409);
+ const other=await stage('r20261225-'+hex(6),file,v);
+ const wrongName=await stage(r.release,'k-002.bin',v);
+ const map=r.receipts;
+ for(const receipts of [null,[],{}, {...map,[name]:undefined},{...map,[file]:hex(32)},
+   {...map,[file]:other.receipt},{...map,[file]:wrongName.receipt},{...map,'k-002.bin':wrongName.receipt}]){
+   assert.equal((await activate({...r,receipts})).status,409);
+ }
+ for(const record of [{...r.manifest[file],size:1},{...r.manifest[file],sha:hex(32)}]){
+   assert.equal((await activate({...r,manifest:{...r.manifest,[file]:record}})).status,409);
+ }
+ assert.equal((await status()).current.release,base.release);
+ assert.equal((await activate(r)).status,200);
+ assert.equal(await (await a.get(asset(r,file))).text(),v);
+ const html=await page(a);
+ assert.ok(!Object.values(map).some(value=>html.includes(value)));
+});
+
+test('receipts avoid per-file reads and listing during activation even with over 100 objects',async()=>{
+ const {publish,activate,stage,io}=await fixture();
+ const base=await publish();
+ const r=await publish({previous:base.release,pending:true,readers:'all'});
+ for(let i=2;i<108;i++){
+   const name='k-'+String(i).padStart(3,'0')+'.bin';
+   const {response,receipt,record}=await stage(r.release,name,hex(12));
+   assert.equal(response.status,200);
+   r.manifest[name]=record;
+   r.receipts[name]=receipt;
+ }
+ const before={...io};
+ const res=await activate(r);
+ assert.equal(res.status,200);
+ assert.equal((await res.json()).files,Object.keys(r.manifest).length);
+ assert.equal(io.list,before.list);
+ assert.ok(io.get-before.get<=4);
+ assert.equal(io.set-before.set,2);
+});
+
+test('publisher console needs a live viewing session, separate publishing authority and a clean origin',async()=>{
+ const {user,publish,call,publisher}=await fixture();
+ const base=await publish(),u=await user();
+ assert.equal((await call('publish')).status,303);
+ const page=await u.get('publish');noStore(page);assert.equal(page.status,200);
+ const text=await page.text();
+ assert.ok(text.includes('type="password"')&&!text.includes(publisher.authorization.slice(7)));
+ assert.ok(page.headers.get('content-security-policy').includes("frame-ancestors 'none'"));
+ assert.equal((await u.get('admin/status')).status,401);
+ assert.equal((await call('admin/status',{headers:publisher})).status,200);
+ assert.equal((await call('admin/status',{headers:{...publisher,origin:'https://not.example.invalid'}})).status,401);
+ assert.equal((await call('admin/users',{headers:publisher})).status,401);
+ assert.equal((await call('admin/users',{headers:publisher,body:{}})).status,401);
+ const batch=await publish({previous:base.release,readers:'all',pending:true});
+ assert.equal((await call('admin/activate',{headers:publisher,body:batch})).status,200);
+ assert.equal((await call('admin/restore',{headers:publisher,body:{release:base.release,previous:batch.release}})).status,200);
 });
