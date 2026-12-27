@@ -431,3 +431,74 @@ test('only the immutable template is cacheable by the app; old sessions and unli
  await user(a);
  assert.equal((await a.get(path)).status,401);
 });
+
+// Test the real adapter without any private program or stock data.
+async function navFixture(){
+ const mod=source.replace(blobImport,mock)+'\nexport {navEdits,renderNav,privateBootstrap}';
+ const {navEdits,renderNav,privateBootstrap}=await import('data:text/javascript;base64,'+Buffer.from(mod).toString('base64'));
+ const apply=privateBootstrap.match(/const adapt=([\s\S]*?);\s+const source=adapt/)[1];
+ const fast=Function('return '+apply)();
+ const fixture=navEdits.map(([s])=>s).join('\n');
+ const result=renderNav(fixture,navEdits);
+ assert.ok(result.includes('/* md-nav-v1 */'));
+ assert.equal(fast(fixture,navEdits),result);
+ assert.equal(fast(result,navEdits),result);
+ for(const other of [fixture.slice(5),fixture+navEdits.at(-1)[0],'old template']){
+  assert.equal(fast(other,navEdits),other);
+  assert.equal(renderNav(other,navEdits),other);
+ }
+ const program=navEdits.find(([s])=>s.includes('function requireSeries('))[1].split('function requireSeries(')[0];
+ const stocks=Array.from({length:20},(_,rank)=>({rank,k:String(rank)}));
+ const files=stocks.map(q=>'test-'+q.k);
+ const calls=[],waiting=[],net={},doc={},timers=new Map();
+ const input={stocks,cfg:{shards:files,shardOf:stocks.map(q=>q.rank)},document:doc,navigator:{connection:net},
+  setTimeout:fn=>{timers.set(fn,fn);return fn},clearTimeout:id=>timers.delete(id),
+  unpack:async ([f])=>{calls.push(f);return new Promise((done,fail)=>waiting.push({ok:()=>done({[files.indexOf(f)]:'test'}),fail}))}};
+ const nav=Function(...Object.keys(input),`
+  const records=new Map(),included=false,jobs=new Map(),queued=[];
+  let busy=0,revision=0;
+  function required(b){if(!b)throw Error('invalid')}
+  function once(f,fn){
+   if(!jobs.has(f))jobs.set(f,Promise.resolve().then(fn).finally(()=>jobs.delete(f)));
+   return jobs.get(f)
+  }
+  ${program}
+  return {readyK,records,readK,followK,stopK,overK,flyingK};
+ `)(...Object.values(input));
+ const flush=async()=>{const copy=[...timers.keys()];timers.clear();copy.forEach(fn=>fn());await new Promise(r=>setImmediate(r))};
+ const select=(i,visible=()=>true)=>nav.followK(stocks[i],n=>stocks[i+n],visible);
+ return {nav,flush,select,stocks,files,calls,waiting,net,doc}
+}
+
+test('navigation reuses the pending block, keeps speculative data separate and retries failed reads',async()=>{
+ const {nav,flush,select,files,calls,waiting}=await navFixture();
+ select(0);await flush();
+ assert.deepEqual(calls,files.slice(1,3));
+ const pending=nav.readK(files[1]);
+ waiting[0].ok();waiting[1].fail(Error('offline'));await pending;await flush();
+ assert.equal(calls.length,2);
+ assert.equal(nav.records.size,0);assert.equal(nav.readyK.size,1);
+ assert.equal(select(1),'已预读');
+ assert.equal(nav.records.get(files[1])['1'],'test');
+ await flush();
+ assert.equal(calls.filter(f=>f===files[2]).length,2);
+ assert.ok(nav.flyingK.size<=3);
+ for(const t of waiting)t.ok();await flush()
+});
+test('new selections supersede stale plans, respect reduced data use and cap retained blocks',async()=>{
+ const {nav,flush,select,stocks,files,calls,waiting,net,doc}=await navFixture();
+ select(0);select(12);await flush();assert.deepEqual(calls,[]);
+ for(const state of ['hidden','saveData','slow-2g','away','cancel']){
+  nav.stopK();doc.hidden=state==='hidden';net.saveData=state==='saveData';net.effectiveType=state;
+  select(3,()=>state!=='away');nav.overK(stocks[9]);if(state==='cancel')nav.stopK();
+  await flush();assert.deepEqual(calls,[])
+ }
+ nav.stopK();
+ select(8);select(7);await flush();
+ assert.deepEqual(calls,[files[6],files[5]]);
+ for(let i=0;i<12;i++){
+  nav.overK(stocks[i]);await flush();assert.ok(nav.flyingK.size<=3);
+  for(const t of waiting)t.ok();await flush()
+ }
+ assert.ok(nav.readyK.size<=5);assert.equal(nav.records.size,0)
+});

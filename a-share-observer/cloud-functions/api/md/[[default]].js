@@ -365,6 +365,167 @@ const applyBrief=String.raw`(source,edits)=>{
  }
  return source.slice(0,start)+section+source.slice(last);
 }`;
+// K navigation v1. Apply as a unit only to compatible R6 programs.
+// No change to the immutable release, user storage or publication protocol.
+const navEdits=[
+ [String.raw`    const x=await unpack([f])
+    for(const q of stocks)if(cfg.shards[cfg.shardOf[q.rank]]===f)required(typeof x[q.k]==='string')`,
+  String.raw`    const x=await readK(f)
+    readyK.delete(f)`],
+ [" function requireSeries(list){",
+  String.raw` /* md-nav-v1 */
+ // Within this document and snapshot only. Speculative reads never evict
+ // a displayed group or change the state seen by market replay.
+ const readyK=new Map(),flyingK=new Set()
+ const keyK=q=>cfg.shards[cfg.shardOf[q.rank]]
+ let targets=[],lastQ,step=0,planTimer,hoverTimer,hoverFile,guardK
+ function canWarm(){
+   const net=navigator.connection
+   return !included&&!document.hidden&&!net?.saveData&&!/2g$/.test(net?.effectiveType||'')
+ }
+ function readK(f){
+   if(readyK.has(f))return Promise.resolve(readyK.get(f))
+   return once('read:'+f,async()=>{
+    const x=await unpack([f])
+    for(const q of stocks)if(keyK(q)===f)required(typeof x[q.k]==='string')
+    return x
+   })
+ }
+ function pumpK(){
+   if(!targets.length||!canWarm()||!guardK?.())return
+   if(queued.length||busy>=4){clearTimeout(planTimer);planTimer=setTimeout(pumpK,100);return}
+   while(targets.length&&flyingK.size<3){
+    const f=targets.shift()
+    if(!f||jobs.has(f)||flyingK.has(f)||readyK.has(f)||records.has(f))continue
+    flyingK.add(f)
+    readK(f).then(x=>{
+      if(!records.has(f)&&!jobs.has(f)){
+       readyK.set(f,x)
+       if(readyK.size>5)readyK.delete(readyK.keys().next().value)
+      }
+    },()=>{}).finally(()=>{flyingK.delete(f);pumpK()})
+   }
+ }
+ function stopK(){
+   targets=[];guardK=null;lastQ=null;step=0;hoverFile=null
+   clearTimeout(planTimer);clearTimeout(hoverTimer)
+ }
+ function overK(q){
+   clearTimeout(hoverTimer)
+   hoverFile=q&&keyK(q)
+   if(!hoverFile||!canWarm()||!guardK?.()||records.has(hoverFile)||readyK.has(hoverFile))return
+   hoverTimer=setTimeout(()=>{targets.unshift(hoverFile);pumpK()},260)
+ }
+ function followK(q,near,visible,known){
+   const f=keyK(q)
+   let via=records.has(f)||known?'本页已载入':readyK.has(f)?'已预读':flyingK.has(f)?'预读中接续':'按需读取'
+   if(readyK.has(f)){
+    records.set(f,readyK.get(f));readyK.delete(f);revision++
+    if(records.size>14)records.delete(records.keys().next().value)
+   }
+   if(lastQ===q&&guardK?.())return via
+   const dir=lastQ&&near(-1)===lastQ?1:lastQ&&near(1)===lastQ?-1:0
+   const first=!lastQ,steady=dir&&dir===step
+   stopK();lastQ=q;step=dir;guardK=visible
+   if(canWarm()&&(dir||first)){
+    const look=steady?3:2
+    for(let i=1;i<=look;i++){
+     const v=near(i*(step||1))
+     if(v)targets.push(keyK(v))
+    }
+    // Let the selection start first. Fast jumps replace the old plan.
+    planTimer=setTimeout(pumpK,dir?115:185)
+   }
+   return via
+ }
+ function requireSeries(list){`],
+ ["function cancel(){clock++;",
+  "function cancel(){stopK();clock++;"],
+ ["return {begin,raw,loaded,short,requireSeries,history,scan,recent,days,bind,loading,wait,cancel,",
+  "return {begin,raw,loaded,short,requireSeries,history,scan,recent,days,bind,loading,wait,cancel,followK,overK,stopK,"],
+ ["let d=q.a.slice(-30),max=",
+  "let d=q._last.slice(-30),max="],
+ ["function detail(fresh){",
+  String.raw`let kTiming=null
+if(inBrowser){
+ document.addEventListener('pointerover',e=>{
+  const el=e.target.closest?.('#list .stock[data-k]')
+  if(el&&!el.contains(e.relatedTarget))R6.overK(by.get(el.dataset.k))
+ })
+ document.addEventListener('pointerout',e=>{
+  const el=e.target.closest?.('#list .stock[data-k]')
+  if(el&&!el.contains(e.relatedTarget))R6.overK(null)
+ })
+}
+function previewK(d,q,i){
+ const note=d.firstElementChild,a=q._last
+ if(!a?.length||!note)return
+ const block=document.createElement('div')
+ block.dataset.kPreview=code(q);block.className='pad'
+ const back=watch5.backButton()+(view===0&&bridge?'<button data-m="back" class="backTape">'+I('back',14)+'大盘</button>':view===3?iconBtn('back','gridBack','返回对照','border gridBack'):'')
+ const prev=sym('left','上一只','data-do="prev" '+(i<=0?'disabled':''),'','border')
+ const next=sym('right','下一只','data-do="next" '+(i+1>=rows.length?'disabled':''),'','border')
+ block.innerHTML='<div class="detailTop"><div class="identity"><strong style="font-size:var(--type-heading)">'+esc(q.n)+'</strong><span class="code">'+code(q)+'</span></div><div class="nt">'+back+'<small class="optional">'+(i+1)+' / '+rows.length+'</small>'+prev+next+'</div></div><div id="kRecentRow" style="font-size:var(--type-caption);margin:14px 0"></div><canvas aria-label="近期日 K 预览" style="width:100%;display:block;height:clamp(215px,46vh,580px)"></canvas>'
+ note.textContent='近 '+a.length+' 根预览 · 正在读取完整日 K'
+ note.style.cssText='color:var(--sub);font-size:var(--type-caption);padding:9px;text-align:center'
+ note.className=''
+ block.append(note);d.append(block)
+ readout(q,q.i,'kRecentRow',false)
+ const {W,H,ln,candle,ink,rect}=painter(block.querySelector('canvas'))
+ if(W<120)return
+ const lo=Math.min(...a.map(r=>r[4])),hi=Math.max(...a.map(r=>r[3]))
+ const dx=(W-76)/Math.max(12,a.length),range=Math.max(1,hi-lo),top=H*.73
+ const y=v=>18+(top-30)*(hi-v)/range,m=Math.max(1,...a.map(r=>r[5]))
+ for(let j=0;j<=3;j++){
+  const v=hi-(hi-lo)*j/3
+  ln(2,y(v),W-64,y(v),grid,1);ink(px(Math.round(v)),W-60,y(v))
+  if(hi===lo)break
+ }
+ a.forEach((r,j)=>{
+  const x=6+dx*(j+.5),h=r[5]/m*(H-top-28)
+  candle(r,x,y,dx)
+  rect(x-dx*.28,H-21-h,dx*.56,h,r[2]>=r[1]?red:green)
+ })
+ ink(D[a[0][0]],6,H-8);ink(D[a.at(-1)[0]],W-65,H-8,muted,12,'right')
+}
+function detail(fresh){`],
+ [String.raw` if(q&&!R6.loaded(q)){
+  plot=null
+  return R6.loading('detail',R6.requireSeries([q]),()=>detail(true),q.n+' · 日 K',()=>current===q&&view!==1&&!inGrid())
+ }`,
+  String.raw` if(q){
+  const i=rows.indexOf(q),visible=()=>current===q&&view!==1&&!inGrid()&&!d.hidden
+  const known=kCache.has(q.k)
+  const via=R6.followK(q,n=>rows[i+n],visible,known)
+  if(!kTiming||kTiming.q!==q)kTiming={q,via,t:performance.now()}
+  if(!known&&!R6.loaded(q)){
+   plot=null
+   R6.loading('detail',R6.requireSeries([q]),()=>detail(true),q.n+' · 日 K',visible)
+   previewK(d,q,i)
+   return
+  }
+ }else{R6.stopK();kTiming=null}`],
+ ["plot=$('plot');ribbon(q);cardFoot(q);wireChart();chartMenus();syncRiskUI();fitWorkChart();draw()",
+  String.raw`plot=$('plot');ribbon(q);cardFoot(q);wireChart();chartMenus();syncRiskUI();fitWorkChart();draw()
+ if(kTiming&&kTiming.q===q){
+  d.querySelector('h1').title='日 K '+kTiming.via+' · '+Math.round(performance.now()-kTiming.t)+' ms'
+  kTiming=null
+ }`],
+ ["  const held=state.sel,day6=idx,need=R6.requireSeries([qOf(held)])",
+  String.raw`  const held=state.sel,day6=idx,kpos=hits.findIndex(h=>h.id===held)
+  if(kpos>=0)R6.followK(qOf(held),n=>hits[kpos+n]&&qOf(hits[kpos+n].id),()=>view===1&&held===state.sel&&day6===idx)
+  const need=R6.requireSeries([qOf(held)])`]
+];
+const renderNav=(source,edits)=>{
+ if(!edits||source.includes('/* md-nav-v1 */'))return source;
+ let next=source;
+ for(const [from,to] of edits){
+  const at=next.indexOf(from);
+  if(at<0||next.indexOf(from,at+1)>=0)return source;
+  next=next.slice(0,at)+to+next.slice(at+from.length);
+ }
+ return next;
+};
 const privateBootstrap=String.raw`// Private view only. The browser receives this configuration after live authorization.
 ((cfg,edition) => {
   'use strict';
@@ -502,7 +663,17 @@ const privateBootstrap=String.raw`// Private view only. The browser receives thi
         const doc=new DOMParser().parseFromString(text,'text/html');
         const scripts=[...doc.querySelectorAll('script')];
         if(scripts.length!==1||scripts[0].src||!scripts[0].textContent.includes('window.mdStart='))throw Error('unexpected format');
-        const source=edition?edition(scripts[0].textContent,cfg.brief):scripts[0].textContent;
+        const adapt=(source,edits)=>{
+ if(!edits||source.includes('/* md-nav-v1 */'))return source;
+ let next=source;
+ for(const [from,to] of edits){
+  const at=next.indexOf(from);
+  if(at<0||next.indexOf(from,at+1)>=0)return source;
+  next=next.slice(0,at)+to+next.slice(at+from.length);
+ }
+ return next;
+};
+        const source=adapt(edition?edition(scripts[0].textContent,cfg.brief):scripts[0].textContent,cfg.nav);
         scripts[0].remove();
         const head=Array.from(doc.head.childNodes,n=>document.importNode(n,true));
         const body=Array.from(doc.body.childNodes,n=>document.importNode(n,true));
@@ -566,11 +737,12 @@ function indexTransform(html,rel,sess,values,manifest,c) {
  const scope=mac(c.secret,'desk-cache/id/v1/'+sess.uid+'/'+sess.ver).slice(0,24);
  const key=mac(c.secret,'desk-cache/key/v1/'+sess.uid+'/'+sess.ver+'/'+rel);
  const template=html===fastView?{sha:manifest['index.html'].sha,size:manifest['index.html'].size}:null;
- const cfg=safe({release:rel,scope,key,files,template,brief:canRead&&template?briefEdits:null});
+ const cfg=safe({release:rel,scope,key,files,template,nav:template?navEdits:null,brief:canRead&&template?briefEdits:null});
  const bootstrap='<script>'+privateBootstrap+'('+cfg+','+(canRead&&template?applyBrief:'null')+');document.currentScript?.remove();</script>';
  const meta=canRead?'<script>window.MD_MACRO_META='+safe(manifest[MACRO].access.meta)+';</script>':'';
  const scripts=storageScript(rel,sess,values)+meta+bootstrap;
  if(canRead&&!template)html=renderBrief(html,briefEdits);
+ if(!template)html=renderNav(html,navEdits);
  return html.replace('<!--MD_SESSION-->',()=>scripts)
    .replace('</button></div>\n</div></header>','</button><button class="border" type="button" onclick="window.MD_LOGOUT()" title="退出">退出</button></div>\n</div></header>');
 }
