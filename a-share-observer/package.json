@@ -8,6 +8,7 @@
     "build": "node scripts/build-site.mjs"
   },
   "dependencies": {
-    "echarts": "5.5.1"
+    "echarts": "5.5.1",
+    "@edgeone/pages-blob": "0.0.21"
   }
 }
