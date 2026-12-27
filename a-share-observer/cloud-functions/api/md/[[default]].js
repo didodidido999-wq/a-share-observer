@@ -57,8 +57,316 @@ function loadManifest(s,release){
  return job;
 }
 
+// Macro brief. Only public presentation rules. All figures come from the authorized, verified archive.
+const briefPanel = String.raw`/*md-brief-v1*/
+const {items,asof:latest,min}=db;
+const deskItems=new Map(items.map(it=>[it.i,it]));
+const preceding=d=>new Date(Date.parse(d+'T00:00:00Z')-86400000).toISOString().slice(0,10);
+const rangeAt=(i,d)=>{const it=deskItems.get(i);return it?it.v.filter(b=>b[0]<=(it.late?preceding(d):d)):[]};
+const asPct=n=>(n>0?'+':'')+n.toFixed(2)+'%';
+const showD=d=>d.slice(5).replace('-','/');
+const sign=n=>n>=0?'涨'+n.toFixed(2)+'%':'跌'+(-n).toFixed(2)+'%';
+function common(ids,d,offset){
+ const data=ids.map(i=>rangeAt(i,d));
+ const aligned=data[0].map(v=>v[0]).filter(k=>data.every(a=>a.some(v=>v[0]===k)));
+ const start=aligned.at(-1-offset),end=aligned.at(-1);
+ if(!start||!end)return;
+ const bars=data.map(a=>a.filter(v=>v[0]>=start&&v[0]<=end));
+ return {start,end,bars,move:bars.map(a=>(a.at(-1)[4]/a[0][4]-1)*100)};
+}
+function snapshotGroup(day,names){
+ try{
+  const a=api.rows(day,names);
+  if(!a||a.pending){a?.pending?.catch(()=>{});return}
+  return a.date<=day&&a.rows?.length?a:null
+ }catch{return null}
+}
+// Old notes only qualify when a concrete comparison can be calculated at the date of the note.
+function studyOf(p){
+ const t=p.tags+' '+p.title+' '+p.brief+' '+p.proof;
+ const key=p.tags.match(/(?:^| )主线[=＝]([^ ]+)/)?.[1];
+ if(key)return key;
+ if(/恒指|恒科|恒生科技/.test(t)&&/强度/.test(p.brief)&&p.x.includes(1))return '港股强度';
+ if(/费半|费城半导体/.test(t)&&p.x.includes(5))return '外围冲击';
+ if(/恒科|恒生科技/.test(t)&&/传导|金龙|中概|领先/.test(t))return '跨市传导';
+ if(/保险/.test(t)&&/券商|证券/.test(t)&&p.g.includes('保险'))return '金融分化';
+ if(/股息率|高息股/.test(t)&&/估值|便宜|门槛/.test(t))return '红利估值';
+ if(/稳市|宽基/.test(t)&&/不连续|资金动作|增量政策|稳指数/.test(t))return '稳市范围';
+ if(/恒科/.test(t)&&/低点|创新低/.test(t)&&p.x.includes(1))return '谁先止跌';
+ if(/恒科/.test(t)&&/弹性/.test(t))return '反弹弹性';
+ return '';
+}
+function makeBrief(p){
+ const theme=studyOf(p);
+ const flag=p.tags.split(/\s+/);
+ if(flag.includes('资料'))return {...p,archive:true};
+ if(flag.includes('简报'))return p.brief&&p.note&&p.proof?{...p,theme,base:p.ref?.d}:{...p,archive:true};
+ const doc=(title,brief,note,r,g=[],base)=>({...p,theme,title,brief,note,r:r.filter(i=>deskItems.has(i)&&!p.x.includes(i)),g,base,proof:p.brief+' '+p.proof+(p.src==='直播转写'?' 群友转写，未核原声。':'')});
+ const d=p.d;
+ if(theme==='外围冲击'){
+  const a=rangeAt(3,d),b=rangeAt(5,d);
+  const pairs=b.map(v=>[v,a.find(w=>w[0]>v[0])]).filter(([v,w])=>w&&Number.isFinite(v[5])&&Number.isFinite(w[5])).slice(-10);
+  const down=pairs.slice().sort((x,y)=>x[0][5]-y[0][5])[0],up=pairs.slice().sort((x,y)=>y[0][5]-x[0][5])[0];
+  if(down&&up&&down[0][5]<0&&up[0][5]>0){
+   const event=([v,w])=>showD(v[0])+' 费半'+sign(v[5])+'，'+showD(w[0])+' 上证'+sign(w[5])+'。';
+   const grp=snapshotGroup(up[1][0],['半导体']),h=grp?.rows[0];
+   const sect=h?.n&&grp.date===up[1][0]&&h.ret!=null&&h.pos!=null?'当天沪深半导体组等权'+sign(h.ret)+'，'+h.n+' 只中 '+Math.round(h.pos*h.n/100)+' 只上涨。':'';
+   const soft=[up,down].every(([v,w])=>Math.abs(w[5])<Math.abs(v[5]));
+   return doc(soft?'上证对费半涨跌反应都小，行业强弱要另验':'外盘冲击下，上证没有双向减震',
+     '他先谈国内指数抗跌，再看外盘。安牛取此前十组美股与下一沪深交易日中费半涨跌最大的两次。'+event(down)+event(up)+sect,
+     '指数抗跌不能证明芯片股转强。若板块跑输市场、过半成分股仍下跌，就不把外盘反弹当行业启动依据。',[3],['半导体'],down[0][0]);
+  }
+ }
+ if(theme==='港股强度'){
+  const a=rangeAt(1,d),h=a.at(-1);
+  let n=0;
+  for(let j=a.length-1;j>0&&a[j][4]>a[j-1][4];--j)n++;
+  if(n>=2){
+   const start=a.at(-1-n);
+   const pts=h[4]-start[4];
+   const lead=rangeAt(0,d).filter(v=>v[0]>start[0]&&v[0]<=h[0]);
+   const prior=Math.max(...lead.map(v=>v[4]));
+   const csi=rangeAt(4,d).filter(v=>v[0]>=start[0]&&v[0]<=h[0]);
+   if(lead.length===n&&csi[0]?.[0]===start[0]&&csi.at(-1)[0]===h[0]){
+    const ret=(csi.at(-1)[4]/csi[0][4]-1)*100;
+    return doc('恒指连涨 '+n+' 日，沪深300 同期'+sign(ret),
+    '他承认走势改善，对强度仍有保留。安牛按 '+showD(start[0])+' 前收至 '+showD(h[0])+' 收盘，恒指增加 '+pts.toFixed(2)+' 点。恒科收于 '+lead.at(-1)[4]+'，'+(prior>lead.at(-1)[4]?'仍低于本轮最高收盘 '+prior+'。':'也收在这段时间的最高位。'),
+    '检验港股能否带动 A 股，先看沪深300 相对起点 '+csi[0][4]+' 的变化。'+(ret<0?'若仍低于起点，暂时只能确认港股走强。':'同向也不能直接证明资金传导。'),[4],[],start[0]);
+   }
+  }
+ }
+ if(['跨市传导','港股强度','反弹弹性'].includes(theme)){
+  const c=common([1,0,21,4],d,4);
+  if(c){
+   const [h,t,u,a]=c.move,leader=h>t?'恒指':'恒科';
+   const b=c.bars[3][0][4].toFixed(2);
+   const conclusion=h>0&&a<0?'沪深300 仍未跟上':h>0&&a>0?'沪深300 同向上行':'跨市接力尚待确认';
+   const head=theme==='反弹弹性'?'恒科弹性看单日，区间更强的是'+leader:leader+'更强，'+conclusion;
+   const gap=Math.abs(h-t).toFixed(2);
+   const source=theme==='反弹弹性'?'他把反弹弹性和股息特征分开看。':/强度|走好/.test(p.brief)?'他认可走好迹象，对反弹力度仍有保留。':'先比较谁止跌，再验证涨势能否延伸到 A 股。';
+   const nextPair=rangeAt(21,d).filter(v=>v[0]>=c.start&&v[0]<c.end&&v[5]>0).map(v=>[v,...[0,4].map(i=>rangeAt(i,d).find(b=>b[0]>v[0]))]).reverse().find(([,t1,a1])=>t1&&a1&&a1[0]===t1[0]&&t1[5]>0&&a1[5]<0);
+   const contrast=nextPair&&theme==='跨市传导'?showD(nextPair[0][0])+' 美股金龙'+sign(nextPair[0][5])+'，'+showD(nextPair[1][0])+' 恒科'+sign(nextPair[1][5])+'，沪深300 却'+sign(nextPair[2][5])+'。':'';
+   return doc(head,source+'安牛按 '+showD(c.start)+' 至 '+showD(c.end)+' 共同收盘日，恒指'+sign(h)+'，恒科'+sign(t)+'，相差 '+gap+' 个百分点。中国金龙'+sign(u)+'，沪深300 '+sign(a)+'。',
+    contrast+(a<0?'先看沪深300 能否收回区间起点 '+b+'。若只靠港股回落缩小差距，A 股并没有接力。':'观察沪深300 能否守住起点 '+b+' 并继续走强。')+'美股收盘更晚，不能用同一天的涨跌推断先后。',[1,0,21,4],[],c.start);
+  }
+ }
+ if(theme==='金融分化'&&/银行/.test(p.brief)&&/普跌/.test(p.brief)){
+  const g=snapshotGroup(d,['保险','证券','银行']),rows=g?.rows||[];
+  const [i,s,b]=['保险','证券','银行'].map(n=>rows.find(g=>g.name===n));
+  if([i,s,b].every(r=>r?.n&&r.ret!=null&&r.pos!=null)){
+   const say=r=>r.name+'等权'+sign(r.ret)+'（'+Math.round(r.pos*r.n/100)+'/'+r.n+' 家上涨）';
+   return doc((i.ret>s.ret?'保险强于券商':'券商不弱于保险')+'，银行和大盘的因果要分开',
+   '他将保险与券商分开看，并质疑银行上涨引发普跌的解释。安牛 '+showD(g.date)+' 沪深样本中，'+say(i)+'，'+say(s)+'，'+say(b)+'。',
+   '若券商上涨占比降到一半以下，金融股的强势就没有普遍扩散。银行逆势上涨支持防守解释，单日收盘不能识别谁在买。',[61,20,23],['保险','证券','银行'],rangeAt(20,d).at(-2)?.[0]);
+  }
+ }
+ if(theme==='红利估值'&&/股息/.test(p.proof)&&/网友/.test(p.proof)){
+  const a=rangeAt(57,d).at(-1),b=rangeAt(59,d).at(-1);
+  if(a?.[6]!=null&&b?.[6]!=null&&a[0]===b[0])return doc('高股息仍有空间，筛选先看派息能否持续',
+   p.brief+'他只请大家讨论网友提出的多年平均股息率门槛。安牛 '+showD(a[0])+' 中证红利股息率 '+a[6].toFixed(2)+'%，央企红利 '+b[6].toFixed(2)+'%。这是当期指数值，不能套用网友提出的个股多年平均门槛。',
+   '先看每股分红和现金流。如果股息率上升只因股价下跌、经营现金流又不足以覆盖派息，高股息就未必能提供保护。',[57,59]);
+ }
+ if(theme==='稳市范围'){
+  const c=common([20,4,23,56],d,1);
+  if(c){
+   const [a,b,m,n]=c.move;
+   return doc(a>m&&m<0?'上证50 比中证1000 更抗跌，稳市尚未扩散':'稳市效果要看中小盘是否同步',
+   p.brief+'安牛 '+showD(c.end)+' 上证50 '+asPct(a)+'，沪深300 '+asPct(b)+'，中证1000 '+asPct(m)+'，中证2000 '+asPct(n)+'。',
+   '看沪深300 与中证1000 能否一起收回上个交易日的 '+c.bars[1][0][4].toFixed(2)+' 和 '+c.bars[2][0][4].toFixed(2)+'。只收复大盘仍属局部修复，买家和净申购需另核。',[20,4,23,56],[],c.start);
+  }
+ }
+ if(theme==='谁先止跌'&&p.ref?.d){
+  const a=[0,1].map(i=>rangeAt(i,d).filter(v=>v[0]>=p.ref.d));
+  const floor=a[1].reduce((l,v)=>!l||l[4]>v[4]?v:l,null);
+  const it=a[0].find(v=>v[0]===floor?.[0]);
+  if(it&&a.every(s=>s[0]?.[0]===p.ref.d)&&floor[4]<a[1][0][4]&&it[4]>a[0][0][4]){
+   return doc('恒指收盘新低时，恒科还在前低之上',
+    '他比较两个指数的低点。安牛从 '+showD(p.ref.d)+' 到 '+showD(floor[0])+'，恒指从 '+a[1][0][4]+' 降至 '+floor[4]+'，恒科却从 '+a[0][0][4]+' 升至 '+it[4]+'。',
+    '先止跌不保证涨得快。若恒科收盘跌破 '+a[0][0][4]+'，原来的抗跌依据就失效。',[],[],p.ref.d)
+  }
+ }
+ return {...p,archive:true};
+}
+const posts=db.posts.map(p=>{try{return makeBrief(p)}catch{return {...p,archive:true}}});
+const firstnote=posts.at(-1)?.d||latest;
+let fileModeBrief=false;
+function briefControls(){
+ const brief=activePosts().filter(p=>!p.archive);
+ const menu=document.querySelector('.rtitle h2');
+ if(menu)menu.textContent='宏观简报';
+ const bar=document.querySelector('#feedfilter');
+ if(bar)bar.insertAdjacentHTML('afterbegin',tag('简报','briefMode','',!fileModeBrief,'按投资问题看简报')+tag('资料','rawMode','',fileModeBrief,'全部资料与原始出处'));
+ for(const el of document.querySelectorAll('button[data-v="feed"]'))el.textContent='宏观简报';
+ const status=document.querySelector('#status b');
+ if(status&&until===latest)status.textContent='安牛宏观简报';
+ const top=document.querySelector('#status .extra');
+ if(top)top.textContent='　'+brief.length+' 条分析　·　收录至 '+(compact(brief[0]?.d)||'—')+'　·　各市场按当地收盘日';
+}
+function briefingRows(rows){
+ if(fileModeBrief||pstar||notes!=='all'||pday||exactGroup||$('query').value||$('source').value)return rows;
+ const used=new Set();
+ return rows.filter(p=>{
+  if(p.archive)return false;
+  const key=p.theme;
+  if(!key)return true;
+  if(used.has(key))return expanded===p.id;
+  used.add(key);return true;
+ });
+}
+function briefReadout(p){
+ if(p.archive)return '';
+ const group=p.g?.length&&until>p.d?snapshotGroup(until,p.g):null;
+ const bits=(group?.rows||[]).filter(t=>t.n&&t.x!=null&&t.pos!=null).slice(0,3);
+ const watch=bits.map(r=>esc(r.name)+'　'+Math.round(r.pos*r.n/100)+'/'+r.n+' 涨　超额 '+pct(r.x,2,' 个百分点')).join('<br>');
+ const isNew=group&&group.date>p.d;
+ const earlier=p.theme?activePosts().filter(q=>!q.archive&&q.theme===p.theme&&q.id!==p.id&&(q.d+q.time<p.d+p.time||q.d+q.time===p.d+p.time&&posts.indexOf(q)>posts.indexOf(p))):[];
+ const prior=earlier[0];
+ const trace=prior?'<details class="bn-trace"><summary>回看前次判断 · '+compact(prior.d)+'　'+earlier.length+' 条</summary>'+earlier.map(q=>'<p><b>'+compact(q.d)+'　'+esc(q.title)+'</b><br>'+esc(q.brief)+'</p>'+tag('回放当日','asof',q.d,false,'截止到 '+q.d)).join('')+'</details>':'';
+ const result=bits.length===1&&isNew?(bits[0].x>0&&bits[0].pos>50?'跑赢市场，多数成分股上涨':bits[0].x<0&&bits[0].pos<50?'多数下跌，表现落后市场':'强度与上涨家数未同时达标'):'';
+ const end=group?.date;
+ const later=group&&end>p.d&&p.g?.length?tag('查 '+compact(end)+' 成分','bnEnd',p.id,false,'查看截止日成分股表现'):'';
+ const viewDates=bits.length?'<div class="bn-after"><b>'+compact(end)+(isNew?' 后续':' 当日')+' · 沪深等权</b><br>'+watch+(result?'<br>'+result:'')+later+'</div>':'';
+ const line=progressAt(p);
+ return '<p class="bn-check"><b>安牛验证</b>　'+esc(p.note)+'</p>'+
+ (isNew?viewDates:'')+line+trace;
+}
+function progressAt(p){
+ const ids=[...p.x,...p.r].filter(i=>!isYield(i)).slice(0,4);
+ if(ids.length<2||!p.base||p.d>=until||p.g?.length)return '';
+ const at=ids.map(i=>series(i)),dates=at[0].map(v=>v[0]).filter(d=>at.every(s=>s.some(v=>v[0]===d)));
+ const prior=dates.filter(d=>ids.every(i=>d<=(S(i).late?preceding(p.d):p.d))).at(-1),last=dates.at(-1);
+ if(!prior||!last||last<=prior)return '';
+ const detail=at.map((s,j)=>esc(short(ids[j]))+' '+asPct(100*(s.find(v=>v[0]===last)[4]/s.find(v=>v[0]===prior)[4]-1))).join('　');
+ return '<div class="bn-after"><b>后续 · '+showD(prior)+' 至 '+showD(last)+' 共同收盘日</b><br>'+detail+'</div>';
+}
+function briefWindow(p){
+ const ar=[...p.x,...p.r].slice(0,4);
+ if(ar.length<2||!p.base)return;
+ const match=ar.map(i=>series(i).map(v=>v[0]));
+ if(match.every(s=>s.includes(p.base))){
+  baseDay=p.base;
+  const pts=match[0].filter(d=>d>=p.base&&match.every(s=>s.includes(d))).length;
+  if(pts<=10)zoom=10;
+  else if(pts<=20)zoom=20;
+ }
+}
+document.querySelector('#right')?.insertAdjacentHTML('afterbegin','<style>.bn-trace{margin-top:8px;font-size:12px;color:var(--mid)}.bn-trace summary{cursor:pointer;color:var(--blue)}#feed .bn-trace p{font-size:12px;margin-top:6px}.bn-trace button,.bn-after button{color:var(--blue);padding:2px 4px;font-size:12px}#feedfilter{flex-wrap:wrap;gap:2px}#feedfilter button{padding:4px 5px}#feed .entry h3{font-size:15px;line-height:1.48;margin:3px 0 6px}#feed .entry .bn-check{margin-top:8px;border-left:2px solid var(--blue);padding-left:9px;line-height:1.62;font-size:12.5px;color:var(--ink)}#feed .bn-check b,#feed .bn-after b{color:var(--blue);font-weight:600}#feed .entry .meta{margin-top:8px;flex-wrap:wrap}#feed .entry .bn-after{background:var(--s);border-radius:5px;padding:6px 9px;margin-top:8px;font-size:12px;line-height:1.65;color:var(--mid)}#feed .entry .bn-raw{font-size:11.5px;color:var(--soft)}#feed .chips{gap:4px}#feed .bn-proof{color:var(--blue);font-weight:550}#feed .entry .meta button{padding:3px}#feed .chips button{padding-inline:5px}@media(min-width:1300px){main{grid-template-columns:clamp(235px,20vw,321px) minmax(0,1fr) clamp(385px,30vw,535px)}}@media(min-width:991px) and (max-width:1299px){main{grid-template-columns:222px minmax(0,1fr) 348px}}@media(max-width:989px){.rtitle{height:39px;padding-top:6px;padding-bottom:6px}}</style>');
+`;
+
+// R6 presentation adapter. Activate only on the original, unmodified panel.
+// One edition for both paths. No post contents, prices, portfolios, or credentials here.
+const briefEdits=[
+ [
+  "const {items,posts,asof:latest,min}=db, firstnote=posts.at(-1)?.d||latest;",
+  briefPanel.trimEnd()
+ ],
+ [
+  "tag('全部','allNotes','',notes==='all'&&!pday&&!pstar&&!$('query').value&&!$('source').value)+",
+  ""
+ ],
+ [
+  "tag('直接提及 '",
+  "tag('提及 '"
+ ],
+ [
+  "$('starFeed').innerHTML=icon",
+  "briefControls();$('starFeed').innerHTML=icon"
+ ],
+ [
+  "$('ncount').textContent=arr.length",
+  "arr=briefingRows(arr);$('ncount').textContent=arr.length"
+ ],
+ [
+  "case 'allNotes':filtersOff();",
+  "case 'briefMode':case 'rawMode':case 'allNotes':fileModeBrief=a==='rawMode';filtersOff();"
+ ],
+ [
+  "    <div class=\"meta\"><span class=\"src ",
+  "    ${p.archive?'<span class=\"bn-raw\">资料留存</span>':''}<h3>${esc(p.title)}</h3><p>${esc(p.brief)}</p>${briefReadout(p)}\n    <div class=\"meta\"><span class=\"src "
+ ],
+ [
+  "    <h3>${p.title}</h3><p>${p.brief}</p>",
+  "    <div class=\"chips\">${tag(active?'收起依据':'依据与出处','read',p.id,false,'原话与出处','bn-proof')}${p.g.length&&!p.archive?tag('查'+p.g.slice(0,2).map(esc).join(' / '),'seegrp',p.id,false,'查看沪深分组及成分股','direct'):''}</div>"
+ ],
+ [
+  "<div class=\"chips\">${p.x.map",
+  "${arts.length?`<div class=\"chips\">${p.x.map"
+ ],
+ [
+  "'同图','bundle'",
+  "'检验走势','bundle'"
+ ],
+ [
+  "tag(active?'收起':'看依据','read',p.id,false,'查看来源和限定','action')}</div>",
+  "''}</div>`:''}"
+ ],
+ [
+  "<b>对照时留意</b><p>${p.note}</p>",
+  "${p.archive?'<b>记录备注</b><p>'+esc(p.note)+'</p>':''}"
+ ],
+ [
+  "bundle([...p.x,...p.r]);showEntry(p);tab='heat';",
+  "bundle([...p.x,...p.r]);briefWindow(p);showEntry(p);tab='heat';"
+ ],
+ [
+  "case 'seegrp':if(p){showEntry(p);lower(true);pane('chart')}break;",
+  "case 'seegrp':if(p){showEntry(p);view(false,true);pane('chart')}break;"
+ ],
+ [
+  "case 'seegrp':if(p){showEntry(p);view(false,true);pane('chart')}break;",
+  "case 'bnEnd':if(p){showEntry(p);gdate=until;view(false,true);pane('chart')}break;\n case 'seegrp':if(p){showEntry(p);view(false,true);pane('chart')}break;"
+ ],
+ [
+  "pane('chart');view(true);",
+  "const front=briefingRows(activePosts()).find(p=>p.x.length+p.r.length>=2);\nif(front){bundle([...front.x,...front.r]);briefWindow(front)}\npane('chart');view(true);"
+ ],
+ [
+  "比较仅取共同交易日，从可见首日收盘算累计变动。",
+  "比较仅取共同交易日。简报中的检验走势优先使用文中基准日，其他对照默认从可见首日算起。"
+ ],
+ [
+  "日历按摘记条目计数。",
+  "简报按问题合并，点击资料、日期、收藏或使用搜索可回看所有摘记。安牛验证与后续是基于本站行情的解读，验证条件由编辑设定。后续随回放日变化。日历按摘记条目计数。"
+ ],
+ [
+  "if(el.disabled||ev.target.closest('a'))return;",
+  "if(el.disabled||ev.target.closest('a,summary')||a==='read'&&ev.target.closest('.bn-trace'))return;"
+ ],
+ [
+  "p.g.slice(0,2).map(esc).join(' / ')",
+  "p.g.slice(0,3).map(esc).join(' / ')"
+ ]
+];
+const renderBrief=(source,edits)=>{
+ if(!edits||source.includes('/*md-brief-v1*/'))return source;
+ const start=source.indexOf('function mountMacro(document,db,api){');
+ if(start<0||source.indexOf('function mountMacro(document,db,api){',start+1)>=0)return source;
+ const last=source.indexOf('return {\n open(d,name){',start);
+ if(last<0)return source;
+ let section=source.slice(start,last);
+ for(const [from,to] of edits){
+  const at=section.indexOf(from);
+  if(at<0||section.indexOf(from,at+1)>=0)return source;
+  section=section.slice(0,at)+to+section.slice(at+from.length);
+ }
+ return source.slice(0,start)+section+source.slice(last);
+};
+const applyBrief=String.raw`(source,edits)=>{
+ if(!edits||source.includes('/*md-brief-v1*/'))return source;
+ const start=source.indexOf('function mountMacro(document,db,api){');
+ if(start<0||source.indexOf('function mountMacro(document,db,api){',start+1)>=0)return source;
+ const last=source.indexOf('return {\n open(d,name){',start);
+ if(last<0)return source;
+ let section=source.slice(start,last);
+ for(const [from,to] of edits){
+  const at=section.indexOf(from);
+  if(at<0||section.indexOf(from,at+1)>=0)return source;
+  section=section.slice(0,at)+to+section.slice(at+from.length);
+ }
+ return source.slice(0,start)+section+source.slice(last);
+}`;
 const privateBootstrap=String.raw`// Private view only. The browser receives this configuration after live authorization.
-((cfg) => {
+((cfg,edition) => {
   'use strict';
   const nativeFetch = window.fetch.bind(window);
   const path = '/api/md/assets/' + cfg.release + '/';
@@ -194,7 +502,7 @@ const privateBootstrap=String.raw`// Private view only. The browser receives thi
         const doc=new DOMParser().parseFromString(text,'text/html');
         const scripts=[...doc.querySelectorAll('script')];
         if(scripts.length!==1||scripts[0].src||!scripts[0].textContent.includes('window.mdStart='))throw Error('unexpected format');
-        const source=scripts[0].textContent;
+        const source=edition?edition(scripts[0].textContent,cfg.brief):scripts[0].textContent;
         scripts[0].remove();
         const head=Array.from(doc.head.childNodes,n=>document.importNode(n,true));
         const body=Array.from(doc.body.childNodes,n=>document.importNode(n,true));
@@ -258,10 +566,11 @@ function indexTransform(html,rel,sess,values,manifest,c) {
  const scope=mac(c.secret,'desk-cache/id/v1/'+sess.uid+'/'+sess.ver).slice(0,24);
  const key=mac(c.secret,'desk-cache/key/v1/'+sess.uid+'/'+sess.ver+'/'+rel);
  const template=html===fastView?{sha:manifest['index.html'].sha,size:manifest['index.html'].size}:null;
- const cfg=safe({release:rel,scope,key,files,template});
- const bootstrap='<script>'+privateBootstrap+'('+cfg+');document.currentScript?.remove();</script>';
+ const cfg=safe({release:rel,scope,key,files,template,brief:canRead&&template?briefEdits:null});
+ const bootstrap='<script>'+privateBootstrap+'('+cfg+','+(canRead&&template?applyBrief:'null')+');document.currentScript?.remove();</script>';
  const meta=canRead?'<script>window.MD_MACRO_META='+safe(manifest[MACRO].access.meta)+';</script>':'';
  const scripts=storageScript(rel,sess,values)+meta+bootstrap;
+ if(canRead&&!template)html=renderBrief(html,briefEdits);
  return html.replace('<!--MD_SESSION-->',()=>scripts)
    .replace('</button></div>\n</div></header>','</button><button class="border" type="button" onclick="window.MD_LOGOUT()" title="退出">退出</button></div>\n</div></header>');
 }
@@ -555,3 +864,4 @@ async function handle(ctx,c,locked=false){
 }
 export async function onRequest(ctx){try{const c=config(ctx);if(!c)return resp({ok:false},503);return await handle(ctx,c)}catch{return resp({ok:false},503)}}
 export default onRequest;
+
