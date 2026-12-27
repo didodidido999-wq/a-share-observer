@@ -95,7 +95,7 @@ async function fixture() {
     call('admin/activate', {headers:admin,body:{release,manifest,previous,macro,receipts}});
   const restore = (release,previous) => call('admin/restore',{headers:admin,body:{release,previous}});
   const status = async () => (await call('admin/status',{headers:admin})).json();
-  async function publish({previous, readers, pending=false, signed=!!previous}={}) {
+  async function publish({previous, readers, pending=false, signed=!!previous, template}={}) {
     const release = 'r20261225-' + hex(6);
     const manifest = {};
     const receipts = signed ? {} : undefined;
@@ -104,7 +104,7 @@ async function fixture() {
       'k-000.bin','k-001.bin','scan-00.bin'
     ].map(file=>[file,hex(20)])) : {'quotes-00.bin':hex(20),'cycle-00.bin':hex(20)};
     if (readers) assets['macro-00.bin']=hex(20);
-    const files = {...assets, 'index.html': '<html><head><!--MD_SESSION--></head><body>table</body></html>',
+    const files = {...assets, 'index.html': template||'<html><head><!--MD_SESSION--></head><body>table</body></html>',
       'guide.html': 'guide', 'quotes-01.bin': 'unlisted'};
     for (const [name, content] of Object.entries(files)) {
       const {response,record,receipt}=await stage(release,name,content);
@@ -412,11 +412,22 @@ test('publisher console needs a live viewing session, separate publishing author
  assert.equal((await call('admin/restore',{headers:publisher,body:{release:base.release,previous:batch.release}})).status,200);
 });
 
-test('migration is closed to clients and does not switch unrelated releases',async()=>{
- const {call,user,status,publish}=await fixture();
- const start=await publish(),a=await user();
+test('only the immutable template is cacheable by the app; old sessions and unlisted routes are rejected',async()=>{
+ const {user,call,publish}=await fixture();
+ const a=await user(),base=await publish(),template='<html><head><!--MD_SESSION--></head><body>'+'v'.repeat(120000)+'</body></html>';
+ const r=await publish({previous:base.release,readers:'all',template});
+ const value=hex(8);await a.save(value);
+ const small=await page(a),full=await(await a.get('view?full=1')).text();
+ assert.ok(small.length<40000&&small.includes(value)&&!small.includes('v'.repeat(100)));
+ assert.ok(full.length>120000&&full.includes(value));
+ const path='program/'+r.release;
+ assert.equal((await call(path)).status,401);
+ assert.equal((await a.get('program/'+base.release)).status,404);
+ assert.equal((await a.get(path+'/other')).status,404);
  assert.equal((await a.get('delivery')).status,404);
- assert.equal((await a.get('view')).status,200);
- assert.equal((await a.get('admin/status')).status,401);
- assert.equal((await status()).current.release,start.release);
+ const raw=await a.get(path);noStore(raw);
+ assert.equal(raw.headers.get('Content-Type'),'application/octet-stream');
+ assert.equal(await raw.text(),template);
+ await user(a);
+ assert.equal((await a.get(path)).status,401);
 });

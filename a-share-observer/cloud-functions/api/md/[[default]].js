@@ -67,7 +67,7 @@ const privateBootstrap=String.raw`// Private view only. The browser receives thi
   const entries = Object.entries(cfg.files);
   const boot = entries.filter(([file])=>/^(?:brief|hot)-/.test(file));
   const report = {local:0, network:0, bytes:0, checked:0, total:boot.length||entries.length};
-  let stopped = false, lastData = 0, bucket, key, restoreLogin = null;
+  let shellInfo="", stopped = false, lastData = 0, bucket, key, restoreLogin = null;
   const stoppedBy = signal => { if (signal?.aborted) throw signal.reason || new DOMException('Aborted','AbortError'); };
   try {
     localStorage.setItem('md.continue','1');
@@ -141,21 +141,22 @@ const privateBootstrap=String.raw`// Private view only. The browser receives thi
     if(stopped)throw new DOMException('Signed out','AbortError');
     let body=bytes;
     if(body) {
-      report.local++;
+      if(file!=="ui")report.local++;
     }else{
       const response=await nativeFetch(input,options);
       if(!response.ok||response.status!==200)return response;
       body=await response.arrayBuffer();
       stoppedBy(signal);
       if(!await matches(body,meta))throw new Error('行情分块校验失败，请刷新重试');
-      report.network++;
-      report.bytes+=body.byteLength;
+      if(file!=="ui"){report.network++;report.bytes+=body.byteLength}
       put(slot,body,aad).catch(()=>{});
     }
     if(stopped)throw new DOMException('Signed out','AbortError');
-    if(!boot.length||/^(?:brief|hot)-/.test(file))show(++report.checked);
+    if(file==='ui')shellInfo=(bytes?'复用程序':'下载程序')+' · '+(performance.now()/1000).toFixed(2)+' 秒就绪';
+    else if(!boot.length||/^(?:brief|hot)-/.test(file))show(++report.checked);
     return new Response(body,{headers:{'Content-Type':'application/octet-stream','Content-Length':String(body.byteLength),'Cache-Control':'private, no-store'}});
   }
+  const preload=new Map();
   if (entries.length && window.crypto?.subtle) window.fetch=function(input,options){
     const req=input instanceof Request?input:null;
     let url;
@@ -166,8 +167,60 @@ const privateBootstrap=String.raw`// Private view only. The browser receives thi
        new Headers(options?.headers||req?.headers).has('Range'))return nativeFetch(input,options);
     const file=url.pathname.slice(path.length);
     if(!Object.hasOwn(cfg.files,file))return nativeFetch(input,options);
+    if(preload.has(file)){
+      const p=preload.get(file);preload.delete(file);
+      return p.then(result=>{stoppedBy(options?.signal||req?.signal);if(stopped)throw Error('Signed out');if(result.error)throw result.error;return result.value});
+    }
     return chunk(input,options,file,cfg.files[file],options?.signal||req?.signal);
   };
+
+  // Only the immutable template enters encrypted storage. Session fields,
+  // current authorization, bookmarks and theme are supplied afresh by /view.
+  if(cfg.template){
+    (async()=>{
+      const control=new AbortController(),timeout=setTimeout(()=>control.abort(),35000);
+      const readPart=(url,k,meta)=>chunk(url,{credentials:'same-origin',cache:'no-store',signal:control.signal},k,meta,control.signal);
+      try{
+        if(!window.crypto?.subtle)throw Error('verification unavailable');
+        const template=readPart('/api/md/program/'+cfg.release,'ui',cfg.template);
+        for(const [k,meta] of boot){
+          const part=readPart(path+k,k,meta).then(value=>({value}),error=>({error}));
+          preload.set(k,part);
+        }
+        const response=await template;
+        if(!response.ok||stopped)throw Error('application unavailable');
+        const text=await response.text();
+        if(!text.includes('<!--MD_SESSION-->')||stopped)throw Error('unexpected application');
+        const doc=new DOMParser().parseFromString(text,'text/html');
+        const scripts=[...doc.querySelectorAll('script')];
+        if(scripts.length!==1||scripts[0].src||!scripts[0].textContent.includes('window.mdStart='))throw Error('unexpected format');
+        const source=scripts[0].textContent;
+        scripts[0].remove();
+        const head=Array.from(doc.head.childNodes,n=>document.importNode(n,true));
+        const body=Array.from(doc.body.childNodes,n=>document.importNode(n,true));
+        document.head.replaceChildren(...head);
+        document.body.replaceChildren(...body);
+        document.documentElement.dataset.theme='light';
+        const logout=document.createElement('button');
+        logout.type='button';logout.className='border';logout.title=logout.textContent='退出';
+        logout.onclick=()=>window.MD_LOGOUT();
+        document.querySelector('header .headtools')?.appendChild(logout);
+        const script=document.createElement('script');
+        script.textContent=source;
+        document.body.appendChild(script);
+        if(!window.mdStart)throw Error('application unavailable');
+        await window.mdStart;
+      }catch{
+        control.abort();
+        if(!stopped){
+          const button=document.createElement('a');button.href='/api/md/view?full=1'+location.hash;
+          button.textContent='工作台未载入，点此用完整页面打开';
+          button.style.cssText='display:block;padding:2em;background:#fff;color:#124273;font:16px system-ui';
+          document.body.replaceChildren(button);
+        }
+      }finally{clearTimeout(timeout);preload.clear()}
+    })();
+  }
   function display() {
     const el=document.querySelector('.headtools .demo');
     if(!el||!document.querySelector('#rGrid tbody tr')||document.getElementById('rSplash'))return false;
@@ -176,6 +229,7 @@ const privateBootstrap=String.raw`// Private view only. The browser receives thi
     const details=['打开到行情可见 '+sec(end),boot.length?'按需加载 · 仅大盘首屏':'整包加载'];
     if(restoreLogin!==null)details.push('提交到页面跳转 '+sec(restoreLogin));
     if(nav)details.push('页面首字节 '+sec(nav.responseStart));
+    if(shellInfo)details.push(shellInfo);
     if(lastData)details.push('最后一块就绪 '+sec(lastData),'随后处理 '+sec(Math.max(0,end-lastData)));
     details.push('本地复用 '+report.local+' 块，网络读取 '+report.network+' 块（'+(report.bytes/1e6).toFixed(1)+' MB）');
     el.title=details.join('\n');
@@ -203,67 +257,27 @@ function indexTransform(html,rel,sess,values,manifest,c) {
  // This domain-separated cache secret never authenticates any request. Do not persist it.
  const scope=mac(c.secret,'desk-cache/id/v1/'+sess.uid+'/'+sess.ver).slice(0,24);
  const key=mac(c.secret,'desk-cache/key/v1/'+sess.uid+'/'+sess.ver+'/'+rel);
- const cfg=safe({release:rel,scope,key,files});
+ const template=html===fastView?{sha:manifest['index.html'].sha,size:manifest['index.html'].size}:null;
+ const cfg=safe({release:rel,scope,key,files,template});
  const bootstrap='<script>'+privateBootstrap+'('+cfg+');document.currentScript?.remove();</script>';
  const meta=canRead?'<script>window.MD_MACRO_META='+safe(manifest[MACRO].access.meta)+';</script>':'';
  const scripts=storageScript(rel,sess,values)+meta+bootstrap;
  return html.replace('<!--MD_SESSION-->',()=>scripts)
    .replace('</button></div>\n</div></header>','</button><button class="border" type="button" onclick="window.MD_LOGOUT()" title="退出">退出</button></div>\n</div></header>');
 }
-// The release is authorized by the deployment branch. A data carrier can only
-// fill missing bytes of this exact artifact; no user-facing publish operation.
-const approvedSnapshot={
- digest:'eb3b0e35d8aab99d5c852ecdb21d56c8ecde1a546c00b092cbca581c8b12e16f',
- source:'06d47cc258ce3edffce4d557e70ac46923dc9ea942452d54dd894ae3591b9d03',
- target:'r20261225-e3850b8a7135',
- predecessor:'r20261225-083741abd6e4'
-};
-const cacheKey='delivery/'+approvedSnapshot.digest;
-function approvedDescriptor(raw){
- if(typeof raw!=='string'||raw.length>100000||sha(raw)!==approvedSnapshot.digest)return null;
- const d=JSON.parse(raw),files=Object.entries(d.manifest);
- if(d.release!==approvedSnapshot.target||!d.meta||files.length!==97||
-   !files.every(([k,x])=>fileOK(k)&&Number.isSafeInteger(x.size)&&x.size>0&&x.size<=2300000&&/^[0-9a-f]{64}$/.test(x.sha)))return null;
- return d
+const fastView='<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>MarketDesk · 大盘、日 K 与宏观 · R6</title><style>body{margin:0;background:#f6f8fb;font:15px system-ui;color:#33495f}#rSplash{text-align:center;padding:36vh 1em 1em}a{color:#285981}p{text-align:center}</style></head><body><div id="rSplash" role="status">核验收盘数据</div><p><a href="/api/md/view?full=1">完整页面</a></p><!--MD_SESSION--></body></html>';
+function fastCompatible(manifest){
+ const entry=manifest?.['index.html'];
+ return entry?.size>100000&&entry.size<=2300000&&/^[0-9a-f]{64}$/.test(entry.sha)&&
+   !!manifest['brief-00.bin']&&!!manifest['hot-00.bin']&&!!manifest['scan-00.bin'];
 }
-function matchesSource(html){
- const data=html?.match(/const expected=(\{[^\n]*\})/);
- return !!data&&sha(data[1])===approvedSnapshot.source;
-}
-
-// One idempotent, Git-authorized migration of the exact reviewed snapshot.
-// A later publish, even on the same trading day, always wins. No RPC for
-// selecting a target. No private archive or account identifiers in the build.
-async function migrateApproved(s,old,html){
- const a=approvedSnapshot,id=a.target;
- if(old!==a.predecessor||!matchesSource(html))return false;
- const ack=await get(s,cacheKey+'/verified');
- if(ack?.previous!==old||ack.digest!==a.digest||await loadManifest(s,id))return false;
- const d=approvedDescriptor(await get(s,cacheKey,'text'));
- if(!d)return false;
- const entry=await get(s,id+'/index.html','arrayBuffer');
- if(!entry||entry.byteLength!==d.manifest['index.html'].size||
-   sha(Buffer.from(entry))!==d.manifest['index.html'].sha||
-   !matchesSource(Buffer.from(entry).toString('utf8')))return false;
- // Verified marker requires acknowledgments for every exact staged byte.
- const record=d.manifest;
- record[MACRO].access={readers:'all',meta:d.meta};
- if((await get(s,'current'))?.release!==old)return false;
- await s.setJSON(id+'/manifest',record);
- if((await get(s,'current'))?.release!==old)return false;
- await s.setJSON('current',{release:id});
- return true;
-}
-
-async function loadViewData(s,allowMigration=true) {
+async function loadViewData(s,full=false) {
  const current=await get(s,'current');
  const rel=current?.release;
  if(!relOK(rel))return null;
- const [html,manifest]=await Promise.all([get(s,rel+'/index.html','text'),loadManifest(s,rel).catch(()=>null)]);
- if(allowMigration&&rel===approvedSnapshot.predecessor){
-  const changed=await serialized(()=>migrateApproved(s,rel,html)).catch(()=>false);
-  if(changed||(await get(s,'current'))?.release!==rel)return loadViewData(s,false);
- }
+ const manifest=await loadManifest(s,rel);
+ const fast=!full&&fastCompatible(manifest);
+ const html=fast?fastView:await get(s,rel+'/index.html','text');
  return {rel,html,manifest};
 }
 async function loadSettings(sess,keys=KEYS) {
@@ -514,10 +528,17 @@ async function handle(ctx,c,locked=false){
  if(method!=='GET'&&method!=='HEAD')return resp({ok:false},405);
  const s=storeData();
  if(p.length===1&&p[0]==='view'){
-  const [page,values]=await Promise.all([loadViewData(s),loadSettings(sess,[...KEYS,...BOOKS])]);
+  const [page,values]=await Promise.all([loadViewData(s,url.searchParams.get("full")==="1"),loadSettings(sess,[...KEYS,...BOOKS])]);
   if(!page?.html)return resp('数据暂未就绪',503,'text/plain; charset=utf-8');
   const {html,rel,manifest}=page;
   return resp(method==='HEAD'?null:indexTransform(html,rel,sess,values,manifest,c),200,contentName('index.html'));
+ }
+ if(p.length===2&&p[0]==='program'&&relOK(p[1])){
+  const manifest=await loadManifest(s,p[1]);
+  if(!fastCompatible(manifest))return resp({ok:false},404);
+  const data=await get(s,p[1]+'/index.html','arrayBuffer'),meta=manifest['index.html'];
+  if(!data||data.byteLength!==meta.size||sha(Buffer.from(data))!==meta.sha)return resp({ok:false},503);
+  return resp(method==='HEAD'?null:data,200,'application/octet-stream',{'Content-Length':String(data.byteLength)});
  }
  if(p.length===1&&p[0]==='guide'){
   const cur=await get(s,'current');if(!relOK(cur?.release))return resp('数据暂未就绪',503,'text/plain; charset=utf-8');
