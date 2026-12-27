@@ -411,3 +411,15 @@ test('publisher console needs a live viewing session, separate publishing author
  assert.equal((await call('admin/activate',{headers:publisher,body:batch})).status,200);
  assert.equal((await call('admin/restore',{headers:publisher,body:{release:base.release,previous:batch.release}})).status,200);
 });
+
+test('release transfer grants no activation, arbitrary bytes, cross-site or anonymous access',async()=>{
+ const {call,user,status,publish}=await fixture();
+ const start=await publish(),a=await user();
+ assert.equal((await call('delivery')).status,401);
+ const entry=await a.get('delivery');assert.equal(entry.status,200);noStore(entry);
+ assert.ok((await entry.text()).includes('传输并校验'));
+ assert.equal((await a.post('delivery/descriptor',{bad:true})).status,401);
+ assert.equal((await a.post('delivery/activate',{release:start.release})).status,401);
+ assert.equal((await a.get('admin/status')).status,401);
+ assert.equal((await status()).current.release,start.release);
+});

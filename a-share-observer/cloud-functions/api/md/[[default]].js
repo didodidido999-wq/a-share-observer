@@ -359,6 +359,124 @@ function serialized(job){
  writes=current.then(()=>{},()=>{});
  return current;
 }
+// The release is authorized by the deployment branch. A data carrier can only
+// fill missing bytes of this exact artifact; no user-facing publish operation.
+const approvedSnapshot={
+ digest:'eb3b0e35d8aab99d5c852ecdb21d56c8ecde1a546c00b092cbca581c8b12e16f',
+ source:'06d47cc258ce3edffce4d557e70ac46923dc9ea942452d54dd894ae3591b9d03',
+ target:'r20261225-e3850b8a7135',
+ predecessor:null
+};
+const cacheKey='delivery/'+approvedSnapshot.digest;
+function approvedDescriptor(raw){
+ if(typeof raw!=='string'||raw.length>100000||sha(raw)!==approvedSnapshot.digest)return null;
+ const d=JSON.parse(raw),files=Object.entries(d.manifest);
+ if(d.release!==approvedSnapshot.target||!d.meta||files.length!==97||
+   !files.every(([k,x])=>fileOK(k)&&Number.isSafeInteger(x.size)&&x.size>0&&x.size<=2300000&&/^[0-9a-f]{64}$/.test(x.sha)))return null;
+ return d
+}
+function matchesSource(html){
+ const data=html?.match(/const expected=(\{[^\n]*\})/);
+ return !!data&&sha(data[1])===approvedSnapshot.source;
+}
+const deliveryUI=String.raw`<!doctype html><html lang=zh-CN><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>安牛 · 版本传输</title><style>body{color:#142e45;background:#f6f8fc;font:16px/1.7 system-ui,sans-serif;margin:8vh auto;max-width:660px;padding:1em}input,button{font:inherit}button{display:block;margin-top:20px;padding:7px 18px;border:0;border-radius:6px;background:#145c98;color:white}button:disabled{opacity:.5}progress{width:100%}a{color:#145c98}p{overflow-wrap:anywhere}</style>
+<a href="/api/md/view">工作台</a><h2>版本传输</h2><p>线上版本　__OLD__</p><p>核准版本　__NEW__</p>
+<label>选择已核准的文件包　<input type=file accept=".mdpack"></label><p id=info></p><progress hidden></progress><button disabled>传输并校验</button><p role=status></p>
+<script nonce="__NONCE__">
+const csrf='__CSRF__',digest='__DIGEST__',prev='__OLD__',page=document.querySelector.bind(document),q=page('input'),m=page('progress'),go=page('button'),statusEl=page('[role=status]'),info=page('#info')
+const hex=async b=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',b)),n=>n.toString(16).padStart(2,'0')).join('')
+const eq=v=>{if(!v)throw Error('文件与核准版本不符')}
+let desc,parts;
+q.onchange=async()=>{
+ q.disabled=true;go.disabled=true;info.textContent='';statusEl.textContent='核对文件…';m.hidden=true
+ try{
+ const f=q.files[0];eq(f&&f.size>4&&f.size<220000000)
+ const n=new DataView(await f.slice(0,4).arrayBuffer()).getUint32(0);eq(n<100000)
+ desc=f.slice(4,4+n);eq(await hex(await desc.arrayBuffer())===digest)
+ const d=JSON.parse(await desc.text());let off=4+n;parts=[]
+ for(const [k,v] of Object.entries(d.manifest)){
+ const b=f.slice(off,off+v.size);eq(b.size===v.size&&await hex(await b.arrayBuffer())===v.sha)
+ parts.push([k,b]);off+=b.size
+ }
+ eq(off===f.size);info.textContent=d.release+' · '+parts.length+' 个文件 · '+(f.size/1e6).toFixed(2)+' MB · 宏观截至 '+d.meta.asof
+ statusEl.textContent='本地核对完成。仅传输文件，线上版本不会变更。';go.disabled=false
+ }catch(e){statusEl.textContent=e.message}finally{q.disabled=false}
+}
+async function send(item,body){
+ let error;
+ for(let attempt=1;attempt<=3;attempt++){
+ try{
+ const r=await fetch('/api/md/delivery/'+item,{method:'POST',headers:{'X-MD-Session':csrf,'X-MD-Previous':prev,'Content-Type':'application/octet-stream'},credentials:'same-origin',cache:'no-store',redirect:'error',body,signal:AbortSignal.timeout(60000)})
+ if(r.ok){let recv=await r.json();if(recv.ok)return recv}
+ error=Error(item+' · '+r.status);if(r.status<500)break
+ }catch(e){error=e}
+ }
+ throw error
+}
+go.onclick=async()=>{
+ go.disabled=q.disabled=true;m.hidden=false;m.max=parts.length;m.value=0;
+ let stop=false,pos=0;const proofs={};statusEl.textContent='核对线上数据版本…'
+ try{
+ await send('descriptor',desc)
+ async function run(){
+ while(!stop&&pos<parts.length){
+ const [k,b]=parts[pos++];try{proofs[k]=(await send(k,b)).proof}catch(e){stop=true;throw e}
+ m.value++;statusEl.textContent='已核对 '+m.value+' / '+m.max
+ }}
+ const result=await Promise.allSettled([run(),run(),run(),run()])
+ for(const r of result)if(r.status==='rejected')throw r.reason;
+ await send('seal',JSON.stringify(proofs))
+ statusEl.textContent='全部校验通过，线上版本未改变。等待代码发布。'
+ }catch(e){statusEl.textContent='传输暂停，'+e.message;go.disabled=q.disabled=false}
+}
+</script></html>`;
+function carrierProof(c,old,k,x){
+ return mac(c.secret,JSON.stringify(['reviewed-transport/v1',old,approvedSnapshot.digest,k,x.size,x.sha]))
+}
+async function delivery(req,p,sess,c){
+ const s=storeData(),a=approvedSnapshot;
+ const old=(await get(s,'current'))?.release;
+ if(!relOK(old)||old.slice(1,9)!==a.target.slice(1,9)||old===a.target||a.predecessor)return resp({ok:false},409)
+ if(req.method==='GET'&&p.length===1){
+  const nonce=rnd(),page=deliveryUI.replace('__NONCE__',nonce).replaceAll('__OLD__',old).replace('__NEW__',a.target).replace('__CSRF__',sess.sid).replace('__DIGEST__',a.digest);
+  return resp(page,200,contentName('index.html'),{'Content-Security-Policy':"default-src 'none'; script-src 'nonce-"+nonce+"'; style-src 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'; form-action 'none'; base-uri 'none'"})
+ }
+ if(req.method!=='POST'||p.length!==2||!originOK(req)||!eq(req.headers.get('X-MD-Session'),sess.sid)||req.headers.get('X-MD-Previous')!==old)return blank()
+ const item=p[1],len=Number(req.headers.get('content-length')||0);
+ if(len>2300000)return resp({ok:false},413)
+ const deny=()=>resp({ok:false},409)
+ if(await loadManifest(s,a.target))return deny()
+ if(item==='descriptor'||item==='seal'){
+  if(len>100000)return deny()
+  const raw=item==='seal'?await get(s,cacheKey,'text'):await req.text(),d=approvedDescriptor(raw)
+  if(!d)return deny()
+  const before=await get(s,old+'/index.html','text')
+  if(!matchesSource(before))return deny()
+  if(item==='descriptor'){
+   if(!await get(s,cacheKey,'text'))await s.set(cacheKey,new TextEncoder().encode(raw).buffer)
+  }else{
+   // Evidence is kept by the server only; a browser cannot self-report success.
+   const proofs=await json(req);
+   if(!proofs||!Object.entries(d.manifest).every(([k,x])=>eq(proofs[k],carrierProof(c,old,k,x))))return deny()
+   if((await get(s,'current'))?.release!==old)return deny()
+   await s.setJSON(cacheKey+'/verified',{previous:old,digest:a.digest})
+  }
+  return resp({ok:true})
+ }
+ if(!fileOK(item))return deny()
+ const d=approvedDescriptor(await get(s,cacheKey,'text')),x=d?.manifest[item]
+ if(!x||(len&&len!==x.size))return deny()
+ const b=await req.arrayBuffer()
+ if(b.byteLength!==x.size||sha(Buffer.from(b))!==x.sha)return deny()
+ const key=a.target+'/'+item
+ let bytes=await get(s,key,'arrayBuffer')
+ if(!bytes){await s.set(key,b);bytes=await get(s,key,'arrayBuffer')}
+ if(bytes?.byteLength!==x.size||sha(Buffer.from(bytes))!==x.sha)return deny()
+ return resp({ok:true,proof:carrierProof(c,old,item,x)})
+}
+
+
 async function handle(ctx,c,locked=false){
  const req=ctx.request,url=new URL(req.url),p=url.pathname.slice(BASE.length).split('/'),method=req.method;
  if(!url.pathname.startsWith(BASE)||p.some(k=>!k||k.includes('%')))return resp({ok:false},404);
@@ -452,6 +570,7 @@ async function handle(ctx,c,locked=false){
  }
  const users=await allUsers(),sess=session(c,req,users);
  if(!sess)return p[0]==='view'&&method==='GET'?resp('',303,'text/plain',{Location:'/'}):blank();
+ if(p[0]==='delivery')return delivery(req,p,sess,c);
  if(p.length===1&&p[0]==='logout'&&method==='POST'&&originOK(req)&&eq(req.headers.get('x-md-session'),sess.sid))return resp({ok:true},200,JSONTYPE,{'Set-Cookie':cookie('',0)});
  if(p.length===1&&p[0]==='prefs'&&method==='POST'){
   if(!originOK(req)||!eq(req.headers.get('x-md-session'),sess.sid))return blank();
