@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#191e24"><meta name="description" content="安牛｜看好股，做好人，得好报。可核查的A股市场证据、研究判断与历史复盘。">
+<title>安牛｜A股证据与研究</title>
+
+<link rel="stylesheet" href="research-analysis.css?v=2">
+<link rel="stylesheet" href="policy-workspace.css?v=4">
+<script defer src="research-analysis.js?v=2"></script>
+<script defer src="policy-context.js?v=1"></script>
+<script defer src="policy-workspace.js?v=10"></script>
+<link rel="stylesheet" href="v3.css?v=4.8.0">
+<link rel="stylesheet" href="risk-workspace.css?v=2.1.0">
+<link rel="stylesheet" href="market-overview.css?v=1.0.0">
+<link rel="stylesheet" href="observation-chain.css?v=1.0.0">
+<script defer src="observation-chain.js?v=1.0.0"></script>
+<link rel="stylesheet" href="global-context.css?v=2.0.0">
+<script defer src="global-context.js?v=2.3.0-brent-spot"></script>
+<script defer src="market-overview.js?v=1.0.0"></script>
+<script defer src="reviewed-context.js?v=1.1.0-query"></script>
+<script defer src="risk-workspace.js?v=2.2.1-entry"></script>
+<script defer src="vendor/echarts.min.js"></script><script defer src="v3.js?v=5.2.5-interaction"></script>
+<link rel="stylesheet" href="sector-startup.css?v=2"><script defer src="sector-startup-model.js?v=2"></script><script defer src="sector-startup.js?v=3"></script>
+<link rel="stylesheet" href="theme-heatmap.css?v=6"><script defer src="theme-model.js?v=6"></script><script defer src="theme-heatmap.js?v=7"></script>
+<script defer src="event-sector.js?v=4.2.0"></script><script defer src="representatives.js?v=4.4.1-recovery"></script>
+<script defer src="funds-observer.js?v=1.3.0"></script><script defer src="etf-state.js?v=1.1.0"></script><script defer src="capital-workspace.js?v=1.0.0"></script>
+<link rel="stylesheet" href="research-hub.css?v=3">
+<link rel="stylesheet" href="aniu-visual.css?v=4">
+</head><body>
+<div class="shell">
+<aside class="sidebar" id="sidebar">
+  <a class="logo aniu-brand" href="#research" aria-label="安牛，研究判断"><img src="aniu-mark.svg?v=3" alt="安牛" width="60" height="42"></a><button type="button" class="aniu-close-menu" id="aniu-close-menu" aria-label="关闭菜单">×</button>
+  <nav id="navigation" aria-label="主导航">
+    <div class="nav-group">决策</div>
+    <button type="button" data-page="research">研究判断</button>
+    <div class="nav-group">市场证据</div>
+    <button type="button" data-page="today">A股市场</button>
+    <button type="button" data-page="capital">资金与机构</button>
+    <button type="button" data-page="macro">外围与宏观</button>
+    <button type="button" data-page="policy">政策与事件</button>
+    <div class="nav-group">研究工具</div>
+    <button type="button" data-page="sectors">板块研究</button>
+    <button type="button" data-page="risk">个股风险</button>
+    <button type="button" data-page="events">异动线索</button>
+    <button type="button" data-page="history">历史研究</button>
+  </nav>
+  <div class="sidebar-foot">仅呈现可复核的交易日事实。<br>历史回放不代表盘中行情。<br>不构成交易建议。</div>
+</aside>
+<div class="workspace">
+<header class="topbar"><button class="mobile-menu" id="menu-btn" type="button" aria-label="打开菜单" aria-controls="sidebar" aria-expanded="false">☰</button><a class="aniu-mobile-brand" href="#research" aria-label="安牛，研究判断"><img src="aniu-mark.svg?v=3" alt="安牛" width="46" height="32"></a><span class="breadcrumb-label">研究工作台 <em>/</em> <b id="crumb">研究判断</b></span><span class="top-status" id="status">读取归档中…</span></header>
+<main>
+
+ <div class="heading"><div><h1 id="page-title">研究判断</h1></div><div class="date-badge"><small>当前选中交易日</small><strong id="selected-day">—</strong><span id="archive-days">—</span></div></div>
+ <div id="notice" class="notice" role="status" aria-live="polite">正在加载已归档的真实数据…</div>
+ <section class="range-bar" aria-label="全站交易日区间"><label>观察窗口 <select id="range-preset"><option value="10">最近10日</option><option value="5">最近5日</option><option value="20">最近20日</option><option value="custom">自选区间</option><option value="all">全部历史</option></select></label><label>起始 <input type="date" id="range-start" aria-label="开始日期"></label><label>截止 <input type="date" id="range-end" aria-label="截止日期"></label><button type="button" id="apply-range" class="btn solid">应用区间</button><span id="range-info">—</span></section>
+
+ <section id="today" class="page active">
+  <div id="market-key-strip" class="market-key-strip" aria-label="所选日市场核心数据"></div>
+  <div class="market-chart-toolbar"><span>盘后行情 · 非实时</span><div class="market-day-actions"><button type="button" id="prev-day" aria-label="上一交易日">◀</button><button type="button" id="next-day" aria-label="下一交易日">▶</button><button type="button" id="latest-day">回到最新</button></div></div>
+  <h2 id="market-index-section" class="market-detail-label">指数与成交趋势</h2>
+  <div class="plot-grid"><article class="panel"><div class="panel-header"><div><div class="kicker">02 / INDEX & BREADTH</div><h2>指数表现 × 上涨覆盖率</h2><p>指数首个交易日标准化为100；上涨覆盖率使用右轴</p></div><label class="tool-select">基准指数<select id="index-select"></select></label></div><div class="chart large" id="index-chart"></div></article>
+   <article class="panel"><div class="panel-header"><div><div class="kicker">03 / LIQUIDITY & MOMENTUM</div><h2>量能与短线反馈</h2><p>成交额亿元；涨跌停 / 连板按实际取得数据展示</p></div><label class="tool-select">显示<select id="market-trend-type"><option value="turnover">成交额</option><option value="limits">涨停与连板</option><option value="breadth">上涨与下跌家数</option></select></label></div><div class="chart large" id="liquidity-chart"></div></article></div>
+
+<details class="market-replay-tools"><summary>历史回放与双日期比较</summary>  <div class="playback panel"><div class="panel-header"><div><div class="kicker">01 / SESSION REPLAY</div><h2>市场变化回放 <span class="soft">日线 / 非盘中</span></h2></div><div class="play-actions"><button type="button" id="play-day" aria-label="播放市场回放">▶ 播放</button><label>速度<select id="play-speed"><option value="1500">慢</option><option value="900" selected>标准</option><option value="480">快</option></select></label></div></div>
+   <input id="day-slider" class="day-slider" type="range" min="0" max="0" step="1" value="0" aria-label="交易日滑块"><div class="range-caption"><span id="first-day">—</span><b id="timeline-day">—</b><span id="last-day">—</span></div>
+   <div class="compare-toolbar"><label><input id="compare-enable" type="checkbox"> 启用双日期差值</label><label>对照基准 <select id="compare-base" disabled aria-label="对照交易日"></select></label><span id="compare-caption">点击图表日期或拖动时间轴观察变化</span></div>
+  </div>
+</details>
+ <nav class="market-section-nav" aria-label="大盘内容导航"><button type="button" data-market-jump="market-overview">盘后总览</button><button type="button" data-market-jump="market-index-section">指数与风格</button><button type="button" data-route="capital">资金与机构 →</button><button type="button" data-route="macro">外围与宏观 →</button></nav>
+
+
+  <div id="market-overview"></div>
+  <details class="market-raw-metrics"><summary>查看全部基础指标与双日期差值</summary><div class="kpi-grid" id="kpi-grid"></div></details>
+  <div class="split-grid"><article class="panel"><div class="panel-header"><div><div class="kicker">04 / FACTOR ROTATION</div><h2>市场风格变化</h2><p>切换日期与分类，观察组内收益和上涨广度</p></div><div class="filters"><select id="style-dimension"><option value="价格分档">价格分档</option><option value="交易制度代理">10cm / 20cm / 30cm</option></select><select id="style-metric"><option value="median_pct">涨跌幅中位数</option><option value="up_ratio">上涨比例</option><option value="limit_up">涨停数</option><option value="sample">样本数</option></select></div></div><div class="style-bars" id="style-bars"></div></article>
+   <article class="panel"><div class="panel-header"><div><div class="kicker">05 / DAILY EVIDENCE</div><h2>市场变化事实</h2><p>仅从可验证的历史数据计算，不做主观情绪评分</p></div></div><div id="market-facts" class="fact-list"></div></article></div>
+
+
+
+
+  <article class="panel"><div class="panel-header"><div><div class="kicker">07 / DAILY LEDGER</div><h2>历史市场账本</h2></div><span class="meta">点击任意一日，联动回放</span></div><div class="table-wrap"><table><thead><tr><th>日期</th><th>上涨</th><th>下跌</th><th>中位数</th><th>成交额（亿）</th><th>非ST涨停</th><th>最高连板</th></tr></thead><tbody id="daily-ledger"></tbody></table></div></article>
+ </section>
+
+ <section id="research" class="page"><div id="research-content" aria-live="polite"></div><p class="brand-slogan" aria-label="品牌主张">看好股，做好人，得好报</p></section>
+ <section id="policy" class="page"><div id="policy-workspace"></div></section>
+ <section id="capital" class="page">  <article class="panel capital-panel" id="funds-observer" aria-label="资金观察">
+   <div class="panel-header capital-header">
+    <div><div class="kicker">06 / CAPITAL OBSERVATIONS</div><h2>资金观察</h2>
+     <p>区分融资杠杆与宽基ETF申赎线索。全部数据按实际披露日期呈现，不推定国家队当日买卖。</p>
+    </div>
+   </div>
+   <div class="capital-tabs" role="tablist" aria-label="资金观察类别">
+    <button type="button" id="capital-tab-financing" class="active" role="tab" aria-selected="true" aria-controls="funds-financing-view">融资资金 <span>杠杆资金变化</span></button>
+    <button type="button" id="capital-tab-etf" role="tab" aria-selected="false" aria-controls="funds-etf-view">国家队线索 <span>ETF份额与持仓证据</span></button>
+   </div>
+
+   <section id="funds-financing-view" class="capital-view" role="tabpanel" aria-labelledby="capital-tab-financing">
+    <div id="fund-status" class="capital-status inline-note" role="status">正在读取融资归档…</div>
+    <div id="fund-summary" class="fund-summary"></div>
+    <div class="capital-section-head"><div><div class="capital-step">01 / TREND</div><h3>融资资金趋势</h3></div>
+     <label class="tool-select">观察指标 <select id="fund-chart-metric" aria-label="融资趋势指标"><option value="net">融资净买入额</option><option value="balance">融资余额</option><option value="change">融资余额日变化</option></select></label>
+    </div>
+    <div id="fund-chart" class="chart capital-chart"></div>
+    <div class="capital-section-head"><div><div class="capital-step">02 / DAILY RECORDS</div><h3>融资每日明细</h3></div><span class="meta">单位：亿元 · 与上方日期联动</span></div>
+    <div class="table-wrap capital-table-wrap"><table><thead><tr>
+     <th>交易日</th><th>融资余额</th><th>余额日变化</th><th>融资净买入</th><th>融资买入</th><th>融资偿还</th><th>融券余额</th>
+    </tr></thead><tbody id="fund-history-body"></tbody></table></div>
+    <details class="capital-method"><summary>指标口径与披露时间</summary>
+     <p>融资净买入＝融资买入额－融资偿还额；余额日变化是融资余额相邻交易日差值，两者不等价。融资不等同于散户资金，通常T+1披露，缺失日不补零。</p>
+    </details>
+   </section>
+
+   <section id="funds-etf-view" class="capital-view" role="tabpanel" aria-labelledby="capital-tab-etf" hidden>
+    <div id="state-etf-status" class="capital-status inline-note" role="status">正在读取交易所ETF份额归档…</div>
+    <div id="state-etf-brief" class="state-summary"></div>
+    <div class="capital-section-head"><div><div class="capital-step">01 / ETF SHARES</div><h3>重点宽基ETF份额趋势</h3></div>
+     <label class="tool-select">对比对象 <select id="state-etf-focus" aria-label="ETF份额趋势筛选"></select></label>
+    </div>
+    <div id="state-etf-chart" class="chart capital-chart"></div>
+    <p class="capital-chart-note">将观察窗口首日份额标准化为100，便于横向对照。扩份额仅代表ETF整体净申购，不代表汇金或其他特定机构买入。</p>
+    <div class="capital-section-head"><div><div class="capital-step">02 / ETF DETAILS</div><h3>ETF份额与申赎事实</h3></div><span class="meta">点击表格行聚焦走势 · 单位：亿份</span></div>
+    <div class="table-wrap capital-table-wrap"><table><thead><tr>
+     <th>ETF与代码</th><th>历史汇金持仓披露</th><th>当日总份额</th><th>较前日变化</th><th>近10日变化</th><th>客观信号</th>
+    </tr></thead><tbody id="state-etf-table"></tbody></table></div>
+    <details class="capital-disclosure" id="state-etf-filings">
+     <summary><span><span class="capital-step">03 / FILING EVIDENCE</span><strong>机构持有人披露</strong><small>历史报告期与公布日 · 不是日频资金流</small></span><span class="capital-disclosure-action">展开资料</span></summary>
+     <div class="capital-disclosure-content">
+      <p class="inline-note">仅显示真实公开姓名及报告信息；机构持有比例不是当前仓位，也不能由ETF每日份额变化推算谁在申赎。</p>
+      <div id="fund-holders"></div>
+     </div>
+    </details>
+    <details class="capital-method"><summary>ETF份额、持仓与国家队线索的区别</summary>
+     <p>ETF份额来自沪深交易所，反映基金整体申赎；汇金等机构持仓来自定期报告。两类证据的披露时间和统计口径不同。单独或组合出现，都不足以证明国家队当日买卖。未核实净值前不估算金额。</p>
+    </details>
+   </section>
+  </article>  <article class="panel" id="domestic-reviewed"></article></section>
+ <section id="macro" class="page"><article class="panel observation-chain" id="observation-chain" aria-label="科技观察链"></article> <article class="panel" id="macro-risk-panel"><div class="panel-header"><div><div class="kicker">CROSS-MARKET CONTEXT</div><h2>利率与资金环境</h2><p>辅助理解大盘环境，不把单一市场变化当作股票买卖信号。</p></div></div><div id="macro-risk-status" role="status" class="risk-note">正在读取跨市场归档…</div><button type="button" id="macro-risk-retry" hidden>重新加载利率数据</button><div id="macro-risk-cards" class="risk-grid"></div><div class="risk-controls"><label>观察指标 <select id="macro-risk-select" aria-label="跨市场指标"></select></label><a id="macro-query-link">此指标独立链接</a></div><div id="macro-risk-chart" class="chart"></div><p class="risk-note">收益率以 % 展示，利率变化以基点 bp 展示，1 bp = 0.01 个百分点。按实际日期显示；没有归档不等于没有变化。</p><details><summary>这些市场如何辅助分析？</summary><p class="risk-note">货币市场反映短期资金价格；国债收益率提供利率与预期线索；融资资金在“资金与机构”独立展示。它们不构成买卖指令。分离债、权证和 OTC 没有可直接通用于 A 股的统一风险指标，本页不生成虚构分数。</p></details></article>  <article class="panel global-context" id="global-context"><div class="panel-header"><div><div class="kicker">GLOBAL CONTEXT / ARCHIVED EVIDENCE</div><h2>外围市场观察</h2><p>优先查看可核验原始价格，ETF代理单列；现货、期货与股票资产不混用。</p></div></div><div class="global-controls"><label>观察用途 <select id="global-group" aria-label="外围市场分组"></select></label><label>单项查询<select id="global-single" aria-label="外围单项指标"><option value="">按分组比较</option></select></label><a id="global-query-link" hidden>此指标独立链接</a><label id="global-view-control" hidden>比较方式 <select id="global-view-mode" aria-label="外围数据表达方式"><option value="raw">原值 · 同单位价格</option><option value="normalized">共同基准 = 100</option></select></label><button type="button" id="global-retry" hidden>重试失败资产</button></div><p id="global-context-note" class="risk-note"></p><div id="global-assets" class="global-assets" aria-label="外围资产选择"></div><p id="global-status" class="risk-note" role="status"></p><div id="global-context-chart" class="chart"></div><div id="global-reviewed"></div><div class="table-wrap"><table><thead><tr><th>资产 / 代码</th><th>最近观测值</th><th>实际观测日 / 时区</th><th>已计算变化 / 对照日</th><th>来源</th></tr></thead><tbody id="global-values"></tbody></table></div><details><summary>数据缺口与代理边界</summary><p class="risk-note">原油仅展示 EIA 布伦特现货，作为 ICE 布油走势参考。海外原指数、美元指数、VIX及国际黄金原始历史序列仍有来源或再分发许可缺口，未导入。可直接查看<a href="https://www.spglobal.com/spdji/en/indices/equity/sp-500/" target="_blank" rel="noopener noreferrer">标普指数官方</a>、<a href="https://indexes.nasdaq.com/" target="_blank" rel="noopener noreferrer">Nasdaq指数官方</a>及<a href="https://www.lbma.org.uk/prices-and-data/precious-metal-prices" target="_blank" rel="noopener noreferrer">LBMA贵金属价格</a>。境内ETF价格受汇率、折溢价及跟踪误差影响；已移除中韩芯片、纳指科技及油气股票等不合适或重复的早期替代项；历史原始数据仍保留。美国公布时刻未核验，统一排除中国所选日同日数据。这里是已有归档观察，不是任何人士的推荐清单。公开讨论参考包括<a href="https://sina.cn/news/detail/5363792663806725.html" target="_blank" rel="noopener noreferrer">恒生科技</a>及<a href="https://3g.sina.com.cn/news/detail/5354269863840891.html" target="_blank" rel="noopener noreferrer">费城半导体、日韩市场</a>；不代表完整常提清单。SOX原指数尚未接入，纳指科技ETF不能替代SOX。</p></details></article></section>
+ <section id="events" class="page">
+  <div class="section-head"><div><div class="kicker">EVENT-DRIVEN RESEARCH</div><h2>异动与线索</h2><p>次日正负反馈 · 板块线索 · 个股接力轨迹，全部随所选交易日更新。</p></div><label>定位日期 <select id="event-date" aria-label="事件研究日期"></select></label></div>
+  <div class="event-timeline" id="events-timeline" aria-label="异动与线索交易日回放">
+    <div class="event-timeline-heading"><strong>接力时间轴</strong><span>联动全站交易日</span><b id="events-slider-date">—</b></div>
+    <div class="event-slider-controls"><button id="events-prev" type="button" aria-label="前一交易日">‹</button><span id="events-first-day">—</span><input type="range" id="events-day-slider" min="0" max="9" step="1" aria-label="拖动回放交易日"><span id="events-last-day">—</span><button id="events-next" type="button" aria-label="后一交易日">›</button><button id="events-play" type="button" class="btn">▶ 回放</button></div>
+  </div>
+  <div id="event-kpis" class="kpi-grid"></div>
+  <article class="panel event-feedback-panel" id="event-feedback-anchor">
+    <div class="panel-header"><div><div class="kicker">T+1 REALIZED FEEDBACK</div><h2>次日赚钱 / 亏钱效应</h2></div><span class="meta" id="event-feedback-context">按日真实行情计算</span></div>
+    <div class="event-feedback-grid" id="event-feedback-grid"></div>
+    <div id="event-feedback-scope" class="inline-note"></div>
+    <div class="chart" id="event-feedback-chart"></div>
+  </article>
+  <article class="panel" id="event-relay-anchor">
+    <div class="panel-header"><div><div class="kicker">STOCK RELAY × SECTOR</div><h2>板块与个股事件轨迹</h2></div><span class="meta">每日收盘涨停池 · 逐股历史轨迹</span></div>
+    <div class="event-filters"><label>轨迹类型 <select id="event-relay-mode"><option value="up">涨停接力</option><option value="down">跌停接力</option><option value="break">炸板变化</option></select></label><label>题材 / 板块线索 <select id="event-sector-filter" aria-label="按题材筛选个股"><option value="">全部板块线索</option></select></label><label>个股搜索 <input id="event-stock-filter" type="search" placeholder="名称 / 代码 / 题材"></label><button type="button" id="event-clear-filter" class="btn">清除筛选</button></div>
+    <div id="event-sector-summary" class="event-sector-summary"></div>
+    <div id="event-sector-quality" class="inline-note"></div>
+    <div class="event-relay-scroll" id="event-relay-chart" aria-label="按板块分组的个股每日连板情况"></div>
+    <div id="event-relay-footer" class="event-relay-footer"></div>
+  </article>
+  <article class="panel" id="event-pool-anchor">
+    <div class="panel-header"><div><div class="kicker">DAILY EVENT ARCHIVE</div><h2>股票事件池</h2></div><div class="filters"><select id="event-type" aria-label="事件池类型"><option value="up">涨停</option><option value="down">跌停</option><option value="break">炸板</option><option value="anomaly">异动</option><option value="hot">历史热股</option><option value="focus">重点股票</option></select><input id="event-search" type="search" placeholder="股票 / 板块 / 事件原因"></div></div>
+    <div id="event-quality" class="inline-note"></div><div class="table-wrap"><table><thead id="event-head"></thead><tbody id="event-list"></tbody></table></div>
+  </article>
+ </section>
+
+ <section id="sectors" class="page">
+ <div class="research-tabs" role="tablist" aria-label="研究方式"><button type="button" id="research-theme-tab" role="tab" aria-selected="true" aria-controls="theme-panel">题材研究</button><button type="button" id="research-sector-tab" role="tab" aria-selected="false" aria-controls="sector-study">板块研究</button></div>
+ <article class="panel" id="theme-panel" role="tabpanel" aria-labelledby="research-theme-tab">
+  <div class="panel-header"><div><div class="kicker">THEME WATCHLIST</div><h2>题材涨停追踪</h2></div></div>
+  <div class="theme-controls">
+   <label>题材 / 股票<input id="theme-search" type="search" placeholder="名称 / 代码"></label>
+   <label>显示日期<select id="theme-window"><option value="10">近10日</option><option value="20" selected>近20日</option><option value="60">近60日</option><option value="0">全部历史</option></select></label>
+   <label class="theme-discovery-control">题材筛选<select id="theme-filter"><option value="all">全部题材</option><option value="recent">近期新出现涨停 · 看异动</option><option value="favorites">只看收藏</option></select></label>
+   <div id="theme-recent-options" class="theme-recent-options" hidden><label>出现范围<select id="theme-recent-days"><option value="1">所选当天</option><option value="3" selected>最近3个交易日</option><option value="5">最近5个交易日</option></select></label><label>出现前无涨停<select id="theme-quiet-days"><option value="3">连续3个交易日</option><option value="5" selected>连续5个交易日</option><option value="10">连续10个交易日</option></select></label></div>
+   <div class="theme-pager"><button type="button" id="theme-prev" class="btn">上一页</button><span id="theme-page"></span><button type="button" id="theme-next" class="btn">下一页</button><button type="button" id="theme-retry" class="btn" hidden>重试</button></div>
+  </div>
+  <button type="button" id="theme-closed-toggle" class="btn" aria-expanded="false">已关闭（0）</button><span id="theme-closed-note" class="inline-note">收藏与关闭仅本浏览器保存；收藏遵循筛选。</span>
+  <div id="theme-closed-list" class="theme-closed-list" hidden></div>
+  <div id="theme-status" class="inline-note" role="status"></div><p id="theme-warning" class="theme-warning" role="status" hidden></p>
+  <div id="theme-matrix" class="theme-scroll" aria-label="题材逐日涨停、跌停、指数涨幅、成交额及股票轨迹"></div>
+  <p class="theme-legend">红涨绿跌 · 空白为缺失或未纳入 · ≥ 已知下限 · 早期按现有成分回看 · 题材涨幅与成交额为原概念指数数据</p>
+ </article>
+ <div id="sector-study" role="tabpanel" aria-labelledby="research-sector-tab" hidden>
+ <article class="panel" id="startup-panel">
+ <div class="panel-header"><div><div class="kicker">STOCK-LED SECTOR DISCOVERY / TRIAL</div><h2 id="startup-heading">板块涨停追踪</h2></div><span class="meta" id="startup-scope">真实归档 · 缺失不当零</span></div>
+ <div class="startup-controls startup-primary"><label>板块分类<select id="startup-kind"><option value="industry">行业</option><option value="cn_concept">概念</option></select></label><label>研究视图<select id="startup-view"><option value="limits">涨停热力</option><option value="starts">启动扩散</option><option value="metrics">原板块指标</option></select></label><label class="startup-table-control">板块 / 股票<input type="search" id="startup-search" placeholder="名称 / 代码"></label><label class="startup-table-control">查看<select id="startup-filter"><option value="all">全部板块</option><option value="favorites">只看收藏</option></select></label></div>
+ <details id="startup-options" class="startup-options" hidden><summary>启动股条件与显示</summary><div class="startup-controls"><label>当日涨幅至少<select id="startup-pct"><option value="2">2%</option><option value="3" selected>3%</option><option value="5">5%</option></select></label><label>成交额 / 前5日均额<select id="startup-ratio"><option value="1.2">1.2倍</option><option value="1.5" selected>1.5倍</option><option value="2">2倍</option></select></label><label>首次启动<select id="startup-recent"><option value="0">全部已确认</option><option value="3">最近3个交易日</option><option value="5">最近5个交易日</option></select></label><label class="startup-check"><input id="startup-strong" type="checkbox">强于本板块</label><label class="startup-check"><input id="startup-not-up" type="checkbox">所选日未涨停</label><label>股票格子<select id="startup-metric"><option value="daily">每日涨跌幅</option><option value="cumulative">启动以来累计</option><option value="relative">相对板块（百分点）</option></select></label><label>股票排序<select id="startup-sort"><option value="recent">启动日期近到远</option><option value="return">累计涨幅高到低</option></select></label></div></details>
+ <p id="startup-status" class="inline-note" role="status"></p><p id="startup-warning" class="theme-warning" role="status"></p><button type="button" id="startup-retry" class="btn" hidden>重试</button><div id="startup-matrix" class="theme-scroll" aria-label="板块新增启动股和后续轨迹"></div>
+ <p class="theme-legend" id="startup-legend">主数涨停 · 红涨绿跌 · 空白为缺失 · 收藏仅本浏览器保存</p>
+ </article>
+ <div id="sector-legacy" hidden>
+ <div class="section-head"><div><div class="kicker">SECTOR RESEARCH / CONNECTED VIEWS</div><h2>板块研究</h2><p>一套筛选贯穿排名、趋势与热力图；历史事件归属标明成分名单日期。</p></div></div>
+ <article class="panel sector-research-panel" id="sector-research-panel">
+  <div class="panel-header sector-research-head"><div><div class="kicker">01 / SHARED RESEARCH FILTERS</div><h2>板块指标与历史变化</h2><p>选指标 → 看领先板块 → 比较趋势 → 点击热力图展开个股结构</p></div></div>
+  <div class="sector-controls">
+   <label hidden>板块类型<select id="sector-kind"><option value="industry">行业</option><option value="cn_concept">概念</option></select></label>
+   <label>研究指标<select id="heat-metric"><option value="pct">每日涨跌幅</option><option value="cum">区间累计涨幅</option><option value="relative">相对基准累计收益</option><option value="turnover">成交额（亿元）</option><option value="activity">成交额/MA5</option><option value="limit_up_count">涨停数</option><option value="limit_down_count">跌停数</option><option value="limit_up_ratio">涨停占比</option><option value="limit_down_ratio">跌停占比</option><option value="limit_diff">涨跌停净差</option><option value="member_up_ratio">成分上涨占比</option><option value="member_median">成分涨幅中位数</option><option value="hot_count">热榜上榜数</option></select></label>
+   <label id="sector-benchmark-wrap" hidden>相对收益基准<select id="sector-benchmark" aria-label="相对收益基准"></select></label>
+   <label>排名与热力排序<select id="sector-sort"><option value="metric_desc">指标高→低</option><option value="metric_asc">指标低→高</option><option value="metric_range">指标区间汇总</option><option value="cum">区间累计涨幅</option><option value="latest">所选日涨幅</option><option value="turnover">所选日成交额</option><option value="name">名称</option></select></label>
+   <label>交易日<select id="sector-date" aria-label="选择板块热力图关注日期"></select></label>
+   <label class="sector-search-label">筛选板块<input type="search" id="heat-search" placeholder="名称 / 代码" aria-label="筛选排名趋势与热力图"></label>
+   <button type="button" id="sector-clear" class="btn">重置筛选</button>
+  </div>
+  <div class="inline-note" id="sector-market-status"></div>
+  <div id="sector-turnover-rank" class="sector-turnover-rank" aria-label="所选指标领先板块卡片"></div>
+  <div class="panel-header sector-trend-title"><div><div class="kicker">02 / TOP-10 TREND</div><h2>前10板块 · 历史趋势</h2><p id="sector-chart-help">折线图对应上方卡片；点击某条线可定位到热力矩阵</p></div><span id="sector-trend-legend" class="meta"></span></div>
+  <div class="chart huge" id="sector-chart"></div>
+  <div class="inline-note" id="sector-metric-status"></div>
+  <div class="panel-header sector-heat-title" id="sector-heat-anchor"><div><div class="kicker">03 / SECTOR HEATMAP</div><h2>全部板块历史热力矩阵</h2><p>点击板块名称或日期色块，在相应行展开成员与当日指标详情。</p></div><div class="sector-heat-pager"><button id="heat-prev" type="button">上一页</button><span id="heat-page">—</span><button id="heat-next" type="button">下一页</button></div></div>
+  <div class="heat-scroll" id="sector-heat"></div>
+  <p class="inline-note" id="heat-note">数据缺失显示 —，跌停部分归档以 ≥ 提示已知下限。</p>
+ </article>
+ </div>
+ </div>
+ </section>
+
+ 
+<section id="risk" class="page">
+ <article class="panel risk-query-panel"><div class="panel-header"><div><div class="kicker">STOCK RISK CHECK / FACTS FIRST</div><h2>个股核查</h2><p>盘后归档 · 非实时行情，不能视为当日 14:45 已知信息。</p></div></div>
+ <form id="risk-search-form" class="risk-controls" role="search"><label for="risk-query">股票名称 / 代码<input id="risk-query" type="search" autocomplete="off" placeholder="例如：西部材料 / 002149" aria-describedby="risk-search-status"></label><label>核查日期<select id="risk-date" aria-label="个股核查日期"></select></label><label>指标表筛选<select id="risk-check-filter" aria-label="风险项目筛选"><option value="all">全部核查项</option><option value="triggered">仅已触发</option><option value="missing">仅数据缺失</option></select></label><button type="submit" class="btn solid">查询</button><button type="button" id="risk-clear">清除</button><button type="button" id="risk-range-toggle" aria-expanded="false">更多日期</button><button type="button" id="risk-retry" hidden>重新加载</button></form>
+ <p id="risk-search-status" class="risk-note" role="status" aria-live="polite">正在读取可查询股票目录…</p><div id="risk-search-results" class="risk-search-results" aria-label="匹配股票"></div>
+ </article>
+ <div id="risk-detail" aria-live="polite"></div>
+ <details class="panel risk-method"><summary>口径与使用边界</summary><p class="risk-note">这是数据核查工具，不是完整尽调、评级或买卖建议。融资增加不等于主力流入，融券变化也不能直接解释为看空。可转债溢价须使用同日股债价格及当日有效转股价；资料不足时不计算。未覆盖的公告、质押、诉讼等事项仍需另行核实。</p></details>
+</section>
+<section id="history" class="page">
+ <div class="section-head"><div><div class="kicker">REPRESENTATIVE STOCK RESEARCH</div><h2>代表性股票与风格研究</h2><p>固定高辨识度股票观察池 · 区间排名 · 经济风格与题材分组；涨跌两侧同步研究。</p></div><div class="filters"><label>截止交易日 <select id="rep-date"></select></label><label>排名窗口 <select id="rep-window"><option value="5">最近5个交易日</option><option value="10" selected>最近10个交易日</option><option value="20">最近20个交易日</option><option value="40">最近40个交易日</option><option value="60">最近60个交易日</option></select></label></div></div>
+ <div id="rep-status" class="inline-note" role="status"></div>
+ <article class="panel"><div class="panel-header"><div><div class="kicker">STYLE COMPARISON</div><h2>经济风格强弱分布</h2></div><div class="filters"><label>图表 <select id="rep-style-view"><option value="bar">柱状图 · 区间比较</option><option value="line">折线图 · 交易日趋势</option></select></label><span class="meta">基于固定代表性观察池 · 非全市场</span></div></div>
+ <div id="rep-style-summary" class="rep-style-summary"></div><div id="rep-style-chart" class="chart"></div></article>
+ <article class="panel"><div class="panel-header"><h2>标签与区间表现</h2><span class="meta">同一股票可归属多个题材，分组数据不应直接求和</span></div><div id="rep-tag-summary" class="rep-tag-summary"></div></article>
+ <article class="panel" id="rep-ranking"><div class="panel-header"><div><div class="kicker">STOCK LEADERBOARD</div><h2>代表性股票区间排名</h2></div><span class="meta">按真实交易日行情计算 · 上涨与下跌同时排名</span></div>
+ <div class="rep-filters"><label>类别 <select id="rep-dimension"><option value="all">全部</option><option value="economic_style">经济风格</option><option value="industry">行业</option><option value="tags">题材标签</option></select></label><label>标签 <select id="rep-category"><option value="">全部</option></select></label><label>指标 <select id="rep-metric"><option value="return">区间涨跌幅</option><option value="drawdown">区间最大回撤</option><option value="up_ratio">上涨天数占比</option><option value="volatility">日波动率</option><option value="turnover">日均成交额</option></select></label><label>方向 <select id="rep-direction"><option value="desc">由高到低</option><option value="asc">由低到高</option></select></label><label>查找 <input id="rep-search" type="search" placeholder="股票名称 / 代码"></label></div>
+ <div id="rep-ranking-info" class="inline-note"></div><div class="table-wrap rep-table-wrap"><table><thead id="rep-table-head"></thead><tbody id="rep-table-body"></tbody></table></div>
+ </article>
+ 
+</section>
+ <footer>安牛 · 研究工作台 <span>数据源：hithink-finance / 历史归档；仅供研究，不构成投资建议。</span><span>所有日期为北京时间交易日</span></footer>
+</main></div></div>
+<div class="modal-backdrop" id="detail-dialog" hidden><div class="modal" role="dialog" aria-modal="true" aria-labelledby="dialog-title"><button id="close-dialog" type="button" aria-label="关闭详情" class="modal-close">✕</button><h2 id="dialog-title">事件详情</h2><div id="dialog-body"></div></div></div>
+</body></html>
