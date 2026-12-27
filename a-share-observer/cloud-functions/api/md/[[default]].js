@@ -38,10 +38,175 @@ async function rate(ctx,c){
  if(localRates.size>2000)localRates.clear();return true
 }
 async function allUsers(){const u=await get(storeAuth(),'users');return Array.isArray(u)?u.filter(validUser):[]}
-function storageScript(release,sess,values){return '<script>window.MD_RELEASE='+safe(release)+';window.MD_SESSION='+safe(sess.sid)+';window.MD_STORAGE=(()=>{const values='+safe(values)+';let queue=Promise.resolve();return {getItem:k=>Object.hasOwn(values,k)?values[k]:null,setItem:(k,v)=>{v=String(v);values[k]=v;queue=queue.catch(()=>{}).then(async()=>{const r=await fetch("/api/md/prefs",{method:"POST",headers:{"Content-Type":"application/json","X-MD-Session":window.MD_SESSION},body:JSON.stringify({key:k,value:v}),keepalive:v.length<48000,cache:"no-store"});if(!r.ok)throw Error("save failed")}).catch(()=>{document.getElementById("toast")?.removeAttribute("hidden");const t=document.getElementById("toast");if(t)t.textContent="保存失败，请重新进入或先导出收藏。";});}}})();window.MD_LOGOUT=async()=>{await fetch("/api/md/logout",{method:"POST",headers:{"X-MD-Session":window.MD_SESSION}});location.assign("/")};</script>'}
-function indexTransform(html,rel,sess,values){
+function storageScript(release,sess,values){return '<script>window.MD_RELEASE='+safe(release)+';window.MD_SESSION='+safe(sess.sid)+';window.MD_STORAGE=(()=>{const values='+safe(values)+';let queue=Promise.resolve();return {getItem:k=>Object.hasOwn(values,k)?values[k]:null,setItem:(k,v)=>{v=String(v);if(k==="MarketDesk.displayTheme"&&values[k]===v)return;values[k]=v;queue=queue.catch(()=>{}).then(async()=>{const r=await fetch("/api/md/prefs",{method:"POST",headers:{"Content-Type":"application/json","X-MD-Session":window.MD_SESSION},body:JSON.stringify({key:k,value:v}),keepalive:v.length<48000,cache:"no-store"});if(!r.ok)throw Error("save failed")}).catch(()=>{if(k==="MarketDesk.displayTheme"&&values[k]===v)delete values[k];document.getElementById("toast")?.removeAttribute("hidden");const t=document.getElementById("toast");if(t)t.textContent="保存失败，请重新进入或先导出收藏。";});}}})();window.MD_LOGOUT=async()=>{await fetch("/api/md/logout",{method:"POST",headers:{"X-MD-Session":window.MD_SESSION}});location.assign("/")};</script>'}
+// Share only an in-flight immutable release read, never a user, a rendered page or a preference.
+const manifests = new Map();
+function loadManifest(s,release){
+ if(manifests.has(release))return manifests.get(release);
+ const job=Promise.resolve(get(s,release+'/manifest')).finally(()=>manifests.delete(release));
+ manifests.set(release,job);
+ return job;
+}
+
+const privateBootstrap=String.raw`// Private view only. The browser receives this configuration after live authorization.
+((cfg) => {
+  'use strict';
+  const nativeFetch = window.fetch.bind(window);
+  const path = '/api/md/assets/' + cfg.release + '/';
+  const prefix = 'md-quotes-v1-';
+  const name = prefix + cfg.scope + '-' + cfg.release;
+  const entries = Object.entries(cfg.files);
+  const report = {local:0, network:0, bytes:0, checked:0, total:entries.length};
+  let stopped = false, lastData = 0, bucket, key, restoreLogin = null;
+  const stoppedBy = signal => { if (signal?.aborted) throw signal.reason || new DOMException('Aborted','AbortError'); };
+  try {
+    localStorage.setItem('md.continue','1');
+    const at = Number(sessionStorage.getItem('md.entered'));
+    sessionStorage.removeItem('md.entered');
+    if (at && performance.timeOrigin>=at && performance.timeOrigin-at<120000) restoreLogin=performance.timeOrigin-at;
+  } catch {}
+  const initialLogout = window.MD_LOGOUT;
+  window.MD_LOGOUT = async () => {
+    stopped=true;
+    try { localStorage.removeItem('md.continue'); } catch {}
+    try { window.caches.delete(name).catch(()=>{}); } catch {}
+    return initialLogout();
+  };
+  const fromHex = value => Uint8Array.from(value.match(/../g), b=>parseInt(b,16));
+  const enc = new TextEncoder();
+  const setup = (async()=>{
+    if (!window.isSecureContext || !window.crypto?.subtle || !window.caches || !entries.length) return;
+    const raw=fromHex(cfg.key);
+    cfg.key=null;
+    key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['encrypt','decrypt']);
+    raw.fill(0);
+    bucket=await caches.open(name);
+    if(stopped){await caches.delete(name);bucket=null;return;}
+    // Bound storage to one snapshot per profile. Never touch other apps' caches.
+    for(const prev of await caches.keys()){
+      if(prev.startsWith(prefix)&&prev!==name) await caches.delete(prev);
+    }
+  })().catch(()=>{});
+  function deadline(job,ms) {
+    let timer;
+    return Promise.race([job,new Promise(done=>{timer=setTimeout(done,ms)})]).finally(()=>clearTimeout(timer));
+  }
+  const ready=deadline(setup,1200);
+  async function matches(bytes, expected) {
+    if(bytes.byteLength!==expected.size) return false;
+    const digest=new Uint8Array(await crypto.subtle.digest('SHA-256',bytes));
+    return fromHex(expected.sha).every((b,i)=>b===digest[i]);
+  }
+  async function put(slot,bytes,aad) {
+    if(!bucket||!key||stopped)return;
+    const iv=crypto.getRandomValues(new Uint8Array(12));
+    const data=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:aad},key,bytes);
+    if(stopped)return;
+    await bucket.put(slot,new Response(new Blob([iv,data])));
+    if(stopped)await bucket.delete(slot);
+  }
+  async function read(slot,aad,meta) {
+    if(!bucket||!key||stopped)return;
+    const res=await bucket.match(slot);
+    if(!res)return;
+    const bytes=new Uint8Array(await res.arrayBuffer());
+    if(bytes.length!==meta.size+28)return;
+    const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.subarray(0,12),additionalData:aad},key,bytes.subarray(12));
+    if(await matches(plain,meta))return plain;
+  }
+  function show(n) {
+    lastData=performance.now();
+    const splash=document.getElementById('rSplash');
+    if(!splash)return;
+    const text=Array.from(splash.childNodes).find(x=>x.nodeType===3&&x.nodeValue.trim());
+    if(text)text.nodeValue=n<report.total?'读取收盘数据  '+n+' / '+report.total:'校验行情与生成大盘';
+  }
+  async function chunk(input,options,file,meta,signal) {
+    await ready;
+    stoppedBy(signal);
+    const slot=new URL('/_desk_cache/'+cfg.release+'/'+file+'/'+meta.sha,location.origin).href;
+    const aad=enc.encode(slot);
+    const bytes=await deadline(read(slot,aad,meta).catch(()=>null),4000);
+    stoppedBy(signal);
+    if(stopped)throw new DOMException('Signed out','AbortError');
+    let body=bytes;
+    if(body) {
+      report.local++;
+    }else{
+      const response=await nativeFetch(input,options);
+      if(!response.ok||response.status!==200)return response;
+      body=await response.arrayBuffer();
+      stoppedBy(signal);
+      if(!await matches(body,meta))throw new Error('行情分块校验失败，请刷新重试');
+      report.network++;
+      report.bytes+=body.byteLength;
+      put(slot,body,aad).catch(()=>{});
+    }
+    if(stopped)throw new DOMException('Signed out','AbortError');
+    show(++report.checked);
+    return new Response(body,{headers:{'Content-Type':'application/octet-stream','Content-Length':String(body.byteLength),'Cache-Control':'private, no-store'}});
+  }
+  if (entries.length && window.crypto?.subtle) window.fetch=function(input,options){
+    const req=input instanceof Request?input:null;
+    let url;
+    try { url=new URL(req?req.url:input,location.href); } catch {return nativeFetch(input,options);}
+    const method=options?.method||req?.method||'GET';
+    if(method!=='GET'||url.origin!==location.origin||!url.pathname.startsWith(path)||
+       (options?.credentials||req?.credentials)==='omit'||options?.integrity||req?.integrity||
+       new Headers(options?.headers||req?.headers).has('Range'))return nativeFetch(input,options);
+    const file=url.pathname.slice(path.length);
+    if(!Object.hasOwn(cfg.files,file))return nativeFetch(input,options);
+    return chunk(input,options,file,cfg.files[file],options?.signal||req?.signal);
+  };
+  function display() {
+    const el=document.querySelector('.headtools .demo');
+    if(!el||!document.querySelector('#rGrid tbody tr')||document.getElementById('rSplash'))return false;
+    const nav=performance.getEntriesByType('navigation')[0], end=performance.now();
+    const sec=ms=>(ms/1000).toFixed(2)+' 秒';
+    const details=['打开到行情可见 '+sec(end)];
+    if(restoreLogin!==null)details.push('提交到页面跳转 '+sec(restoreLogin));
+    if(nav)details.push('页面首字节 '+sec(nav.responseStart));
+    if(lastData)details.push('最后一块就绪 '+sec(lastData),'随后处理 '+sec(Math.max(0,end-lastData)));
+    details.push('本地复用 '+report.local+' 块，网络读取 '+report.network+' 块（'+(report.bytes/1e6).toFixed(1)+' MB）');
+    el.title=details.join('\n');
+    el.style.cursor='help';
+    return true;
+  }
+  function check(){
+    if(display())return;
+    const probe=new MutationObserver(()=>{if(display())probe.disconnect();});
+    probe.observe(document.body,{subtree:true,childList:true});
+    setTimeout(()=>probe.disconnect(),90000);
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',check,{once:true});else check();
+})`;
+
+function indexTransform(html,rel,sess,values,manifest,c) {
  if(typeof html!=='string'||!html.includes('<!--MD_SESSION-->'))throw Error('bad view');
- return html.replace('<!--MD_SESSION-->',storageScript(rel,sess,values)).replace('</button></div>\n</div></header>','</button><button class="border" type="button" onclick="window.MD_LOGOUT()" title="退出">退出</button></div>\n</div></header>')
+ const files={};
+ for(const [file,item] of Object.entries(manifest||{})){
+  if(fileOK(file)&&file.endsWith('.bin')&&Number.isSafeInteger(item?.size)&&item.size>0&&item.size<=2300000&&/^[a-f0-9]{64}$/.test(item.sha))files[file]={sha:item.sha,size:item.size};
+ }
+ // This domain-separated cache secret never authenticates any request. Do not persist it.
+ const scope=mac(c.secret,'desk-cache/id/v1/'+sess.uid+'/'+sess.ver).slice(0,24);
+ const key=mac(c.secret,'desk-cache/key/v1/'+sess.uid+'/'+sess.ver+'/'+rel);
+ const cfg=safe({release:rel,scope,key,files});
+ const bootstrap='<script>'+privateBootstrap+'('+cfg+');document.currentScript?.remove();</script>';
+ const scripts=storageScript(rel,sess,values)+bootstrap;
+ return html.replace('<!--MD_SESSION-->',()=>scripts)
+   .replace('</button></div>\n</div></header>','</button><button class="border" type="button" onclick="window.MD_LOGOUT()" title="退出">退出</button></div>\n</div></header>');
+}
+async function loadViewData(s) {
+ const current=await get(s,'current');
+ const rel=current?.release;
+ if(!relOK(rel))return null;
+ const [html,manifest]=await Promise.all([get(s,rel+'/index.html','text'),loadManifest(s,rel).catch(()=>null)]);
+ return {rel,html,manifest};
+}
+async function loadSettings(sess) {
+ const ps=storePrefs(),values={};
+ await Promise.all(KEYS.map(async k=>{const v=await get(ps,sess.uid+'/'+k);if(typeof v==='string')values[k]=v}));
+ return values;
 }
 function contentName(n){return n.endsWith('.html')?'text/html; charset=UTF-8':'application/octet-stream'}
 async function handle(ctx,c){
@@ -95,15 +260,19 @@ async function handle(ctx,c){
  }
  if(method!=='GET'&&method!=='HEAD')return resp({ok:false},405);
  const s=storeData();
- if(p.length===1&&(p[0]==='view'||p[0]==='guide')){
+ if(p.length===1&&p[0]==='view'){
+  const [page,values]=await Promise.all([loadViewData(s),loadSettings(sess)]);
+  if(!page?.html)return resp('数据暂未就绪',503,'text/plain; charset=utf-8');
+  const {html,rel,manifest}=page;
+  return resp(method==='HEAD'?null:indexTransform(html,rel,sess,values,manifest,c),200,contentName('index.html'));
+ }
+ if(p.length===1&&p[0]==='guide'){
   const cur=await get(s,'current');if(!relOK(cur?.release))return resp('数据暂未就绪',503,'text/plain; charset=utf-8');
-  const n=p[0]==='view'?'index.html':'guide.html',html=await get(s,cur.release+'/'+n,'text');if(!html)return resp('数据暂未就绪',503,'text/plain; charset=utf-8');
-  if(p[0]==='guide')return resp(method==='HEAD'?null:html,200,contentName(n));
-  const ps=storePrefs(),values={};await Promise.all(KEYS.map(async k=>{const v=await get(ps,sess.uid+'/'+k);if(typeof v==='string')values[k]=v}));
-  return resp(method==='HEAD'?null:indexTransform(html,cur.release,sess,values),200,contentName(n));
+  const html=await get(s,cur.release+'/guide.html','text');if(!html)return resp('数据暂未就绪',503,'text/plain; charset=utf-8');
+  return resp(method==='HEAD'?null:html,200,contentName('guide.html'));
  }
  if(p.length===3&&p[0]==='assets'&&relOK(p[1])&&fileOK(p[2])&&p[2].endsWith('.bin')){
-  const manifest=await get(s,p[1]+'/manifest');if(!manifest||!Object.hasOwn(manifest,p[2]))return resp({ok:false},404);
+  const manifest=await loadManifest(s,p[1]);if(!manifest||!Object.hasOwn(manifest,p[2]))return resp({ok:false},404);
   const value=await get(s,p[1]+'/'+p[2],'arrayBuffer');if(!value)return resp({ok:false},404);
   return resp(method==='HEAD'?null:value,200,contentName(p[2]),{'Content-Length':String(value.byteLength)});
  }
