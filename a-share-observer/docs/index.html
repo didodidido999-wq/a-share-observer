@@ -53,7 +53,7 @@ document.getElementById('search').addEventListener('submit',async e=>{
   if(/^[a-zA-Z0-9_.-]{4,40}$/.test(q)&&/[a-zA-Z]/.test(q)&&!/^\d{6}\.(?:sh|sz)$/i.test(q)){
    const r=await fetch('/api/md/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:q}),cache:'no-store'});
    if(r.ok&&(await r.json()).ok){location.assign('/api/md/view');return;}
-   if(r.status===429||r.status>=500){alert('暂时无法查询，请稍后再试。');return;}
+   if(r.status===403||r.status===429||r.status>=500){alert('暂时无法查询，请稍后再试。');return;}
   }
   location.assign(publicQuery(q));
  }catch{alert('查询暂时不可用，请稍后再试。');}
