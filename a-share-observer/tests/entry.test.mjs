@@ -637,7 +637,7 @@ test('reject probes, bad OHLC, duplicates, stale/insufficient feeds and false ti
  const {a,put,io}=await intrafixture(t);
  const base=io.set;
  for(const change of [
-  q=>q.ready=false,q=>q.kind='source_probe',q=>q.scheduled_slot='09:30',
+  q=>q.ready=false,q=>q.kind='source_probe',q=>q.scheduled_slot='09:30',q=>q.scheduled_slot='12:00',q=>q.scheduled_slot='13:00',q=>q.scheduled_slot='15:00',
   q=>q.rows[0].status='fresh',q=>q.rows[1].low=12,q=>q.rows[1].source_time=atCN('09:20'),
   q=>q.rows[1].source_time=atCN('10:30'),q=>q.rows[1].k=q.rows[2].k,q=>q.statuses.fresh++,
   q=>q.capture_started=atCN('09:59'),q=>q.capture_finished=atCN('10:21'),
@@ -651,18 +651,18 @@ test('reject probes, bad OHLC, duplicates, stale/insufficient feeds and false ti
  const d=sample();d.formal_baseline='2026-12-24';assert.equal((await put(d)).status,409);
  assert.equal(io.set,base);assert.deepEqual((await(await a.get('intraday')).json()).slots,[]);
 });
-test('four separate ledgers, immutable retries, late backfill, GC isolation, no daily rebuild',async t=>{
+test('sixteen intraday ledgers, immutable retries, late backfill, GC isolation, no daily rebuild',async t=>{
  const {put,io,call,admin,a,keys}=await intrafixture(t);
  const formal=keys().sort();
- for(const slot of ['10:00','14:40','11:30','13:30']){
+ for(const slot of ['14:45','14:40','14:30','14:15','14:00','13:45','13:30','13:15','11:30','11:15','11:00','10:45','10:30','10:15','10:00','09:45']){
    const q=sample(slot),r=await put(q);assert.equal(r.status,200);assert.equal((await r.json()).unchanged,false)
  }
  const base=io.set,retry=await put(sample());assert.ok((await retry.json()).unchanged);
  const changed=sample();changed.rows[1].n='revision';assert.equal((await put(changed)).status,409);
  const list=await(await a.get('intraday?date=2026-12-28')).json();
- assert.deepEqual(list.slots.map(v=>v.slot),['10:00','11:30','13:30','14:40']);
+ assert.deepEqual(list.slots.map(v=>v.slot),['09:45','10:00','10:15','10:30','10:45','11:00','11:15','11:30','13:15','13:30','13:45','14:00','14:15','14:30','14:40','14:45']);
  assert.equal(new Set(list.slots.map(v=>v.basis)).size,1);assert.equal(io.set,base);
- assert.equal(keys().filter(k=>k.startsWith('intraday-v1/data/')).length,4);
+ assert.equal(keys().filter(k=>k.startsWith('intraday-v1/data/')).length,16);
  assert.deepEqual(keys().filter(k=>!k.startsWith('intraday-v1/')).sort(),formal);
  const plan=await(await call('admin/prune-plan',{headers:admin})).json();
  assert.equal(plan.ok,true);assert.ok(!JSON.stringify(plan).includes('intraday-v1/'));

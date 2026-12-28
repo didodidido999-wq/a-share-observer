@@ -963,7 +963,7 @@ function releaseConsole(){
  });
 }
 // Intraday archives do not share a pointer, retention marker or price series with formal releases.
-const INTRA='intraday-v1/', slotNames=['10:00','11:30','13:30','14:40'];
+const INTRA='intraday-v1/', slotNames=['09:45','10:00','10:15','10:30','10:45','11:00','11:15','11:30','13:15','13:30','13:45','14:00','14:15','14:30','14:40','14:45'];
 const digestOK=x=>typeof x==='string'&&/^[0-9a-f]{64}$/.test(x);
 const intradayError=(reason,status=422)=>{throw Object.assign(Error(reason),{intraday:true,status})};
 function checkSnapshot(x){if(!x)intradayError('invalid_snapshot')}
@@ -1114,7 +1114,7 @@ const intraEdits=[
  ["const {D,S}=window.SNAPSHOT,day=last(D),by=",String.raw`// Intraday values are presentation only. Never write to S, D, the study caches or daily tape.
 const mdFeed=(()=>{
  let current=null,items=[],chosen='',follow=!location.hash.startsWith('#md?'),delay=0,lastCheck=0,timer,busy=false,seq=0,warning=''
- const times=['10:00','11:30','13:30','14:40'],remember=new Map()
+ const times=['09:45','10:00','10:15','10:30','10:45','11:00','11:15','11:30','13:15','13:30','13:45','14:00','14:15','14:30','14:40','14:45'],remember=new Map()
  const china=ms=>new Date(ms+28800000).toISOString(),now=()=>Date.now()+delay,seconds=t=>t?.slice(11,19)||''
  const errors={missing:'缺失',no_trade_observed:'未见成交',stale_date:'旧行情',stale_time:'已过期',risk_warning:'风险警示',invalid_ohlc:'报价异常'}
  const show=(k)=>current?.quotes.get(k),stamp=()=>current?.item

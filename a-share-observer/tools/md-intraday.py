@@ -18,7 +18,7 @@ import time
 
 ROOT = "https://www.aniu999.com/api/md/admin/intraday"
 CN = dt.timezone(dt.timedelta(hours=8))
-SLOTS = ("10:00", "11:30", "13:30", "14:40")
+SLOTS = ("09:45", "10:00", "10:15", "10:30", "10:45", "11:00", "11:15", "11:30", "13:15", "13:30", "13:45", "14:00", "14:15", "14:30", "14:40", "14:45")
 
 
 def require(condition, message):
