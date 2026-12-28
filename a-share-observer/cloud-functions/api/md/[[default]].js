@@ -788,6 +788,8 @@ const privateBootstrap=String.raw`// Private view only. The browser receives thi
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',check,{once:true});else check();
 })`;
 
+// Only strip indentation and full-line comments from this static, template-free bootstrap.
+const compactBootstrap=privateBootstrap.replace(/^[ \t]*\/\/[^\n]*/gm,'').replace(/^[ \t]+/gm,'');
 function indexTransform(html,rel,sess,values,manifest,c) {
  if(typeof html!=='string'||!html.includes('<!--MD_SESSION-->'))throw Error('bad view');
  const files={};
@@ -802,7 +804,7 @@ function indexTransform(html,rel,sess,values,manifest,c) {
  const key=mac(c.secret,'desk-cache/key/v1/'+sess.uid+'/'+sess.ver+'/'+rel);
  const template=html===fastView?{sha:manifest['index.html'].sha,size:manifest['index.html'].size}:null;
  const cfg=safe({release:rel,scope,key,files,template,adapter:template?(canRead?fullAdapter:plainAdapter):null});
- const bootstrap='<script>'+privateBootstrap+'('+cfg+','+(canRead&&template?applyBrief:'null')+');document.currentScript?.remove();</script>';
+ const bootstrap='<script>'+compactBootstrap+'('+cfg+','+(canRead&&template?applyBrief:'null')+');document.currentScript?.remove();</script>';
  const meta=canRead?'<script>window.MD_MACRO_META='+safe(manifest[MACRO].access.meta)+';</script>':'';
  const scripts=storageScript(rel,sess,values)+meta+bootstrap;
  if(canRead&&!template)html=renderBrief(html,briefEdits);
@@ -1176,6 +1178,39 @@ const mdFeed=(()=>{
   })
   return {item:a,quotes,groups,market,lists,values}
  }
+ // Quotes use yuan, confirmed levels use the closing tape's units. Bridge through
+ // the source's ex-date reference, not the nominal closing price of the prior day.
+ function mark(q){
+  const v=show(q.k)
+  if(!v)return q.live?q.z:null
+  if(v.r==null||!(q.z>0&&v.close>0&&v.raw.prev_close>0))return null
+  return q.z*v.close/v.raw.prev_close
+ }
+ function drawdown(q){
+  if(q.back==null)return null
+  const v=show(q.k)
+  if(!v)return -q.back
+  const z=mark(q)
+  return z==null?null:100-(100+q.back)*z/q.z
+ }
+ // Project only distance and the distance-only 'near' predicate. No new close,
+ // OHLC, breakout, touch, duration or other daily confirmation is generated.
+ function point(q,r,t=r.t){
+  if(!current||t.n!==q.i)return t
+  const z=mark(q),x=r.p[0],gap=z!=null&&x>0?100*(z-x)/x:null
+  const dist=gap==null?null:Math.abs(gap),near=dist!=null&&dist<=1+1e-10
+  let tags=t.tags
+  if(near!==tags.includes('near')){
+   tags=tags.filter(k=>k!=='near')
+   if(near){tags.push('near');tags.sort((a,b)=>priority.indexOf(a)-priority.indexOf(b))}
+  }
+  return {...t,tags,first:tags[0],gap,dist,spot:true}
+ }
+ function hit(q,r){const t=point(q,r);return {r,t,points:t.tags,groups:[]}}
+ function signed(t){
+  if(t.gap==null)return '无有效报价'
+  return (t.spot?'盘中 ':'')+(Math.abs(t.gap)<1e-10?(t.spot?'位于该位':'收在该位'):(t.gap>0?'高于':'低于')+' '+Math.abs(t.gap).toFixed(2)+'%')
+ }
  function project(row,lists){
   const a=current.groups[row.j],v={...row,...a}
   const base=row.share,basePos=row.pos
@@ -1237,11 +1272,8 @@ const mdFeed=(()=>{
    $('asof').textContent=caption()
    if(watch5.table)watch5.draw()
    else if(R6.scanned){
-    for(const node of document.querySelectorAll('[data-mdq]')){
-     const q=by.get(node.dataset.mdq)
-     if(q)node.outerHTML=stock(q,node.dataset.where)
-    }
-    if(['pct','fall','amt'].includes(F().order))render(true)
+    // Reselect and re-sort against one verified frame, retaining the user's zoom and line.
+    refreshQuoteView()
    }
   }
   if(id&&el&&!el.isConnected&&$(id)&&/^(INPUT|TEXTAREA)$/.test(el.nodeName)){
@@ -1311,7 +1343,7 @@ const mdFeed=(()=>{
   if(where==='quote')return '<div class="quote"'+marker+'><b>'+priceText+'</b><span class="'+tone+'">'+ret+'</span></div>'
   return '<div class="'+where+' '+tone+'"'+marker+'><b>'+priceText+'</b> <span>'+ret+'</span>'+(where==='lastprice'&&v?'<small class="mdSrc">'+(v.raw.source_time?.slice(5,19).replace('T',' ')||'')+'</small>':'')+'</div>'
  }
- return {start,show,stamp,project,stock,caption,detail,calculate,menu,suspend,resume,choose,get data(){return current},get warning(){return warning}}
+ return {start,show,stamp,mark,drawdown,point,hit,signed,project,stock,caption,detail,calculate,menu,suspend,resume,choose,get data(){return current},get warning(){return warning}}
 })()
 
 const {D,S}=window.SNAPSHOT,day=last(D),by=`],
@@ -1363,10 +1395,28 @@ const {D,S}=window.SNAPSHOT,day=last(D),by=`],
  ["let txt=(now()?'进入日 K 工作区 '","let txt=(realtime&&p.raw?.source_time?p.raw.source_time.slice(11,19)+'　':'')+(now()?'进入日 K 工作区 '"],
  ["${bt('span',-1,'区间',state.period===-1)}","${intr()?'<small class=mdClose>'+ds().slice(5)+' 收盘<\/small>':''}${bt('span',-1,'区间',state.period===-1)}"],
  ["x.five[3]!=null&&x.five[3]<=0","(livePane()?x.five[4]:x.five[3])!=null&&(livePane()?x.five[4]:x.five[3])<=0"],
- ["x.five[3]!=null&&x.five[3]>=0","(livePane()?x.five[4]:x.five[3])!=null&&(livePane()?x.five[4]:x.five[3])>=0"]
+ ["x.five[3]!=null&&x.five[3]>=0","(livePane()?x.five[4]:x.five[3])!=null&&(livePane()?x.five[4]:x.five[3])>=0"],
+ ["drop:q=>q.back==null?null:-q.back","drop:q=>mdFeed.drawdown(q)"],
+ ["g.days>1?r.window(g.days):[r.t]","g.days>1?r.window(g.days):[mdFeed.point(q,r)]"],
+ ["matrixDays===1?[r.t]:r.window(matrixDays)","matrixDays===1?[mdFeed.point(q,r)]:r.window(matrixDays)"],
+ ["if(!effective.length)hit=q.refs.map(r=>({r,t:r.t,points:r.t.tags,groups:[]}))","if(!effective.length)hit=q.refs.map(r=>mdFeed.hit(q,r))"],
+ ["let list=pointScope==='hits'?hitList(q):q.refs.map(r=>({r,t:r.t,points:r.t.tags,groups:[]}))","let list=pointScope==='hits'?hitList(q):q.refs.map(r=>mdFeed.hit(q,r))"],
+ ["q.dist=choice?Math.min(...hits.map(h=>h.t.dist)):null;","q.dist=hits.reduce((d,h)=>h.t.dist==null?d:Math.min(h.t.dist,d??Infinity),null);"],
+ ["if(!h){let t=r.days.find(t=>t.n===n)||r.t;h={r,t,points:t.tags,groups:[]}}","if(!h){let t=r.days.find(t=>t.n===n)||r.t;if(n==null||pointScope==='all'||!rulesFor(F()).length)t=mdFeed.point(q,r,t);h={r,t,points:t.tags,groups:[]}}"],
+ ["${t.gap===0?'收在该位':(t.gap>0?'高于':'低于')+' '+Math.abs(t.gap).toFixed(2)+'%'}","${mdFeed.signed(t)}"],
+ ["价位 / 距离<\/span><span>对应动作<\/span>","价位 / 距离<\/span><span>${mdFeed.data?'收盘动作':'对应动作'}<\/span>"],
+ ["<small>${pc(t.gap)}<\/small>","<small>${t.spot?'盘中 ':''}${pc(t.gap)}<\/small>"],
+ ["点行切换日 K 对照线。同价的不同位置逐条列出。","${mdFeed.data?'盘中距离按行情前收折算到日 K 基准。接近看现价，其他动作看已收盘日 K。':'点行切换日 K 对照线。同价的不同位置逐条列出。'}"],
+ ["距离按命中当天的收盘价计算，","${mdFeed.data&&g.days===1?'距离和接近看盘中，动作与根数看收盘。':'距离按命中当天的收盘价计算，'}"],
+ ["收盘相对该位的绝对距离不超过 1%。自定义距离可只填下方范围。","单日按所选行情，历史多日按对应收盘。距该位不超过 1%。"],
+ ["let best=null,diff=Infinity\n  if(q.live)for(let c of bands){\n   let [l,h]=c.b,z=q.z,t=","let best=null,diff=Infinity,z=intr()?mdFeed.mark(q):q.live?q.z:null\n  if(z!=null)for(let c of bands){\n   let [l,h]=c.b,t="],
+ ["let b=best?.b,pos=b?(q.z-b[0])","let b=best?.b,pos=b?(z-b[0])"],
+ ["['pos','带内位置']","['pos',intr()?'盘中位置':'带内位置']"],
+ ["['成交额',q.live?q.amtNow.toFixed(2):'—',q.live?'亿':'']","[mdFeed.data?'盘中成交额':'成交额',mdFeed.data?mdFeed.show(q.k)?.amt?.toFixed(2):q.live?q.amtNow.toFixed(2):'—',mdFeed.data?mdFeed.show(q.k)?.amt!=null?'亿':'':q.live?'亿':'']"],
+ ["function render(keep=true,scroll=false){","function refreshQuoteView(){\n const q=current,h=q?.inspect&&q.shown,opened=$('modal').open&&activeModal\n render(true)\n if(q&&q===current&&h&&h.r&&$('plot')&&h.t.n===q.i){\n  focusHit(q,hitList(q).find(m=>m.r===h.r&&m.t.n===h.t.n)||mdFeed.hit(q,h.r))\n  ribbon(q);cardFoot(q);draw()\n }\n if(opened==='points'||opened==='why'){\n  if(!current||current!==q)closePop()\n  else if(opened==='points')pointDialog(q)\n  else why(q)\n }\n if(opened==='matrix')$('modalBody').innerHTML=matrixHTML()\n}\nfunction render(keep=true,scroll=false){"]
 ];
 // Only constant presentation code is compressed. Session data is never part of this dictionary.
-const viewAdapter=brief=>gzipSync(JSON.stringify({intra:intraEdits,nav:navEdits,brief:brief?briefEdits:null})).toString('base64');
+const viewAdapter=brief=>gzipSync(JSON.stringify({intra:intraEdits,nav:navEdits,brief:brief?briefEdits:null}),{level:9}).toString('base64');
 const plainAdapter=viewAdapter(false),fullAdapter=viewAdapter(true);
 // Local writer queue. Cross-worker publishing still requires one external publisher.
 let writes=Promise.resolve();

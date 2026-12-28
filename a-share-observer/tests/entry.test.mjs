@@ -666,3 +666,29 @@ test('four separate ledgers, immutable retries, late backfill, GC isolation, no 
  const plan=await(await call('admin/prune-plan',{headers:admin})).json();
  assert.equal(plan.ok,true);assert.ok(!JSON.stringify(plan).includes('intraday-v1/'));
 });
+
+test('quote-only distances use the previous reference, never change daily actions, periods or OHLC', async()=>{
+ const mod=source.replace(blobImport,mock)+'\nexport {intraEdits,compactBootstrap}';
+ const {intraEdits,compactBootstrap}=await import('data:text/javascript;base64,'+Buffer.from(mod).toString('base64'));
+ assert.doesNotThrow(()=>new Function('return '+compactBootstrap));
+ const code=intraEdits.find(([,v])=>v.includes('function mark(q){'))[1];
+ const helpers=code.slice(code.indexOf('function mark(q){'),code.indexOf('function project(row,lists){'));
+ const api=new Function('current','show','priority',helpers+'\nreturn {point,mark,hit,drawdown}') ;
+ const q=Object.freeze({k:'demo',live:true,z:10000,back:-20,i:39});
+ const near=Object.freeze({n:39,tags:Object.freeze(['U','near','above']),above:8,below:0,gap:0,dist:0});
+ const r={p:[10000],t:near},before={...near,n:38};
+ const use=(v)=>api(!!v,()=>v,['U','near','above']);
+ const live=use({close:9.45,r:5,raw:{prev_close:9}});
+ assert.equal(live.mark(q),10500);
+ assert.equal(live.drawdown(q),16);
+ const x=live.hit(q,r).t;
+ assert.equal(x.gap,5);assert.equal(x.dist,5);
+ assert.deepEqual(x.tags,['U','above']);assert.equal(x.above,8);
+ assert.equal(live.point(q,r,before),before);
+ assert.equal(use(null).point(q,r),near);
+ assert.equal(use(null).drawdown(q),20);
+ assert.equal(use({r:null}).point(q,r).dist,null);
+ assert.equal(use({r:null}).drawdown(q),null);
+ assert.equal(use({r:1,close:9.09,raw:{prev_close:9}}).point(q,r).tags.includes('near'),true);
+ assert.deepEqual(near.tags,['U','near','above']);
+});
