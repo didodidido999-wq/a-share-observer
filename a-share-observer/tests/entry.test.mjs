@@ -12,7 +12,9 @@ const hex = n => randomBytes(n).toString('hex');
 // Only replace the storage import. Exercise the same Request/Response code as production.
 const mock = `
 const stores = new Map();
-export const io = {get:0,list:0,set:0};
+export const io = {get:0,list:0,set:0,delete:0};
+export const keys=()=>[...stores.get('md-release-v1').keys()];
+export function age(rel){const store=stores.get('md-release-v1'),k='daily-v1/'+rel;const v=JSON.parse(new TextDecoder().decode(store.get(k)));v.created=Date.now()-25*3600000;store.set(k,new TextEncoder().encode(JSON.stringify(v)).buffer);}
 function getStore({name}) {
   if (!stores.has(name)) stores.set(name, new Map());
   const store = stores.get(name);
@@ -27,9 +29,11 @@ function getStore({name}) {
     },
     async set(k, bytes) { io.set++;store.set(k, bytes.slice(0)); },
     async setJSON(k, data) { io.set++;store.set(k, new TextEncoder().encode(JSON.stringify(data)).buffer); },
-    async list({prefix}) {
+    async delete(k){io.delete++;store.delete(k)},
+    async list({prefix,paginate,cursor}) {
       io.list++;
-      return { blobs: [...store.keys()].filter(k => k.startsWith(prefix)).slice(0,2).map(key => ({key})) };
+      const rows=[...store.keys()].filter(k=>k.startsWith(prefix)).sort(), from=Number(cursor||0), end=from+2;
+      return { blobs: rows.slice(from,end).map(key=>({key})), ...(paginate===false&&end<rows.length?{cursor:String(end)}:{}) };
     }
   };
 }
@@ -38,7 +42,7 @@ function getStore({name}) {
 async function fixture() {
   assert.match(source, blobImport);
   const module = Buffer.from(source.replace(blobImport, mock)).toString('base64');
-  const {onRequest,io} = await import('data:text/javascript;base64,' + module + '#' + hex(6));
+  const {onRequest,io,keys,age} = await import('data:text/javascript;base64,' + module + '#' + hex(6));
   const config = {admin: hex(32), secret: hex(32)};
   const publisher={authorization:'Bearer '+hex(32)};
   const env = {MD_CONFIG: JSON.stringify(config),MD_PUBLISH_TOKEN:publisher.authorization.slice(7)};
@@ -91,8 +95,8 @@ async function fixture() {
     const receipt=response.ok?(await response.clone().json()).receipt:undefined;
     return {response,record:{sha,size:body.length},receipt};
   };
-  const activate = ({release, manifest, previous, macro, receipts}) =>
-    call('admin/activate', {headers:admin,body:{release,manifest,previous,macro,receipts}});
+  const activate = ({release, manifest, previous, macro, receipts,reuse,daily}) =>
+    call('admin/activate', {headers:admin,body:{release,manifest,previous,macro,receipts,reuse,daily}});
   const restore = (release,previous) => call('admin/restore',{headers:admin,body:{release,previous}});
   const status = async () => (await call('admin/status',{headers:admin})).json();
   async function publish({previous, readers, pending=false, signed=!!previous, template}={}) {
@@ -118,7 +122,7 @@ async function fixture() {
     if(!pending)assert.equal((await activate(rc)).status,200);
     return rc;
   }
-  return {user,publish,activate,stage,restore,status,call,io,publisher};
+  return {user,publish,activate,stage,restore,status,call,io,publisher,admin,keys,age};
 }
 
 function noStore(response) {
@@ -501,4 +505,73 @@ test('new selections supersede stale plans, respect reduced data use and cap ret
   for(const t of waiting)t.ok();await flush()
  }
  assert.ok(nav.readyK.size<=5);assert.equal(nav.records.size,0)
+});
+
+test('incremental daily publish reuses immutable assets and protects macro authorization',async()=>{
+ const f=await fixture(),classic=await f.publish(),base=await f.publish({previous:classic.release,readers:'all'});
+ const a=await f.user(), rel='r20261225-'+hex(6);
+ const view=await f.call('admin/manifest',{headers:f.admin});
+ assert.equal(view.status,200);assert.deepEqual((await view.json()).manifest,base.manifest);
+ assert.equal((await f.call('admin/manifest')).status,401);
+ assert.equal((await f.call('admin/manifest',{headers:f.publisher})).status,401);
+ const next=await f.stage(rel,'macro-00.bin','fresh views');
+ const manifest={...base.manifest,'macro-00.bin':next.record};
+ const req={release:rel,previous:base.release,manifest,macro:base.macro,daily:true,reuse:Object.keys(manifest).filter(x=>x!=='macro-00.bin'),receipts:{'macro-00.bin':next.receipt}};
+ const invalid={...req,manifest:{...manifest,'k-000.bin':{...manifest['k-000.bin'],sha:hex(32)}}};
+ assert.equal((await f.activate(invalid)).status,409);
+ assert.equal((await f.call('admin/activate',{headers:f.publisher,body:req})).status,400);
+ assert.equal((await f.activate(req)).status,200);
+ assert.equal((await f.status()).current.release,rel);
+ assert.equal(await (await a.get('assets/'+rel+'/k-000.bin')).text(),base.assets['k-000.bin']);
+ assert.equal(await (await a.get('assets/'+rel+'/macro-00.bin')).text(),'fresh views');
+ assert.equal((await f.call('assets/'+rel+'/macro-00.bin')).status,401);
+ assert.equal(await (await a.get('guide')).text(),'guide');
+ assert.ok((await (await a.get('view?full=1')).text()).includes(rel));
+ assert.equal(f.keys().includes(rel+'/k-000.bin'),false);
+ assert.equal(f.keys().includes(base.release+'/k-000.bin'),true);
+});
+test('prune only expired daily objects, never current, live grace, or major anchor; preserve shared refs',async()=>{
+ const f=await fixture(),classic=await f.publish(),base=await f.publish({previous:classic.release,readers:'all'});
+ const u=await f.user();
+ async function daily(previous,changes){
+  const rel='r20261225-'+hex(6),manifest={...previous.manifest},receipts={};
+  for(const [name,data] of Object.entries(changes)){
+   const r=await f.stage(rel,name,data);assert.equal(r.response.status,200);manifest[name]=r.record;receipts[name]=r.receipt;
+  }
+  const request={release:rel,previous:previous.release,manifest,macro:base.macro,daily:true,reuse:Object.keys(manifest).filter(x=>!(x in changes)),receipts};
+  assert.equal((await f.activate(request)).status,200);return request;
+ }
+ const d1=await daily(base,{'macro-00.bin':'macro1','k-000.bin':'shared-daily'});
+ const d2=await daily(d1,{'macro-00.bin':'macro2'});
+ const d3=await daily(d2,{'macro-00.bin':'macro3'});
+ const opt={headers:f.admin};
+ assert.equal((await f.call('admin/prune-plan')).status,401);
+ assert.equal((await f.call('admin/prune-plan',{headers:f.publisher})).status,401);
+ let plan=await (await f.call('admin/prune-plan',opt)).json();
+ assert.equal(plan.keys.length,0);
+ f.age(d1.release);f.age(d3.release);
+ plan=await (await f.call('admin/prune-plan',opt)).json();
+ assert.ok(plan.keys.includes(d1.release+'/manifest'));
+ assert.ok(plan.keys.includes(d1.release+'/macro-00.bin'));
+ assert.ok(!plan.keys.includes(d1.release+'/k-000.bin'));
+ assert.ok(plan.keys.every(k=>k.startsWith(d1.release+'/')));
+ assert.equal((await f.restore(d1.release,d3.release)).status,409);
+ assert.equal((await f.call('admin/prune',{...opt,body:{current:d3.release,proof:'x'}})).status,409);
+ assert.equal((await f.call('admin/prune',{headers:f.publisher,body:{current:d3.release,proof:plan.proof}})).status,401);
+ assert.equal((await f.call('admin/prune',{...opt,body:{current:d3.release,proof:plan.proof}})).status,200);
+ assert.equal((await u.get('assets/'+d1.release+'/k-000.bin')).status,404);
+ assert.equal(await (await u.get('assets/'+d3.release+'/k-000.bin')).text(),'shared-daily');
+ assert.equal(await (await u.get('assets/'+d2.release+'/k-000.bin')).text(),'shared-daily');
+ assert.equal(await (await u.get('assets/'+d3.release+'/macro-00.bin')).text(),'macro3');
+ assert.ok(f.keys().includes(base.release+'/manifest'));
+ assert.ok(f.keys().includes(classic.release+'/manifest'));
+ const d4=await daily(d3,{'k-000.bin':'different'});
+ f.age(d2.release);
+ plan=await (await f.call('admin/prune-plan',opt)).json();
+ assert.ok(plan.keys.includes(d1.release+'/k-000.bin'));
+ assert.ok(!plan.keys.some(k=>k.startsWith(d4.release+'/')));
+ assert.equal((await f.call('admin/prune',{...opt,body:{current:d4.release,proof:plan.proof}})).status,200);
+ assert.equal(await (await u.get('assets/'+d4.release+'/k-000.bin')).text(),'different');
+ assert.equal(await (await u.get('assets/'+d4.release+'/macro-00.bin')).text(),'macro3');
+ assert.ok(f.keys().includes(base.release+'/manifest'));
 });

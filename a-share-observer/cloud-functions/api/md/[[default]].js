@@ -21,6 +21,12 @@ function mayRead(manifest,uid){
  return !!(cfg?.meta?.schema===1&&(cfg.readers==='all'||Array.isArray(cfg.readers)&&cfg.readers.includes(uid)));
 }
 function startupFile(file){return /^(?:brief|hot)-/.test(file)}
+// An inherited asset resolves directly to its immutable physical version, not a chain.
+const assetKey=(rel,name,item)=>{const ref=item?.ref??rel;if(typeof ref!=='string'||!relOK(ref)||!fileOK(name))throw Error('bad asset reference');return ref+'/'+name};
+const retentionKey=rel=>'daily-v1/'+rel;
+const dailyGrace=24*3600000;
+const expiredDaily=row=>row?.schema===1&&Number.isSafeInteger(row.created)&&row.created<=Date.now()-dailyGrace;
+const readAsset=(s,rel,name,item,type)=>get(s,assetKey(rel,name,item),type);
 // Issued only after strong read-back. Never store publisher receipts in a user-visible manifest.
 const receipt=(c,release,name,digest,size)=>mac(c.secret,JSON.stringify(['md-stage/v1',release,name,digest,size]));
 const blank=()=>resp({ok:false},401);
@@ -45,6 +51,61 @@ async function rate(ctx,c){
   localRates.set(keys[i],now+1);await a.setJSON(keys[i],now+1);
  }
  if(localRates.size>2000)localRates.clear();return true
+}
+// Explicit pagination is fail-closed; no assumption that list() returns one full snapshot.
+async function storageKeys(s,prefix){
+ const keys=new Set(),seen=new Set();let cursor;
+ for(let i=0;i<2000;i++){
+  const page=await s.list({prefix,paginate:false,consistency:'strong',...(cursor?{cursor}:{})});
+  if(!Array.isArray(page?.blobs))throw Error('incomplete listing');
+  for(const item of page.blobs){
+   if(typeof item?.key!=='string'||!item.key.startsWith(prefix)||keys.has(item.key))throw Error('unstable listing');
+   keys.add(item.key);if(keys.size>100000)throw Error('listing bound');
+  }
+  if(!page.cursor)return keys;
+  if(typeof page.cursor!=='string'||seen.has(page.cursor))throw Error('bad cursor');
+  seen.add(page.cursor);cursor=page.cursor;
+ }
+ throw Error('listing bound');
+}
+async function dailyPlan(s){
+ const current=(await get(s,'current'))?.release;if(!relOK(current))return null;
+ const all=await storageKeys(s,'r'),markers=await storageKeys(s,'daily-v1/');
+ if(!all.has(current+'/manifest'))return null;
+ const expired=new Map();
+ for(const key of markers){
+  const rel=key.slice('daily-v1/'.length);if(!relOK(rel)||rel===current)continue;
+  const row=await get(s,key);
+  if(!expiredDaily(row)||!Array.isArray(row.owned)||row.owned.length>160||
+     row.owned.some(x=>!Array.isArray(x)||x.length!==2||!fileOK(x[0])||!Number.isSafeInteger(x[1])||x[1]<1||x[1]>2300000)||
+     new Set(row.owned.map(x=>x[0])).size!==row.owned.length)continue;
+  expired.set(rel,row);
+ }
+ // Retain every unmarked major/legacy manifest and all recent daily/current manifests.
+ // Every referenced object is pinned even if its physical version has expired.
+ const referenced=new Set();
+ for(const key of all){
+  const m=key.match(/^(r[0-9]{8}-[a-f0-9]{12})\/manifest$/);if(!m||expired.has(m[1]))continue;
+  const manifest=await loadManifest(s,m[1]);if(!manifest||typeof manifest!=='object'||Array.isArray(manifest))return null;
+  for(const [name,entry] of Object.entries(manifest)){
+   if(!fileOK(name)||!entry||!Number.isSafeInteger(entry.size)||!(/^[a-f0-9]{64}$/.test(entry.sha)))return null;
+   const physical=assetKey(m[1],name,entry);if(!all.has(physical))return null;referenced.add(physical);
+  }
+ }
+ // Remove expired manifests first; an old open tab can refresh after a 24h grace.
+ // A bounded batch prevents function runtime exhaustion. Retention records survive until no owned objects remain.
+ const candidates=[];let bytes=0;
+ for(const rel of [...expired.keys()].sort())if(all.has(rel+'/manifest'))candidates.push([rel+'/manifest',0]);
+ for(const rel of [...expired.keys()].sort()){
+  const row=expired.get(rel);
+  for(const [name,size] of row.owned){
+   const key=rel+'/'+name;if(all.has(key)&&!referenced.has(key))candidates.push([key,size]);
+  }
+  if(!all.has(rel+'/manifest')&&row.owned.every(([name])=>!all.has(rel+'/'+name)))candidates.push([retentionKey(rel),0]);
+ }
+ const selected=candidates.slice(0,24);bytes=selected.reduce((n,x)=>n+x[1],0);
+ if((await get(s,'current'))?.release!==current)return null;
+ return {current,keys:selected.map(x=>x[0]),bytes,remaining:candidates.length-selected.length};
 }
 async function allUsers(){const u=await get(storeAuth(),'users');return Array.isArray(u)?u.filter(validUser):[]}
 function storageScript(release,sess,values){return '<script>window.MD_RELEASE='+safe(release)+';window.MD_SESSION='+safe(sess.sid)+';window.MD_STORAGE=(()=>{const values='+safe(values)+';let queue=Promise.resolve();return {getItem:k=>Object.hasOwn(values,k)?values[k]:null,setItem:(k,v)=>{v=String(v);if(k==="MarketDesk.displayTheme"&&values[k]===v)return;values[k]=v;queue=queue.catch(()=>{}).then(async()=>{const r=await fetch("/api/md/prefs",{method:"POST",headers:{"Content-Type":"application/json","X-MD-Session":window.MD_SESSION},body:JSON.stringify({key:k,value:v}),keepalive:v.length<48000,cache:"no-store"});if(!r.ok)throw Error("save failed")}).catch(()=>{if(k==="MarketDesk.displayTheme"&&values[k]===v)delete values[k];document.getElementById("toast")?.removeAttribute("hidden");const t=document.getElementById("toast");if(t)t.textContent="保存失败，请重新进入或先导出收藏。";});}}})();window.MD_LOGOUT=async()=>{await fetch("/api/md/logout",{method:"POST",headers:{"X-MD-Session":window.MD_SESSION}});location.assign("/")};</script>'}
@@ -758,7 +819,7 @@ async function loadViewData(s,full=false) {
  if(!relOK(rel))return null;
  const manifest=await loadManifest(s,rel);
  const fast=!full&&fastCompatible(manifest);
- const html=fast?fastView:await get(s,rel+'/index.html','text');
+ const html=fast?fastView:await readAsset(s,rel,'index.html',manifest?.['index.html'],'text');
  return {rel,html,manifest};
 }
 async function loadSettings(sess,keys=KEYS) {
@@ -941,13 +1002,27 @@ async function handle(ctx,c,locked=false){
    return resp({ok:true,sha:actual,size:b.byteLength,receipt:receipt(c,p[2],p[3],actual,b.byteLength)});
   }
   if(p.length===2&&p[1]==='activate'&&method==='POST'){
-   const {release,manifest,macro,previous,receipts}=await json(req);if(!relOK(release)||!manifest||typeof manifest!=='object')return resp({ok:false},400);
+   const {release,manifest,macro,previous,receipts,reuse,daily}=await json(req);if(!relOK(release)||!manifest||typeof manifest!=='object')return resp({ok:false},400);
    const names=Object.keys(manifest);if(names.length<4||names.length>160||!names.includes('index.html')||!names.includes('guide.html')||names.some(n=>!fileOK(n)||!Number.isSafeInteger(manifest[n]?.size)||manifest[n].size<1||manifest[n].size>2300000||!(/^[a-f0-9]{64}$/.test(manifest[n]?.sha))))return resp({ok:false},400);
    const s=storeData();
    const lazy=names.some(startupFile);
    if(lazy&&(!['brief-00.bin','hot-00.bin','snap-00.bin','recent-00.bin','groups-00.bin','k-000.bin','scan-00.bin'].every(n=>names.includes(n))||!relOK(previous)))return resp({ok:false},400);
    if(!admin&&(!lazy||macro?.readers!=='all'||!names.includes(MACRO)||release.slice(1,9)<previous.slice(1,9)))return resp({ok:false},400);
    const record=Object.fromEntries(names.map(n=>[n,{sha:manifest[n].sha,size:manifest[n].size}]));
+   // Only Dot's existing full admin can request reuse and mark a disposable daily release.
+   const incremental=reuse!==undefined||daily!==undefined;
+   const inherited=new Set();
+   if(incremental){
+    if(!admin||daily!==true||!Array.isArray(reuse)||reuse.length>names.length||!relOK(previous)||!lazy||!receipts||
+       reuse.some(n=>typeof n!=='string'||!names.includes(n))||new Set(reuse).size!==reuse.length)return resp({ok:false},400);
+    if((await get(s,'current'))?.release!==previous)return resp({ok:false,reason:'changed'},409);
+    const prior=await loadManifest(s,previous);if(!prior)return resp({ok:false},409);
+    for(const n of reuse){
+     const item=prior[n];if(!item||item.sha!==record[n].sha||item.size!==record[n].size)return resp({ok:false,reason:'reuse mismatch'},409);
+     const ref=item.ref??previous;assetKey(previous,n,item);
+     record[n].ref=ref;inherited.add(n);
+    }
+   }
    if(names.includes(MACRO)){
     const {readers,meta}=macro||{};
     if(!lazy||meta?.schema!==1||!(/^[a-f0-9]{64}$/.test(meta.sha256))||!(/^[a-f0-9]{64}$/.test(meta.r5))||
@@ -960,8 +1035,8 @@ async function handle(ctx,c,locked=false){
    }
    if(await loadManifest(s,release))return resp({ok:false,reason:'sealed'},409);
    if(receipts!==undefined){
-    if(!receipts||typeof receipts!=='object'||Array.isArray(receipts)||Object.keys(receipts).length!==names.length||
-       names.some(n=>!eq(receipts[n],receipt(c,release,n,record[n].sha,record[n].size))))return resp({ok:false,reason:'invalid receipts'},409);
+    if(!receipts||typeof receipts!=='object'||Array.isArray(receipts)||Object.keys(receipts).length!==names.length-inherited.size||
+       names.some(n=>inherited.has(n)?Object.hasOwn(receipts,n):!eq(receipts[n],receipt(c,release,n,record[n].sha,record[n].size))))return resp({ok:false,reason:'invalid receipts'},409);
    }else{
     // Legacy publisher. Verify every byte without assuming list() returns every page.
     for(const n of names){
@@ -970,20 +1045,46 @@ async function handle(ctx,c,locked=false){
      if(!chunk||chunk.byteLength!==record[n].size||sha(Buffer.from(chunk))!==record[n].sha)return resp({ok:false,reason:'missing files'},409);
     }
    }
-   const index=await get(s,release+'/index.html','arrayBuffer');if(!index||index.byteLength!==record['index.html'].size||sha(Buffer.from(index))!==record['index.html'].sha)return resp({ok:false},409);
+   const index=await readAsset(s,release,'index.html',record['index.html'],'arrayBuffer');if(!index||index.byteLength!==record['index.html'].size||sha(Buffer.from(index))!==record['index.html'].sha)return resp({ok:false},409);
    if(previous!==undefined&&(await get(s,'current'))?.release!==previous)return resp({ok:false,reason:'changed'},409);
-   await s.setJSON(release+'/manifest',record);await s.setJSON('current',{release});return resp({ok:true,release,files:names.length});
+   await s.setJSON(release+'/manifest',record);
+    if(incremental)await s.setJSON(retentionKey(release),{schema:1,created:Date.now(),owned:names.filter(n=>!inherited.has(n)).map(n=>[n,record[n].size])});
+    await s.setJSON('current',{release});return resp({ok:true,release,files:names.length});
   }
   if(p.length===2&&p[1]==='restore'&&method==='POST'){
    const {release,previous}=await json(req);
    if(!relOK(release)||!relOK(previous))return resp({ok:false},400);
    const s=storeData(),r=await loadManifest(s,release);
    if(!r?.['index.html'])return resp({ok:false},404);
-   const buf=await get(s,release+'/index.html','arrayBuffer');
+   if(expiredDaily(await get(s,retentionKey(release))))return resp({ok:false,reason:'expired daily'},409);
+    const buf=await readAsset(s,release,'index.html',r['index.html'],'arrayBuffer');
    if(!buf||sha(Buffer.from(buf))!==r['index.html'].sha||(await get(s,'current'))?.release!==previous)return resp({ok:false},409);
    await s.setJSON('current',{release});return resp({ok:true,release});
   }
-  if(p.length===2&&p[1]==='status'&&method==='GET')return resp({ok:true,onDemand:1,current:await get(storeData(),'current')});
+  if(p.length===2&&p[1]==='status'&&method==='GET')return resp({ok:true,onDemand:1,reuseProtocol:1,current:await get(storeData(),'current')});
+  if(p.length===2&&p[1]==='manifest'&&method==='GET'){
+   if(!admin)return blank();
+   const s=storeData(),cur=await get(s,'current'),rel=cur?.release;
+   if(!relOK(rel))return resp({ok:false},409);
+   const manifest=await loadManifest(s,rel);if(!manifest)return resp({ok:false},409);
+   return resp({ok:true,release:rel,manifest:Object.fromEntries(Object.entries(manifest).map(([n,o])=>[n,{sha:o.sha,size:o.size}]))});
+  }
+  if(p.length===2&&p[1]==='prune-plan'&&method==='GET'){
+   if(!admin)return blank();
+   const s=storeData(),plan=await dailyPlan(s);if(!plan)return resp({ok:false},409);
+   return resp({ok:true,...plan,proof:mac(c.secret,JSON.stringify(plan))});
+  }
+  if(p.length===2&&p[1]==='prune'&&method==='POST'){
+   if(!admin)return blank();
+   const {current,proof}=await json(req),s=storeData(),plan=await dailyPlan(s);
+   if(!plan||current!==plan.current||!eq(proof,mac(c.secret,JSON.stringify(plan))))return resp({ok:false,reason:'plan changed'},409);
+   // A plan only includes explicitly marked, expired daily versions. Never delete current or unmarked releases.
+   for(const key of plan.keys){
+    if((await get(s,'current'))?.release!==current)return resp({ok:false,reason:'changed'},409);
+    await s.delete(key);
+   }
+   return resp({ok:true,deleted:plan.keys.length,bytes:plan.bytes});
+  }
   return resp({ok:false},404)
  }
  if(p.length===1&&p[0]==='login'&&method==='POST'){
@@ -1017,19 +1118,20 @@ async function handle(ctx,c,locked=false){
  if(p.length===2&&p[0]==='program'&&relOK(p[1])){
   const manifest=await loadManifest(s,p[1]);
   if(!fastCompatible(manifest))return resp({ok:false},404);
-  const data=await get(s,p[1]+'/index.html','arrayBuffer'),meta=manifest['index.html'];
+  const data=await readAsset(s,p[1],'index.html',manifest['index.html'],'arrayBuffer'),meta=manifest['index.html'];
   if(!data||data.byteLength!==meta.size||sha(Buffer.from(data))!==meta.sha)return resp({ok:false},503);
   return resp(method==='HEAD'?null:data,200,'application/octet-stream',{'Content-Length':String(data.byteLength)});
  }
  if(p.length===1&&p[0]==='guide'){
   const cur=await get(s,'current');if(!relOK(cur?.release))return resp('数据暂未就绪',503,'text/plain; charset=utf-8');
-  const html=await get(s,cur.release+'/guide.html','text');if(!html)return resp('数据暂未就绪',503,'text/plain; charset=utf-8');
+  const manifest=await loadManifest(s,cur.release);if(!manifest?.['guide.html'])return resp({ok:false},404);
+  const html=await readAsset(s,cur.release,'guide.html',manifest['guide.html'],'text');if(!html)return resp('数据暂未就绪',503,'text/plain; charset=utf-8');
   return resp(method==='HEAD'?null:html,200,contentName('guide.html'));
  }
  if(p.length===3&&p[0]==='assets'&&relOK(p[1])&&fileOK(p[2])&&p[2].endsWith('.bin')){
   const manifest=await loadManifest(s,p[1]);if(!manifest||!Object.hasOwn(manifest,p[2]))return resp({ok:false},404);
   if(p[2]===MACRO&&(!mayRead(manifest,sess.uid)||(await get(s,'current'))?.release!==p[1]))return resp({ok:false},404);
-  const value=await get(s,p[1]+'/'+p[2],'arrayBuffer');if(!value)return resp({ok:false},404);
+  const value=await readAsset(s,p[1],p[2],manifest[p[2]],'arrayBuffer');if(!value)return resp({ok:false},404);
   return resp(method==='HEAD'?null:value,200,contentName(p[2]),{'Content-Length':String(value.byteLength)});
  }
  return resp({ok:false},404)
