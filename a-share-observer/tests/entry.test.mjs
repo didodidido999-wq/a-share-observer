@@ -423,7 +423,8 @@ test('only the immutable template is cacheable by the app; old sessions and unli
  const r=await publish({previous:base.release,readers:'all',template});
  const value=hex(8);await a.save(value);
  const small=await page(a),full=await(await a.get('view?full=1')).text();
- assert.ok(small.length<40000&&small.includes(value)&&!small.includes('v'.repeat(100)));
+ // The display-only candle and global time adapter add 1.8 KiB; bootstrap must stay under 42 KB.
+ assert.ok(small.length<42000&&small.includes(value)&&!small.includes('v'.repeat(100)));
  assert.ok(full.length>120000&&full.includes(value));
  const path='program/'+r.release;
  assert.equal((await call(path)).status,401);
@@ -691,4 +692,27 @@ test('quote-only distances use the previous reference, never change daily action
  assert.equal(use({r:null}).drawdown(q),null);
  assert.equal(use({r:1,close:9.09,raw:{prev_close:9}}).point(q,r).tags.includes('near'),true);
  assert.deepEqual(near.tags,['U','near','above']);
+});
+
+
+test('provisional K is a render-local OHLC row on the formal price basis',async()=>{
+ const mod=source.replace(blobImport,mock)+'\nexport {intraEdits}';
+ const {intraEdits}=await import('data:text/javascript;base64,'+Buffer.from(mod).toString('base64'));
+ const code=intraEdits.find(([,v])=>v.includes('function provisional(q){'))[1];
+ const helper=code.slice(code.indexOf('function provisional(q){'),code.indexOf('function readK(t){'));
+ const factory=new Function('show','stamp','day',helper+'\nreturn provisional');
+ const q=Object.freeze({k:'sh600000',z:10000,i:4,a:Object.freeze([Object.freeze([0,10000,10000,10000,10000,1])])});
+ const raw=Object.freeze({status:'fresh',prev_close:9,open:9.09,price:9.45,high:9.54,low:8.91,source_volume_raw:123});
+ const when={date:'2026-12-28'},v={r:5,raw};
+ const apply=(row,stamp=when)=>factory(()=>row,()=>stamp,'2026-12-25')(q);
+ const row=apply(v).row;assert.equal(row[0],null);assert.equal(row[5],123);
+ [10100,10500,10600,9900].forEach((n,i)=>assert.ok(Math.abs(row[i+1]-n)<1e-8));
+ assert.equal(q.a.length,1);assert.equal(q.a[0][2],10000);
+ assert.equal(apply({r:null,raw}),null);
+ assert.equal(apply({r:5,raw:{...raw,status:'stale_time'}}),null);
+ assert.equal(apply({r:5,raw:{...raw,high:9.1}}),null);
+ assert.equal(apply(v,{date:'2026-12-25'}),null);
+ assert.ok(intraEdits.some(([,v])=>v.includes('!mini&&!replay&&end===q.i')));
+ assert.ok(intraEdits.some(([,v])=>v.includes('slice.push(t.row)')));
+ assert.ok(!code.includes("<small class="));
 });
