@@ -712,7 +712,11 @@ test('provisional K is a render-local OHLC row on the formal price basis',async(
  assert.equal(apply({r:5,raw:{...raw,status:'stale_time'}}),null);
  assert.equal(apply({r:5,raw:{...raw,high:9.1}}),null);
  assert.equal(apply(v,{date:'2026-12-25'}),null);
- assert.ok(intraEdits.some(([,v])=>v.includes('!mini&&!replay&&end===q.i')));
+ assert.ok(intraEdits.some(([,v])=>v.includes('!replay&&end===q.i')));
  assert.ok(intraEdits.some(([,v])=>v.includes('slice.push(t.row)')));
+ assert.ok(intraEdits.some(([,v])=>v.includes('mini?(t?1:0):Math.max')));
+ assert.ok(intraEdits.some(([,v])=>v.includes('function cardQuote(row,n,live=false)')));
+ assert.ok(intraEdits.some(([,v])=>v.includes("date===-1")));
+ assert.ok(intraEdits.some(([,v])=>v.includes('cardQuote(row,n,date==null)')));
  assert.ok(!code.includes("<small class="));
 });
