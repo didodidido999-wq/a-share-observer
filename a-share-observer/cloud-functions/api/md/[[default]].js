@@ -1,5 +1,6 @@
 import {getStore} from '@edgeone/pages-blob';
 import {createHash,createHmac,randomBytes,timingSafeEqual} from 'node:crypto';
+import {gunzipSync,gzipSync} from 'node:zlib';
 const JSONTYPE='application/json; charset=utf-8';
 const BASE='/api/md/';
 const KEYS=['anniu.actions.20261224.v2','anniu.actions.20261224.v2.layout','anniu.actions.20261224.v2.directions.v5','MarketDesk.displayTheme'];
@@ -724,6 +725,8 @@ const privateBootstrap=String.raw`// Private view only. The browser receives thi
         const doc=new DOMParser().parseFromString(text,'text/html');
         const scripts=[...doc.querySelectorAll('script')];
         if(scripts.length!==1||scripts[0].src||!scripts[0].textContent.includes('window.mdStart='))throw Error('unexpected format');
+        const adapterBytes=Uint8Array.from(atob(cfg.adapter),c=>c.charCodeAt(0));
+        const patch=await new Response(new Blob([adapterBytes]).stream().pipeThrough(new DecompressionStream('gzip'))).json();
         const adapt=(source,edits)=>{
  if(!edits||source.includes('/* md-nav-v1 */'))return source;
  let next=source;
@@ -734,7 +737,7 @@ const privateBootstrap=String.raw`// Private view only. The browser receives thi
  }
  return next;
 };
-        const source=adapt(edition?edition(scripts[0].textContent,cfg.brief):scripts[0].textContent,cfg.nav);
+        const source=adapt(adapt(edition?edition(scripts[0].textContent,patch.brief):scripts[0].textContent,patch.intra),patch.nav);
         scripts[0].remove();
         const head=Array.from(doc.head.childNodes,n=>document.importNode(n,true));
         const body=Array.from(doc.body.childNodes,n=>document.importNode(n,true));
@@ -798,12 +801,12 @@ function indexTransform(html,rel,sess,values,manifest,c) {
  const scope=mac(c.secret,'desk-cache/id/v1/'+sess.uid+'/'+sess.ver).slice(0,24);
  const key=mac(c.secret,'desk-cache/key/v1/'+sess.uid+'/'+sess.ver+'/'+rel);
  const template=html===fastView?{sha:manifest['index.html'].sha,size:manifest['index.html'].size}:null;
- const cfg=safe({release:rel,scope,key,files,template,nav:template?navEdits:null,brief:canRead&&template?briefEdits:null});
+ const cfg=safe({release:rel,scope,key,files,template,adapter:template?(canRead?fullAdapter:plainAdapter):null});
  const bootstrap='<script>'+privateBootstrap+'('+cfg+','+(canRead&&template?applyBrief:'null')+');document.currentScript?.remove();</script>';
  const meta=canRead?'<script>window.MD_MACRO_META='+safe(manifest[MACRO].access.meta)+';</script>':'';
  const scripts=storageScript(rel,sess,values)+meta+bootstrap;
  if(canRead&&!template)html=renderBrief(html,briefEdits);
- if(!template)html=renderNav(html,navEdits);
+ if(!template)html=renderNav(renderNav(html,intraEdits),navEdits);
  return html.replace('<!--MD_SESSION-->',()=>scripts)
    .replace('</button></div>\n</div></header>','</button><button class="border" type="button" onclick="window.MD_LOGOUT()" title="退出">退出</button></div>\n</div></header>');
 }
@@ -957,6 +960,407 @@ function releaseConsole(){
   'Cross-Origin-Opener-Policy':'same-origin'
  });
 }
+// Intraday archives do not share a pointer, retention marker or price series with formal releases.
+const INTRA='intraday-v1/', slotNames=['10:00','11:30','13:30','14:40'];
+const snapId=/^20\d\d-\d\d-\d\d-(?:1000|1130|1330|1440)$/;
+const digestOK=x=>typeof x==='string'&&/^[0-9a-f]{64}$/.test(x);
+const intradayError=(reason,status=422)=>{throw Object.assign(Error(reason),{intraday:true,status})};
+function checkSnapshot(x){if(!x)intradayError('invalid_snapshot')}
+const cnTime=n=>new Date(n+28800000).toISOString().slice(0,-1)+'+08:00';
+function stamp(v){
+ checkSnapshot(typeof v==='string'&&/^20\d\d-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d{1,6})?\+08:00$/.test(v));
+ const n=Date.parse(v);checkSnapshot(Number.isFinite(n)&&cnTime(n).slice(0,19)===v.slice(0,19));return n
+}
+function verifySnapshot(q){
+ checkSnapshot(q?.schema===1&&q.kind==='intraday_snapshot'&&q.source==='Tencent Finance qt.gtimg.cn'&&q.ready===true&&
+  /^20\d\d-\d\d-\d\d$/.test(q.date)&&slotNames.includes(q.scheduled_slot)&&/^20\d\d-\d\d-\d\d$/.test(q.formal_baseline)&&q.formal_baseline<q.date);
+ const slot=stamp(q.date+'T'+q.scheduled_slot+':00+08:00'),begin=stamp(q.capture_started),end=stamp(q.capture_finished);
+ checkSnapshot(![0,6].includes(new Date(slot+28800000).getUTCDay())&&begin>=slot&&begin<=slot+900000&&end>=begin&&end<=slot+1200000&&end<=Date.now()+5000);
+ checkSnapshot(Number.isInteger(q.expected)&&q.expected>=4500&&q.expected<=6500&&Array.isArray(q.rows)&&Array.isArray(q.missing)&&
+   Array.isArray(q.batch_errors)&&q.received===q.rows.length&&q.received+q.missing.length===q.expected&&q.received>=.99*q.expected&&
+   q.units?.price==='CNY'&&q.units?.pct==='percent vs source previous close'&&q.units?.source_volume_raw==='Tencent field 6, unconverted'&&q.units?.source_amount_raw==='Tencent field 37, unconverted');
+ const pool=new Set(),counts=Object.create(null),positive=x=>Number.isFinite(x)&&x>0,natural=x=>Number.isFinite(x)&&x>=0;
+ function add(k){checkSnapshot(typeof k==='string'&&/^(sh60|sh68|sz00|sz30)\d{4}$/.test(k)&&!pool.has(k));pool.add(k)}
+ let first='',last='',up=0,flat=0,down=0;
+ for(const k of q.missing)add(k);
+ for(const r of q.rows){
+  checkSnapshot(r&&typeof r.n==='string'&&r.n.length>0&&r.n.length<=60&&positive(r.price)&&positive(r.prev_close)&&natural(r.source_volume_raw)&&
+    (r.source_amount_raw===null||natural(r.source_amount_raw))&&[r.open,r.low,r.high].every(x=>x===null||Number.isFinite(x))&&
+    Number.isFinite(r.pct)&&Math.abs(r.pct-100*(r.price/r.prev_close-1))<.000051);
+  add(r.k);const t=stamp(r.source_time);checkSnapshot(t<=end+120000);
+  const state=!r.source_time.startsWith(q.date)?'stale_date':/ST|退/i.test(r.n)?'risk_warning':
+   !r.source_volume_raw&&!r.open&&!r.high&&!r.low?'no_trade_observed':
+   !positive(r.open)||!positive(r.high)||!positive(r.low)||Math.min(r.price,r.open)<r.low||Math.max(r.price,r.open)>r.high?'invalid_ohlc':
+   t<slot-480000?'stale_time':'fresh';
+  checkSnapshot(r.status===state);counts[state]=(counts[state]||0)+1;
+  if(state==='fresh'){
+   if(!first||r.source_time<first)first=r.source_time;
+   if(!last||r.source_time>last)last=r.source_time;
+   if(r.pct>0)up++;else if(r.pct<0)down++;else flat++;
+  }
+ }
+ checkSnapshot(counts.fresh>0&&counts.fresh+(counts.no_trade_observed||0)>=.97*q.expected&&q.statuses&&
+   Object.keys(q.statuses).length===Object.keys(counts).length&&Object.keys(counts).every(k=>q.statuses[k]===counts[k]));
+ return {pool,stats:{first,last,up,flat,down,counts}}
+}
+const unpackSnap=(b,limit=4000000)=>JSON.parse(gunzipSync(b,{maxOutputLength:limit}).toString('utf8'));
+async function sealedBytes(s,key,bytes){
+ const hash=sha(bytes),old=await get(s,key,'arrayBuffer');
+ if(!old)await s.set(key,bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.length));
+ const b=old||await get(s,key,'arrayBuffer');
+ if(!b||b.byteLength!==bytes.length||sha(Buffer.from(b))!==hash)intradayError('readback_failed',503);
+ return hash
+}
+// Freeze group membership once per distinct universe. Resolve prior formal refs before GC.
+async function snapBasis(s,q,pool,sameDay){
+ let basis,hash;
+ if(sameDay){
+  if(sameDay.formal!==q.formal_baseline)intradayError('baseline_changed',409);
+  hash=sameDay.basis;const b=await get(s,INTRA+'basis/'+hash,'arrayBuffer');
+  if(!b||sha(Buffer.from(b))!==hash)intradayError('missing_basis',503);
+  basis=unpackSnap(b);
+ }else{
+  const rel=(await get(s,'current'))?.release;
+  if(!relOK(rel)||rel.slice(1,9)!==q.formal_baseline.replaceAll('-',''))intradayError('baseline_changed',409);
+  const m=await loadManifest(s,rel);
+  if(!m||!fastCompatible(m))intradayError('formal_not_ready',409);
+  async function bundle(key){
+   const names=Object.keys(m).filter(n=>n.startsWith(key+'-')).sort();
+   if(!names.length||names.length>6)intradayError('formal_incomplete',409);
+   const parts=await Promise.all(names.map(async(n,i)=>{
+    if(n!==key+'-'+String(i).padStart(2,'0')+'.bin')intradayError('formal_gap',409);
+    const b=await readAsset(s,rel,n,m[n],'arrayBuffer');
+    if(!b||b.byteLength!==m[n].size||sha(Buffer.from(b))!==m[n].sha)intradayError('formal_readback',503);
+    return Buffer.from(b)
+   }));
+   return unpackSnap(Buffer.concat(parts),32000000)
+  }
+  // Keep the formal startup data server-side. Never write intraday quotes to brief/hot.
+  const stocks=await bundle('brief').then(b=>{
+   if(b.D?.at(-1)!==q.formal_baseline)intradayError('formal_date',409);
+   return b.S.map(x=>[x.k,x.n])
+  });
+  const {codes,groups,date}=await bundle('hot');
+  if(date!==q.formal_baseline||stocks.length!==codes?.length||stocks.some(([k],i)=>k!==codes[i])||
+    !groups?.length||!groups.every(([t,n,ids])=>['b','t'].includes(t)&&typeof n==='string'&&Array.isArray(ids)&&
+     new Set(ids).size===ids.length&&ids.every(i=>Number.isInteger(i)&&i>=0&&i<stocks.length)))intradayError('formal_groups',409);
+  basis={stocks,groups}
+ }
+ if(basis.stocks.length!==pool.size||basis.stocks.some(([k])=>!pool.has(k))||new Set(basis.stocks.map(r=>r[0])).size!==pool.size)intradayError('pool_mismatch',409);
+ if(!hash){
+  const buf=gzipSync(JSON.stringify(basis));
+  hash=await sealedBytes(s,INTRA+'basis/'+sha(buf),buf)
+ }
+ return hash
+}
+const dayKey=d=>INTRA+'day/'+d;
+const dateKey=/^20\d\d-\d\d-\d\d$/;
+async function snapshotIndex(s,date){
+ const dates=(await get(s,INTRA+'dates'))||[];
+ const day=date||dates[0];
+ if(date&&(!dateKey.test(date)||!dates.includes(date)))return resp({ok:false},404);
+ const slots=day?await get(s,dayKey(day)):[];
+ if(!slots)intradayError('index_unavailable',503);
+ const current=(await get(s,'current'))?.release,formal=relOK(current)?current.slice(1,5)+'-'+current.slice(5,7)+'-'+current.slice(7,9):null;return resp({ok:true,schema:1,formal,dates,slots,serverTime:cnTime(Date.now())})
+}
+async function readSnapshot(s,p,url,method){
+ if(p.length===1)return snapshotIndex(s,url.searchParams.get('date'));
+ // No executable payloads in the archive.
+ if(p.length===3&&['data','basis'].includes(p[1])&&digestOK(p[2])){
+  const b=await get(s,INTRA+p[1]+'/'+p[2],'arrayBuffer');
+  if(!b)return resp({ok:false},404);
+  if(sha(Buffer.from(b))!==p[2])return resp({ok:false},503);
+  return resp(method==='HEAD'?null:b,200,'application/octet-stream',{'Content-Length':String(b.byteLength),'X-Content-SHA256':p[2]})
+ }
+ return resp({ok:false},404)
+}
+// Single Dot writer, same serialization contract as admin/activate. The small per-day
+// ledger is committed last. Identical retries also repair a lost new-date pointer.
+async function putSnapshot(req,s,pinned=null){
+ if(Number(req.headers.get('content-length')||0)>524288)return resp({ok:false},413);
+ const bytes=Buffer.from(await req.arrayBuffer());
+ if(bytes.length<24||bytes.length>524288)return resp({ok:false},413);
+ const hash=sha(bytes);
+ if(!eq(req.headers.get('x-content-sha256'),hash)||(pinned&&!eq(sha(Buffer.concat([Buffer.from(pinned),bytes])),'308983687d71cfe042c10163b27b897b6ff5869e9dd0da908624cb7d274a7750')))return resp({ok:false,reason:'digest'},400);
+ let q;try{q=unpackSnap(bytes)}catch{return resp({ok:false,reason:'gzip_json'},400)}
+ const {pool,stats}=verifySnapshot(q),id=q.date+'-'+q.scheduled_slot.replace(':',''),key=dayKey(q.date);
+ const [dates,day]=await Promise.all([get(s,INTRA+'dates'),get(s,key)]);
+ if(dates?.includes(q.date)&&!day)intradayError('index_unavailable',503);
+ const prior=day||[],match=prior.find(r=>r.id===id);
+ if(match&&hash!==match.sha)intradayError('slot_sealed',409);
+ let item=match;
+ if(!match){
+  const basis=await snapBasis(s,q,pool,prior[0]);
+  await sealedBytes(s,INTRA+'data/'+hash,bytes);
+  item={id,slot:q.scheduled_slot,date:q.date,sha:hash,size:bytes.length,formal:q.formal_baseline,basis,
+    begin:q.capture_started,end:q.capture_finished,expected:q.expected,received:q.received,...stats,committed:cnTime(Date.now())};
+  await s.setJSON(key,[...prior,item].sort((a,b)=>a.id.localeCompare(b.id)));
+ }
+ const saved=await get(s,key);
+ if(!saved?.some(r=>r.id===id&&r.sha===hash)||prior.some(r=>!saved.some(v=>v.sha===r.sha)))intradayError('readback_failed',503);
+ if(!dates?.includes(q.date)){
+  await s.setJSON(INTRA+'dates',[...dates||[],q.date].sort().reverse());
+  if(!(await get(s,INTRA+'dates'))?.includes(q.date))intradayError('dates_readback',503)
+ }
+ return resp({ok:true,unchanged:!!match,item,serverTime:cnTime(Date.now())})
+}
+async function snapshotRoute(fn){
+ try{return await fn()}catch(e){if(e.intraday)return resp({ok:false,reason:e.message},e.status);throw e}
+}
+
+// Intraday presentation adapters. Apply atomically, independently of macro and K navigation.
+const intraEdits=[
+ ["const {D,S}=window.SNAPSHOT,day=last(D),by=",String.raw`// Intraday values are presentation only. Never write to S, D, the study caches or daily tape.
+const mdFeed=(()=>{
+ let current=null,items=[],chosen='',follow=!location.hash.startsWith('#md?'),delay=0,lastCheck=0,timer,busy=false,seq=0,warning=''
+ const times=['10:00','11:30','13:30','14:40'],remember=new Map()
+ const china=ms=>new Date(ms+28800000).toISOString(),now=()=>Date.now()+delay,seconds=t=>t?.slice(11,19)||''
+ const errors={missing:'缺失',no_trade_observed:'未见成交',stale_date:'旧行情',stale_time:'已过期',risk_warning:'风险警示',invalid_ohlc:'报价异常'}
+ const show=(k)=>current?.quotes.get(k),stamp=()=>current?.item
+ const txt=(t,v,unit='')=>v==null?'':t+v+unit
+ const price=q=>{const v=show(q.k);return v?v.r==null?'':v.close.toFixed(2):px(q.z)}
+ const percent=q=>{const v=show(q.k);return v?v.r==null?v.note:pc(v.r):pct(q)}
+ const color=q=>{const v=show(q.k);return v?kls(v.r):q.live?kls(q.z-q.prev):'mid'}
+ const title=q=>{
+  const v=show(q.k);if(!v)return ''
+  const r=v.raw
+  return ' title="'+esc([r.source_time?.replace('T',' ').slice(0,19),v.note,v.r!=null?[txt('开 ',r.open),txt('高 ',r.high),txt('低 ',r.low),txt('昨收 ',r.prev_close),txt('成交 ',v.amt?.toFixed(2),' 亿')].filter(Boolean).join('　'):''].filter(Boolean).join('　'))+'"'
+ }
+ const caption=()=>{
+  const a=stamp()
+  return a?a.date.slice(5)+' '+seconds(a.end)+(warning?' · '+warning:'')+'　日 K '+day.slice(5)+' 收盘':day.replaceAll('-','.')+' 收盘'
+ }
+ const detail=()=>{
+  const a=stamp();if(!a)return ''
+  return '北京时间　腾讯行情　采集 '+seconds(a.begin)+'–'+seconds(a.end)+'　有效来源 '+seconds(a.first)+'–'+seconds(a.last)+'　返回 '+a.received+'/'+a.expected+'　缺失 '+(a.expected-a.received)+'　'+Object.entries(a.counts).filter(([k])=>k!=='fresh').map(([k,v])=>errors[k]+' '+v).join('　')+'　仅有效报价参与统计。涨跌停按昨收和板幅估算，剔除上市前五日。'
+ }
+ const money=a=>{let total=0,count=0;for(const r of a)if(r.amt!=null){total+=r.amt;count++}return count?total:null}
+ const mean=a=>a.length?a.reduce((v,r)=>v+r.r,0)/a.length:null
+ function calculate(data,a,rawGroups,prev){
+  const source=new Map(data.rows.map(r=>[r.k,r])),quotes=new Map(),tops=new Map(prev.list.filter(x=>x[1]>0).map(x=>[x[0],x[1]]))
+  const values=S.map((q,id)=>{
+   const raw=source.get(q.k)||{status:'missing'},r=raw.status==='fresh'?raw.pct:null
+   const v={id,k:q.k,name:q.n,r,raw,close:r===null?null:raw.price,note:errors[raw.status]||'',amt:r!==null&&raw.source_amount_raw!=null?raw.source_amount_raw/10000:null}
+   if(r!=null&&q.nbar>=5&&raw.source_volume_raw>0){
+    const p=Math.round(raw.prev_close*100),gap=/^(sh68|sz30)/.test(q.k)?20:10
+    const high=Math.floor((p*(100+gap)+50)/100),low=Math.floor((p*(100-gap)+50)/100),c=Math.round(raw.price*100)
+    v.up=c===high;v.dn=c===low;v.touched=Math.round(raw.high*100)===high
+    v.height=v.up?1+(tops.get(id)||0):0;v.broken=v.touched&&!v.up
+   }
+   quotes.set(q.k,v);return v
+  })
+  const valid=values.filter(v=>v.r!=null),ordered=valid.map(v=>v.r).sort((a,b)=>a-b),n=valid.length
+  if(n!==a.counts.fresh||quotes.size!==data.expected||source.size!==a.received||data.rows.some(v=>!by.has(v.k)))throw Error('pool')
+  const market={n,red:a.up,green:a.down,mean:mean(valid),mid:(ordered[(n-1)>>1]+ordered[n>>1])/2,amt:money(valid),big:0,loss:0}
+  const lists={up:[],dn:[],many:[],broken:[],prem:[],grad:[]}
+  for(const v of valid){
+   v.er=v.r-market.mean
+   if(v.r>=5)market.big++
+   if(v.r<=-5)market.loss++
+   if(v.up)lists.up.push(v)
+   if(v.dn)lists.dn.push(v)
+   if(v.height>1)lists.many.push(v)
+   if(v.broken)lists.broken.push(v)
+   if(tops.has(v.id)){lists.prem.push(v);if(v.up)lists.grad.push(v)}
+  }
+  for(const k in lists)market[k]=lists[k].length
+  market.high=Math.max(0,...lists.up.map(v=>v.height));market.prem=mean(lists.prem)
+  market.br=market.up+market.broken?100*market.broken/(market.up+market.broken):null
+  market.grad=lists.prem.length?100*lists.grad.length/lists.prem.length:null
+  const groups=rawGroups.map(g=>{
+   const f=g.ids.map(id=>values[id]).filter(v=>v.r!=null).sort((a,b)=>b.r-a.r||a.id-b.id)
+   const ret=mean(f),n=f.length,m=money(f),cnt=k=>n?f.filter(x=>x[k]).length:null,share=market.amt&&m!=null?100*m/market.amt:null
+   const avg=ids=>{const z=mean(ids.map(id=>values[id]).filter(v=>v?.r!=null));return z==null?null:z-market.mean}
+   return {n,ret,x:n?ret-market.mean:null,pos:n?100*f.filter(v=>v.r>0).length/n:null,b:n?100*f.filter(v=>v.er>0).length/n:null,
+    money:m,share,up:cnt('up'),dn:cnt('dn'),ht:n?Math.max(0,...f.map(v=>v.height||0)):null,
+    hot:f.slice(0,3).map(v=>v.id),tail:f.slice(3).map(v=>v.id),avg}
+  })
+  return {item:a,quotes,groups,market,lists,values}
+ }
+ function project(row,lists){
+  const a=current.groups[row.j],v={...row,...a}
+  const base=row.share,basePos=row.pos
+  v.ds=a.share!=null&&base!=null?a.share-base:null
+  v.dp=a.pos!=null&&basePos!=null?a.pos-basePos:null
+  v.amt=base&&a.share!=null?(a.share/base):null
+  if(lists){
+   v.core=row.ok?a.avg(lists.core):null;v.lead=row.ok?a.avg(lists.lead):null
+   v.major=a.avg(lists.major);v.rest=a.avg(a.tail)
+   v.diff=v.core!=null&&v.lead!=null?v.core-v.lead:null
+   v.mgap=v.major!=null&&v.lead!=null?v.major-v.lead:null
+  }
+  return v
+ }
+ async function read(path){
+  const r=await fetch('/api/md/intraday'+path,{cache:'no-store',credentials:'same-origin',redirect:'error',signal:AbortSignal.timeout(16000)})
+  if(!r.ok)throw Error(String(r.status))
+  return r
+ }
+ async function frame(a){
+  if(remember.has(a.sha))return remember.get(a.sha)
+  const b=await (await read('/data/'+a.sha)).arrayBuffer()
+  const h=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',b)),x=>x.toString(16).padStart(2,'0')).join('')
+  if(h!==a.sha)throw Error('hash')
+  const data=await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).json()
+  if(data.date!==a.date||data.scheduled_slot!==a.slot||data.formal_baseline!==day||data.rows.length!==a.received)throw Error('date')
+  const v=RD.intraday(data,a)
+  remember.set(a.sha,v);if(remember.size>2)remember.delete(remember.keys().next().value)
+  return v
+ }
+ function report(){
+  const a=stamp(),t=china(now()),due=times.filter(v=>v<=t.slice(11,16)).at(-1)
+  if(a&&follow&&!warning&&a.date===t.slice(0,10)&&due&&a.slot<due)warning=due+' 待更新'
+  if(view!==1&&!macroActive)$('asof').textContent=caption()
+  const info=$('mdTime')
+  if(info){info.textContent=a?seconds(a.begin)+'–'+seconds(a.end)+' 北京时间'+(warning?' · '+warning:''):warning;info.title=detail()}
+ }
+ function schedule(){
+  clearTimeout(timer)
+  if(document.hidden||!follow||busy||macroActive)return
+  const ms=now(),date=china(ms).slice(0,10),wd=new Date(ms+28800000).getUTCDay()
+  let wait=Date.parse(date+'T00:00:00+08:00')+86401000-ms
+  if(wd!==0&&wd!==6&&date>day)for(const s of [...times,'15:30']){
+   if(stamp()?.date===date&&stamp().slot>=s)continue
+   const age=ms-Date.parse(date+'T'+s+':00+08:00')
+   if(age<0){wait=Math.min(wait,2000-age);break}
+   if(age<1200000)wait=Math.min(wait,age<300000?(s==='14:40'?15000:30000):90000)
+  }
+  timer=setTimeout(()=>update(),Math.max(2000,wait))
+ }
+ function redraw(){
+  if(macroActive)return
+  const el=document.activeElement,id=el?.id,txt=el?.selectionStart,pos=el?.selectionEnd
+  if(view===1){if(deskMode!=='legacy'&&RD.selected()===day)RD.refreshIntra()}
+  else{
+   $('asof').textContent=caption()
+   if(watch5.table)watch5.draw()
+   else if(R6.scanned){
+    for(const node of document.querySelectorAll('[data-mdq]')){
+     const q=by.get(node.dataset.mdq)
+     if(q)node.outerHTML=stock(q,node.dataset.where)
+    }
+    if(['pct','fall','amt'].includes(F().order))render(true)
+   }
+  }
+  if(id&&el&&!el.isConnected&&$(id)&&/^(INPUT|TEXTAREA)$/.test(el.nodeName)){
+   $(id).focus({preventScroll:true});if(txt!=null)$(id).setSelectionRange(txt,pos)
+  }
+  report()
+ }
+ function suspend(){
+  ++seq;follow=false;chosen='';busy=false;warning='';clearTimeout(timer);current=null
+ }
+ async function update(id){
+  if(document.hidden||!id&&(!follow||busy||macroActive))return
+  const n=++seq;busy=true;clearTimeout(timer);lastCheck=Date.now()
+  if(id&&$('mdSlot'))$('mdSlot').value=chosen
+  try{
+   let a
+   if(id)a=items.find(t=>t.id===id)
+   else{
+    const res=await (await read('')).json()
+    if(n!==seq)return
+    delay=Date.parse(res.serverTime)-Date.now()
+    if(res.formal&&res.formal>day){follow=false;current=null;items=[];warning='已有新收盘，刷新查看';redraw();return}
+    if(!res.slots.length||res.slots.at(-1).date<=day){warning='';report();return}
+    items=res.slots.filter(x=>x.formal===day&&x.date>day)
+    a=items.at(-1)
+    if(!a){warning='请刷新同步收盘版本';report();return}
+   }
+   if(!a)return
+   if(!id&&current?.item.sha===a.sha&&!chosen){warning='';report();return}
+   const data=await frame(a)
+   if(n!==seq)return
+   current=data;chosen=id||'';warning='';redraw()
+  }catch(e){
+   if(n!==seq)return
+   if(e.message==='401'){suspend();location.replace('/');return}
+   follow=!chosen;warning=e.message==='401'?'请重新登录':'更新未完成';report()
+   if($('mdSlot'))$('mdSlot').value=chosen
+  }finally{if(n===seq){busy=false;schedule()}}
+ }
+ function choose(id){
+  if(id==='close'){suspend();redraw();return}
+  follow=!id;update(id)
+ }
+ function resume(){if(follow&&!busy&&!document.hidden&&!macroActive&&Date.now()-lastCheck>45000)update();else schedule()}
+ function start(){
+  document.addEventListener('visibilitychange',resume)
+  window.addEventListener('focus',resume)
+  window.addEventListener('pageshow',e=>{if(e.persisted)resume()})
+  const style=document.createElement('style')
+  style.textContent='#mdSlot{font-size:13px!important;font-weight:620;color:var(--blue);max-width:183px}#mdTime{font-size:12px;color:var(--sub)}#mdSlot option{color:var(--ink);background:var(--bg)}.mdSrc{font-size:12px;color:var(--sub);font-weight:450}#rdesk .rtoolbar .mdClose{font-size:12px;color:var(--sub)}#rdesk .mdFallback{font-size:12px;color:var(--sub)}#rdesk .rtoolbar .switcher:has(#mdSlot){gap:3px}#rdesk #mdSlot:focus{outline:1px solid var(--blue)}@media(max-width:750px){#rdesk #mdSlot{font-size:12px!important;padding:0 2px!important;width:118px;min-width:118px}#rdesk .switcher:has(#mdSlot){max-width:100%;flex-wrap:wrap}#rdesk .switcher:has(#mdSlot) #rDate{font-size:12px;width:112px}#mdTime{font-size:11px}.mdSrc{font-size:11px}}'
+  document.head.append(style)
+  update()
+ }
+ function menu(){
+  if(!items.length)return ''
+  const option=(k,n)=>'<option value="'+k+'"'+((current?chosen:'close')===k?' selected':'')+'>'+n+'</option>'
+  return '<select id="mdSlot" aria-label="行情时间" title="'+esc(detail())+'">'+option('',items.at(-1).date.slice(5)+' '+items.at(-1).slot+' 最新')+items.map(a=>option(a.id,'固定 '+a.slot)).join('')+option('close',day.slice(5)+' 收盘')+'</select>'
+ }
+ function stock(q,where){
+  const v=show(q.k),priceText=price(q),tone=color(q),ret=percent(q)
+  const marker=' data-mdq="'+q.k+'" data-where="'+where+'"'+title(q)
+  if(where==='quote')return '<div class="quote"'+marker+'><b>'+priceText+'</b><span class="'+tone+'">'+ret+'</span></div>'
+  return '<div class="'+where+' '+tone+'"'+marker+'><b>'+priceText+'</b> <span>'+ret+'</span>'+(where==='lastprice'&&v?'<small class="mdSrc">'+(v.raw.source_time?.slice(5,19).replace('T',' ')||'')+'</small>':'')+'</div>'
+ }
+ return {start,show,stamp,project,stock,caption,detail,calculate,menu,suspend,resume,choose,get data(){return current},get warning(){return warning}}
+})()
+
+const {D,S}=window.SNAPSHOT,day=last(D),by=`],
+ ["initTheme()\nhookMacro()\nview=1\nrender(false)\nscheduleRailHeight()","initTheme()\nhookMacro()\nview=1\nrender(false)\nscheduleRailHeight()\nmdFeed.start()"],
+ ["macroGeneration++;macroActive=false;","macroGeneration++;macroActive=false;queueMicrotask(mdFeed.resume);"],
+ ["<div class=\"lastprice ${q.live?kls(q.z-q.prev):'mid'}\"><b>${px(q.z)}<\/b><span>${pct(q)}<\/span><\/div>","${mdFeed.stock(q,'lastprice')}"],
+ ["<div class=\"gridQuote ${q.live?kls(q.z-q.prev):'mid'}\"><b>${px(q.z)}<\/b> ${pct(q)}<\/div>","${mdFeed.stock(q,'gridQuote')}"],
+ ["<div class=\"quote\"><b>${px(q.z)}<\/b><span class=\"${q.live?kls(q.z-q.prev):'mid'}\">${pct(q)}<\/span><\/div>","${mdFeed.stock(q,'quote')}"],
+ ["amt:q=>q.live?q.amtNow:null,age:q=>","amt:q=>mdFeed.show(q.k)?mdFeed.show(q.k).amt:q.live?q.amtNow:null,age:q=>"],
+ ["pct:q=>q.live?diffP(q.z,q.prev):null,fall:q=>q.live?-diffP(q.z,q.prev):null","pct:q=>mdFeed.show(q.k)?mdFeed.show(q.k).r:q.live?diffP(q.z,q.prev):null,fall:q=>metric.pct(q)==null?null:-metric.pct(q)"],
+ ["if(view!==1){RD.pause();$('asof').textContent=day.replaceAll('-','.')+' 收盘';","if(view!==1){RD.pause();$('asof').textContent=mdFeed.caption();"],
+ ["const daily=i=>S[i].live&&S[i].ref>0?","const daily=i=>mdFeed.show(S[i].k)?mdFeed.show(S[i].k).r:S[i].live&&S[i].ref>0?"],
+ ["${q.live?(finite(daily(id))?tone(daily(id))+'%':''):'停牌'}","${mdFeed.data||q.live?(finite(daily(id))?tone(daily(id))+'%':mdFeed.show(q.k)?.note||''):'停牌'}"],
+ ["returns[id]=[prev,today]","returns[id]=mdFeed.data?[today,mdFeed.show(q.k)?.r]:[prev,today]"],
+ ["stash=RD.watchData();current=null;","stash=RD.watchData();current=null;places.clear();returns.length=0;"],
+ ["const a=stash.rows[g.j]","const a=mdFeed.data?mdFeed.project(stash.rows[g.j]):stash.rows[g.j]"],
+ ["const st=()=>state[state.kind],cycle=()=>state.pane==='cycle',now=()=>idx===lastI,ds=()=>days[idx].d","const st=()=>state[state.kind],cycle=()=>state.pane==='cycle',now=()=>idx===lastI,ds=()=>days[idx].d\n const intr=()=>now()&&mdFeed.data&&!clock&&deskMode!=='legacy'?mdFeed.data:null\n const livePane=()=>!!intr()&&['pulse','market','flow','team'].includes(state.pane)\n const quoteRow=x=>mdFeed.project(x,members(x))\n function intraday(data,a){setup();return mdFeed.calculate(data,a,groups,days[lastI])}\n let feedStarted=false\n function refreshIntra(){\n  if(!now()||clock)return\n  if(intr()&&!feedStarted){\n   feedStarted=true\n   if(!state.search&&state.order==='first'&&!state.ranks&&state.from==null&&!state.hold5){state.track=false;state.order='r';state.sign=-1}\n  }\n  paint(true)\n }"],
+ ["return {macroRows,macroName:","return {intraday,refreshIntra,macroRows,macroName:"],
+ ["rows=memo.filter(x=>x.k===state.kind).map(withWindow).map(watchCounts5)","rows=memo.filter(x=>x.k===state.kind).map(withWindow).map(watchCounts5)\n  if(livePane())rows=rows.map(quoteRow)"],
+ ["function moveTo(i,keep=false){","function moveTo(i,keep=false){\n  mdFeed.suspend()"],
+ ["if(!location.hash.startsWith('#md?'))return","if(!location.hash.startsWith('#md?'))return\n  mdFeed.suspend()"],
+ ["case 'latest':moveTo(lastI);break","case 'latest':moveTo(lastI);mdFeed.choose('');break"],
+ ["if(t.id==='rDate')handle('date',t.value)","if(t.id==='mdSlot'){pause();mdFeed.choose(t.value);return}\n  if(t.id==='rDate')handle('date',t.value)"],
+ ["${bt('move',-1,I('left'),false,ti('上一交易日')","${now()?mdFeed.menu():''}${bt('move',-1,I('left'),false,ti('上一交易日')"],
+ ["<select id=\"rDate\" aria-label=\"收盘交易日\">","<select id=\"rDate\" aria-label=\"收盘交易日\" title=\"回看正式收盘\">"],
+ ["days.map((p,i)=>[i,p.d]).slice(start).reverse(),idx","days.map((p,i)=>[i,p.d+(intr()&&i===idx?' 收盘':'')]).slice(start).reverse(),idx"],
+ ["<span class=\"rtime ${hist0?'warn':''}\">${hist0?'历史估算':'收盘快照'} · 北京时间 15:00<\/span>\n   <span class=\"mut rcounts\">可比 ${r.n.toLocaleString()}　无成交 ${db.count-r.valid}　缺前收 ${r.valid-r.n}<\/span>\n   ","${intr()?'<span id=\"mdTime\" class=\"rtime\" title=\"'+esc(mdFeed.detail())+'\">'+mdFeed.stamp().begin.slice(11,19)+'–'+mdFeed.stamp().end.slice(11,19)+' 北京时间 '+esc(mdFeed.warning)+'<\/span><span class=\"mut rcounts\" title=\"'+esc(mdFeed.detail())+'\">有效 '+intr().market.n.toLocaleString()+'　未见成交 '+(mdFeed.stamp().counts.no_trade_observed||0)+'　缺失 '+(mdFeed.stamp().expected-mdFeed.stamp().received)+'<\/span>':\n'<span class=\"rtime '+(hist0?'warn':'')+'\">'+(hist0?'历史估算':'收盘快照')+' · 北京时间 15:00<\/span><span class=\"mut rcounts\">可比 '+r.n.toLocaleString()+'　无成交 '+(db.count-r.valid)+'　缺前收 '+(r.valid-r.n)+'<\/span>'+(now()?'<span id=\"mdTime\">'+esc(mdFeed.warning)+'<\/span>':'')}\n   "],
+ ["  return `<div class=\"rmetrics\">","  if(intr()){\n   const a=intr().market,l=intr().lists\n   return '<div class=\"rmetrics\" title=\"'+esc(mdFeed.detail())+'\">'+\n    m('上涨　/　下跌','','<span class=\"rpos\">'+a.red+'<\/span> <em>/<\/em> <span class=\"rneg\">'+a.green+'<\/span>','平盘 '+(a.n-a.red-a.green))+\n    m('等权涨跌','',pc0(a.mean),'中位 '+pc0(a.mid))+\n    m('成交额 / 亿','',num(a.amt,1),'盘中累计')+\n    m('涨停 · 估','',a.up,'昨收 '+d.up,'up','rpos')+m('跌停 · 估','',a.dn,'昨收 '+d.dn,'dn','rneg')+\n    m('连板 · 估','',a.many,a.high?'最高 '+a.high+' 板':'','many')+m('炸板率 · 估','',pctv(a.br),a.broken+' 只炸板','broken')+\n    m('昨板溢价','',pc0(a.prem),'可比 '+l.prem.length,'prem')+m('昨板晋级 · 估','',pctv(a.grad),l.grad.length+' / '+l.prem.length,'grad')+'<\/div>'\n  }\n  return `<div class=\"rmetrics\">"],
+ ["let a=hist(20,i=>i).filter(i=>i>=start),d=days[idx]","let a=hist(20,i=>i).filter(i=>i>=start),d=intr()?.market||days[idx]"],
+ ["60 日新高 / 低　${clrCount(d.newtop,d.newlow)}","${intr()?\"\":\"60 日新高 / 低　\"+clrCount(d.newtop,d.newlow)}"],
+ ["${a.length} 日<\/small><\/div><div class=\"r3wide\">","${a.length} 日${intr()?\"收盘\":\"\"}<\/small><\/div><div class=\"r3wide\">"],
+ ["let keys=['rank5','name','days5',...(cycle()?hist(matrixCols5(),i=>'col'+(idx-i)):paneCols[state.pane])]","let keys=['rank5','name','days5',...(cycle()?hist(matrixCols5(),i=>'col'+(idx-i)):paneCols[state.pane])]\n  if(livePane()&&state.pane==='pulse')keys=['rank5','name','days5','ret','x','ds','money','pos','dp']\n  if(livePane()&&state.pane==='flow')keys=['rank5','name','days5','ret','money','share','ds','x5','x20']"],
+ ["[key,...metrics[key]])","[key,...(livePane()&&({n:['有效'],ret:['涨跌%','盘中有效报价等权涨幅'],money:['额/亿','行情源盘中累计成交额'],share:['份额%','盘中累计成交份额'],up:['涨停估'],dn:['跌停估'],ht:['连板估'],ds:['份额差','盘中成交份额减上一收盘估计份额'],dp:['上涨差','盘中上涨占比减上一收盘上涨占比'],rank5:['热度','最近 5 个收盘交易日的排名']})[key]||metrics[key])])"],
+ ["...(paneCols[state.pane]||[])","...(paneCols[state.pane]||[]),...(intr()&&state.pane==='pulse'?['money']:intr()&&state.pane==='flow'?['ret']:[])"],
+ ["...(paneCols[v]||[])","...(paneCols[v]||[]),...(intr()&&v==='pulse'?['money']:intr()&&v==='flow'?['ret']:[])"],
+ ["k==='plus'?'成交份额高于前3日均值'","k==='plus'?(livePane()?'成交份额高于上一收盘估算':'成交份额高于前3日均值')"],
+ ["${cycle()?'点日期列排序 · 点格回放':","${livePane()?'热度、近5日按收盘　·　差值对比上次收盘':cycle()?'点日期列排序 · 点格回放':"],
+ ["function groupHeader(x){\n  const g=groups[x.j]","function groupHeader(x){\n  const g=groups[x.j];if(intr())x=quoteRow(x)"],
+ ["份额 <b>${x.amt==null?'':num(x.amt)+'×'}<\/b><\/span><span>涨跌停","份额 <b>${intr()?pctv(x.share,2):x.amt==null?'':num(x.amt)+'×'}<\/b><\/span><span>涨跌停${intr()?'估':''}"],
+ ["panelChart(x)+relative(x)","panelChart(x)+relative(intr()?quoteRow(x):x)"],
+ ["let core=part(0),lead=part(1),hot=part(2)","let core=part(0),lead=part(1),hot=intr()?intr().groups[x.j].hot:part(2)"],
+ ["rest:x.ok?ids.filter(i=>!hot.includes(i)):[]","rest:x.ok?(intr()?intr().groups[x.j].tail:ids.filter(i=>!hot.includes(i))):[]"],
+ ["function eventList(){\n  let kind=state.bucket","function eventList(){\n  let kind=state.bucket\n  if(intr()&&Object.hasOwn(intr().lists,kind))return intr().lists[kind].map(v=>({...v,flags:v.height?v.height+' 板':bkeys[kind]}))"],
+ ["let a=event?eventList():ls[state.role].map(i=>stockRow(i,ls))","let a=event?eventList():ls[state.role].map(i=>stockRow(i,ls))\n  const realtime=intr()&&(!event||Object.hasOwn(intr().lists,state.bucket))\n  if(realtime&&!event)a=a.map(t=>{\n    const v=intr().values[t.id],flags=v.note||['major','core','lead','hot'].filter(k=>ls[k].includes(t.id)).map(k=>({major:'中军',core:'容量',lead:'前排',hot:'前三'})[k]).join(' ')\n    return {...t,...v,flags}\n  })"],
+ ["let row={...t,...data.rows.get(t.id)}","let row={...t,...data.rows.get(t.id)};if(realtime)row.r=t.r"],
+ ["['r','当日%','选中日期涨跌幅']","['r',realtime?'盘中%':'当日%','选中日期涨跌幅']"],
+ ["['close','收盘'],['r','涨跌%'],['er','超额'],['amt',now()?","['close',realtime?'现价':'收盘'],['r','涨跌%'],['er','超额'],['amt',now()?"],
+ ["bt('tabList','0','当日',!tracking)","bt('tabList','0',realtime?'盘中':'当日',!tracking)"],
+ ["let txt=(now()?'进入日 K 工作区 '","let txt=(realtime&&p.raw?.source_time?p.raw.source_time.slice(11,19)+'　':'')+(now()?'进入日 K 工作区 '"],
+ ["${bt('span',-1,'区间',state.period===-1)}","${intr()?'<small class=mdClose>'+ds().slice(5)+' 收盘<\/small>':''}${bt('span',-1,'区间',state.period===-1)}"],
+ ["x.five[3]!=null&&x.five[3]<=0","(livePane()?x.five[4]:x.five[3])!=null&&(livePane()?x.five[4]:x.five[3])<=0"],
+ ["x.five[3]!=null&&x.five[3]>=0","(livePane()?x.five[4]:x.five[3])!=null&&(livePane()?x.five[4]:x.five[3])>=0"]
+];
+// Only constant presentation code is compressed. Session data is never part of this dictionary.
+const viewAdapter=brief=>gzipSync(JSON.stringify({intra:intraEdits,nav:navEdits,brief:brief?briefEdits:null})).toString('base64');
+const plainAdapter=viewAdapter(false),fullAdapter=viewAdapter(true);
 // Local writer queue. Cross-worker publishing still requires one external publisher.
 let writes=Promise.resolve();
 function serialized(job){
@@ -979,6 +1383,11 @@ async function handle(ctx,c,locked=false){
    eq(req.headers.get('authorization')||'','Bearer '+deployKey)&&['status','stage','activate','restore'].includes(p[1]);
   if(!admin&&!publisher)return blank();
   if(!locked&&(method==='PUT'||method==='POST'))return serialized(()=>handle(ctx,c,true));
+  if(p[1]==='intraday'&&p.length===2&&admin){
+   if(method==='PUT')return snapshotRoute(()=>putSnapshot(req,storeData()));
+   if(method==='GET')return snapshotRoute(()=>snapshotIndex(storeData(),url.searchParams.get('date')));
+   return resp({ok:false},405)
+  }
   if(p.length===2&&p[1]==='users'&&method==='POST'){
    const {name,code,id}=await json(req);if(typeof name!=='string'||name.length>64||typeof code!=='string'||code.length<4||code.length>40)return resp({ok:false},400);
    const users=await allUsers(),h=mac(c.secret,'code:'+code.trim());if(users.some(u=>eq(u.hash,h)&&u.id!==id))return resp({ok:false,reason:'duplicate'},409);
@@ -1097,6 +1506,13 @@ async function handle(ctx,c,locked=false){
  }
  const users=await allUsers(),sess=session(c,req,users);
  if(!sess)return p[0]==='view'&&method==='GET'?resp('',303,'text/plain',{Location:'/'}):blank();
+ // Release migration. One exact pre-reviewed gzip bound to the deploying session, then retire.
+ if(p.length===1&&p[0]==='seed-20261228-1000'&&method==='PUT'){
+  if(!originOK(req)||!eq(req.headers.get('x-md-session'),sess.sid)||Date.now()>=Date.parse('2026-12-28T15:20:00+08:00')||
+    req.headers.get('content-length')!=='216672')return blank();
+  if(!locked)return serialized(()=>handle(ctx,c,true));
+  return snapshotRoute(()=>putSnapshot(req,storeData(),sess.sid))
+ }
  if(p.length===1&&p[0]==='logout'&&method==='POST'&&originOK(req)&&eq(req.headers.get('x-md-session'),sess.sid))return resp({ok:true},200,JSONTYPE,{'Set-Cookie':cookie('',0)});
  if(p.length===1&&p[0]==='prefs'&&method==='POST'){
   if(!originOK(req)||!eq(req.headers.get('x-md-session'),sess.sid))return blank();
@@ -1109,6 +1525,7 @@ async function handle(ctx,c,locked=false){
  }
  if(method!=='GET'&&method!=='HEAD')return resp({ok:false},405);
  const s=storeData();
+ if(p[0]==='intraday')return snapshotRoute(()=>readSnapshot(s,p,url,method));
  if(p.length===1&&p[0]==='view'){
   const [page,values]=await Promise.all([loadViewData(s,url.searchParams.get("full")==="1"),loadSettings(sess,[...KEYS,...BOOKS])]);
   if(!page?.html)return resp('数据暂未就绪',503,'text/plain; charset=utf-8');

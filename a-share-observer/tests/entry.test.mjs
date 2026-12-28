@@ -99,7 +99,7 @@ async function fixture() {
     call('admin/activate', {headers:admin,body:{release,manifest,previous,macro,receipts,reuse,daily}});
   const restore = (release,previous) => call('admin/restore',{headers:admin,body:{release,previous}});
   const status = async () => (await call('admin/status',{headers:admin})).json();
-  async function publish({previous, readers, pending=false, signed=!!previous, template}={}) {
+  async function publish({previous, readers, pending=false, signed=!!previous, template, custom={}}={}) {
     const release = 'r20261225-' + hex(6);
     const manifest = {};
     const receipts = signed ? {} : undefined;
@@ -107,6 +107,7 @@ async function fixture() {
       'brief-00.bin','hot-00.bin','snap-00.bin','groups-00.bin','recent-00.bin',
       'k-000.bin','k-001.bin','scan-00.bin'
     ].map(file=>[file,hex(20)])) : {'quotes-00.bin':hex(20),'cycle-00.bin':hex(20)};
+    Object.assign(assets,custom);
     if (readers) assets['macro-00.bin']=hex(20);
     const files = {...assets, 'index.html': template||'<html><head><!--MD_SESSION--></head><body>table</body></html>',
       'guide.html': 'guide', 'quotes-01.bin': 'unlisted'};
@@ -574,4 +575,94 @@ test('prune only expired daily objects, never current, live grace, or major anch
  assert.equal(await (await u.get('assets/'+d4.release+'/k-000.bin')).text(),'different');
  assert.equal(await (await u.get('assets/'+d4.release+'/macro-00.bin')).text(),'macro3');
  assert.ok(f.keys().includes(base.release+'/manifest'));
+});
+
+import { gzipSync, gunzipSync } from 'node:zlib';
+// Synthetic, deterministic cash-session data only. No private assets or credentials.
+const digest=b=>createHash('sha256').update(b).digest('hex');
+const universe=Array.from({length:4500},(_,i)=>'sz'+String(i).padStart(6,'0'));
+const atCN=(s)=>'2026-12-28T'+s+':00+08:00';
+function sample(slot='10:00'){
+ const date='2026-12-28',ts=atCN(slot);
+ return {schema:1,kind:'intraday_snapshot',source:'Tencent Finance qt.gtimg.cn',date,scheduled_slot:slot,
+  formal_baseline:'2026-12-25',expected:4500,received:4500,ready:true,missing:[],batch_errors:[],
+  capture_started:ts,capture_finished:ts,statuses:{fresh:4499,no_trade_observed:1},
+  units:{price:'CNY',pct:'percent vs source previous close',source_volume_raw:'Tencent field 6, unconverted',source_amount_raw:'Tencent field 37, unconverted'},
+  rows:universe.map((k,i)=>({k,n:'Fixture',prev_close:10,price:i?11:10,pct:i?10:0,low:i?10:null,open:i?10:null,high:i?11:null,
+    source_volume_raw:i?10:0,source_amount_raw:i?1:0,status:i?'fresh':'no_trade_observed',source_time:ts}))}
+}
+async function intrafixture(t){
+ t.mock.method(Date,'now',()=>Date.parse('2026-12-28T15:00:00+08:00'));
+ const f=await fixture(),a=await f.user(),b=await f.user(),r=await f.publish();
+ const hot=gzipSync(JSON.stringify({codes:universe,date:'2026-12-25',groups:[['b','A',[0,1]],['t','B',[2,3]]]}));
+ const brief=gzipSync(JSON.stringify({D:['2026-12-25'],S:universe.map(k=>({k,n:'Fixture'}))}));
+ const custom={'brief-00.bin':brief,'hot-00.bin':hot.subarray(0,200),'hot-01.bin':hot.subarray(200)};
+ const rel=await f.publish({previous:r.release,custom,template:'x'.repeat(101000)+'<!--MD_SESSION-->'});
+ const put=(q,headers=f.admin)=>{
+   const body=Buffer.isBuffer(q)?q:gzipSync(JSON.stringify(q));
+   return f.call('admin/intraday',{method:'PUT',body,headers:{'x-content-sha256':digest(body),...headers}})
+ };
+ return {...f,a,b,rel,put}
+}
+test('snapshots require publisher rights, metadata and archives require a current user, never roll or rewrite the formal release',async t=>{
+ const {a,b,rel,admin,call,status,put,publisher,user}=await intrafixture(t);
+ const before=await status(),body=gzipSync(JSON.stringify(sample()));
+ assert.equal((await put(body,{})).status,401);
+ assert.equal((await put(body,publisher)).status,401);
+ assert.equal((await put(body,{...admin,origin:'https://example.org'})).status,401);
+ assert.equal((await put(body,{...admin,'x-content-sha256':'0'.repeat(64)})).status,400);
+ assert.equal((await put(Buffer.alloc(524289))).status,413);
+ assert.equal((await put(Buffer.alloc(100))).status,400);
+ const res=await put(body);assert.equal(res.status,200);noStore(res);
+ const {item}=await res.json();
+ assert.equal(item.up,4499);assert.equal(item.flat,0);assert.equal(item.sha,digest(body));
+ for(const path of ['intraday','intraday/data/'+item.sha,'intraday/basis/'+item.basis]){
+  assert.equal((await call(path)).status,401);
+  for(const p of [a,b]){const r=await p.get(path);noStore(r);assert.equal(r.status,200)}
+ }
+ assert.equal((await a.get('admin/intraday')).status,401);
+ assert.equal((await a.get('intraday?date=2026-12-27')).status,404);
+ assert.equal((await a.get('intraday/data/wrong')).status,404);
+ assert.equal((await a.get('intraday/data/'+item.sha+'/other')).status,404);
+ assert.equal(digest(Buffer.from(await(await a.get('intraday/data/'+item.sha)).arrayBuffer())),item.sha);
+ const bytes=await(await b.get('intraday/basis/'+item.basis)).arrayBuffer();
+ assert.equal(JSON.parse(gunzipSync(bytes)).stocks.length,4500);
+ const index=await(await call('admin/intraday',{headers:admin})).json();
+ assert.deepEqual(index.slots[0],item);assert.equal(index.formal,'2026-12-25');
+ assert.deepEqual(await status(),before);assert.equal(before.current.release,rel.release);
+ await user(a);assert.equal((await a.get('intraday')).status,401);
+});
+test('reject probes, bad OHLC, duplicates, stale/insufficient feeds and false timestamps before writing',async t=>{
+ const {a,put,io}=await intrafixture(t);
+ const base=io.set;
+ for(const change of [
+  q=>q.ready=false,q=>q.kind='source_probe',q=>q.scheduled_slot='09:30',
+  q=>q.rows[0].status='fresh',q=>q.rows[1].low=12,q=>q.rows[1].source_time=atCN('09:20'),
+  q=>q.rows[1].source_time=atCN('10:30'),q=>q.rows[1].k=q.rows[2].k,q=>q.statuses.fresh++,
+  q=>q.capture_started=atCN('09:59'),q=>q.capture_finished=atCN('10:21'),
+  q=>q.rows[1].pct=1,q=>q.date='2026-12-29',q=>q.units.source_amount_raw='wrong',
+  q=>{q.received-=50;q.statuses.fresh-=50;q.missing=q.rows.splice(-50).map(r=>r.k)},
+  q=>{q.rows.slice(1,202).forEach(r=>{r.source_time=atCN('09:00');r.status='stale_time'});q.statuses.stale_time=201;q.statuses.fresh-=201}
+ ]){
+  const q=sample();change(q);assert.equal((await put(q)).status,422,String(change))
+ }
+ const m=sample();m.rows[1].k='sh600123';assert.equal((await put(m)).status,409);
+ const d=sample();d.formal_baseline='2026-12-24';assert.equal((await put(d)).status,409);
+ assert.equal(io.set,base);assert.deepEqual((await(await a.get('intraday')).json()).slots,[]);
+});
+test('four separate ledgers, immutable retries, late backfill, GC isolation, no daily rebuild',async t=>{
+ const {put,io,call,admin,a,keys}=await intrafixture(t);
+ const formal=keys().sort();
+ for(const slot of ['10:00','14:40','11:30','13:30']){
+   const q=sample(slot),r=await put(q);assert.equal(r.status,200);assert.equal((await r.json()).unchanged,false)
+ }
+ const base=io.set,retry=await put(sample());assert.ok((await retry.json()).unchanged);
+ const changed=sample();changed.rows[1].n='revision';assert.equal((await put(changed)).status,409);
+ const list=await(await a.get('intraday?date=2026-12-28')).json();
+ assert.deepEqual(list.slots.map(v=>v.slot),['10:00','11:30','13:30','14:40']);
+ assert.equal(new Set(list.slots.map(v=>v.basis)).size,1);assert.equal(io.set,base);
+ assert.equal(keys().filter(k=>k.startsWith('intraday-v1/data/')).length,4);
+ assert.deepEqual(keys().filter(k=>!k.startsWith('intraday-v1/')).sort(),formal);
+ const plan=await(await call('admin/prune-plan',{headers:admin})).json();
+ assert.equal(plan.ok,true);assert.ok(!JSON.stringify(plan).includes('intraday-v1/'));
 });
