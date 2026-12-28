@@ -962,7 +962,6 @@ function releaseConsole(){
 }
 // Intraday archives do not share a pointer, retention marker or price series with formal releases.
 const INTRA='intraday-v1/', slotNames=['10:00','11:30','13:30','14:40'];
-const snapId=/^20\d\d-\d\d-\d\d-(?:1000|1130|1330|1440)$/;
 const digestOK=x=>typeof x==='string'&&/^[0-9a-f]{64}$/.test(x);
 const intradayError=(reason,status=422)=>{throw Object.assign(Error(reason),{intraday:true,status})};
 function checkSnapshot(x){if(!x)intradayError('invalid_snapshot')}
@@ -1076,12 +1075,12 @@ async function readSnapshot(s,p,url,method){
 }
 // Single Dot writer, same serialization contract as admin/activate. The small per-day
 // ledger is committed last. Identical retries also repair a lost new-date pointer.
-async function putSnapshot(req,s,pinned=null){
+async function putSnapshot(req,s){
  if(Number(req.headers.get('content-length')||0)>524288)return resp({ok:false},413);
  const bytes=Buffer.from(await req.arrayBuffer());
  if(bytes.length<24||bytes.length>524288)return resp({ok:false},413);
  const hash=sha(bytes);
- if(!eq(req.headers.get('x-content-sha256'),hash)||(pinned&&!eq(sha(Buffer.concat([Buffer.from(pinned),bytes])),'308983687d71cfe042c10163b27b897b6ff5869e9dd0da908624cb7d274a7750')))return resp({ok:false,reason:'digest'},400);
+ if(!eq(req.headers.get('x-content-sha256'),hash))return resp({ok:false,reason:'digest'},400);
  let q;try{q=unpackSnap(bytes)}catch{return resp({ok:false,reason:'gzip_json'},400)}
  const {pool,stats}=verifySnapshot(q),id=q.date+'-'+q.scheduled_slot.replace(':',''),key=dayKey(q.date);
  const [dates,day]=await Promise.all([get(s,INTRA+'dates'),get(s,key)]);
@@ -1128,7 +1127,7 @@ const mdFeed=(()=>{
  }
  const caption=()=>{
   const a=stamp()
-  return a?a.date.slice(5)+' '+seconds(a.end)+(warning?' · '+warning:'')+'　日 K '+day.slice(5)+' 收盘':day.replaceAll('-','.')+' 收盘'
+  return a?a.date.slice(5)+' '+seconds(a.end)+(warning?' · '+warning:'')+'　日 K '+day.slice(5)+' 收盘':day.replaceAll('-','.')+' 收盘'+(warning?' · '+warning:'')
  }
  const detail=()=>{
   const a=stamp();if(!a)return ''
@@ -1209,7 +1208,10 @@ const mdFeed=(()=>{
  }
  function report(){
   const a=stamp(),t=china(now()),due=times.filter(v=>v<=t.slice(11,16)).at(-1)
-  if(a&&follow&&!warning&&a.date===t.slice(0,10)&&due&&a.slot<due)warning=due+' 待更新'
+  if(follow&&!warning&&due&&t.slice(0,10)>day&&![0,6].includes(new Date(now()+28800000).getUTCDay())){
+   const dt=now()-Date.parse(t.slice(0,10)+'T'+due+':00+08:00')
+   if((a?.date===t.slice(0,10)&&a.slot<due)||(!a||a.date<t.slice(0,10))&&dt>=0&&dt<1200000)warning=due+' 待更新'
+  }
   if(view!==1&&!macroActive)$('asof').textContent=caption()
   const info=$('mdTime')
   if(info){info.textContent=a?seconds(a.begin)+'–'+seconds(a.end)+' 北京时间'+(warning?' · '+warning:''):warning;info.title=detail()}
@@ -1253,7 +1255,7 @@ const mdFeed=(()=>{
  async function update(id){
   if(document.hidden||!id&&(!follow||busy||macroActive))return
   const n=++seq;busy=true;clearTimeout(timer);lastCheck=Date.now()
-  if(id&&$('mdSlot'))$('mdSlot').value=chosen
+  if($('mdSlot'))$('mdSlot').value=current?chosen:'close'
   try{
    let a
    if(id)a=items.find(t=>t.id===id)
@@ -1262,25 +1264,30 @@ const mdFeed=(()=>{
     if(n!==seq)return
     delay=Date.parse(res.serverTime)-Date.now()
     if(res.formal&&res.formal>day){follow=false;current=null;items=[];warning='已有新收盘，刷新查看';redraw();return}
-    if(!res.slots.length||res.slots.at(-1).date<=day){warning='';report();return}
+    if(!res.slots.length||res.slots.at(-1).date<=day){
+     warning='';if(current){current=null;items=[];chosen='';redraw()}else report()
+     return
+    }
     items=res.slots.filter(x=>x.formal===day&&x.date>day)
     a=items.at(-1)
     if(!a){warning='请刷新同步收盘版本';report();return}
    }
    if(!a)return
-   if(!id&&current?.item.sha===a.sha&&!chosen){warning='';report();return}
+   if(!id&&current?.item.sha===a.sha&&!chosen){warning='';report();if($('mdSlot'))$('mdSlot').value='';return}
    const data=await frame(a)
    if(n!==seq)return
    current=data;chosen=id||'';warning='';redraw()
   }catch(e){
    if(n!==seq)return
    if(e.message==='401'){suspend();location.replace('/');return}
-   follow=!chosen;warning=e.message==='401'?'请重新登录':'更新未完成';report()
-   if($('mdSlot'))$('mdSlot').value=chosen
+   follow=!chosen;warning='更新未完成';report()
+   if($('mdSlot'))$('mdSlot').value=current?chosen:'close'
   }finally{if(n===seq){busy=false;schedule()}}
  }
  function choose(id){
   if(id==='close'){suspend();redraw();return}
+  // Keep the time selector tied to the displayed values until the response is verified.
+  if(busy){seq++;busy=false}
   follow=!id;update(id)
  }
  function resume(){if(follow&&!busy&&!document.hidden&&!macroActive&&Date.now()-lastCheck>45000)update();else schedule()}
@@ -1506,13 +1513,6 @@ async function handle(ctx,c,locked=false){
  }
  const users=await allUsers(),sess=session(c,req,users);
  if(!sess)return p[0]==='view'&&method==='GET'?resp('',303,'text/plain',{Location:'/'}):blank();
- // Release migration. One exact pre-reviewed gzip bound to the deploying session, then retire.
- if(p.length===1&&p[0]==='seed-20261228-1000'&&method==='PUT'){
-  if(!originOK(req)||!eq(req.headers.get('x-md-session'),sess.sid)||Date.now()>=Date.parse('2026-12-28T15:20:00+08:00')||
-    req.headers.get('content-length')!=='216672')return blank();
-  if(!locked)return serialized(()=>handle(ctx,c,true));
-  return snapshotRoute(()=>putSnapshot(req,storeData(),sess.sid))
- }
  if(p.length===1&&p[0]==='logout'&&method==='POST'&&originOK(req)&&eq(req.headers.get('x-md-session'),sess.sid))return resp({ok:true},200,JSONTYPE,{'Set-Cookie':cookie('',0)});
  if(p.length===1&&p[0]==='prefs'&&method==='POST'){
   if(!originOK(req)||!eq(req.headers.get('x-md-session'),sess.sid))return blank();
