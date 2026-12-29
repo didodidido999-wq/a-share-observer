@@ -651,23 +651,7 @@ test('reject probes, bad OHLC, duplicates, stale/insufficient feeds and false ti
  const d=sample();d.formal_baseline='2026-12-24';assert.equal((await put(d)).status,409);
  assert.equal(io.set,base);assert.deepEqual((await(await a.get('intraday')).json()).slots,[]);
 });
-test('sixteen intraday ledgers, immutable retries, late backfill, GC isolation, no daily rebuild',async t=>{
- const {put,io,call,admin,a,keys}=await intrafixture(t);
- const formal=keys().sort();
- for(const slot of ['14:45','14:40','14:30','14:15','14:00','13:45','13:30','13:15','11:30','11:15','11:00','10:45','10:30','10:15','10:00','09:45']){
-   const q=sample(slot),r=await put(q);assert.equal(r.status,200);assert.equal((await r.json()).unchanged,false)
- }
- const base=io.set,retry=await put(sample());assert.ok((await retry.json()).unchanged);
- const changed=sample();changed.rows[1].n='revision';assert.equal((await put(changed)).status,409);
- const list=await(await a.get('intraday?date=2026-12-28')).json();
- assert.deepEqual(list.slots.map(v=>v.slot),['09:45','10:00','10:15','10:30','10:45','11:00','11:15','11:30','13:15','13:30','13:45','14:00','14:15','14:30','14:40','14:45']);
- assert.equal(new Set(list.slots.map(v=>v.basis)).size,1);assert.equal(io.set,base);
- assert.equal(keys().filter(k=>k.startsWith('intraday-v1/data/')).length,16);
- assert.deepEqual(keys().filter(k=>!k.startsWith('intraday-v1/')).sort(),formal);
- const plan=await(await call('admin/prune-plan',{headers:admin})).json();
- assert.equal(plan.ok,true);assert.ok(!JSON.stringify(plan).includes('intraday-v1/'));
-});
-
+// Superseded by the single-current-slot test at the end of this file.
 test('quote-only distances use the previous reference, never change daily actions, periods or OHLC', async()=>{
  const mod=source.replace(blobImport,mock)+'\nexport {intraEdits,compactBootstrap}';
  const {intraEdits,compactBootstrap}=await import('data:text/javascript;base64,'+Buffer.from(mod).toString('base64'));
@@ -802,3 +786,133 @@ test('quotes go directly into the daily K, no separate intraday UI or reader',()
  assert.match(source,/turnover\.amount/)
  assert.match(source,/macroSeries/)
 })
+
+// Contract change: the 16 allowed delivery times are not 16 replayable files.
+test('all sixteen capture times rotate one verified slot; duplicates are idempotent and backfill cannot replace it',async t=>{
+ const {put,io,call,admin,a,keys}=await intrafixture(t);
+ const formal=keys().sort();
+ let prev;
+ for(const slot of ['09:45','10:00','10:15','10:30','10:45','11:00','11:15','11:30','13:15','13:30','13:45','14:00','14:15','14:30','14:40','14:45']){
+  const reply=await put(sample(slot));assert.equal(reply.status,200);
+  const data=await reply.json();assert.equal(data.unchanged,false);
+  if(prev){
+   assert.equal((await a.get('intraday/data/'+prev.sha)).status,404);
+   assert.equal(data.item.basis,prev.basis);
+  }
+  prev=data.item;
+  for(const r of [await a.get('intraday'),await call('admin/intraday',{headers:admin})]){
+   assert.deepEqual((await r.json()).slots,[prev]);
+  }
+  assert.equal(keys().filter(k=>k.startsWith('intraday-v1/data/')).length,1);
+ }
+ const base=io.set,retry=await put(sample('14:45'));assert.ok((await retry.json()).unchanged);
+ const changed=sample('14:45');changed.rows[1].n='revision';assert.equal((await put(changed)).status,409);
+ assert.equal((await put(sample('10:00'))).status,409);
+ assert.equal(io.set,base);
+ assert.deepEqual((await(await a.get('intraday?date=2026-12-28')).json()).slots,[prev]);
+ assert.deepEqual(keys().filter(k=>!k.startsWith('intraday-v1/')).sort(),formal);
+ const plan=await(await call('admin/prune-plan',{headers:admin})).json();
+ assert.equal(plan.ok,true);assert.ok(!JSON.stringify(plan).includes('intraday-v1/'));
+});
+
+async function ccPublish(f,date='2026-12-28',hotDate=date){
+ const previous=f.rel.release,release='r'+date.replaceAll('-','')+'-'+hex(6);
+ const manifest={...f.rel.manifest},receipts={};
+ const hot=gzipSync(JSON.stringify({codes:universe,date:hotDate,groups:[['b','A',[0,1]],['t','B',[2,3]]]}));
+ const brief=gzipSync(JSON.stringify({D:['2026-12-25',date],S:universe.map(k=>({k,n:'Fixture'}))}));
+ for(const [name,bytes] of Object.entries({'brief-00.bin':brief,'hot-00.bin':hot.subarray(0,200),'hot-01.bin':hot.subarray(200)})){
+  const file=await f.stage(release,name,bytes);
+  manifest[name]=file.record;receipts[name]=file.receipt;
+ }
+ const res=await f.activate({previous,release,manifest,reuse:Object.keys(manifest).filter(k=>!(k in receipts)),receipts,daily:true});
+ assert.equal(res.status,200);
+ const out=await res.json();
+ assert.deepEqual((await f.status()).current,{release});
+ return out;
+}
+const ccRetry=(f,current,headers=f.admin)=>f.call('admin/intraday-cleanup',{body:{current},headers});
+test('verified close retires every temporary key and old SHA, no reopening on rollback; privileged retry is idempotent',async t=>{
+ const f=await intrafixture(t),prior=f.rel.release;
+ const {item}=await(await f.put(sample())).json();
+ const formal=f.keys().filter(k=>!k.startsWith('intraday-v1/'));
+ const r=await ccPublish(f);
+ assert.ok(r.intradayCleanup.ok);assert.equal(r.intradayCleanup.deleted,4);
+ assert.ok(formal.every(k=>f.keys().includes(k)));
+ assert.equal(f.keys().filter(k=>k.startsWith('intraday-v1/')).length,0);
+ for(const path of ['intraday?date='+item.date,'intraday/data/'+item.sha,'intraday/basis/'+item.basis])
+  assert.equal((await f.a.get(path)).status,404);
+ const index=await(await f.a.get('intraday')).json();
+ assert.deepEqual(index.dates,[]);assert.deepEqual(index.slots,[]);assert.equal(index.formal,item.date);
+ assert.equal((await ccRetry(f,r.release,f.publisher)).status,401);
+ assert.equal((await ccRetry(f,prior)).status,409);
+ assert.equal((await(await ccRetry(f,r.release)).json()).deleted,0);
+ assert.equal((await f.restore(prior,r.release)).status,200);
+ assert.equal((await f.put(sample('11:00'))).status,409);
+ assert.deepEqual((await(await f.a.get('intraday')).json()).slots,[]);
+});
+test('early clock or mismatched startup dates skip destructive cleanup without blocking activation',async t=>{
+ const f=await intrafixture(t);
+ await f.put(sample());
+ const before=f.keys().filter(k=>k.startsWith('intraday-v1/'));
+ const mismatch=await ccPublish(f,'2026-12-28','2026-12-25');
+ assert.equal(mismatch.intradayCleanup.ok,false);
+ assert.deepEqual(f.keys().filter(k=>k.startsWith('intraday-v1/')),before);
+ assert.equal((await f.restore(f.rel.release,mismatch.release)).status,200);
+ const future=await ccPublish(f,'2026-12-29');
+ assert.equal(future.intradayCleanup.reason,'not_closed');
+ assert.deepEqual(f.keys().filter(k=>k.startsWith('intraday-v1/')),before);
+});
+test('a later day sharing a basis survives cleanup retry for the previous release',async t=>{
+ const f=await intrafixture(t);
+ const r=await ccPublish(f);
+ t.mock.method(Date,'now',()=>Date.parse('2026-12-29T10:30:00+08:00'));
+ const snap=JSON.parse(JSON.stringify(sample()).replaceAll('2026-12-28','2026-12-29').replaceAll('2026-12-25','2026-12-28'));
+ const p=await f.put(snap);assert.equal(p.status,200);const {item}=await p.json();
+ const rr=await ccRetry(f,r.release);assert.equal(rr.status,200);
+ assert.deepEqual((await(await f.a.get('intraday')).json()).slots,[item]);
+ for(const k of ['basis/'+item.basis,'data/'+item.sha])assert.equal((await f.a.get('intraday/'+k)).status,200);
+});
+
+test('resumable close sweeps pre-upgrade ledgers and verified orphans, keeps newer day sharing the same basis',async t=>{
+ t.mock.method(Date,'now',()=>Date.parse('2026-12-29T11:30:00+08:00'));
+ const module=source.replace(blobImport,mock)+'\nexport {reapSnapshots,storeData,closedKey,dayKey,INTRA}';
+ const {reapSnapshots,storeData,closedKey,dayKey,INTRA,keys}=await import('data:text/javascript;base64,'+Buffer.from(module).toString('base64'));
+ const s=storeData(),rel='r20261228-'+hex(6),cut='2026-12-28',next='2026-12-29';
+ const shared=hex(32),oldBasis=hex(32),later=hex(32),old1=hex(32),old2=hex(32);
+ await s.setJSON('current',{release:rel});await s.setJSON(closedKey,cut);
+ await s.setJSON(INTRA+'dates',[next,cut]);
+ await s.setJSON(dayKey(cut),[old1,old2].map(sha=>({sha,basis:shared,date:cut})));
+ await s.setJSON(dayKey(next),[{sha:later,basis:shared,date:next}]);
+ for(const h of [shared,oldBasis])await s.setJSON(INTRA+'basis/'+h,{});
+ for(const h of [old1,old2,later])await s.setJSON(INTRA+'data/'+h,{});
+ const payload=gzipSync(JSON.stringify({date:cut,kind:'intraday_snapshot'})),orphan=INTRA+'data/'+digest(payload);
+ await s.set(orphan,Uint8Array.from(payload).buffer);
+ const protectedKey=INTRA+'future-protocol/private';
+ await s.setJSON(protectedKey,{});
+ const del=s.delete;
+ s.delete=async k=>{if(k===orphan)throw Error('injected storage failure');return del(k)};
+ await assert.rejects(()=>reapSnapshots(s,rel,cut),/delete_failed/);
+ assert.ok(keys().includes(orphan));
+ s.delete=del;
+ const result=await reapSnapshots(s,rel,cut);
+ assert.equal(result.pending,0);
+ for(const k of [orphan,dayKey(cut),INTRA+'data/'+old1,INTRA+'data/'+old2,INTRA+'basis/'+oldBasis])assert.ok(!keys().includes(k));
+ for(const k of [protectedKey,closedKey,'current',dayKey(next),INTRA+'data/'+later,INTRA+'basis/'+shared])assert.ok(keys().includes(k));
+ assert.deepEqual(await s.get(INTRA+'dates',{type:'json'}),[next]);
+ assert.equal((await reapSnapshots(s,rel,cut)).deleted,0);
+});
+
+test('both user editions request the latest quote only; no slot picker or archive cache',async()=>{
+ const mod=source.replace(blobImport,mock)+'\nexport {intraEdits,extraPatches}';
+ const {intraEdits,extraPatches}=await import('data:text/javascript;base64,'+Buffer.from(mod).toString('base64'));
+ const feed=intraEdits.find(([,v])=>v.includes('function provisional(q){'))[1];
+ assert.match(feed,/res\.slots\.at\(-1\)/);
+ assert.match(feed,/releasePrior\(\)/);
+ assert.match(feed,/res\.formal>day/);
+ for(const edition of [false,true]){
+  const bundle=JSON.stringify([intraEdits,...extraPatches(edition)]);
+  assert.doesNotMatch(bundle,/mdSlot|mdFeed\.menu|remember\.has\(a.sha\)|remember\.set\(a.sha/);
+  assert.match(bundle,/wdActions/);
+  assert.match(bundle,/wgPick/);
+ }
+});

@@ -985,7 +985,7 @@ function releaseConsole(){
   'Cross-Origin-Opener-Policy':'same-origin'
  });
 }
-// Intraday archives do not share a pointer, retention marker or price series with formal releases.
+// One verified temporary snapshot. The formal release and daily retention remain independent.
 const INTRA='intraday-v1/', slotNames=['09:45','10:00','10:15','10:30','10:45','11:00','11:15','11:30','13:15','13:30','13:45','14:00','14:15','14:30','14:40','14:45'];
 const digestOK=x=>typeof x==='string'&&/^[0-9a-f]{64}$/.test(x);
 const intradayError=(reason,status=422)=>{throw Object.assign(Error(reason),{intraday:true,status})};
@@ -1036,18 +1036,7 @@ async function sealedBytes(s,key,bytes){
  return hash
 }
 // Freeze group membership once per distinct universe. Resolve prior formal refs before GC.
-async function snapBasis(s,q,pool,sameDay){
- let basis,hash;
- if(sameDay){
-  if(sameDay.formal!==q.formal_baseline)intradayError('baseline_changed',409);
-  hash=sameDay.basis;const b=await get(s,INTRA+'basis/'+hash,'arrayBuffer');
-  if(!b||sha(Buffer.from(b))!==hash)intradayError('missing_basis',503);
-  basis=unpackSnap(b);
- }else{
-  const rel=(await get(s,'current'))?.release;
-  if(!relOK(rel)||rel.slice(1,9)!==q.formal_baseline.replaceAll('-',''))intradayError('baseline_changed',409);
-  const m=await loadManifest(s,rel);
-  if(!m||!fastCompatible(m))intradayError('formal_not_ready',409);
+async function verifiedUniverse(s,rel,m,formal){
   async function bundle(key){
    const names=Object.keys(m).filter(n=>n.startsWith(key+'-')).sort();
    if(!names.length||names.length>6)intradayError('formal_incomplete',409);
@@ -1061,14 +1050,28 @@ async function snapBasis(s,q,pool,sameDay){
   }
   // Keep the formal startup data server-side. Never write intraday quotes to brief/hot.
   const stocks=await bundle('brief').then(b=>{
-   if(b.D?.at(-1)!==q.formal_baseline)intradayError('formal_date',409);
+   if(b.D?.at(-1)!==formal)intradayError('formal_date',409);
    return b.S.map(x=>[x.k,x.n])
   });
   const {codes,groups,date}=await bundle('hot');
-  if(date!==q.formal_baseline||stocks.length!==codes?.length||stocks.some(([k],i)=>k!==codes[i])||
+  if(date!==formal||stocks.length!==codes?.length||stocks.some(([k],i)=>k!==codes[i])||
     !groups?.length||!groups.every(([t,n,ids])=>['b','t'].includes(t)&&typeof n==='string'&&Array.isArray(ids)&&
      new Set(ids).size===ids.length&&ids.every(i=>Number.isInteger(i)&&i>=0&&i<stocks.length)))intradayError('formal_groups',409);
-  basis={stocks,groups}
+  return {stocks,groups}
+}
+async function snapBasis(s,q,pool,sameDay){
+ let basis,hash;
+ if(sameDay){
+  if(sameDay.formal!==q.formal_baseline)intradayError('baseline_changed',409);
+  hash=sameDay.basis;const b=await get(s,INTRA+'basis/'+hash,'arrayBuffer');
+  if(!b||sha(Buffer.from(b))!==hash)intradayError('missing_basis',503);
+  basis=unpackSnap(b);
+ }else{
+  const rel=(await get(s,'current'))?.release;
+  if(!relOK(rel)||rel.slice(1,9)!==q.formal_baseline.replaceAll('-',''))intradayError('baseline_changed',409);
+  const m=await loadManifest(s,rel);
+  if(!m||!fastCompatible(m))intradayError('formal_not_ready',409);
+  basis=await verifiedUniverse(s,rel,m,q.formal_baseline)
  }
  if(basis.stocks.length!==pool.size||basis.stocks.some(([k])=>!pool.has(k))||new Set(basis.stocks.map(r=>r[0])).size!==pool.size)intradayError('pool_mismatch',409);
  if(!hash){
@@ -1079,18 +1082,37 @@ async function snapBasis(s,q,pool,sameDay){
 }
 const dayKey=d=>INTRA+'day/'+d;
 const dateKey=/^20\d\d-\d\d-\d\d$/;
+
+// A date fence, not a quote. Kept outside the temporary namespace. Restore must
+// never reopen a retired session. Neither current nor its public shape changes.
+const closedKey='md-completed-close-v1';
+function releaseDay(rel){
+ return relOK(rel)?rel.slice(1,5)+'-'+rel.slice(5,7)+'-'+rel.slice(7,9):null
+}
+async function snapshotState(s){
+ const [cur,closed,dates]=await Promise.all([get(s,'current'),get(s,closedKey),get(s,INTRA+'dates')]);
+ if(closed!==null&&closed!==undefined&&!dateKey.test(closed))intradayError('invalid_close',503);
+ if(dates!=null&&(!Array.isArray(dates)||!dates.every(d=>dateKey.test(d))))intradayError('index_unavailable',503);
+ return {rel:cur?.release,formal:releaseDay(cur?.release),closed:closed||'',dates:dates||[]}
+}
+async function latestSnapshot(s){
+ const {formal,closed,dates}=await snapshotState(s);
+ const d=dates[0];
+ if(!formal||!d||d<=formal||d<=closed||d!==cnTime(Date.now()).slice(0,10))return {formal};
+ const rows=await get(s,dayKey(d)),item=rows?.at(-1);
+ if(!item||item.date!==d||!digestOK(item.sha)||!digestOK(item.basis))intradayError('index_unavailable',503);
+ return {formal,item:item.formal===formal?item:null}
+}
 async function snapshotIndex(s,date){
- const dates=(await get(s,INTRA+'dates'))||[];
- const day=date||dates[0];
- if(date&&(!dateKey.test(date)||!dates.includes(date)))return resp({ok:false},404);
- const slots=day?await get(s,dayKey(day)):[];
- if(!slots)intradayError('index_unavailable',503);
- const current=(await get(s,'current'))?.release,formal=relOK(current)?current.slice(1,5)+'-'+current.slice(5,7)+'-'+current.slice(7,9):null;return resp({ok:true,schema:1,formal,dates,slots,serverTime:cnTime(Date.now())})
+ const {formal,item}=await latestSnapshot(s);
+ if(date&&date!==item?.date)return resp({ok:false},404);
+ return resp({ok:true,schema:1,formal,dates:item?[item.date]:[],slots:item?[item]:[],serverTime:cnTime(Date.now())})
 }
 async function readSnapshot(s,p,url,method){
  if(p.length===1)return snapshotIndex(s,url.searchParams.get('date'));
- // No executable payloads in the archive.
  if(p.length===3&&['data','basis'].includes(p[1])&&digestOK(p[2])){
+  const {item}=await latestSnapshot(s);
+  if(!item||item[p[1]==='data'?'sha':'basis']!==p[2])return resp({ok:false},404);
   const b=await get(s,INTRA+p[1]+'/'+p[2],'arrayBuffer');
   if(!b)return resp({ok:false},404);
   if(sha(Buffer.from(b))!==p[2])return resp({ok:false},503);
@@ -1098,8 +1120,84 @@ async function readSnapshot(s,p,url,method){
  }
  return resp({ok:false},404)
 }
-// Single Dot writer, same serialization contract as admin/activate. The small per-day
-// ledger is committed last. Identical retries also repair a lost new-date pointer.
+// Strong, paginated inventory. Preserve every dependency of a newer day,
+// including an unindexed new ledger after a partially successful write.
+// Unknown keys and ambiguous blobs are never deletion candidates.
+async function reapSnapshots(s,rel,cut){
+ const all=await storageKeys(s,INTRA),known=new Set(),live=new Set(),expired=[],ledgers=[],basis=[];
+ const dates=(await snapshotState(s)).dates;
+ let protectBasis=false,pending=0;
+ for(const key of all){
+  const suffix=key.slice(INTRA.length),d=suffix.slice(4);
+  if(!suffix.startsWith('day/')||!dateKey.test(d))continue;
+  const rows=await get(s,key);
+  if(!Array.isArray(rows)||!rows.length||!rows.every(v=>v?.date===d&&digestOK(v.sha)&&digestOK(v.basis)))
+   intradayError('invalid_ledger',503);
+  for(const v of rows){
+   known.add(INTRA+'data/'+v.sha);
+   if(d>cut){live.add(INTRA+'data/'+v.sha);live.add(INTRA+'basis/'+v.basis)}
+  }
+  if(d<=cut)ledgers.push(key);
+ }
+ if(dates.some(d=>d>cut&&!all.has(dayKey(d))))intradayError('newer_day_incomplete',503);
+ for(const key of all){
+  if(key.startsWith(INTRA+'basis/')&&digestOK(key.slice((INTRA+'basis/').length))&&!live.has(key))basis.push(key);
+  if(!key.startsWith(INTRA+'data/')||live.has(key))continue;
+  const hash=key.slice((INTRA+'data/').length);
+  if(!digestOK(hash))continue;
+  if(!known.has(key)){
+   // A crash between content write and ledger commit leaves a dateless key.
+   // Verify the embedded date rather than treating all unindexed payloads as old.
+   const b=await get(s,key,'arrayBuffer');
+   let q;
+   try{if(b&&sha(Buffer.from(b))===hash)q=unpackSnap(Buffer.from(b))}catch{}
+   if(q?.kind!=='intraday_snapshot'||!dateKey.test(q.date)){protectBasis=true;pending++;continue}
+   if(q.date>cut){protectBasis=true;continue}
+  }
+  expired.push(key);
+ }
+ const stable=async()=>{
+  const a=await snapshotState(s);
+  if(a.rel!==rel||a.closed!==cut||JSON.stringify(dates)!==JSON.stringify(a.dates))intradayError('changed',409)
+ };
+ await stable();
+ const keep=dates.filter(d=>d>cut);
+ // Remove data before its ledger so interrupted cleanup remains resumable.
+ const drop=[...expired,...(!protectBasis?basis:[]),...ledgers];
+ let deleted=0;
+ for(let i=0;i<drop.length;i+=6){
+  await stable();
+  const results=await Promise.allSettled(drop.slice(i,i+6).map(k=>s.delete(k)));
+  if(results.some(r=>r.status==='rejected'))intradayError('delete_failed',503);
+  deleted+=results.length;
+ }
+ if(keep.length!==dates.length||!keep.length&&all.has(INTRA+'dates')){
+  await stable();
+  if(keep.length)await s.setJSON(INTRA+'dates',keep);
+  else {await s.delete(INTRA+'dates');deleted++}
+ }
+ return {deleted,pending}
+}
+// Runs only *after* the immutable formal publish succeeds. Cleanup failure is
+// recoverable, never a reason to report a failed release or replay activation.
+async function settleSnapshots(s,rel,record){
+ const cut=releaseDay(rel);
+ try{
+  const t=stamp(cut+'T15:00:00+08:00');
+  if(Date.now()<t||[0,6].includes(new Date(t+28800000).getUTCDay()))return {ok:false,reason:'not_closed'};
+  if(!fastCompatible(record))return {ok:false,reason:'unsupported_release'};
+  const universe=await verifiedUniverse(s,rel,record,cut);
+  if(!universe.stocks.length)return {ok:false,reason:'empty_universe'};
+  const a=await snapshotState(s);
+  if(a.rel!==rel||a.closed>cut)return {ok:false,reason:'changed'};
+  if(a.closed!==cut)await s.setJSON(closedKey,cut);
+  const {deleted,pending}=await reapSnapshots(s,rel,cut);
+  return {ok:!pending,through:cut,deleted,...(pending?{pending,reason:'unknown_payload'}:{})}
+ }catch(e){return {ok:false,reason:e.intraday?e.message:'cleanup_pending'}}
+}
+
+// Single external Dot writer, serialized with activate/restore/cleanup. Publish
+// the singleton ledger only after strong verification, then retire its predecessor.
 async function putSnapshot(req,s){
  if(Number(req.headers.get('content-length')||0)>524288)return resp({ok:false},413);
  const bytes=Buffer.from(await req.arrayBuffer());
@@ -1108,26 +1206,39 @@ async function putSnapshot(req,s){
  if(!eq(req.headers.get('x-content-sha256'),hash))return resp({ok:false,reason:'digest'},400);
  let q;try{q=unpackSnap(bytes)}catch{return resp({ok:false,reason:'gzip_json'},400)}
  const {pool,stats}=verifySnapshot(q),id=q.date+'-'+q.scheduled_slot.replace(':',''),key=dayKey(q.date);
- const [dates,day]=await Promise.all([get(s,INTRA+'dates'),get(s,key)]);
- if(dates?.includes(q.date)&&!day)intradayError('index_unavailable',503);
- const prior=day||[],match=prior.find(r=>r.id===id);
+
+ const state=await snapshotState(s),dates=state.dates,day=await get(s,key);
+ if(q.date<=state.closed||state.formal!==q.formal_baseline||q.date!==cnTime(Date.now()).slice(0,10))intradayError('baseline_changed',409);
+ if(dates.includes(q.date)&&!day)intradayError('index_unavailable',503);
+ const prior=day||[],last=prior.at(-1),match=last?.id===id?last:null;
+ if(dates.some(d=>d>q.date)||last?.id>id)intradayError('superseded',409);
  if(match&&hash!==match.sha)intradayError('slot_sealed',409);
+ if(last&&last.formal!==q.formal_baseline)intradayError('baseline_changed',409);
  let item=match;
  if(!match){
-  const basis=await snapBasis(s,q,pool,prior[0]);
+  const basis=await snapBasis(s,q,pool,last);
   await sealedBytes(s,INTRA+'data/'+hash,bytes);
   item={id,slot:q.scheduled_slot,date:q.date,sha:hash,size:bytes.length,formal:q.formal_baseline,basis,
     begin:q.capture_started,end:q.capture_finished,expected:q.expected,received:q.received,...stats,committed:cnTime(Date.now())};
-  await s.setJSON(key,[...prior,item].sort((a,b)=>a.id.localeCompare(b.id)));
  }
+ // Re-read before committing in case an activation superseded this upload.
+ if((await get(s,'current'))?.release!==state.rel||JSON.stringify(await get(s,key))!==JSON.stringify(day))
+  intradayError('changed',409);
+ if(!match||prior.length!==1)await s.setJSON(key,[item]);
  const saved=await get(s,key);
- if(!saved?.some(r=>r.id===id&&r.sha===hash)||prior.some(r=>!saved.some(v=>v.sha===r.sha)))intradayError('readback_failed',503);
- if(!dates?.includes(q.date)){
-  await s.setJSON(INTRA+'dates',[...dates||[],q.date].sort().reverse());
-  if(!(await get(s,INTRA+'dates'))?.includes(q.date))intradayError('dates_readback',503)
+ if(saved?.length!==1||saved[0].id!==id||saved[0].sha!==hash)intradayError('readback_failed',503);
+ if(dates[0]!==q.date){
+  await s.setJSON(INTRA+'dates',[q.date,...dates]);
+  if((await get(s,INTRA+'dates'))?.[0]!==q.date)intradayError('dates_readback',503)
  }
- return resp({ok:true,unchanged:!!match,item,serverTime:cnTime(Date.now())})
+ // Other days can share a basis, never a dated snapshot payload.
+ let retired=0,cleanupPending=false;
+ for(const v of prior)if(v.date===q.date&&digestOK(v.sha)&&v.sha!==hash){
+  try{await s.delete(INTRA+'data/'+v.sha);retired++}catch{cleanupPending=true}
+ }
+ return resp({ok:true,unchanged:!!match,item,serverTime:cnTime(Date.now()),retired,cleanupPending})
 }
+
 async function snapshotRoute(fn){
  try{return await fn()}catch(e){if(e.intraday)return resp({ok:false,reason:e.message},e.status);throw e}
 }
@@ -1136,8 +1247,8 @@ async function snapshotRoute(fn){
 const intraEdits=[
  ["const {D,S}=window.SNAPSHOT,day=last(D),by=",String.raw`// Intraday values are presentation only. Never write to S, D, the study caches or daily tape.
 const mdFeed=(()=>{
- let current=null,items=[],chosen='',follow=!location.hash.startsWith('#md?'),delay=0,lastCheck=0,timer,busy=false,seq=0,warning=''
- const times=['09:45','10:00','10:15','10:30','10:45','11:00','11:15','11:30','13:15','13:30','13:45','14:00','14:15','14:30','14:40','14:45'],remember=new Map()
+ let current=null,ready=false,follow=!location.hash.startsWith('#md?'),delay=0,lastCheck=0,timer,busy=false,seq=0,warning=''
+ const times=['09:45','10:00','10:15','10:30','10:45','11:00','11:15','11:30','13:15','13:30','13:45','14:00','14:15','14:30','14:40','14:45']
  const china=ms=>new Date(ms+28800000).toISOString(),now=()=>Date.now()+delay,seconds=t=>t?.slice(11,19)||''
  const errors={missing:'缺失',no_trade_observed:'未见成交',stale_date:'旧行情',stale_time:'已过期',risk_warning:'风险警示',invalid_ohlc:'报价异常'}
  const show=(k)=>current?.quotes.get(k),stamp=()=>current?.item
@@ -1152,7 +1263,7 @@ const mdFeed=(()=>{
  }
  const caption=()=>{
   const a=stamp()
-  return a?'行情 '+a.date.slice(5)+' '+a.slot+(chosen?' 固定':' 最新')+(warning?' · '+warning:''):(warning?day.slice(5)+' 收盘 · '+warning:day.slice(5)+' 收盘')
+  return ready?day.slice(5)+' 收盘 · 收盘已更新，点击刷新':a?'行情 '+a.date.slice(5)+' '+(seconds(a.end).slice(0,5)||a.slot)+(warning?' · '+warning:''):(warning?day.slice(5)+' 收盘 · '+warning:day.slice(5)+' 收盘')
  }
  const detail=()=>{
   const a=stamp();if(!a)return ''
@@ -1268,14 +1379,12 @@ const mdFeed=(()=>{
   return r
  }
  async function frame(a){
-  if(remember.has(a.sha))return remember.get(a.sha)
   const b=await (await read('/data/'+a.sha)).arrayBuffer()
   const h=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',b)),x=>x.toString(16).padStart(2,'0')).join('')
   if(h!==a.sha)throw Error('hash')
   const data=await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).json()
   if(data.date!==a.date||data.scheduled_slot!==a.slot||data.formal_baseline!==day||data.rows.length!==a.received)throw Error('date')
   const v=RD.intraday(data,a)
-  remember.set(a.sha,v);if(remember.size>2)remember.delete(remember.keys().next().value)
   return v
  }
  function report(){
@@ -1285,6 +1394,12 @@ const mdFeed=(()=>{
    if((a?.date===t.slice(0,10)&&a.slot<due)||(!a||a.date<t.slice(0,10))&&dt>=0&&dt<1200000)warning=due+' 待更新'
   }
   if(!macroActive){$('asof').textContent=caption();$('asof').title=detail()}
+  const badge=$('asof')
+  if(ready&&!badge.hasAttribute('data-ready')){
+   badge.setAttribute('data-ready','');badge.setAttribute('role','button');badge.tabIndex=0
+   badge.onclick=()=>location.reload()
+   badge.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();location.reload()}}
+  }
   const info=$('mdTime')
   if(info){info.textContent=a?seconds(a.begin)+'–'+seconds(a.end)+' 北京时间'+(warning?' · '+warning:''):warning;info.title=detail()}
  }
@@ -1299,6 +1414,7 @@ const mdFeed=(()=>{
    if(age<0){wait=Math.min(wait,2000-age);break}
    if(age<1200000)wait=Math.min(wait,age<300000?(s==='14:40'?15000:30000):90000)
   }
+  if(stamp()&&china(ms).slice(11,16)>='15:00')wait=Math.min(wait,china(ms).slice(11,16)<'16:30'?120000:1200000)
   timer=setTimeout(()=>update(),Math.max(2000,wait))
  }
  function redraw(){
@@ -1319,60 +1435,54 @@ const mdFeed=(()=>{
   report()
  }
  function suspend(){
-  ++seq;follow=false;chosen='';busy=false;warning='';clearTimeout(timer);current=null
+  ++seq;follow=false;paintedFrame=null;busy=false;warning='';clearTimeout(timer);current=null;releasePrior()
  }
- async function update(id){
-  if(document.hidden||!id&&(!follow||busy||macroActive))return
+ function releasePrior(){
+  quoteFrame=null;quoteMemo=null
+  RD.releasePrior()
+ }
+ function clearQuote(msg){
+  const had=!!current
+  current=null;paintedFrame=null;warning=msg;releasePrior()
+  if(had)redraw()
+  report()
+ }
+ async function update(){
+  if(document.hidden||ready||!follow||busy)return
   const n=++seq;busy=true;clearTimeout(timer);lastCheck=Date.now()
-  if($('mdSlot'))$('mdSlot').value=current?chosen:'close'
   try{
-   let a
-   if(id)a=items.find(t=>t.id===id)
-   else{
-    const res=await (await read('')).json()
-    if(n!==seq)return
-    delay=Date.parse(res.serverTime)-Date.now()
-    if(res.formal&&res.formal>day){follow=false;current=null;items=[];warning='已有新收盘，刷新查看';redraw();return}
-    if(!res.slots.length||res.slots.at(-1).date<=day){
-     warning='';if(current){current=null;items=[];chosen='';redraw()}else report()
-     return
-    }
-    items=res.slots.filter(x=>x.formal===day&&x.date>day)
-    a=items.at(-1)
-    if(!a){warning='请刷新同步收盘版本';report();return}
+   const res=await (await read('')).json()
+   if(n!==seq)return
+   delay=Date.parse(res.serverTime)-Date.now()
+   if(res.formal&&res.formal>day){
+    ready=true;follow=false
+    clearQuote('收盘已更新，刷新查看')
+    return
    }
-   if(!a)return
-   if(!id&&current?.item.sha===a.sha&&!chosen){warning='';report();if($('mdSlot'))$('mdSlot').value='';return}
+   const a=res.slots.at(-1)
+   if(!a||a.date<=day||a.date!==china(now()).slice(0,10)){clearQuote('');return}
+   if(a.formal!==day){clearQuote('请刷新同步收盘版本');return}
+   if(current?.item.sha===a.sha&&paintedFrame===a.sha){warning='';report();return}
    const data=await frame(a)
    if(n!==seq)return
-   current=data;chosen=id||'';warning='';redraw()
+   current=data;releasePrior();warning='';redraw();paintedFrame=a.sha
   }catch(e){
    if(n!==seq)return
    if(e.message==='401'){suspend();location.replace('/');return}
-   follow=!chosen;warning='更新未完成';report()
-   if($('mdSlot'))$('mdSlot').value=current?chosen:'close'
+   if(e.message==='404'||stamp()&&stamp().date!==china(now()).slice(0,10))clearQuote('更新中')
+   else {warning='更新未完成';report()}
   }finally{if(n===seq){busy=false;schedule()}}
  }
- function choose(id){
-  if(id==='close'){suspend();redraw();return}
-  // Keep the time selector tied to the displayed values until the response is verified.
-  if(busy){seq++;busy=false}
-  follow=!id;update(id)
- }
+ function choose(){if(ready)return;follow=true;update()}
  function resume(){if(follow&&!busy&&!document.hidden&&!macroActive&&Date.now()-lastCheck>45000)update();else schedule()}
  function start(){
   document.addEventListener('visibilitychange',resume)
   window.addEventListener('focus',resume)
   window.addEventListener('pageshow',e=>{if(e.persisted)resume()})
   const style=document.createElement('style')
-  style.textContent='.bourse .headtools .datetag,.rdMode .headtools .datetag{display:inline-flex!important}#mdTime{display:none!important}#mdSlot{font-size:13px!important;font-weight:620;color:var(--blue);max-width:183px}#mdTime{font-size:12px;color:var(--sub)}#mdSlot option{color:var(--ink);background:var(--bg)}.mdSrc{font-size:12px;color:var(--sub);font-weight:450}#rdesk .rtoolbar .mdClose{font-size:12px;color:var(--sub)}#rdesk .mdFallback{font-size:12px;color:var(--sub)}#rdesk .rtoolbar .switcher:has(#mdSlot){gap:3px}#rdesk #mdSlot:focus{outline:1px solid var(--blue)}@media(max-width:750px){#rdesk #mdSlot{font-size:12px!important;padding:0 2px!important;width:118px;min-width:118px}#rdesk .switcher:has(#mdSlot){max-width:100%;flex-wrap:wrap}#rdesk .switcher:has(#mdSlot) #rDate{font-size:12px;width:112px}#mdTime{font-size:11px}.mdSrc{font-size:11px}}'
+  style.textContent='.bourse .headtools .datetag,.rdMode .headtools .datetag{display:inline-flex!important}#mdTime{display:none!important}#mdTime{font-size:12px;color:var(--sub)}.mdSrc{font-size:12px;color:var(--sub);font-weight:450}#rdesk .rtoolbar .mdClose{font-size:12px;color:var(--sub)}#rdesk .mdFallback{font-size:12px;color:var(--sub)}#rdesk .rtoolbar .switcher:has(#rdesk @media(max-width:750px){#rdesk #rdesk .switcher:has(#rdesk .switcher:has(#mdTime{font-size:11px}.mdSrc{font-size:11px}}'
   document.head.append(style)
   update()
- }
- function menu(){
-  if(!items.length)return ''
-  const option=(k,n)=>'<option value="'+k+'"'+((current?chosen:'close')===k?' selected':'')+'>'+n+'</option>'
-  return '<select id="mdSlot" aria-label="行情时间" title="'+esc(detail())+'">'+option('',items.at(-1).date.slice(5)+' '+items.at(-1).slot+' 最新')+items.map(a=>option(a.id,'固定 '+a.slot)).join('')+option('close',day.slice(5)+' 收盘')+'</select>'
  }
  function stock(q,where){
   const v=show(q.k),priceText=price(q),tone=color(q),ret=percent(q)
@@ -1380,7 +1490,7 @@ const mdFeed=(()=>{
   if(where==='quote')return '<div class="quote"'+marker+'><b>'+priceText+'</b><span class="'+tone+'">'+ret+'</span></div>'
   return '<div class="'+where+' '+tone+'"'+marker+'><b>'+priceText+'</b> <span>'+ret+'</span>'+'</div>'
  }
- return {start,show,stamp,mark,provisional,readK,drawdown,point,hit,signed,project,stock,caption,detail,calculate,menu,suspend,resume,choose,get data(){return current},get warning(){return warning}}
+ return {start,show,stamp,flush(){const v=pendingView;pendingView=null;if(v===view)redraw()},get fixed(){return false},get ready(){return ready},get follows(){return follow},mark,provisional,readK,drawdown,point,hit,signed,project,stock,caption,minute:()=>seconds(stamp()?.end).slice(0,5)||stamp()?.slot,detail,calculate,suspend,resume,choose,get data(){return current},get warning(){return warning}}
 })()
 
 const {D,S}=window.SNAPSHOT,day=last(D),by=`],
@@ -1403,8 +1513,6 @@ const {D,S}=window.SNAPSHOT,day=last(D),by=`],
  ["function moveTo(i,keep=false){","function moveTo(i,keep=false){\n  mdFeed.suspend()"],
  ["if(!location.hash.startsWith('#md?'))return","if(!location.hash.startsWith('#md?'))return\n  mdFeed.suspend()"],
  ["case 'latest':moveTo(lastI);break","case 'latest':moveTo(lastI);mdFeed.choose('');break"],
- ["if(t.id==='rDate')handle('date',t.value)","if(t.id==='mdSlot'){pause();mdFeed.choose(t.value);return}\n  if(t.id==='rDate')handle('date',t.value)"],
- ["${bt('move',-1,I('left'),false,ti('上一交易日')","${now()?mdFeed.menu():''}${bt('move',-1,I('left'),false,ti('上一交易日')"],
  ["<select id=\"rDate\" aria-label=\"收盘交易日\">","<select id=\"rDate\" aria-label=\"收盘交易日\" title=\"回看正式收盘\">"],
  ["days.map((p,i)=>[i,p.d]).slice(start).reverse(),idx","days.map((p,i)=>[i,p.d+(intr()&&i===idx?' 收盘':'')]).slice(start).reverse(),idx"],
  ["<span class=\"rtime ${hist0?'warn':''}\">${hist0?'历史估算':'收盘快照'} · 北京时间 15:00<\/span>\n   <span class=\"mut rcounts\">可比 ${r.n.toLocaleString()}　无成交 ${db.count-r.valid}　缺前收 ${r.valid-r.n}<\/span>\n   ","${intr()?'<span id=\"mdTime\" class=\"rtime\" title=\"'+esc(mdFeed.detail())+'\">'+mdFeed.stamp().begin.slice(11,19)+'–'+mdFeed.stamp().end.slice(11,19)+' 北京时间 '+esc(mdFeed.warning)+'<\/span><span class=\"mut rcounts\" title=\"'+esc(mdFeed.detail())+'\">有效 '+intr().market.n.toLocaleString()+'　未见成交 '+(mdFeed.stamp().counts.no_trade_observed||0)+'　缺失 '+(mdFeed.stamp().expected-mdFeed.stamp().received)+'<\/span>':\n'<span class=\"rtime '+(hist0?'warn':'')+'\">'+(hist0?'历史估算':'收盘快照')+' · 北京时间 15:00<\/span><span class=\"mut rcounts\">可比 '+r.n.toLocaleString()+'　无成交 '+(db.count-r.valid)+'　缺前收 '+(r.valid-r.n)+'<\/span>'+(now()?'<span id=\"mdTime\">'+esc(mdFeed.warning)+'<\/span>':'')}\n   "],
@@ -2444,7 +2552,6 @@ const marketLiveEdits=[
 ;
 const moneyEdits=[
  ["const mdFeed=(()=>{", "// Amounts are a date-keyed view. Never replace raw K slot 5 (lots).\nconst turnover=(()=>{\n const books=new Map(), jobs=new Map(), retry=new Map(), wait=new Map()\n let active=0\n function amount(q,row){\n  const d=D[row[0]]\n  if(q.live&&d===day&&q.amtNow>0)return q.amtNow\n  const a=books.get(q.k)?.get(d)\n  if(!a||!(row[5]>0))return null\n  const [v,w]=a\n  return Math.abs(v-row[5])<=Math.max(1,v*.0005)?w/10000:null\n }\n function fmt(x){\n  return !Number.isFinite(x)?'—':x>=1?x.toFixed(2)+'亿':(x*10000).toFixed(x<.001?2:0)+'万'\n }\n const temp=t=>Number.isFinite(t.raw.source_amount_raw)?t.raw.source_amount_raw/10000:null\n function fill(){\n  while(active<3&&wait.size){\n   const k=wait.keys().next().value,job=wait.get(k)\n   wait.delete(k)\n   if(!job.some(r=>r.canvas.isConnected))continue\n   active++;jobs.set(k,job)\n   fetch('/api/md/amounts/'+day+'/'+k,{credentials:'same-origin',cache:'no-store',redirect:'error',signal:AbortSignal.timeout(13500)})\n    .then(r=>{if(!r.ok)throw Error();return r.json()}).then(b=>{\n     if(b.k!==k||b.end!==day||!b.rows.length)throw Error()\n     books.set(k,new Map(b.rows.map(([d,v,w])=>[d,[v,w]])))\n     if(books.size>160)books.delete(books.keys().next().value)\n     retry.delete(k)\n    }).catch(()=>retry.set(k,Date.now()+30000)).finally(()=>{\n     active--;jobs.delete(k);fill()\n     for(const r of job)if(r.canvas.isConnected&&r.canvas.dataset.amountKey===k)r.redraw()\n    })\n  }\n }\n function need(q,canvas,redraw){\n  const k=q.k\n  canvas.dataset.amountKey=k\n  const done=books.has(k),fail=retry.get(k)>Date.now()\n  canvas.dataset.amountStatus=done?'ready':fail?'missing':'loading'\n  if(done||fail)return\n  let list=jobs.get(k)||wait.get(k)\n  if(!list)wait.set(k,list=[])\n  const old=list.find(x=>x.canvas===canvas)\n  if(old)old.redraw=redraw;else list.push({canvas,redraw})\n  fill()\n }\n return {amount,fmt,temp,need}\n})()\n\nconst mdFeed=(()=>{\n let pendingView=null,paintedFrame=null"],
- ["return {start,show,stamp,mark,provisional,readK,", "return {start,show,stamp,flush(){const v=pendingView;pendingView=null;if(v===view)redraw()},get fixed(){return !!chosen},get follows(){return follow},mark,provisional,readK,"],
  ["  // Tencent field 6 reports lots (cross-checked with Sina shares / 100).\n  const vol=Number.isFinite(r.source_volume_raw)&&r.source_volume_raw>=0?r.source_volume_raw:0", "  // Do not infer CNY turnover from field 6. STAR reports shares, other stocks lots.\n  const vol=Number.isFinite(r.source_volume_raw)&&r.source_volume_raw>=0?r.source_volume_raw/(q.k.startsWith('sh68')?100:1):0"],
  [" function readK(t){\n  const [_,o,c,h,l,v]=t.row\n  $('ohlc').innerHTML='<b>'+t.date+' 盘中</b>　开 <b>'+px(o)+'</b>　高 <b>'+px(h)+'</b>　低 <b>'+px(l)+'</b>　现 <b class=\"'+kls(t.pct)+'\">'+px(c)+'　'+pc(t.pct)+'</b>　量 '+v.toLocaleString('zh-CN')+' 手'\n  $('ohlc').title='当日未收盘；图形按正式日 K 价格基准衔接，收盘结构不改变'\n }", " function readK(t,target='ohlc',q=null,avg=false){\n  const [_,o,c,h,l]=t.row,el=$(target),raw=t.raw\n  if(!el)return\n  const tm=raw.source_time?.slice(11,16)||stamp()?.slot\n  el.innerHTML='<b>'+t.date+' '+esc(tm)+' 盘中</b>　开 <b>'+px(o)+'</b>　高 <b>'+px(h)+'</b>　低 <b>'+px(l)+'</b>　现 <b class=\"'+kls(t.pct)+'\">'+px(c)+'　'+pc(t.pct)+'</b>　成交额 '+turnover.fmt(turnover.temp(t))\n  if(avg&&q?.a?.length>=4)el.innerHTML+='　<span style=\"color:'+gold+'\">MA5 '+px(q.a.slice(-4).reduce((v,r)=>v+r[2],c)/5)+'</span>'\n  el.title='当日临时 K · 按昨收基准衔接 · 成交额为当日累计'\n }"],
  ["　量 '+v.toLocaleString('zh-CN')+' 手'", "　成交额 '+turnover.fmt(turnover.amount(q,a[i]))"],
@@ -2474,9 +2581,6 @@ const moneyEdits=[
  ["const ctx={pointer:null,origin:activeOrigin()},slice={k:q.k,a,refs:[],b:[],w:[],i:a.length-1}", "const ctx={pointer:null,origin:activeOrigin(),temp},slice={k:q.k,a,refs:[],b:[],w:[],i:a.length-1,live:!!q.live&&D[a.at(-1)[0]]===day,amtNow:q.amtNow,prev:q.prev}"],
  ["c.dataset.begin=D[a[begin][0]];c.dataset.through=D[a[end-1][0]];c.dataset.count=p.length", "ctx.repaint=repaint;c.dataset.begin=D[a[begin][0]];c.dataset.through=temp?.date||D[a[end-1][0]];c.dataset.count=p.length+Number(!!temp)"],
  ["<span>${ds()} · 日 K 回放</span>", "<span>${temp?temp.date+' · '+mdFeed.stamp().slot:(p.length?D[last(p)[0]]:ds())+' · '+(now()&&!state.chartEnd?'收盘':'日 K 回放')}</span>"],
- ["    if(res.formal&&res.formal>day){follow=false;current=null;items=[];warning='已有新收盘，刷新查看';redraw();return}", "    if(res.formal&&res.formal>day){\n     // Keep the open chart and filter state intact until the new official package is loaded.\n     follow=false;clearTimeout(timer);warning='收盘已更新，刷新查看'\n     if($('mdSlot'))$('mdSlot').value=current?chosen:'close'\n     report();return\n    }"],
- ["if(!id&&current?.item.sha===a.sha&&!chosen)", "if(!id&&current?.item.sha===a.sha&&paintedFrame===a.sha&&!chosen)"],
- ["current=data;chosen=id||'';warning='';redraw()", "current=data;chosen=id||'';warning='';redraw();paintedFrame=a.sha"],
  ["if(!fav[q.k])fav[q.k]={added:day}", "if(!fav[q.k])fav[q.k]={added:mdFeed.stamp()?.date||day}"],
  ["v={added:D.includes(w.added)?w.added:day}", "v={added:D.includes(w.added)||(w.added&&w.added===mdFeed.stamp()?.date)?w.added:mdFeed.stamp()?.date||day}"],
  ["if(up)w.promotedAt=day", "if(up)w.promotedAt=mdFeed.stamp()?.date||day"],
@@ -2512,7 +2616,6 @@ const macroEdits=[
  ["if(!d){if(name)view(true);else if(tab==='ash')lower()}", "if(!d){if(name)view(true);else if(tab==='ash')lower();refreshMacro()}"],
  ["macroGeneration)return;\n  if(loaded", "macroGeneration)return;\n  if(!loaded&&!date)inst.refresh();\n  if(loaded"],
  ["if(document.hidden||!follow||busy||macroActive)return", "if(document.hidden||!follow||busy)return"],
- ["if(document.hidden||!id&&(!follow||busy||macroActive))return", "if(document.hidden||!id&&(!follow||busy))return"],
  ["if(follow&&!busy&&!document.hidden&&!macroActive&&Date.now()-lastCheck>45000)", "if(follow&&!busy&&!document.hidden&&Date.now()-lastCheck>45000)"],
  ["function redraw(){\n  if(macroActive)return", "function redraw(){\n  if(macroActive){pendingView=view;macroReady?.then(i=>i.refresh()).catch(()=>{});return}"],
  ["const pack=api.rows(target,set);", "const pack=api.rows(target,set,until===latest&&target===until);"],
@@ -2541,7 +2644,30 @@ const macroEdits=[
 ];
 
 ;
-const extraPatches=brief=>[watchEdits,stockLiveEdits,marketLiveEdits,moneyEdits,...(brief?[macroEdits]:[])];
+// Collection-only presentation; no preference migration or stock data writes.
+const polishEdits=[
+ ["  $('asof').textContent=intr()?mdFeed.caption():ds().replaceAll('-','.')+' 收盘'", "  $('asof').textContent=intr()||now()&&mdFeed.ready?mdFeed.caption():ds().replaceAll('-','.')+' 收盘'"],
+ ["return {intraday,refreshIntra,legacyStock", "return {intraday,releasePrior(){if(frameLive&&frameLive!==mdFeed.data)syncTape()},refreshIntra,legacyStock"],
+ ["  return `<span class=\"w5heat\">${row.five.map((n,i)=>`<i style=\"--wc:${finite(n)?n===0?'var(--line)':n>0?'var(--up)':'var(--down)':'transparent'};--wo:${finite(n)?Math.min(1,.3+Math.abs(n)*.3):0}\" title=\"${mdFeed.data&&i===4?mdFeed.stamp().date+' '+mdFeed.stamp().slot:stash.days[stash.idx-4+i+(mdFeed.data?1:0)].d}　${heatLabel[i]}超额 ${sign(n)}\"></i>`).join('')}<small>${row.days5??''}</small></span>`", "  return `<span class=\"w5heat\">${row.five.map((n,i)=>`<i style=\"--wc:${finite(n)?n===0?'var(--line)':n>0?'var(--up)':'var(--down)':'transparent'};--wo:${finite(n)?Math.min(1,.3+Math.abs(n)*.3):0}\" title=\"${mdFeed.data&&i===4?mdFeed.stamp().date+' '+mdFeed.minute():stash.days[stash.idx-4+i+(mdFeed.data?1:0)].d}　${heatLabel[i]}超额 ${sign(n)}\"></i>`).join('')}<small>${row.days5??''}</small></span>`"],
+ ["  return `<div class=\"rchartHead\">${bt('rel5','','相对',!state.path5&&!state.flow,ti('相对强度、份额及跑赢占比'))}${bt('path5','','组走势',state.path5,ti('从图示区间首日前收起，组等权日涨跌复合，份额比前20日，组内上涨占比'))}${bt('flow','','容量与前排',state.flow,ti('切换组内超额走势'))}<div class=\"rsub\">${a?`<span class=\"ramber\" title=\"${esc(a.name)}\">A　${esc(a.name)}</span>　<span class=\"rblue\" title=\"${esc(x.name)}\">B　${esc(x.name)}</span>`:''}</div><div class=\"rfiller\"></div>${intr()?'<small class=mdClose>'+ds().slice(5)+' '+mdFeed.stamp().slot+' 盘中</small>':''}${bt('span',-1,'区间',state.period===-1)}${[10,20,60].map(k=>bt('span',k,k+'日',state.period===k)).join('')}</div>", "  return `<div class=\"rchartHead\">${bt('rel5','','相对',!state.path5&&!state.flow,ti('相对强度、份额及跑赢占比'))}${bt('path5','','组走势',state.path5,ti('从图示区间首日前收起，组等权日涨跌复合，份额比前20日，组内上涨占比'))}${bt('flow','','容量与前排',state.flow,ti('切换组内超额走势'))}<div class=\"rsub\">${a?`<span class=\"ramber\" title=\"${esc(a.name)}\">A　${esc(a.name)}</span>　<span class=\"rblue\" title=\"${esc(x.name)}\">B　${esc(x.name)}</span>`:''}</div><div class=\"rfiller\"></div>${intr()?'<small class=mdClose>'+ds().slice(5)+' '+mdFeed.minute()+' 盘中</small>':''}${bt('span',-1,'区间',state.period===-1)}${[10,20,60].map(k=>bt('span',k,k+'日',state.period===k)).join('')}</div>"],
+ ["  <span>${temp?temp.date+' · '+mdFeed.stamp().slot:(p.length?D[last(p)[0]]:ds())+' · '+(now()&&!state.chartEnd?'收盘':'日 K 回放')}</span><div class=\"rfiller\"></div>", "  <span>${temp?temp.date+' · '+mdFeed.minute():(p.length?D[last(p)[0]]:ds())+' · '+(now()&&!state.chartEnd?'收盘':'日 K 回放')}</span><div class=\"rfiller\"></div>"],
+ [" $('railcount').innerHTML=`<b>${totalLabel()}</b> · 近 30 日`", " $('railcount').innerHTML=view===2?'<b>'+rows.length+(rows.length===countStage(2)?'':' / '+countStage(2))+' 只</b>':`<b>${totalLabel()}</b> · 近 30 日`"],
+ ["${rowSignal(q)}${view===2?observationInfo(q):''}", "${view===2?observationInfo(q):rowSignal(q)}"],
+ [" return `<div class=\"memoTiny observed\"><span class=\"activity ${q.changed?'did':''}\" title=\"${day} 收盘 · ${q.changed?'有动作':'无新动作'}\">${q.changed?'有动作':'无变化'}</span><span class=\"cut\" title=\"${esc(w.added)}\">${esc(added)}</span>${stageButton(q,true)}</div>`", " let note=added+' · '+day+' 收盘'+(q.changed?'有动作':'无新动作')\n return `<div class=\"wdActions\" title=\"${esc(note)}\">${stageButton(q,true)}</div>${(scopedHits(F())||showPit(F()))?rowSignal(q):''}`"],
+ ["  <div class=\"stockid\"><div class=\"stockNameLine\"><b class=\"nm\" title=\"${esc(q.n)}\">${esc(q.n)}</b>${starbtn(q)}</div><small>${code(q)}</small></div>", "  <div class=\"stockid\"><div class=\"stockNameLine\"><b class=\"nm\" title=\"${esc(q.n)}\">${esc(q.n)}</b>${starbtn(q)}</div><small>${code(q)}${view===2?'<span class=\"wdMark'+(q.changed?' marked':'')+'\" title=\"'+esc(fav[q.k].added+' 加入 · '+day+' 收盘'+(q.changed?'有动作':'无新动作'))+'\"></span>':''}</small></div>"],
+ [" return '<div id=\"wgTools\"><div class=\"segments\" role=\"group\" aria-label=\"收藏排列\">'+['全部','按板块','按题材'].map((t,i)=>'<button data-wgmode=\"'+i+'\" aria-pressed=\"'+(i===m)+'\">'+t+'</button>').join('')+'</div>'+", " return '<div id=\"wgTools\"><div class=\"segments\" role=\"group\" aria-label=\"收藏排列\">'+['全部','板块','题材'].map((t,i)=>'<button data-wgmode=\"'+i+'\" aria-pressed=\"'+(i===m)+'\">'+t+'</button>').join('')+'</div>'+"],
+ [" $('collection').innerHTML=`<div class=\"collectionTabs\" role=\"group\" aria-label=\"收藏分组\">${[2,3].map(j=>`<button data-tab=\"${j}\" aria-pressed=\"${!watch5.table&&view===j}\">${I(j===2?'grid':'tiles',16)}${j===2?'观察':'晋级'}<b>${countStage(j)}</b></button>`).join('')}${watch5.tab()}</div>${wgTools()}", " $('collection').innerHTML=`<div class=\"collectionTabs\" role=\"group\" aria-label=\"收藏分组\">${[2,3].map(j=>`<button data-tab=\"${j}\" aria-pressed=\"${!watch5.table&&view===j}\">${j===2?'观察':'晋级'}<b>${countStage(j)}</b></button>`).join('')}${watch5.tab()}</div>${wgTools()}"],
+ [" el.innerHTML=(countStage(3)?compareHeader():'')+(rows.length?`<div class=\"gridNote\">点击日 K 放大，悬停对照同一天。<span>★ 收藏日　 ·　 虚线连接各波高低点</span></div>", " el.innerHTML=(countStage(3)?compareHeader():'')+(rows.length?`"],
+ ["   <div class=\"compareId\"><div><strong>${esc(q.n)}</strong><small>${code(q)}<span class=\"compareIndustry\">　${esc(q.ind[1])}</span></small></div>${mdFeed.stock(q,'gridQuote')}${stageButton(q,true)}</div>", "   <div class=\"compareId\"><div><strong>${esc(q.n)}</strong><small>${code(q)}<span class=\"compareIndustry\">　${wgModes[view]?'' : esc(q.ind[1])}</span></small>${wgLabel(q,null,true)}</div>${mdFeed.stock(q,'gridQuote')}${stageButton(q,true)}</div>"],
+ ["   <div class=\"compareCaption\">${wgLabel(q,null,true)}<span class=\"cut\" title=\"${esc(n)}\">${esc(n)}</span>${scopedHits(F())?'<span class=\"hitShort\">'+showTag(q.main,q)+' '+esc(keyDesc(q.main))+'</span>':''}<span class=\"enlarge\">${I('expand',14)} 大图</span></div>", "   <div class=\"compareCaption\"><span class=\"cut\" title=\"${esc(n)}\">${esc(n)}</span>${scopedHits(F())?'<span class=\"hitShort\">'+showTag(q.main,q)+' '+esc(keyDesc(q.main))+'</span>':''}</div>"],
+ ["function collectionTools(){", "const wdStyle=document.createElement('style')\nwdStyle.textContent=String.raw`/* Collection navigation, local grouping and quick actions */\n#collection:not([hidden]){gap:4px 14px;margin:0 0 8px;padding:0 0 1px;border-bottom:1px solid var(--pal-edge-dce2ea);justify-content:flex-start;align-items:center}\n#collection .collectionTabs{padding:0;border:none;background:none;gap:clamp(12px,1.8vw,28px);flex-flow:row nowrap}\n#collection .collectionTabs button{gap:6px;border:none;border-radius:0;color:var(--sub);height:40px;background:none;padding:0 2px;font-size:var(--type-control);white-space:nowrap}\n#collection .collectionTabs button svg{display:none}\n#collection .collectionTabs button[aria-pressed=true]{box-shadow:inset 0 -2px var(--blue);color:var(--blue)}\n#collection .collectionTabs b{font-size:var(--type-caption);font-weight:500}\n#collection .collectionTabs button:hover,#wgTools button:hover{color:var(--blue)}\n#collection #wgTools{margin-left:auto;margin-right:0;gap:9px}\n#collection .watchFilter{margin-left:0}\n#collection .watchFilter button{box-shadow:none;border-color:transparent;background:none;padding:4px 6px;white-space:nowrap}\n#collection .watchFilter button:is(:hover,[aria-expanded=true]){background:var(--work-selected);color:var(--work-selected-ink)}\n#collection #wgTools button{padding:4px 12px;font-weight:540;white-space:nowrap}\n#collection #wgTools .segments{padding:2px}\n#collection #wgPick{height:31px;max-width:min(185px,17vw)}\n#collection:not([hidden])~.workspace #rail .railsub{margin:0;padding:2px 10px 5px;gap:2px}\n#collection:not([hidden])~.workspace #rail #railcount{font-size:var(--type-caption);white-space:nowrap;color:var(--sub)}\n#collection:not([hidden])~.workspace #rail #order{max-width:66%;width:auto;text-align:right}\n#collection:not([hidden])~.workspace #rail .stock{grid-template-columns:minmax(78px,1.23fr) minmax(34px,1fr) 60px 22px!important;gap:3px 4px!important;min-height:55px!important;padding:7px 6px 7px 9px!important;align-items:center}\n#collection:not([hidden])~.workspace #rail .stock .stockid{grid-column:1;min-width:0}\n#collection:not([hidden])~.workspace #rail .stock .stockid small{display:flex;align-items:center;gap:6px;line-height:1.25;margin-top:2px}\n#collection:not([hidden])~.workspace #rail .stock .stockNameLine .nm{font-weight:620;font-size:var(--type-control);line-height:20px}\n#collection:not([hidden])~.workspace #rail .stock canvas{width:100%;height:34px;grid-column:2}\n#collection:not([hidden])~.workspace #rail .stock .quote{grid-column:3;text-align:right}\n#collection:not([hidden])~.workspace #rail .stock .quote span{margin-top:2px}\n#collection:not([hidden])~.workspace #rail .stock .rowMacro{display:none}\n#collection:not([hidden])~.workspace #rail .stock .star{display:none}\n#collection:not([hidden])~.workspace #rail .stock .wdActions{grid-column:4;justify-self:center}\n#rail .wdActions .moveStage{padding:3px;min-width:22px;min-height:28px;display:inline-flex;color:var(--sub);align-items:center;justify-content:center}\n#rail .wdActions .moveStage:is(:hover,:focus-visible){color:var(--blue);background:var(--work-selected)}\n#rail .wdMark{display:inline-block;height:6px;width:6px;border-radius:50%}\n#rail .wdMark.marked{background:var(--blue)}\n#list .wgTitle{position:sticky;top:0;z-index:1}\n#compare .compareTools{padding:1px 0 9px;gap:6px;border:0;box-shadow:none;background:none}\n#compare .compareTools .gridTotal{font-size:var(--type-caption);white-space:nowrap}\n#compare .compareGrid{gap:9px}\n#compare .compareCard{padding:9px 12px 5px}\n#compare .compareCard .compareId{gap:6px;flex-wrap:nowrap}\n#compare .compareId>div:first-child{min-width:0;gap:7px}\n#compare .compareId strong,#compare .compareId small{white-space:nowrap}\n#compare .compareId small{overflow:hidden;text-overflow:ellipsis;min-width:0}\n#compare .compareId .wgTitle{display:block;min-width:22px;max-width:min(130px,10vw);font-weight:500;padding:0}\n#compare .compareCard .compareFacts{margin:3px 0;line-height:1.35;gap:2px 12px}\n#compare .compareCard .compareCaption{border:0;margin:0;padding:0}\n#compare .compareCaption .cut{display:none}\n#compare .compareCaption:not(:has(.hitShort)){display:none}\n#compare .comparePrice{min-height:18px}\n@media(min-width:950px){\n #compare .comparePlot canvas{height:clamp(200px,calc((100dvh - 372px)/2),385px)}\n}\n@media(max-width:920px){\n #collection:not([hidden]){gap:4px 8px}\n #collection .collectionTabs{gap:12px}\n #collection #wgTools button{padding-inline:8px}\n #collection #wgTools{gap:5px}\n #compare .compareCard{padding:8px}\n}\n@media(max-width:745px){\n #collection:not([hidden]){justify-content:space-between}\n #collection .collectionTabs{gap:clamp(8px,3vw,16px)}\n #collection .collectionTabs button{height:34px;font-size:14px;gap:4px}\n #collection #wgTools{order:3;width:100%;margin:0 0 5px;gap:8px;flex-wrap:nowrap}\n #collection #wgTools #wgPick{flex:1 1 auto;max-width:100%;min-width:0}\n #collection #wgTools .segments{flex-shrink:0}\n #collection #wgTools button{padding:4px 12px}\n #collection .watchFilter{gap:0}\n #compare .compareId .wgTitle{max-width:22vw}\n #compare .compareCard .compareId .littleStage svg{display:inline-block}\n #compare .compareId .littleStage{font-size:0;gap:0;padding-inline:5px}\n #compare .compareId strong{font-size:15px}\n #compare .compareTools{gap:5px}\n #compare .compareTools .segments button{padding-inline:6px}\n #collection:not([hidden])~.workspace #rail .stock{min-height:49px!important;padding:5px 9px!important}\n}\n#collection .w5stage{margin-left:auto}\n#collection .w5stage:before{content:'范围';font-size:var(--type-caption);color:var(--sub);margin-right:5px}\n#asof[data-ready]{color:var(--blue);cursor:pointer;text-decoration:underline;text-underline-offset:3px}\n@media(min-width:746px) and (max-width:930px){\n #collection:not([hidden]){gap:3px}\n #collection .collectionTabs button,#collection #wgTools button,#collection #wgPick{font-size:13px}\n #collection .collectionTabs{gap:9px}\n #collection #wgTools button{padding-inline:6px}\n #collection #wgTools #wgPick{max-width:126px}\n}\n`\ndocument.head.append(wdStyle)\nfunction collectionTools(){"]
+];
+const macroTime=[
+ ["  return {date:d,slot:mdFeed.stamp().slot,rows}", "  return {date:d,slot:mdFeed.minute(),rows}"]
+];
+
+;
+const extraPatches=brief=>[watchEdits,stockLiveEdits,marketLiveEdits,moneyEdits,...(brief?[macroEdits,macroTime]:[]),polishEdits];
 const viewAdapter=brief=>gzipSync(JSON.stringify({first:firstEdits,intra:intraEdits,nav:navEdits,brief:brief?briefEdits:null,more:extraPatches(brief)}),{level:9});
 const toolBytes=[viewAdapter(false),viewAdapter(true)];
 const [plainAdapter,fullAdapter]=toolBytes.map(b=>({size:b.length,sha:sha(b)}));
@@ -2567,6 +2693,12 @@ async function handle(ctx,c,locked=false){
    eq(req.headers.get('authorization')||'','Bearer '+deployKey)&&['status','stage','activate','restore'].includes(p[1]);
   if(!admin&&!publisher)return blank();
   if(!locked&&(method==='PUT'||method==='POST'))return serialized(()=>handle(ctx,c,true));
+  if(p[1]==='intraday-cleanup'&&p.length===2&&admin&&method==='POST'){
+   const {current}=await json(req),s=storeData();
+   if(!relOK(current)||(await get(s,'current'))?.release!==current)return resp({ok:false,reason:'changed'},409);
+   const result=await settleSnapshots(s,current,await loadManifest(s,current));
+   return resp(result,result.ok?200:409)
+  }
   if(p[1]==='intraday'&&p.length===2&&admin){
    if(method==='PUT')return snapshotRoute(()=>putSnapshot(req,storeData()));
    if(method==='GET')return snapshotRoute(()=>snapshotIndex(storeData(),url.searchParams.get('date')));
@@ -2642,7 +2774,10 @@ async function handle(ctx,c,locked=false){
    if(previous!==undefined&&(await get(s,'current'))?.release!==previous)return resp({ok:false,reason:'changed'},409);
    await s.setJSON(release+'/manifest',record);
     if(incremental)await s.setJSON(retentionKey(release),{schema:1,created:Date.now(),owned:names.filter(n=>!inherited.has(n)).map(n=>[n,record[n].size])});
-    await s.setJSON('current',{release});return resp({ok:true,release,files:names.length});
+    await s.setJSON('current',{release});
+    const moved=relOK(previous)&&releaseDay(release)>releaseDay(previous);
+    const intradayCleanup=moved?await settleSnapshots(s,release,record):null;
+    return resp({ok:true,release,files:names.length,...(moved?{intradayCleanup}:{})});
   }
   if(p.length===2&&p[1]==='restore'&&method==='POST'){
    const {release,previous}=await json(req);
