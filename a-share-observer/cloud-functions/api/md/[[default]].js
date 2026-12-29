@@ -2670,23 +2670,38 @@ const macroTime=[
 
 // MarketDesk surface. CSS rides the authenticated adapter, never the data release.
 // Optional macro styles use the same inherited --ui-* values inside the shadow root.
-const deskSurface=String.raw`/* One palette for the quote rails, chart legends, watchlist and market tables. */
+const deskSurface=String.raw`/* Data surfaces, surrounding chrome, selected controls and positive/negative data are independent. */
 html:root{
  --font:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif;
- --ui-ink:#1c1c1e;--ui-mid:#36383e;--ui-dim:#5c6069;--ui-blue:#005fc8;
- --ui-up:#c4233b;--ui-down:#007254;--ui-blank:#fff;--ui-tool:#f5f5f7;
+ --ui-ink:#1c1c1e;--ui-mid:#36383e;--ui-dim:#565b65;--ui-blue:#005fc8;
+ --ui-up:#c4233b;--ui-down:#007254;--ui-blank:#ffffff;--ui-tool:#f5f5f7;
  --ui-strip:#eceef1;--ui-line:#dedfe3;--ui-hair:#eceef0;--ui-pick:#e2efff;
  --ui-mark:#0966d3;--ui-on:#fff;--ui-pill:0 1px 3px #13172421,0 0 0 .5px #1118270d;
+ --desk-base:#fff;--desk-bar:#fff;--desk-rim:#dbdde2;--desk-dot:#00866a;--desk-inset:#181a2020;--desk-glint:#fff9;
+ --desk-current:var(--ui-mark);--desk-current-ink:#fff;--desk-count:#85899720;--desk-hover:#ffffffcf;
+ --desk-rail:#ffffff;--desk-input:#fff;--desk-raised:#fff;--desk-panel:var(--ui-tool);
+ --desk-fineline:transparent;--desk-gold:#875200
 }
 html:root[data-theme=soft]{
- --ui-blank:#f2f3f5;--ui-tool:#e6e8ec;--ui-strip:#dadde3;--ui-line:#c8ccd4;--ui-hair:#e0e2e7;
- --ui-pick:#d5e5fa;--ui-ink:#16191c;--ui-dim:#494f58;--ui-blue:#004fa9;--ui-up:#b11d36;--ui-down:#006046
+ --ui-ink:#181b20;--ui-mid:#343941;--ui-dim:#424953;--ui-blue:#154e88;
+ --ui-up:#a51c35;--ui-down:#005b45;--ui-blank:#e9ebee;--ui-tool:#d9dde2;
+ --ui-strip:#c4c9d0;--ui-line:#c3c8cf;--ui-hair:#d7dbe0;--ui-pick:#c9dced;
+ --ui-mark:#314f70;--ui-pill:0 1px 3px #222b3830,0 0 0 .5px #11182720;
+ --desk-base:#c9cdd3;--desk-rim:#b2b8c0;--desk-bar:linear-gradient(#e1e4e8,#d2d6dc);
+ --desk-dot:#00614f;--desk-glint:#ffffff82;--desk-inset:#26344830;
+ --desk-current:linear-gradient(#465364,#313b49);--desk-count:#ffffff47;--desk-hover:#ffffff75;
+ --desk-rail:#e0e3e7;--desk-input:#f0f2f4;--desk-raised:#f4f5f7;--desk-panel:#d9dde3;
+ --desk-fineline:#ffffff80;--desk-gold:#754505;
 }
 html:root[data-theme=dark]{
- --ui-ink:#f5f5f7;--ui-mid:#d8dae0;--ui-dim:#b1b5bf;--ui-blue:#7fbaff;
- --ui-up:#ff7e89;--ui-down:#57dcb2;--ui-blank:#1c1d20;--ui-tool:#232529;
- --ui-strip:#303237;--ui-line:#3b3d42;--ui-hair:#2f3136;--ui-pick:#213958;
- --ui-mark:#125dbb;--ui-on:#fff;--ui-pill:0 1px 3px #0004,0 0 0 .5px #fff2
+ --ui-ink:#f1f4fa;--ui-mid:#cdd5e0;--ui-dim:#a1adbf;--ui-blue:#79baff;
+ --ui-up:#ff7881;--ui-down:#4cd6ac;--ui-blank:#0d121b;--ui-tool:#171f2c;
+ --ui-strip:#090e17;--ui-line:#293342;--ui-hair:#1b2431;--ui-pick:#1c334e;
+ --ui-mark:#125fb6;--ui-pill:0 2px 5px #0005,0 0 0 .5px #b9d4ff21;
+ --desk-base:#070b11;--desk-bar:linear-gradient(#151d29,#111823);--desk-rim:#303b4a;
+ --desk-dot:#44d9b8;--desk-inset:#0005;--desk-glint:#d2e5ff10;--desk-fineline:#b4d0ff0a;
+ --desk-current:linear-gradient(#364c68,#2b3e57);--desk-count:#b8ccff15;--desk-hover:#9bbbe017;
+ --desk-rail:#111925;--desk-input:#0d141f;--desk-raised:#293647;--desk-panel:#141c28;--desk-gold:#ffc46c;
 }
 html:root[data-theme],html:root{
  --ink:var(--ui-ink);--mid:var(--ui-mid);--sub:var(--ui-dim);--line:var(--ui-line);
@@ -2709,30 +2724,114 @@ body input::placeholder{color:var(--ui-dim);opacity:1}
 body :is(#list,.rscroll,.rmscroll,#rRight,.rphase,.rroles,#w5stocks,.w5main){
  scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--ui-dim) 36%,transparent) transparent
 }
-body>header,body.big>header{background:var(--ui-blank);border-bottom-color:var(--ui-line)}
-body>header .mainhead{gap:8px}
-body>header #tabs{align-self:center;align-items:center;gap:2px;border:0;border-radius:11px;padding:3px;background:var(--ui-strip);height:38px}
-body>header #tabs button{
- background:transparent;color:var(--ui-mid);border:0;border-radius:8px;
- line-height:1.2;min-height:0;height:32px;font-weight:550;letter-spacing:0;gap:6px
+/* The two outside tracks are equal, independent of date, status, badge and permissions. */
+body>header.deskReady,body>header.deskReady .mainhead{
+ background:var(--desk-bar);border-color:var(--desk-rim)
+}
+body>header.deskReady .mainhead{
+ display:grid;align-items:center;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+ column-gap:12px;height:auto;min-height:48px;padding:5px 16px;box-shadow:inset 0 1px var(--desk-glint)
+}
+header.deskReady .mainhead>.headtools{display:contents}
+#deskStatus,#deskTools{display:flex;align-items:center;min-width:0}
+#deskStatus{grid-area:1/1;justify-self:start;gap:12px}
+#deskTools{grid-area:1/3;justify-self:end;gap:10px;flex-wrap:nowrap}
+#deskStatus .demo{font-size:12px;color:var(--ui-dim);padding:0;white-space:nowrap}
+#deskStatus .datetag{color:var(--mid);gap:7px;min-width:0}
+#deskStatus .datetag:before{background:var(--desk-dot);flex:none}
+#deskStatus #asof{font-size:12px;font-weight:570;color:var(--ink);font-variant-numeric:tabular-nums;white-space:normal;overflow-wrap:anywhere;line-height:1.35}
+#deskStatus #asof[data-ready]{color:var(--blue)}
+body>header.deskReady .mainhead #tabs{
+ grid-area:1/2;align-self:center;justify-self:center;align-items:center;justify-content:center;
+ gap:2px;border:0;border-radius:12px;padding:3px;background:var(--ui-strip);height:38px;
+ box-shadow:inset 0 1px 2px var(--desk-inset),0 1px var(--desk-glint);width:max-content;max-width:100%
+}
+body>header.deskReady .mainhead #tabs button{
+ color:var(--ui-mid);border:0;border-radius:9px;background:transparent;
+ line-height:1.2;min-height:0;height:32px;font-weight:550;letter-spacing:0;gap:6px;
+ padding:0 15px;font-size:14px;flex:0 0 auto;min-width:78px
 }
 body>header #tabs button svg{color:inherit;flex-shrink:0;stroke-width:1.8}
-body>header #tabs button:hover:not(.chosen){background:var(--ui-blank);color:var(--ui-ink)}
-body>header #tabs button.chosen{color:var(--ui-on);background:var(--ui-mark);font-weight:630;box-shadow:var(--ui-pill)}
-body>header #tabs button.chosen::after{display:none}
-body>header #tabs button.chosen:focus-visible{outline-color:#fff!important}
-body>header #tabs button em{
- display:inline-flex;align-items:center;justify-content:center;width:auto;min-width:18px;height:18px;
- padding:0 5px;margin:0;line-height:1;border-radius:12px;color:inherit;background:#85899724;font-weight:600;font-size:11px
+body>header.deskReady .mainhead #tabs button:hover:not(.chosen){background:var(--desk-hover);color:var(--ui-ink)}
+body>header.deskReady .mainhead #tabs button.chosen{
+ color:var(--desk-current-ink);background:var(--desk-current);font-weight:640;
+ box-shadow:inset 0 1px var(--desk-glint),var(--ui-pill)
 }
-body>header #tabs .chosen em{background:#ffffff0f}
-body>header .headtools :is(.border,#themeSelect){background:var(--ui-tool);color:var(--ui-mid);border:1px solid transparent;border-radius:8px;height:30px}
-body>header .headtools :is(.border,#themeSelect):hover{background:var(--ui-strip);color:var(--ui-ink)}
-body>header .headtools .datetag,body>header .headtools .demo{color:var(--sub)}
-body>header #asof{color:var(--mid);font-weight:550;white-space:nowrap}
-body>header .headtools [title="退出"]{font-size:12px;white-space:nowrap;line-height:1;background:transparent;color:var(--sub)}
-@media(min-width:791px) and (max-width:1060px){
- body>header #tabs button{padding-inline:10px}body>header .headtools .demo{display:none}
+body>header #tabs button.chosen::after{display:none}
+body>header #tabs button.chosen:focus-visible{outline-color:var(--desk-current-ink)!important}
+body>header.deskReady #tabs button em{
+ display:inline-flex;align-items:center;justify-content:center;flex:none;width:auto;min-width:18px;height:18px;
+ padding:0 5px;margin:0;line-height:1;border-radius:12px;color:inherit;background:var(--desk-count);font-weight:600;font-size:11px
+}
+body>header.deskReady #tabs button.chosen em{background:#ffffff10}
+#deskTools .border,#deskTools button.only{
+ color:var(--mid);background:transparent;border:0;box-shadow:none;border-radius:8px;
+ height:31px;min-width:30px;white-space:nowrap;padding:0 8px
+}
+#deskTools button.only{padding:0 5px}
+#deskTools button[title="退出"]{font-size:12px;line-height:1;color:var(--sub)}
+#deskTools .border:hover,#deskTools button.only:hover{background:var(--desk-hover);color:var(--ink)}
+#deskTools #themeSelect[hidden]{display:none!important}
+#deskTones{display:flex;align-items:center;gap:0;flex:none;padding-right:10px;position:relative}
+#deskTones::after{position:absolute;content:"";right:0;width:1px;height:16px;background:var(--desk-rim)}
+#deskTones label{position:relative;display:grid;place-items:center;width:30px;height:32px;cursor:pointer}
+#deskTones input{
+ appearance:none;-webkit-appearance:none;display:block;position:absolute;inset:0;margin:0;
+ border:0;box-shadow:none;border-radius:8px;background:transparent;cursor:pointer;width:100%;height:100%
+}
+#deskTones input:before{
+ content:"";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+ width:17px;height:17px;background:var(--chip);border-radius:50%;
+ box-shadow:inset 0 0 0 1px var(--tone-edge,#737e8a),0 1px 1px #11182812
+}
+#deskTones input[value=light]{--chip:#fff;--check:#17212e}
+#deskTones input[value=soft]{--chip:linear-gradient(#c7ccd2,#adb4bd);--check:#182434}
+#deskTones input[value=dark]{--chip:linear-gradient(#222c3e,#0b101c);--check:white}
+#deskTones input:checked:before{outline:2px solid var(--blue);outline-offset:2px}
+#deskTones input:checked:after{
+ content:"";position:absolute;top:50%;left:50%;width:4px;height:8px;
+ border:solid var(--check);border-width:0 2px 2px 0;transform:translate(-50%,-60%) rotate(45deg)
+}
+#deskTones input:hover:not(:checked):before{outline:1px solid var(--sub);outline-offset:2px}
+@media(forced-colors:active){
+ #deskTones input:before,#deskTones input:after{forced-color-adjust:none}
+ #deskTones input:before{border:1px solid CanvasText;box-sizing:border-box}
+ #deskTones input:checked:before{outline-color:Highlight}
+ body #deskTones input:focus-visible{outline-color:CanvasText!important}
+}
+@media(max-width:1110px){
+ #deskTools{gap:4px}
+ #deskTools [data-do=io]{font-size:0;gap:0}
+ body>header.deskReady .mainhead #tabs button{padding-inline:12px;min-width:68px}
+ #deskStatus .demo{display:none}
+}
+@media(max-width:850px){
+ body>header.deskReady .mainhead{padding-inline:8px;column-gap:6px}
+ body>header.deskReady .mainhead #tabs button{padding-inline:9px;min-width:60px;gap:4px;font-size:13px}
+ #deskTones{padding-right:4px}
+ #deskTools{gap:2px}
+ #deskTools .border{padding-inline:4px}
+}
+@media(max-width:779px){
+ body>header.deskReady .mainhead{grid-template-columns:minmax(0,1fr) auto;row-gap:2px;padding:4px 8px 2px}
+ body>header.deskReady .mainhead #tabs{grid-area:1/1/2/-1;width:min(100%,420px)}
+ body>header.deskReady .mainhead #tabs button{min-width:0;flex:1 1 auto;padding:0 3px;font-size:13px;gap:4px}
+ body>header.deskReady .mainhead #tabs button svg{display:inline-block;width:15px;height:15px}
+ #deskStatus{grid-area:2/1}
+ #deskTools{grid-area:2/2;gap:3px}
+ #deskStatus #asof{font-size:11px}
+ #deskTools button.only{min-width:28px}
+ #deskTools button[title="退出"]{padding:0 4px}
+ #deskTones label{width:32px;height:32px}
+ #deskTones{padding-right:5px}
+ body.macroMode #deskTools{grid-column:1/-1}
+}
+@media(max-width:374px){
+ body>header.deskReady .mainhead #tabs button svg{display:none}
+ #deskTools{gap:0}
+ #deskTones label{width:29px}
+ #deskTones:after{display:none}
+ #deskTones{padding-right:0}
 }
 /* Keep information on one plane. Strong fill belongs to primary navigation only. */
 html body #rdesk{--paper:var(--ui-blank);--sheet:var(--ui-tool);--active:var(--ui-pick);--hair:var(--ui-hair)}
@@ -2832,13 +2931,6 @@ body #collection .collectionTabs button[aria-pressed=true] b{color:var(--blue)}
 #collection #wgTools select{background:var(--ui-tool);border-color:var(--ui-line)}
 body #w5table .w5side,body #w5table #w5mainhead,body #w5table #w5sidehead{background:var(--ui-tool)}
 @media(max-width:790px){
- body>header .mainhead{height:auto;min-height:44px;padding:3px 7px;gap:4px}
- body>header #tabs{flex:0 1 auto;width:auto;min-width:0}
- body>header #tabs button{padding-inline:8px;min-width:0;gap:3px;font-size:13px}
- body>header .headtools{gap:4px}
- body>header .headtools .border{padding-inline:6px}
- body>header .headtools [data-do=io]{font-size:0;gap:0}
- body>header .headtools #themeSelect{min-width:52px;padding-inline:3px}
  body:not(.big) #detail .detailTop{flex-direction:column;align-items:stretch;gap:4px}
  body #detail .detailTop .nt{position:static;inset:auto;display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;margin:0;width:100%}
  body #detail .detailTop .nt button{min-height:30px;padding-inline:7px}
@@ -2852,15 +2944,6 @@ body #w5table .w5side,body #w5table #w5mainhead,body #w5table #w5sidehead{backgr
  #rdesk .rtoolbar{gap:3px 5px}
 }
 @media(max-width:620px){
- body>header .mainhead,body.rdMode>header .mainhead{display:grid;grid-template-columns:minmax(0,1fr);gap:3px;padding:5px 7px 3px}
- body>header .mainhead #tabs{width:100%;height:38px;justify-content:stretch;order:0}
- body>header .mainhead #tabs button{flex:1 1 auto;padding:3px;gap:4px;font-size:13px}
- body>header .mainhead #tabs button svg{display:inline-block;width:15px;height:15px}
- body>header .mainhead .headtools{display:flex;align-items:center;justify-content:flex-end;gap:6px;margin:0;width:100%;min-height:30px}
- body>header .mainhead .headtools .datetag{display:inline-flex;margin-right:auto;font-size:11px}
- body>header .mainhead .headtools :is(button,#themeSelect){height:30px;min-height:30px}
- body>header .mainhead .headtools button.only{min-width:28px}
- body>header .mainhead .headtools [title="退出"]{font-size:12px;padding:0 3px}
  body #detail .detailTop .nt{justify-content:space-between}
  #rdesk .rmetric>div{height:22px}
  #rdesk .rmetrics .rmetric{padding-inline:4px}
@@ -2891,8 +2974,6 @@ body #w5table .w5side,body #w5table #w5mainhead,body #w5table #w5sidehead{backgr
  body #collection .collectionTabs button{padding-inline:6px}
 }
 @media(max-width:359px){
- body>header .mainhead #tabs button svg{display:none}
- body>header .mainhead .headtools{gap:3px}
  body #collection .collectionTabs button{padding-inline:4px}
  #rdesk .rghead .rseg button{padding-inline:4px}
  #rdesk .rghead .rfiller{display:none}
@@ -2904,7 +2985,37 @@ body #w5table .w5side,body #w5table #w5mainhead,body #w5table #w5sidehead{backgr
 }
 @media(forced-colors:active){
  #tabs button.chosen,#collection .collectionTabs button[aria-pressed=true],#rdesk button.sel,body #rail .stock.focus{outline:2px solid Highlight;outline-offset:-2px}
-}`;
+}
+/* Use solid surfaces behind charts. Reserve the glint for elevated controls. */
+html:root[data-theme]{--work-support:var(--desk-panel);--work-list:var(--desk-rail)}
+html:root[data-theme] body:not(.rdMode,.macroMode){background:var(--desk-base)}
+body #rail,body #rail #list,body #rail .stock:not(.focus,:hover){background:var(--desk-rail)}
+body #rail :is(.railsub,.railtools,#railfoot),body #picker{background:var(--desk-panel)}
+body #rail .railtools .search,body #picker .baseHead :is(select,input){background:var(--desk-input)}
+body #rail .stock:not(.focus):hover{background:color-mix(in srgb,var(--ui-pick) 55%,var(--desk-rail))}
+html[data-theme=soft] body #rail .stock{border-color:#cdd2d9}
+body #rdesk .rseg button.sel,body #collection .collectionTabs button[aria-pressed=true]{
+ background:var(--desk-raised);box-shadow:inset 0 1px var(--desk-glint),var(--ui-pill)
+}
+body #rdesk .rline{background:var(--desk-panel);box-shadow:inset 0 1px var(--desk-fineline)}
+body #rdesk .rtable th{box-shadow:inset 0 1px var(--desk-fineline)}
+body #rdesk .rtable tbody tr.rcurr,body #rail .stock.focus{color:var(--ink)}
+html[data-theme=dark] :is(#detail,#rail,#picker,.compareCard){border-color:#232e3d}
+html[data-theme=soft] :is(#detail,#rail,#picker,.compareCard){border-color:#b9c0c9}
+body #detail .facts,body #detail .indicatorLine{background:var(--desk-panel)}
+body :is(#detail .nt button,#railfoot button,#detail .chartActions button):not(:disabled):hover{background:var(--ui-pick)}
+html[data-theme=soft] #deskTones input{--tone-edge:#636b77}
+html[data-theme=dark] #deskTones input{--tone-edge:#738399}
+#deskTones input:focus-visible{outline-offset:-1px}
+@media(max-width:740px){
+ body>header.deskReady #deskStatus .datetag{display:flex}
+ body.macroMode>header.deskReady #deskStatus{display:none}
+}
+@media(prefers-contrast:more){
+ html:root[data-theme]{--ui-dim:var(--ui-ink);--ui-mid:var(--ui-ink);--ui-hair:var(--ui-line)}
+ #deskTones input:checked:before{outline-color:var(--ui-ink)}
+}
+body .search :is(#search,#w5q,#w5stockQ,#compareSearch)::placeholder,body #rdesk .rq :is(#rStock,#rSearch)::placeholder{color:var(--ui-dim);opacity:1}`;
 const macroSurface=String.raw`:host([data-theme]){
  --ink:var(--ui-ink);--mid:var(--ui-mid);--soft:var(--ui-dim);--sky:var(--ui-pick);
  --paper:var(--ui-blank);--line:var(--ui-line);--grid:var(--ui-hair);--s:var(--ui-tool);--hi:var(--ui-tool);
@@ -2925,22 +3036,77 @@ button,.search,.replayer,.seg{border-radius:7px}
 #feed .entry p{line-height:1.68}
 #quote .price{letter-spacing:-.025em}
 .scroll{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--soft) 36%,transparent) transparent}
-@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}`;
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+:host([data-theme]) aside{background:var(--desk-rail)}
+:host([data-theme]) .seg button.on{background:var(--desk-raised);box-shadow:inset 0 1px var(--desk-glint),var(--ui-pill)}
+:host([data-theme]) .search{background:var(--desk-input);box-shadow:inset 0 0 0 1px var(--line)}
+:host([data-theme]) #watchHead,:host([data-theme]) .daylabel{background:var(--desk-panel)}
+:host([data-theme]) #watch .asset:not(.sel):hover{background:color-mix(in srgb,var(--sky) 55%,var(--desk-rail))}
+:host([data-theme=soft]) aside{--grid:#cdd2d9}
+:host([data-theme]) #feed .entry h3{color:var(--ink)}
+:host([data-theme=light]),:host([data-theme=soft]){--b1:#175da9;--b2:#8b5105;--b3:#7441a5;--b4:#00685a}
+:host([data-theme=light]) .matrix,:host([data-theme=soft]) .matrix{--up:#84132a;--dn:#004333}
+:host([data-theme=dark]) .matrix{--up:#ffb9bb;--dn:#8ff3d7}`;
 const mountSheet=(parent,id,css)=>"{const sheet=document.createElement('style');sheet.id='"+id+"';sheet.textContent="+JSON.stringify(css)+";"+parent+".append(sheet)}\n";
+const appearanceEdits=[
+ ['initTheme()\nhookMacro()',String.raw`// Keep the existing preference and change handler as the single source of truth.
+function mountDeskControls(){
+ const sel=document.getElementById('themeSelect')
+ if(!sel||document.getElementById('deskTones'))return
+ const tools=sel.parentElement, status=document.createElement('div'), actions=document.createElement('div')
+ const tones=document.createElement('div')
+ status.id='deskStatus'
+ actions.id='deskTools'
+ tones.id='deskTones'
+ tones.setAttribute('role','radiogroup')
+ tones.setAttribute('aria-label','页面配色')
+ for(const opt of sel.options){
+  const label=document.createElement('label'),radio=document.createElement('input')
+  label.title=opt.textContent
+  radio.type='radio'
+  radio.name='deskAppearance'
+  radio.autocomplete='off'
+  radio.value=opt.value
+  radio.setAttribute('aria-label',opt.textContent)
+  radio.checked=sel.value===opt.value
+  label.append(radio)
+  tones.append(label)
+ }
+ tones.addEventListener('change',e=>{
+  if(e.target.checked&&sel.value!==e.target.value){
+   sel.value=e.target.value
+   sel.dispatchEvent(new Event('change',{bubbles:true}))
+  }
+ })
+ sel.hidden=true
+ sel.before(tones)
+ for(const child of [...tools.children]){
+  const dest=child.matches('.datetag,.demo')?status:actions
+  dest.append(child)
+ }
+ tools.append(status,actions)
+ tools.closest('header').classList.add('deskReady')
+}
+mountDeskControls()
+initTheme()
+hookMacro()`],
+ ['const select=$("themeSelect");if(select)select.value=value',
+  'const select=$("themeSelect");if(select)select.value=value\n for(const input of document.querySelectorAll("#deskTones input"))input.checked=input.value===value']
+];
 const surfaceEdits=[
  ["document.head.append(wdStyle)","document.head.append(wdStyle);\n"+mountSheet("document.head","md-desk-style",deskSurface)],
  ['function canvasThemeColor(c,role="fg"){return chartThemes[activeTheme]?.[c]?.[role]||c}',
   `const deskChartTones={
     light:{'#cf3446':'#c4233b','#008d73':'#007254','#63758b':'#5c6069','#2467b5':'#005fc8','#e5eaf0':'#ebedf0'},
-    soft:{'#cf3446':'#b11d36','#008d73':'#006046','#63758b':'#494f58','#2467b5':'#004fa9','#e5eaf0':'#dfe2e7'},
-    dark:{'#cf3446':'#ff7e89','#008d73':'#57dcb2','#63758b':'#b1b5bf','#2467b5':'#7fbaff','#e5eaf0':'#303337'}
+    soft:{'#cf3446':'#a51c35','#008d73':'#005b45','#63758b':'#424953','#2467b5':'#154e88','#e5eaf0':'#d5d9df','#a46d0b':'#754505','#347dcf':'#255891','#8762c1':'#67469a','#00998c':'#08645f','#ae7a21':'#764408','#4b8e3a':'#3b6238','#cb6285':'#963557','#238ba5':'#135e72'},
+    dark:{'#cf3446':'#ff7881','#008d73':'#4cd6ac','#63758b':'#a1adbf','#2467b5':'#79baff','#e5eaf0':'#202a38','#a46d0b':'#ffc46c','#347dcf':'#80baff','#8762c1':'#b6a1fc','#00998c':'#4edbcf','#ae7a21':'#ffc46c','#4b8e3a':'#a5d989','#cb6285':'#f89cbf','#238ba5':'#77d3f3','#ffffffdf':'#0d121bea'}
   }
   function canvasThemeColor(c,role="fg"){return deskChartTones[activeTheme]?.[c]||chartThemes[activeTheme]?.[c]?.[role]||c}`]
 ];
 const macroSurfaceEdits=[
  [" const api={\n  store:mdStore,marks:macroMarks",mountSheet("root","md-macro-style",macroSurface)+" const api={\n  store:mdStore,marks:macroMarks"]
 ];
-const extraPatches=brief=>[watchEdits,stockLiveEdits,marketLiveEdits,moneyEdits,...(brief?[macroEdits,macroTime,macroSurfaceEdits]:[]),polishEdits,surfaceEdits];
+const extraPatches=brief=>[watchEdits,stockLiveEdits,marketLiveEdits,moneyEdits,...(brief?[macroEdits,macroTime,macroSurfaceEdits]:[]),polishEdits,appearanceEdits,surfaceEdits];
 const viewAdapter=brief=>gzipSync(JSON.stringify({first:firstEdits,intra:intraEdits,nav:navEdits,brief:brief?briefEdits:null,more:extraPatches(brief)}),{level:9});
 const toolBytes=[viewAdapter(false),viewAdapter(true)];
 const [plainAdapter,fullAdapter]=toolBytes.map(b=>({size:b.length,sha:sha(b)}));

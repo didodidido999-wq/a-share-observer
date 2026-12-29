@@ -931,7 +931,7 @@ test('both desk editions mount scoped styles with no external assets or preferen
   assert.equal(fast(body,edits,true),result);
   assert.notEqual(result,body);
   const theme=Function('document','wdStyle','activeTheme','chartThemes',result+'\nreturn canvasThemeColor')(document,{},'dark',{});
-  assert.equal(theme('#63758b'),'#b1b5bf');
+  assert.equal(theme('#63758b'),'#a1adbf');
   assert.equal(theme('#abc'),'#abc');
   assert.equal(sheets.filter(n=>n.id==='md-desk-style').length,1);
   if(edition){
@@ -948,5 +948,67 @@ test('both desk editions mount scoped styles with no external assets or preferen
    assert.doesNotMatch(n.textContent,/@import|url\s*\(|<\/script/i);
   }
   assert.ok(toolBytes[Number(edition)].length<56*1024);
+ }
+});
+
+test('desk appearance picker follows the existing options, single change hook and saved preference',async()=>{
+ const mod=source.replace(blobImport,mock)+'\nexport {extraPatches,renderNav}';
+ const {extraPatches,renderNav}=await import('data:text/javascript;base64,'+Buffer.from(mod).toString('base64'));
+ for(const brief of [false,true]){
+  const group=extraPatches(brief).find(g=>g.some(([,s])=>s.includes('function mountDeskControls()')));
+  assert.ok(group);
+  const body=group.map(([s])=>s).join('\n');
+  const code=renderNav(body,group,true);
+  assert.notEqual(code,body);
+  assert.doesNotMatch(code,/localStorage|mdStore|fetch\(/);
+  // The private template may change independently. Skip this patch as a unit on drift.
+  assert.equal(renderNav(group[0][0],group,true),group[0][0]);
+  const changes=[],byId={},classes=[];
+  function node(){
+   return {children:[],matches(){return false},append(...xs){this.children.push(...xs)},
+    setAttribute(k,v){this[k]=v},addEventListener(k,f){this[k]=f},
+    set id(value){byId[value]=this}};
+  }
+  const tools=node(),select=node(),date=node(),logout=node();
+  date.matches=()=>true;
+  tools.closest=()=>({classList:{add:s=>classes.push(s)}});
+  select.options=['light','soft','dark'].map(value=>({value,textContent:value}));
+  select.parentElement=tools;select.value='soft';
+  tools.append(date,select,logout);
+  select.before=x=>tools.children.splice(1,0,x);
+  select.dispatchEvent=e=>changes.push([e.type,e.bubbles,select.value]);
+  const document={createElement:node,getElementById:k=>k==='themeSelect'?select:byId[k],
+   querySelectorAll:()=>byId.deskTones.children.map(label=>label.children[0])};
+  const mount=Function('document','initTheme','hookMacro','$','value',code+'\nreturn mountDeskControls');
+  const again=mount(document,()=>{},()=>{},()=>select,'dark');
+  again();
+  assert.deepEqual(classes,['deskReady']);
+  assert.equal(select.hidden,true);
+  assert.ok(byId.deskTools.children.includes(logout));
+  assert.ok(byId.deskStatus.children.includes(date));
+  const picker=byId.deskTones,radios=document.querySelectorAll();
+  assert.equal(picker.role,'radiogroup');
+  assert.deepEqual(radios.map(r=>[r.type,r['aria-label'],r.checked]),[
+   ['radio','light',false],['radio','soft',false],['radio','dark',true]]);
+  picker.change({target:radios[2]});
+  radios[1].checked=true;
+  picker.change({target:radios[1]});
+  assert.deepEqual(changes,[['change',true,'soft']]);
+ }
+});
+
+test('all three desk palettes keep text and price moves legible on data, chrome and selection',async()=>{
+ const mod=source.replace(blobImport,mock)+'\nexport {deskSurface}';
+ const {deskSurface}=await import('data:text/javascript;base64,'+Buffer.from(mod).toString('base64'));
+ const Y=hex=>hex.match(/../g).map(n=>parseInt(n,16)/255)
+  .map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4)
+  .reduce((y,c,i)=>y+c*[.2126,.7152,.0722][i],0);
+ for(const theme of ['','[data-theme=soft]','[data-theme=dark]']){
+  const palette=deskSurface.split('html:root'+theme+'{')[1].split('}')[0];
+  const colors=Object.fromEntries([...palette.matchAll(/--(?:ui|desk)-(\w+):#([0-9a-f]{6});/g)].map(([,k,h])=>[k,Y(h)]));
+  for(const f of ['ink','mid','dim','up','down','blue'])for(const b of ['blank','pick','tool','rail']){
+   const [lo,hi]=[colors[f],colors[b]].sort((a,b)=>a-b);
+   assert.ok((hi+.05)/(lo+.05)>=4.5,[theme,f,b].join(' '));
+  }
  }
 });
