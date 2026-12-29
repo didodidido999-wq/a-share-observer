@@ -835,7 +835,7 @@ function indexTransform(html,rel,sess,values,manifest,c) {
  return html.replace('<!--MD_SESSION-->',()=>scripts)
    .replace('</button></div>\n</div></header>','</button><button class="border" type="button" onclick="window.MD_LOGOUT()" title="退出">退出</button></div>\n</div></header>');
 }
-const fastView='<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>MarketDesk · 大盘、日 K 与宏观 · R6</title><style>body{margin:0;background:#f6f8fb;font:15px system-ui;color:#33495f}#rSplash{text-align:center;padding:36vh 1em 1em}a{color:#285981}p{text-align:center}</style></head><body><div id="rSplash" role="status">核验收盘数据</div><p><a href="/api/md/view?full=1">完整页面</a></p><!--MD_SESSION--></body></html>';
+const fastView='<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>MarketDesk · 大盘、日 K 与宏观 · R6</title><style>body{margin:0;background:#fff;font:15px system-ui;color:#1c1c1e;text-align:center}#rSplash{padding:39vh 1em 0;font-weight:550;font-variant-numeric:tabular-nums}a{font-size:13px;color:#005fc8;text-decoration:none}a:hover{text-decoration:underline}@media(prefers-color-scheme:dark){body{background:#1c1d20;color:#f5f5f7}a{color:#7fbaff}}</style></head><body><div id="rSplash" role="status">核验收盘数据</div><p><a href="/api/md/view?full=1">完整页面</a></p><!--MD_SESSION--></body></html>';
 function fastCompatible(manifest){
  const entry=manifest?.['index.html'];
  return entry?.size>100000&&entry.size<=2300000&&/^[0-9a-f]{64}$/.test(entry.sha)&&
@@ -2667,7 +2667,280 @@ const macroTime=[
 ];
 
 ;
-const extraPatches=brief=>[watchEdits,stockLiveEdits,marketLiveEdits,moneyEdits,...(brief?[macroEdits,macroTime]:[]),polishEdits];
+
+// MarketDesk surface. CSS rides the authenticated adapter, never the data release.
+// Optional macro styles use the same inherited --ui-* values inside the shadow root.
+const deskSurface=String.raw`/* One palette for the quote rails, chart legends, watchlist and market tables. */
+html:root{
+ --font:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif;
+ --ui-ink:#1c1c1e;--ui-mid:#36383e;--ui-dim:#5c6069;--ui-blue:#005fc8;
+ --ui-up:#c4233b;--ui-down:#007254;--ui-blank:#fff;--ui-tool:#f5f5f7;
+ --ui-strip:#eceef1;--ui-line:#dedfe3;--ui-hair:#eceef0;--ui-pick:#e2efff;
+ --ui-mark:#0966d3;--ui-on:#fff;--ui-pill:0 1px 3px #13172421,0 0 0 .5px #1118270d;
+}
+html:root[data-theme=soft]{
+ --ui-blank:#f2f3f5;--ui-tool:#e6e8ec;--ui-strip:#dadde3;--ui-line:#c8ccd4;--ui-hair:#e0e2e7;
+ --ui-pick:#d5e5fa;--ui-ink:#16191c;--ui-dim:#494f58;--ui-blue:#004fa9;--ui-up:#b11d36;--ui-down:#006046
+}
+html:root[data-theme=dark]{
+ --ui-ink:#f5f5f7;--ui-mid:#d8dae0;--ui-dim:#b1b5bf;--ui-blue:#7fbaff;
+ --ui-up:#ff7e89;--ui-down:#57dcb2;--ui-blank:#1c1d20;--ui-tool:#232529;
+ --ui-strip:#303237;--ui-line:#3b3d42;--ui-hair:#2f3136;--ui-pick:#213958;
+ --ui-mark:#125dbb;--ui-on:#fff;--ui-pill:0 1px 3px #0004,0 0 0 .5px #fff2
+}
+html:root[data-theme],html:root{
+ --ink:var(--ui-ink);--mid:var(--ui-mid);--sub:var(--ui-dim);--line:var(--ui-line);
+ --bg:var(--ui-blank);--blue:var(--ui-blue);--sky:var(--ui-pick);--up:var(--ui-up);--down:var(--ui-down);
+ --work-title:var(--ink);--work-support:var(--ui-tool);--work-list:var(--ui-blank);
+ --work-selected:var(--ui-pick);--work-selected-ink:var(--ink);--desk-text:var(--mid);--desk-secondary:var(--sub);
+ --pal-bg-fff:var(--ui-blank);--pal-bg-ffffff:var(--ui-blank);--pal-bg-f8fafc:var(--ui-tool);
+ --pal-bg-f8f9fa:var(--ui-tool);--pal-bg-f4f6f8:var(--ui-tool);--pal-bg-eaf2fc:var(--ui-pick);
+ --pal-fg-182439:var(--ui-ink);--pal-fg-314156:var(--ui-mid);--pal-fg-54657c:var(--ui-dim);
+ --pal-fg-64748b:var(--ui-dim);--pal-fg-2166b9:var(--ui-blue);--pal-fg-2367bd:var(--ui-blue);
+ --pal-fg-c52b40:var(--ui-up);--pal-fg-007f68:var(--ui-down);
+ --pal-edge-dce2ea:var(--ui-line);--pal-edge-e5eaf0:var(--ui-hair);--pal-edge-f0f3f7:var(--ui-hair)
+}
+body,body :is(input,button,select,textarea){font-family:var(--font);font-variant-numeric:tabular-nums lining-nums}
+body :is(button,a,select,input,[tabindex]):focus-visible,#rdesk button:focus-visible{
+ outline:2px solid var(--ui-blue)!important;outline-offset:-2px
+}
+body :is(input,button,select){accent-color:var(--ui-mark)}
+body input::placeholder{color:var(--ui-dim);opacity:1}
+body :is(#list,.rscroll,.rmscroll,#rRight,.rphase,.rroles,#w5stocks,.w5main){
+ scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--ui-dim) 36%,transparent) transparent
+}
+body>header,body.big>header{background:var(--ui-blank);border-bottom-color:var(--ui-line)}
+body>header .mainhead{gap:8px}
+body>header #tabs{align-self:center;align-items:center;gap:2px;border:0;border-radius:11px;padding:3px;background:var(--ui-strip);height:38px}
+body>header #tabs button{
+ background:transparent;color:var(--ui-mid);border:0;border-radius:8px;
+ line-height:1.2;min-height:0;height:32px;font-weight:550;letter-spacing:0;gap:6px
+}
+body>header #tabs button svg{color:inherit;flex-shrink:0;stroke-width:1.8}
+body>header #tabs button:hover:not(.chosen){background:var(--ui-blank);color:var(--ui-ink)}
+body>header #tabs button.chosen{color:var(--ui-on);background:var(--ui-mark);font-weight:630;box-shadow:var(--ui-pill)}
+body>header #tabs button.chosen::after{display:none}
+body>header #tabs button.chosen:focus-visible{outline-color:#fff!important}
+body>header #tabs button em{
+ display:inline-flex;align-items:center;justify-content:center;width:auto;min-width:18px;height:18px;
+ padding:0 5px;margin:0;line-height:1;border-radius:12px;color:inherit;background:#85899724;font-weight:600;font-size:11px
+}
+body>header #tabs .chosen em{background:#ffffff0f}
+body>header .headtools :is(.border,#themeSelect){background:var(--ui-tool);color:var(--ui-mid);border:1px solid transparent;border-radius:8px;height:30px}
+body>header .headtools :is(.border,#themeSelect):hover{background:var(--ui-strip);color:var(--ui-ink)}
+body>header .headtools .datetag,body>header .headtools .demo{color:var(--sub)}
+body>header #asof{color:var(--mid);font-weight:550;white-space:nowrap}
+body>header .headtools [title="退出"]{font-size:12px;white-space:nowrap;line-height:1;background:transparent;color:var(--sub)}
+@media(min-width:791px) and (max-width:1060px){
+ body>header #tabs button{padding-inline:10px}body>header .headtools .demo{display:none}
+}
+/* Keep information on one plane. Strong fill belongs to primary navigation only. */
+html body #rdesk{--paper:var(--ui-blank);--sheet:var(--ui-tool);--active:var(--ui-pick);--hair:var(--ui-hair)}
+#rdesk .rtoolbar{border-bottom:1px solid var(--ui-hair)}
+#rdesk .switcher :is(button,select),#rdesk .rtoolbar button,#rdesk .r3origin{border-radius:7px}
+#rdesk .switcher #rDate{color:var(--ink);font-weight:650}
+#rdesk .rtoolbar [data-rd=play]{border-color:transparent}
+#rdesk .rmetrics .rmetric{border-color:var(--ui-hair)}
+#rdesk .rmetric small:first-child{font-weight:550;letter-spacing:.01em}
+#rdesk .rmetric strong{font-weight:670;letter-spacing:-.025em}
+#rdesk .rbar{border-radius:4px}
+#rdesk .rline{border:0;border-radius:8px;background:var(--ui-tool)}
+#rdesk .rseg,#collection .collectionTabs{background:var(--ui-strip);border-radius:8px;padding:2px;gap:2px;border:none}
+#rdesk :is(.rviews,.rseg,.rtools,.rphase,.rroles,.rtabs,.rchartHead) button,#collection .collectionTabs button{border-radius:6px}
+#rdesk .rseg button.sel,#collection .collectionTabs button[aria-pressed=true]{background:var(--ui-blank);box-shadow:var(--ui-pill);color:var(--ink);font-weight:650}
+#rdesk .rseg button:not(.sel),#collection .collectionTabs button[aria-pressed=false]{color:var(--mid)}
+#rdesk :is(.rviews,.rtabs,.rphase,.rroles,.rchartHead) button.sel{color:var(--blue);background:var(--ui-pick);font-weight:600}
+#rdesk #rRight .rrhead{color:var(--ink)}
+#rdesk #rRight .rheadnote{color:var(--sub)}
+#rdesk #rRight .tabs5 button.sel{color:var(--ink);border-color:var(--blue)}
+#rdesk #rRight .rAxis{color:var(--sub)}
+#rdesk .rtable :is(th,td){border-color:var(--ui-hair)}
+#rdesk .rtable th{background:var(--ui-tool);font-weight:550}
+#rdesk .rtable th:not([aria-sort=none]) :is(button,i){color:var(--blue);font-weight:650}
+#rdesk .rtable:not(.rcycle) tbody tr:nth-child(even):not(:hover,.rcurr){
+ --rowbg:color-mix(in srgb,var(--ui-tool) 46%,var(--ui-blank))
+}
+#rdesk .rtable tbody tr.rcurr,#rdesk .rtable tbody tr.rcurr:hover{--rowbg:var(--active)}
+#rdesk .rtable tbody tr.rcurr td button[data-rd=select]{color:var(--ink);font-weight:670}
+#rdesk .rtable tbody tr.rcurr td:first-child{box-shadow:inset 3px 0 var(--blue)}
+#rdesk .rtable td :is([data-rd=stock],[data-rd=select]){color:var(--ink)}
+#rdesk .rtable td :is([data-rd=stock],[data-rd=select]):hover{color:var(--blue)}
+#rdesk .rq,#rail .railtools .search,#picker .baseHead :is(select,input),#rdesk .rghead select,#wgTools select{
+ border:1px solid transparent;border-radius:8px;background:var(--ui-tool);color:var(--mid)
+}
+#rail .railtools .search,#picker .baseHead :is(select,input){background:var(--ui-blank);border-color:var(--ui-line)}
+#rdesk .rq:focus-within,#rail .railtools .search:focus-within{outline:2px solid var(--blue);outline-offset:-2px}
+body #rdesk .rq input:focus-visible,body #rail .search input:focus-visible{outline:0!important}
+#rdesk .rtable :is(td,th) button:focus-visible{border-radius:3px}
+#rdesk .rmetric .rspark{opacity:.85}
+#rdesk #rGrid td[data-metric] b{font-size:inherit;font-weight:620}
+#rdesk #rGrid td[data-metric] .rtrack{width:82%;margin-left:auto;border-radius:1.5px;overflow:hidden}
+#rdesk .rkPop{border-radius:12px}
+#rdesk .rkPop button{border-radius:7px}
+@media(min-width:1060px) and (max-width:1279px){
+ #rdesk #rGrid .rtable.rdata :is(th,td):nth-child(2){width:14.5%}
+ #rdesk #rGrid .rtable.rdata :is(th,td):nth-child(3){width:52px}
+ #rdesk #rGrid .rtable.rdata th button{letter-spacing:-.2px}
+}
+@media(min-width:791px) and (max-width:1040px){
+ body.scan #rail #railcount,body.scan #rail #railcount b{font-size:11.5px}
+}
+@media(max-width:400px){
+ #rdesk .rghead{column-gap:3px}
+ #rdesk .rghead .rseg button{padding-inline:6px}
+ #rdesk .rghead .rq{min-width:58px}
+ #rdesk .rghead #scope5{max-width:82px}
+ #rdesk .rghead [data-rd=extra]{padding-inline:4px}
+ #rdesk .rphase button{font-size:12px}
+}
+
+#rdesk .r3origin:focus-within{box-shadow:0 0 0 2px var(--blue)}
+/* Day chart, saved lists, promotions and related sectors. */
+body :is(#picker,#rail,#detail,.compareCard,#w5table){border-color:var(--ui-line);border-radius:10px;box-shadow:none}
+body #rail .railsub,body #rail .railtools{background:var(--ui-tool)}
+body #rail #railcount,body #rail #order,body #rail .rowMacro,body #rail .stockid small,body #rail .stockid .code{color:var(--sub)}
+@media(max-width:790px){
+ body.scan #rail .stock{grid-template-columns:clamp(94px,25vw,120px) minmax(0,1fr) 65px}
+ body #detail .quoteLine #ohlc{line-height:1.42;word-spacing:-1px;text-wrap:pretty}
+ body #detail .quoteLine #ohlc b{white-space:nowrap}
+}
+body #rail .stockid b{color:var(--ink);font-weight:580}
+body #rail .stock{border-color:var(--ui-hair)}
+body #rail .stock:not(.focus):hover{background:var(--ui-tool)}
+body #rail .stock.focus{background:var(--ui-pick);box-shadow:inset 3px 0 var(--blue)}
+body #rail .stock.focus .stockid b{color:var(--ink);font-weight:680}
+body.scan #rail .railsub{gap:4px;padding-inline:9px}
+body.scan #rail #railcount{font-size:12px;line-height:18px;white-space:nowrap}
+body.scan #rail #railcount b{font-size:12px;color:var(--ink)}
+body.scan #rail #order{font-size:12px;flex:1;max-width:125px;min-width:0;text-align:right}
+body #rail .quote{font-weight:620}
+body #rail .stock .quote b:not(.up,.down){color:var(--ink)}
+body #rail .quote small{font-weight:550}
+body #rail .wdActions button,#railfoot :is(button,select),#detail .nt button,#detail #mode button,#detail .chartActions button{border-radius:6px}
+body #detail .facts{background:var(--ui-tool);border-radius:8px}
+#detail .identity h1,#detail .lastprice b{letter-spacing:-.02em}
+#detail .facts .fact{border-color:var(--ui-line)}
+#detail .facts .fact small{color:var(--sub);font-weight:500}
+#detail .facts .fact b{color:var(--ink)}
+#detail .quoteLine #ohlc{color:var(--mid);max-width:100%;min-width:0;overflow-wrap:anywhere}
+body #detail #mode button.active,body #detail #indicatorToggle[aria-expanded=true]{background:var(--ui-pick);color:var(--blue)}
+body #collection .collectionTabs button{height:30px;padding:3px 12px;min-height:0;border:0;font-size:13px;line-height:1.3}
+body #collection .collectionTabs button:after{display:none}
+body #collection .collectionTabs button b{color:var(--sub);font-size:12px}
+body #collection .collectionTabs button[aria-pressed=true] b{color:var(--blue)}
+#collection #wgTools :is(button,select),#collection .watchFilter button,#compare .compareTools button,#w5table :is(select,button){border-radius:7px}
+#collection #wgTools select{background:var(--ui-tool);border-color:var(--ui-line)}
+body #w5table .w5side,body #w5table #w5mainhead,body #w5table #w5sidehead{background:var(--ui-tool)}
+@media(max-width:790px){
+ body>header .mainhead{height:auto;min-height:44px;padding:3px 7px;gap:4px}
+ body>header #tabs{flex:0 1 auto;width:auto;min-width:0}
+ body>header #tabs button{padding-inline:8px;min-width:0;gap:3px;font-size:13px}
+ body>header .headtools{gap:4px}
+ body>header .headtools .border{padding-inline:6px}
+ body>header .headtools [data-do=io]{font-size:0;gap:0}
+ body>header .headtools #themeSelect{min-width:52px;padding-inline:3px}
+ body:not(.big) #detail .detailTop{flex-direction:column;align-items:stretch;gap:4px}
+ body #detail .detailTop .nt{position:static;inset:auto;display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;margin:0;width:100%}
+ body #detail .detailTop .nt button{min-height:30px;padding-inline:7px}
+ body #detail .detailTop .hero{flex-wrap:wrap;row-gap:3px}
+ body #detail .detailTop .lastprice{flex:0 0 auto}
+ body #detail .detailTop .nt button{min-width:32px}
+ body #detail .detailTop .stockMeta{display:flex;flex-wrap:wrap}
+ body:is(.scan,.watching):not(.big) #rail:not(:has(.empty)){height:clamp(228px,33dvh,328px);min-height:0;max-height:none}
+ body #collection .collectionTabs button{padding-inline:8px}
+ #rdesk .rmetrics{row-gap:5px}
+ #rdesk .rtoolbar{gap:3px 5px}
+}
+@media(max-width:620px){
+ body>header .mainhead,body.rdMode>header .mainhead{display:grid;grid-template-columns:minmax(0,1fr);gap:3px;padding:5px 7px 3px}
+ body>header .mainhead #tabs{width:100%;height:38px;justify-content:stretch;order:0}
+ body>header .mainhead #tabs button{flex:1 1 auto;padding:3px;gap:4px;font-size:13px}
+ body>header .mainhead #tabs button svg{display:inline-block;width:15px;height:15px}
+ body>header .mainhead .headtools{display:flex;align-items:center;justify-content:flex-end;gap:6px;margin:0;width:100%;min-height:30px}
+ body>header .mainhead .headtools .datetag{display:inline-flex;margin-right:auto;font-size:11px}
+ body>header .mainhead .headtools :is(button,#themeSelect){height:30px;min-height:30px}
+ body>header .mainhead .headtools button.only{min-width:28px}
+ body>header .mainhead .headtools [title="退出"]{font-size:12px;padding:0 3px}
+ body #detail .detailTop .nt{justify-content:space-between}
+ #rdesk .rmetric>div{height:22px}
+ #rdesk .rmetrics .rmetric{padding-inline:4px}
+ #rdesk .rmetrics .rmetric:nth-child(3n+1){border-left:none}
+ #rdesk .rmetrics .rmetric small{height:16px}
+ #rdesk .rphase button{padding-inline:4px}
+ #rdesk .rtoolbar .switcher{flex:0 1 auto}
+ #rdesk .rtoolbar .switcher button[data-rd=move]{padding-inline:3px}
+ #rdesk .rtoolbar .switcher #rDate{font-size:14px}
+ #rdesk .rtoolbar .switcher button[data-rd=play]{padding-inline:6px;font-size:12px}
+ #rdesk .rtoolbar .mut:not(.rcounts){order:5}
+ #rdesk .rtoolbar .rtime{order:4}
+ #rdesk .rtoolbar .r4window{order:2}
+ #rdesk .rtoolbar [data-rd=legacy]{order:3}
+ #rdesk .rtoolbar [data-rd=expand]{margin-left:auto}
+ #rdesk .rtoolbar .rtime,#rdesk .rtoolbar .r4window{margin-right:auto}
+ #rdesk .rtoolbar .rtime,#rdesk .rtoolbar .mut{line-height:1.4}
+ #rdesk .rtoolbar :is([data-rd=legacy],[data-rd=expand]){padding-inline:4px;font-size:12px}
+ #rdesk .rghead,#rdesk .rphase{padding-bottom:3px}
+ #rdesk .rworkspace{scroll-margin-top:calc(var(--nav-h) + 4px)}
+ #rdesk .r3bread{justify-content:space-between}
+ #rdesk .rline{gap:4px}
+ #rdesk .rmetrics{row-gap:4px}
+ body #rdesk .rghead .rviews button{padding-inline:4px}
+ #rdesk .rviews{flex-wrap:nowrap;overflow-x:auto;min-width:0;max-width:100%;scrollbar-width:thin}
+ #rdesk .rviews button{flex:none}
+ body #collection .collectionTabs{max-width:100%}
+ body #collection .collectionTabs button{padding-inline:6px}
+}
+@media(max-width:359px){
+ body>header .mainhead #tabs button svg{display:none}
+ body>header .mainhead .headtools{gap:3px}
+ body #collection .collectionTabs button{padding-inline:4px}
+ #rdesk .rghead .rseg button{padding-inline:4px}
+ #rdesk .rghead .rfiller{display:none}
+ #rdesk .rmetrics .rmetric strong{font-size:14px}
+ #rdesk .rmetrics .rmetric small{font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{transition:none!important;animation-duration:.001ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}
+}
+@media(forced-colors:active){
+ #tabs button.chosen,#collection .collectionTabs button[aria-pressed=true],#rdesk button.sel,body #rail .stock.focus{outline:2px solid Highlight;outline-offset:-2px}
+}`;
+const macroSurface=String.raw`:host([data-theme]){
+ --ink:var(--ui-ink);--mid:var(--ui-mid);--soft:var(--ui-dim);--sky:var(--ui-pick);
+ --paper:var(--ui-blank);--line:var(--ui-line);--grid:var(--ui-hair);--s:var(--ui-tool);--hi:var(--ui-tool);
+ --blue:var(--ui-blue);--brand:var(--ui-blue);--up:var(--ui-up);--dn:var(--ui-down);--bg:var(--ui-tool);
+ font-family:var(--font);font-variant-numeric:tabular-nums lining-nums
+}
+:is(button,input,select,[tabindex],a):focus-visible{outline:2px solid var(--blue)!important;outline-offset:-2px}
+input::placeholder{color:var(--soft);opacity:1}
+button,.search,.replayer,.seg{border-radius:7px}
+.seg{background:var(--ui-strip)}
+.seg button.on{background:var(--paper);box-shadow:var(--ui-pill);color:var(--ink);font-weight:630}
+#watch .asset.sel{background:var(--sky);color:var(--ink);box-shadow:inset 3px 0 var(--blue)}
+#watch .asset .aTitle{color:var(--ink)}
+#watch .asset .acode{font-size:11px}
+#watch .asset.sel .aTitle{font-weight:680}
+#feed .entry{border-color:var(--grid)}
+.entry h3{line-height:1.47;letter-spacing:0}
+#feed .entry p{line-height:1.68}
+#quote .price{letter-spacing:-.025em}
+.scroll{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--soft) 36%,transparent) transparent}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}`;
+const mountSheet=(parent,id,css)=>"{const sheet=document.createElement('style');sheet.id='"+id+"';sheet.textContent="+JSON.stringify(css)+";"+parent+".append(sheet)}\n";
+const surfaceEdits=[
+ ["document.head.append(wdStyle)","document.head.append(wdStyle);\n"+mountSheet("document.head","md-desk-style",deskSurface)],
+ ['function canvasThemeColor(c,role="fg"){return chartThemes[activeTheme]?.[c]?.[role]||c}',
+  `const deskChartTones={
+    light:{'#cf3446':'#c4233b','#008d73':'#007254','#63758b':'#5c6069','#2467b5':'#005fc8','#e5eaf0':'#ebedf0'},
+    soft:{'#cf3446':'#b11d36','#008d73':'#006046','#63758b':'#494f58','#2467b5':'#004fa9','#e5eaf0':'#dfe2e7'},
+    dark:{'#cf3446':'#ff7e89','#008d73':'#57dcb2','#63758b':'#b1b5bf','#2467b5':'#7fbaff','#e5eaf0':'#303337'}
+  }
+  function canvasThemeColor(c,role="fg"){return deskChartTones[activeTheme]?.[c]||chartThemes[activeTheme]?.[c]?.[role]||c}`]
+];
+const macroSurfaceEdits=[
+ [" const api={\n  store:mdStore,marks:macroMarks",mountSheet("root","md-macro-style",macroSurface)+" const api={\n  store:mdStore,marks:macroMarks"]
+];
+const extraPatches=brief=>[watchEdits,stockLiveEdits,marketLiveEdits,moneyEdits,...(brief?[macroEdits,macroTime,macroSurfaceEdits]:[]),polishEdits,surfaceEdits];
 const viewAdapter=brief=>gzipSync(JSON.stringify({first:firstEdits,intra:intraEdits,nav:navEdits,brief:brief?briefEdits:null,more:extraPatches(brief)}),{level:9});
 const toolBytes=[viewAdapter(false),viewAdapter(true)];
 const [plainAdapter,fullAdapter]=toolBytes.map(b=>({size:b.length,sha:sha(b)}));

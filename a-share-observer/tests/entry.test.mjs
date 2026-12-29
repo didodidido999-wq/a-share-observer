@@ -916,3 +916,37 @@ test('both user editions request the latest quote only; no slot picker or archiv
   assert.match(bundle,/wgPick/);
  }
 });
+
+test('both desk editions mount scoped styles with no external assets or preference writes',async()=>{
+ const mod=source.replace(blobImport,mock)+'\nexport {extraPatches,renderNav,privateBootstrap,toolBytes}';
+ const {extraPatches,renderNav,privateBootstrap,toolBytes}=await import('data:text/javascript;base64,'+Buffer.from(mod).toString('base64'));
+ const fast=Function('return '+privateBootstrap.match(/const adapt=([\s\S]*?);\s+const source=adapt/)[1])();
+ for(const edition of [false,true]){
+  const groups=extraPatches(edition),sheets=[];
+  const mount={append(node){sheets.push(node)}};
+  const document={createElement(tag){assert.equal(tag,'style');return {}},head:mount};
+  const edits=groups.at(-1);
+  const body=edits.map(([needle])=>needle).join('\n');
+  const result=renderNav(body,edits,true);
+  assert.equal(fast(body,edits,true),result);
+  assert.notEqual(result,body);
+  const theme=Function('document','wdStyle','activeTheme','chartThemes',result+'\nreturn canvasThemeColor')(document,{},'dark',{});
+  assert.equal(theme('#63758b'),'#b1b5bf');
+  assert.equal(theme('#abc'),'#abc');
+  assert.equal(sheets.filter(n=>n.id==='md-desk-style').length,1);
+  if(edition){
+   const group=groups.find(g=>g.some(([,v])=>v.includes('md-macro-style')));
+   const [prefix]=group[0];
+   const snippet=renderNav(prefix,group,true);
+   assert.equal(fast(prefix,group,true),snippet);
+   Function('document','root',snippet.slice(0,snippet.indexOf(prefix)))(document,mount);
+   assert.equal(sheets.at(-1).id,'md-macro-style');
+  }else assert.ok(!JSON.stringify(groups).includes('md-macro-style'));
+  for(const n of sheets.filter(n=>n.id)){
+   assert.match(n.textContent,/prefers-reduced-motion/);
+   assert.match(n.textContent,/focus-visible/);
+   assert.doesNotMatch(n.textContent,/@import|url\s*\(|<\/script/i);
+  }
+  assert.ok(toolBytes[Number(edition)].length<56*1024);
+ }
+});
