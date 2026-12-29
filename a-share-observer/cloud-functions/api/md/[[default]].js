@@ -505,8 +505,6 @@ const navEdits=[
   "function cancel(){stopK();clock++;"],
  ["return {begin,raw,loaded,short,requireSeries,history,scan,recent,days,bind,loading,wait,cancel,",
   "return {begin,raw,loaded,short,requireSeries,history,scan,recent,days,bind,loading,wait,cancel,followK,overK,stopK,"],
- ["let d=q.a.slice(-30),max=",
-  "let d=q._last.slice(-30),max="],
  ["function detail(fresh){",
   String.raw`let kTiming=null
 if(inBrowser){
@@ -737,7 +735,7 @@ const privateBootstrap=String.raw`// Private view only. The browser receives thi
  }
  return next;
 };
-        const source=adapt(adapt(edition?edition(scripts[0].textContent,patch.brief):scripts[0].textContent,patch.intra),patch.nav);
+        const source=adapt(adapt(adapt(edition?edition(scripts[0].textContent,patch.brief):scripts[0].textContent,patch.first),patch.intra),patch.nav);
         scripts[0].remove();
         const head=Array.from(doc.head.childNodes,n=>document.importNode(n,true));
         const body=Array.from(doc.body.childNodes,n=>document.importNode(n,true));
@@ -790,6 +788,23 @@ const privateBootstrap=String.raw`// Private view only. The browser receives thi
 
 // Only strip indentation and full-line comments from this static, template-free bootstrap.
 const compactBootstrap=privateBootstrap.replace(/^[ \t]*\/\/[^\n]*/gm,'').replace(/^[ \t]+/gm,'');
+// Pack only the trusted, constant bootstrap. Keep session data in the original
+// per-view script, separate from program bytes. No additional network request.
+const bootCode=brief=>gzipSync('"use strict";'+compactBootstrap+'(document.currentScript.settings,'+(brief?applyBrief:'null')+');',{level:9}).toString('base64');
+const fastBoot=[bootCode(false),bootCode(true)];
+function launchDesk(settings,encoded){
+ document.currentScript?.remove();
+ (async()=>{
+  try{
+   const bytes=Uint8Array.from(atob(encoded),c=>c.charCodeAt(0));
+   const text=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+   const tag=document.createElement('script');
+   tag.settings=settings;tag.textContent=text;
+   document.head.append(tag);tag.remove();delete tag.settings
+  }catch{location.replace('/api/md/view?full=1')}
+ })()
+}
+
 function indexTransform(html,rel,sess,values,manifest,c) {
  if(typeof html!=='string'||!html.includes('<!--MD_SESSION-->'))throw Error('bad view');
  const files={};
@@ -804,11 +819,13 @@ function indexTransform(html,rel,sess,values,manifest,c) {
  const key=mac(c.secret,'desk-cache/key/v1/'+sess.uid+'/'+sess.ver+'/'+rel);
  const template=html===fastView?{sha:manifest['index.html'].sha,size:manifest['index.html'].size}:null;
  const cfg=safe({release:rel,scope,key,files,template,adapter:template?(canRead?fullAdapter:plainAdapter):null});
- const bootstrap='<script>'+compactBootstrap+'('+cfg+','+(canRead&&template?applyBrief:'null')+');document.currentScript?.remove();</script>';
+ const bootstrap=template?
+   '<script>('+launchDesk.toString()+')('+cfg+',"'+fastBoot[+canRead]+'");</script>':
+   '<script>'+compactBootstrap+'('+cfg+',null);document.currentScript?.remove();</script>';
  const meta=canRead?'<script>window.MD_MACRO_META='+safe(manifest[MACRO].access.meta)+';</script>':'';
  const scripts=storageScript(rel,sess,values)+meta+bootstrap;
  if(canRead&&!template)html=renderBrief(html,briefEdits);
- if(!template)html=renderNav(renderNav(html,intraEdits),navEdits);
+ if(!template)html=renderNav(renderNav(renderNav(html,firstEdits),intraEdits),navEdits);
  return html.replace('<!--MD_SESSION-->',()=>scripts)
    .replace('</button></div>\n</div></header>','</button><button class="border" type="button" onclick="window.MD_LOGOUT()" title="退出">退出</button></div>\n</div></header>');
 }
@@ -1428,7 +1445,7 @@ const {D,S}=window.SNAPSHOT,day=last(D),by=`],
  ["['pos','带内位置']","['pos',intr()?'盘中位置':'带内位置']"],
  ["['成交额',q.live?q.amtNow.toFixed(2):'—',q.live?'亿':'']","[mdFeed.data?'盘中成交额':'成交额',mdFeed.data?mdFeed.show(q.k)?.amt?.toFixed(2):q.live?q.amtNow.toFixed(2):'—',mdFeed.data?mdFeed.show(q.k)?.amt!=null?'亿':'':q.live?'亿':'']"],
  ["function render(keep=true,scroll=false){","function refreshQuoteView(){\n const q=current,h=q?.inspect&&q.shown,opened=$('modal').open&&activeModal\n render(true)\n if(q&&q===current&&h&&h.r&&$('plot')&&h.t.n===q.i){\n  focusHit(q,hitList(q).find(m=>m.r===h.r&&m.t.n===h.t.n)||mdFeed.hit(q,h.r))\n  ribbon(q);cardFoot(q);draw()\n }\n if(opened==='points'||opened==='why'){\n  if(!current||current!==q)closePop()\n  else if(opened==='points')pointDialog(q)\n  else why(q)\n }\n if(opened==='matrix')$('modalBody').innerHTML=matrixHTML()\n}\nfunction render(keep=true,scroll=false){"],
- ["let d=q.a.slice(-30),max=Math.max(...d.map(r=>r[3])),min=Math.min(...d.map(r=>r[4]))", "let t=mdFeed.provisional(q),d=t?q.a.slice(-29).concat([t.row]):q.a.slice(-30),max=Math.max(...d.map(r=>r[3])),min=Math.min(...d.map(r=>r[4]))"],
+ ["let d=q.a.slice(-30),max=Math.max(...d.map(r=>r[3])),min=Math.min(...d.map(r=>r[4]))", "let t=mdFeed.provisional(q),d=t?q._last.slice(-29).concat([t.row]):q._last.slice(-30),max=Math.max(...d.map(r=>r[3])),min=Math.min(...d.map(r=>r[4]))"],
  ["let slice=a.slice(start,end+1),ma=Math.max(...slice.map(r=>r[3])),mi=Math.min(...slice.map(r=>r[4])),vol=Math.max(1,...slice.map(r=>r[5]))", "const t=!replay&&end===q.i&&a[end]?mdFeed.provisional(q):null\n if(!replay){if(t)plot.dataset.mdProvisional=t.date;else delete plot.dataset.mdProvisional}\n if(!mini&&!replay&&!t){const el=$('ohlc');if(el)el.removeAttribute('title')}\n let slice=a.slice(start,end+1);if(t)slice.push(t.row)\n let ma=Math.max(...slice.map(r=>r[3])),mi=Math.min(...slice.map(r=>r[4])),vol=Math.max(1,...slice.map(r=>r[5]))"],
  ["let slots=end-start+1+(mini?0:blankSlots),dx=", "let slots=end-start+1+(mini?(t?1:0):Math.max(blankSlots,t?1:0)),dx="],
  ["ln(x,T,x,vb,grid,.85);ink(mini?dates(q,i).slice(5):dates(q,i),j===xt&&!(!mini&&blankSlots)?R:x,H-10,muted,mini?11:12,j===xt&&!(!mini&&blankSlots)?'right':j===0?'left':'center')", "ln(x,T,x,vb,grid,.85);if(!t||j!==xt)ink(mini?dates(q,i).slice(5):dates(q,i),j===xt&&!(!mini&&blankSlots)?R:x,H-10,muted,mini?11:12,j===xt&&!(!mini&&blankSlots)?'right':j===0?'left':'center')"],
@@ -1446,8 +1463,449 @@ const {D,S}=window.SNAPSHOT,day=last(D),by=`],
  ["cardQuote(row,q.i)\n  canvas.onpointermove","cardQuote(row,q.i,true)\n  canvas.onpointermove"],
  ["syncCards(x>=fr.L&&x<=fr.R?q.a[fr.nearest(x)][0]:null)","syncCards(x>=fr.L&&x<=fr.R?(mdFeed.provisional(q)&&x>fr.X(q.i)+fr.dx/2?-1:q.a[fr.nearest(x)][0]):null)"]
 ];
+
+// First main band recovery. Input is a sealed R6 close. Never consume the intraday row.
+// Keep the original structure authoritative, including unbroken and expired bands.
+function needsFirst(q){
+ return q.live && q.why && !q.b?.length && !q.w?.length && q.nbar>=16 &&
+   ((q.o!=null&&q.why==='首带待确认')||(q.o==null&&q.why==='未见独立下跌'&&q.nbar>=39));
+}
+function bandAssert(x){if(!x)throw Error('invalid close for first band')}
+function readBars(raw,q,D){
+ const buf=Buffer.from(raw,'base64'),a=[];
+ let pos=0,d=0,c=0;
+ function val(){
+  let n=0,f=1;
+  for(let j=0;j<8&&pos<buf.length;j++){
+   const b=buf[pos++];n+=(b&127)*f;f*=128;
+   if(!(b&128)){bandAssert(Number.isSafeInteger(n));return n%2?-(n+1)/2:n/2}
+  }
+  throw Error('bad close stream')
+ }
+ while(pos<buf.length){
+  const prev=d;d+=val()+1;const o=c+val();c=o+val();
+  const h=Math.max(o,c)+val(),l=Math.min(o,c)-val(),v=val();
+  bandAssert((!a.length||d>prev)&&D[d]&&l>0&&l<=Math.min(o,c)&&h>=Math.max(o,c)&&v>=0);
+  a.push([d,o,c,h,l,v]);
+ }
+ bandAssert(a.length===q.nbar&&c===q.z&&D[d]===q.last&&q.last===D.at(-1));
+ return a
+}
+function firstStructure(a,origin){
+ const c=a.map(r=>r[2]),h=a.map(r=>r[3]),l=a.map(r=>r[4]),n=c.length-1;
+ const tr=a.map((r,j)=>{let p=j?c[j-1]:r[1];return (Math.max(r[3],p)-Math.min(r[4],p))/p});
+ const v=[.02],eps=1e-9;
+ function vol(i){
+  if(v[i]!=null)return v[i];
+  const x=tr.slice(Math.max(0,i-20),i).sort((x,y)=>x-y);
+  return v[i]=Math.max(.002,(x[(x.length-1)>>1]+x[x.length>>1])/2)
+ }
+ function extreme(values,i,end,high=false){
+  let p=i;for(;i<=end;i++)if(high?values[i]>values[p]:values[i]<values[p])p=i;
+  return p
+ }
+ function expired(floor,start){
+  let below=0;
+  for(let t=start;t<=n;t++){below=c[t]<floor?below+1:0;if(below===21)return t}
+  return null
+ }
+ function major(i,start){
+  const p=extreme(c,start,i-1,true);let m=p,records=0,worst=0;
+  for(let j=p+1;j<=i;j++){
+   worst=Math.max(worst,c[j-1]-c[j]);if(c[j]<c[m]){m=j;records++}
+  }
+  const fall=c[p]-c[m];
+  return fall>0&&records>=3&&worst/fall<=.8&&fall/(c[p]*vol(Math.max(1,p)))>=3.8
+ }
+ function bounce(i){
+  let m=i;
+  for(let j=i+1;j<=n&&l[j]>=l[i];j++){
+   if(c[j]<c[m])m=j;
+   if(c[j]-c[m]>=2.4*vol(m)*c[m]-eps)return j
+  }
+  return null
+ }
+ function split(i,local){
+  let p=i+1,unit=vol(i)*l[i],top=-Infinity,atPeak=-Infinity;
+  for(let j=i+1;j<=n&&l[j]>=l[i];j++){
+   top=Math.max(top,c[j]);
+   if(j===i+1||h[j]>h[p]){p=j;atPeak=top}
+   if(h[p]-l[i]<1.25*unit||h[p]<=h[i]&&(local?c[p]:atPeak)<=c[i])continue;
+   if(j===p){
+    if(j>i+1&&h[j]-Math.max(c[j],a[j][1])>=.45*unit&&c[j]<=c[j-1])return [p,j]
+   }else if(c[p]-c[j]>.12*unit||h[p]-h[j]>.25*unit||((local||p>i+1)&&c[p]<c[p-1])||j-p>=2)return [p,j]
+  }
+  return []
+ }
+ function band(i,local=false,since=0){
+  const j=bounce(i);if(j==null)return null;
+  const [p,t]=split(i,local);if(p==null)return null;
+  const m=Math.max(j,t,since);
+  return [l[i],h[p],m,p,expired(l[i],m),0,i,p]
+ }
+ // Thresholds and tie handling mirror structure.py, in integer thousandths.
+ function decline(start,dr=3.8,up=2.4,wave=true){
+  let p=start,m=p,records=0,worst=0,hit=false;
+  for(let j=p+1;j<=n;j++){
+   if(!hit&&c[j]>=c[p]){p=m=j;records=worst=0;continue}
+   if(c[j]<c[m]){m=j;records++}
+   worst=Math.max(worst,c[j-1]-c[j]);
+   const fall=c[p]-c[m],valid=records>=3&&worst<=.8*fall+eps;
+   if(!hit&&fall>=dr*c[p]*vol(p)-eps&&(valid||!wave))hit=true;
+   if(hit&&c[j]-c[m]>=up*c[m]*vol(m)-eps)return [p,extreme(l,p+1,j),j,wave||valid]
+  }
+  return hit?[p,extreme(l,p+1,n),null,false]:[]
+ }
+ function crossing(b,primary=false){
+  if(!b)return null;
+  for(let j=primary?b[2]:b[3]+1;j<(b[4]??n);j++)if(Math.min(c[j],c[j+1])>b[1])return j;
+  return null
+ }
+ let o=origin,root;
+ if(o==null){
+  // Ignore the first 20 IPO bars only if the original engine found no origin.
+  for(let i=n-1;i>=23;i--){
+   const start=Math.max(20,i-120);
+   if(l[i+1]<l[i]||l[i]>=l[extreme(l,start,i-1)]||!major(i,start)||expired(l[i],i)!=null)continue;
+   root=band(i);if(root){o=i;break}
+  }
+ }else{
+  if(expired(l[o],o)!=null)return null;
+  for(let t=o;t<n;){
+   const [,i,j,ok]=decline(t);
+   if(j==null)break;
+   t=j;if(ok&&(root=band(i,false,j)))break;
+  }
+ }
+ if(!root||root[4]!=null)return null;
+ function levels(dr,up){
+  const rows=[root];
+  for(let t=bounce(root[6]);t<n;){
+   const [high,i,j,valid]=decline(t,dr,up,false);
+   if(j==null)break;
+   t=j;if(!valid)continue;
+   const [p,conf]=split(i,false);if(p==null)continue;
+   const prev=rows.at(-1),base=prev[1],lock=Math.max(j,conf);
+   if(h[p]<=base||c[extreme(c,i,p,true)]<=base||c[high]<=base)continue;
+   const ref=prev[4]!=null&&prev[4]<high?prev[4]:prev[3];
+   let above=false;
+   for(let k=ref+2;k<=high;k++)if(Math.min(c[k-1],c[k])>base){above=true;break}
+   if(!above)continue;
+   if(l[i]>base)rows.push([base,l[i],lock,i,expired(base,lock),1,i,p]);
+   const low=Math.max(l[i],base);rows.push([low,h[p],lock,p,expired(low,lock),0,i,p])
+  }
+  return rows
+ }
+ function next(z,b){
+  let [p,i,j]=decline(Math.max(z,b[2]));
+  if(i==null)return [];
+  while(j!=null){
+   const part=band(i,true),u=crossing(part),until=u==null?n:Math.max(u+1,part[2]);
+   let t=j+1;while(t<=until&&l[t]>=l[i])t++;
+   if(t>until)return [i,j,null,part];
+   i=t;j=null;let m=t;
+   for(let k=t;k<=n;k++){
+    if(l[k]<l[i])i=k;if(c[k]<c[m])m=k;
+    if(c[k]-c[m]>=2.4*c[m]*vol(m)){j=k;break}
+   }
+  }
+  return [null,null,[p,i]]
+ }
+ const b=levels(3.8,2.4),f=levels(2.4,1.8),w=[];
+ let i=root[6],lock=root[2],part=root,p=null;
+ for(;;){
+  const z=crossing(part,!w.length),[k,t,pending,local]=z==null?[]:next(z,part);
+  const end=k==null?n:k-1;
+  bandAssert(i<=end&&(z==null||z<=end));
+  w.push([i,lock,z,end,w.at(-1)?.[5]??null,extreme(h,i,end,true),w.length?part:null]);
+  if(k==null){p=pending??null;break}
+  i=k;lock=t;part=local
+ }
+ const same=f.length===b.length&&b.every((r,i)=>[0,1,3,6,7].every(k=>r[k]===f[i][k]));
+ return {o,b,f:same?[]:f,w,p}
+}
+
+const firstBand=(()=>{
+function hiIx(a,s,e,g=3){let k=s;for(let i=s+1;i<=e;i++)if(a[i][g]>=a[k][g])k=i;return k}
+function atr(a,i){
+ let vals=[]
+ for(let k=Math.max(1,i-20);k<i;k++){let b=a[k],p=a[k-1][2];vals.push((Math.max(p,b[3])-Math.min(p,b[4]))/p)}
+ vals.sort((a,b)=>a-b);let n=vals.length;return Math.max(.002,n?(vals[(n-1)>>1]+vals[n>>1])/2:.02)
+}
+function evts(a,b,n=a.length-1,retro=false){
+ let E=[],end=Math.min(b[4]??n,n),m=retro?b[3]+1:b[2]
+ for(let s of [1,-1]){
+  let edge=b[s>0?1:0],i=m
+  while(i<=end){
+   if((a[i][2]-edge)*s<=0){i++;continue}
+   let j=i+1,lo=a[i][2],low=i,turns=0,ok=null,tr=s<0?atr(a,i)*edge:0
+   while(j<=end&&(a[j][2]-edge)*s>0){
+    if(a[j][4]<a[low][4])low=j
+    if(a[j][2]<lo){turns++;lo=a[j][2]}
+    if(ok==null&&(s>0||(edge-lo>=1.5*tr&&a[i][2]-lo>=.6*tr&&(turns>=2||a[i][2]-lo>=tr))))ok=j
+    j++
+   }
+   E.push({s,i,ok,low,edge,back:j<=end?j:null,bars:j-i,kind:ok!=null?(s>0?'U':'D'):j<=end?(s>0?'u':'d'):'P'});i=j+1
+  }
+ }
+ return E.sort((x,y)=>x.i-y.i)
+}
+function bandChoice(q,a){
+ let n=a.length-1,c=a[n][2],f=0,best=1e9
+ for(let j=0;j<q.b.length;j++){
+  let b=q.b[j], [l,u,m]=b
+  if(b[4]!=null||m>n)continue
+  let d=Math.max(l-c,0,c-u)/c
+  let prior=!!evts(a,b).find(e=>e.kind==='U')
+  // avoid choosing a new incidental layer over an established support at the same price
+  let near=d+(prior?0:.023)+(b[5]?.011:0)+(u-l<c*.018?.015:0)
+  if(near<best){best=near;f=j}
+ }
+ return f
+}
+function run(a,b,n=a.length-1){
+ let [l,u,m]=b,e=Math.min(b[4]??n,n),top=0,suffix=0
+ for(let i=m;i<=e;i++)if(5*(a[i][2]-l)>=4*(u-l)){top++;suffix++}else suffix=0
+ return {l,u,m,e,top,suffix,peak:hiIx(a,Math.max(m,e-29),e,2),downs:evts(a,b).filter(f=>f.s===-1)}
+}
+const diffP=(v,u)=>u&&v!=null?100*(v-u)/u:null
+function heights(q,a,g,r){
+ const [i,lock,z,e,ph,h,b]=g,edge=(r===0?q.b[0]:b)?.[1]
+ let stats={edge,now:diffP(a[e][2],a[i][4]),max:diffP(a[h][3],a[i][4]),peak:null,run:null,two:null}
+ if(z==null||!edge)return stats
+ let pk=z,stop=null,tracked=null,lo=null
+ for(let j=z+1;j<=e;j++){
+  if(a[j][3]>a[pk][3])pk=j
+  if(tracked!=null&&a[j][2]<a[tracked][2]){stop=j;break}
+  if(a[j][2]<a[j-1][2])lo=j
+  else if(a[j][2]>a[j-1][2]&&lo!=null){tracked=lo;lo=null}
+ }
+ let mx=hiIx(a,z,e),two=a[z][2]>=a[z+1][2]?z:z+1
+ return {...stats,pk,stop,mx,tp:two,run:diffP(a[pk][3],edge),peak:diffP(a[mx][3],edge),two:diffP(a[two][2],edge)}
+}
+
+// Rebuild the same sparse R6 summaries as the main close pipeline.
+// Only dependent fields are returned. No names, OHLC history, raw feed or preferences.
+function firstPatch(q,D,raw){
+ if(!needsFirst(q))return null;
+ const a=readBars(raw,q,D),n=a.length-1,x=firstStructure(a,q.o);
+ if(!x)return null;
+ const {o,b,w,f}=x,age=n-o+1,od=D[a[o][0]];
+ const [yr,mo,da]=D.at(-1).split('-').map(Number);
+ const cutoff=new Date(Date.UTC(yr-1,mo-1,Math.min(da,new Date(Date.UTC(yr-1,mo,0)).getUTCDate()))).toISOString().slice(0,10);
+ const why=age<16?'起点不足 16 根':od<cutoff?'起点超过一年':w[0][2]==null?'首次突破待确认':'';
+ const fi=bandChoice(x,a),top=run(a,b[fi]);
+ const v={age,w:w.length,days:n-w.at(-1)[0]+1,fi,str:top.top,streak:top.suffix};
+ const data=w.map((u,j)=>heights(x,a,u,j));
+ const z=q.z,dirs=[];
+ for(const band of b){
+  if(band[4]!=null||band[2]>=n)continue;
+  const [l,h,m]=band,box=h-l,week=a.slice(Math.max(m,n-9));
+  if(week.filter(t=>t[2]>=h-.2*box&&t[2]<=h+.2*box).length>=3&&z>=h-.45*box&&z<=h+.5*box)dirs.push(0);
+  if(week.some(t=>t[4]<=l+.15*box)&&z<=l+.65*box&&z>=l*.86)dirs.push(1);
+  if(evts(a,band).some(e=>e.kind==='U'&&e.ok<n)&&(z<=h*1.06&&z>=h*.94||a[n][4]<=h&&a[n][3]>=h)&&a[hiIx(a,Math.max(m,n-20),n-1,2)][2]>z)dirs.push(2);
+ }
+ const stair=q.st.at(-1)?.[0];
+ if(stair?.length>=2&&n-stair.at(-1)[2]<=60)dirs.push(3);
+ const points=new Map(),anchors=[];
+ function add(p){
+  if(p[4]==null||p[4]<1||p[4]>n||p[1]<0||p[1]>n||p[0]<=0)return;
+  const id=p.slice(0,4).join('_');if(!points.has(id))points.set(id,p)
+ }
+ function edges(row,j,dn,up){
+  for(let s=0;s<2;s++)add([row[s],row[2],s?up:dn,j,row[2]])
+ }
+ b.forEach((t,j)=>edges(t,j+1,'l','u'));
+ f.forEach((t,j)=>edges(t,j+1,'g','f'));
+ function price(y){anchors.push(y);return y}
+ w.forEach(([i,m,,,ph,,local],j)=>{
+  add([price(a[i][4]),i,'o',j+1,m]);
+  if(ph!=null)add([price(a[ph][3]),ph,'p',j,m]);
+  if(local)edges(local,j+1,'b','v')
+ });
+ for(const p of q.pts)if(p[1]>=o)add(p);
+ q.alt.forEach((i,j)=>add([price(a[i][4]),i,'a',j+1,Math.max(i+1,o)]));
+ const used=new Set();
+ for(const [legs] of q.st.slice().reverse())legs.forEach(([h,l,m],j)=>{
+  const key=h+'_'+l;if(used.has(key))return;used.add(key);
+  add([price(a[h][2]),h,'s',j+1,m]);add([price(a[l][2]),l,'r',j+1,m])
+ });
+ const bytes=[1];
+ for(const p of points.values()){
+  const [u,i,type,num,start]=p,ago=Math.max(start,n-20),events=[];
+  // A recovered B1 can be above its edge on the first day that edge is known.
+  const primary=type==='u'&&num===1;
+  function note(j,event){if(j>=ago)events.push(6*(j-ago)+event)}
+  for(const {s,i,ok,back} of evts(a,[u,u,start,0,null])){
+   if(i===start&&(a[i-1][2]-u)*s>0&&!(primary&&s>0))continue;
+   if(ok!=null)note(ok,s>0?0:2);
+   else if(back!=null)note(back,s>0?1:3);
+   if(s>0)note(i,4);
+   else for(let t=Math.max(ago,i);t<(ok??back??n+1);t++)note(t,5)
+  }
+  let above=0,below=0,ever=false;
+  for(let t=start;t<ago;t++)if(a[t][2]>=u){above++;below=0;ever=true}else{below++;above=0}
+  let value=above?2*above:ever?2*below-1:0;
+  while(value>127){bytes.push((value&127)|128);value>>>=7}
+  bandAssert(events.length<=255);bytes.push(value,events.length,...events)
+ }
+ return {...x,od,v,data,why,back:diffP(z,a[w.at(-1)[5]][3]),dirs:[...new Set(dirs)],anchors,events:Buffer.from(bytes).toString('base64')}
+}
+
+return {patch:firstPatch}
+})();
+
+// Read-through cache for existing on-demand releases. Keys are derived only from the
+// publisher's immutable close, independent of reader, intraday, macro and preferences.
+// A private build can inline exactly the same {version,src,rows} under scan.firstBand.
+const firstJobs=new Map();
+function firstId(m){
+ const names=Object.keys(m).filter(k=>/^(?:snap|k|scan)-\d+\.bin$/.test(k)).sort();
+ return sha(JSON.stringify(['first/1',m[MACRO]?.access?.meta?.r5||m['index.html'].sha,...names.map(k=>[k,m[k].size,m[k].sha])]))
+}
+async function firstBuild(s,rel,m){
+ async function file(k){
+  const item=m[k];
+  bandAssert(item&&fileOK(k)&&item.size<=2300000);
+  const bytes=Buffer.from(await readAsset(s,rel,k,item,'arrayBuffer'));
+  bandAssert(bytes.length===item.size&&sha(bytes)===item.sha);
+  return bytes
+ }
+ const html=(await file('index.html')).toString('utf8');
+ const match=/^ const cfg=(\{.*\}),included=window\.MD_EMBEDDED,/m.exec(html);
+ bandAssert(match);
+ const cfg=JSON.parse(match[1]);
+ bandAssert(cfg.schema===1&&digestOK(cfg.src)&&cfg.date.replaceAll('-','')===rel.slice(1,9)&&
+    (!m[MACRO]?.access?.meta?.r5||m[MACRO].access.meta.r5===cfg.src)&&
+    cfg.count>0&&cfg.count<=10000&&cfg.shardOf.length===cfg.count&&cfg.shards.length<=150);
+ async function bundle(names,re,limit){
+  bandAssert(names.length>0&&names.length<=8);
+  const parts=await Promise.all(names.map(k=>{
+   bandAssert(re.test(k)&&m[k]?.sha===cfg.files[k].sha);
+   return file(k)
+  }));
+  return unpackSnap(Buffer.concat(parts),limit)
+ }
+ const [{D,S},delta]=await Promise.all([bundle(cfg.snap,/^snap-\d\d\.bin$/,32000000),
+   cfg.kDelta?bundle(cfg.kDelta,/^k-\d{3}\.bin$/,32000000):null]);
+ bandAssert(S.length===cfg.count&&D.at(-1)===cfg.date&&(!delta||delta.schema===1&&delta.source===cfg.src&&delta.rows));
+ const blocks=new Map(),rows={};
+ let needed=0;
+ S.forEach((q,i)=>{
+  if(!needsFirst(q))return;
+  bandAssert(/^(sh6|sz0|sz3)\d{5}$/.test(q.k));
+  const k=cfg.shards[cfg.shardOf[i]];
+  if(!blocks.has(k))blocks.set(k,[]);
+  blocks.get(k).push(q);needed++
+ });
+ const queue=Array.from(blocks);
+ // Limit peak heap and reads. Only decompress shards with missing B1s, once per close.
+ async function worker(){
+  while(queue.length){
+   const [k,stocks]=queue.pop();
+   const raw=await bundle([k],/^k-\d{3}\.bin$/,12000000);
+   for(const q of stocks){
+    let bytes=raw[q.k]??'';
+    const x=delta?.rows[q.k];
+    if(x!==undefined){
+     bandAssert(Array.isArray(x)&&x.length===2&&Number.isInteger(x[0])&&x[0]>=0&&x[0]<=bytes.length&&typeof x[1]==='string');
+     bytes=bytes.slice(0,x[0])+x[1]
+    }
+    const v=firstBand.patch(q,D,bytes);
+    if(v)rows[q.k]=v;
+   }
+  }
+ }
+ await Promise.all(Array.from({length:Math.min(8,queue.length)},()=>worker()));
+ const result={version:1,src:cfg.src,rows:Object.fromEntries(Object.entries(rows).sort(([a],[b])=>a.localeCompare(b)))};
+ bandAssert(Object.keys(rows).length<=needed);
+ return gzipSync(JSON.stringify(result),{level:5})
+}
+async function firstLoad(s,rel,m,id){
+ // Bounded ring, no new daily retention or changes to daily-v1, manifests or current.
+ const day=Date.UTC(+rel.slice(1,5),+rel.slice(5,7)-1,+rel.slice(7,9))/86400000;
+ const slot='first-band-v1/'+(day%4),saved=await get(s,slot);
+ if(saved?.id===id&&typeof saved.body==='string'){
+  const b=Buffer.from(saved.body,'base64');
+  if(b.length>0&&sha(b)===saved.digest)return {b,cache:'hit'}
+ }
+ const active=async()=>{
+  const now=(await get(s,'current'))?.release;
+  if(now===rel)return true;
+  const manifest=relOK(now)&&await loadManifest(s,now);
+  return manifest&&fastCompatible(manifest)&&firstId(manifest)===id
+ };
+ if(!await active())return null;
+ const b=await firstBuild(s,rel,m);
+ bandAssert(b.length<1000000);
+ if(await active()){
+  const row={id,digest:sha(b),body:b.toString('base64')};
+  await s.setJSON(slot,row);
+  const check=await get(s,slot);
+  bandAssert(check?.id===id&&check.digest===row.digest&&check.body===row.body)
+ }
+ return {b,cache:'built'}
+}
+async function firstResponse(s,rel){
+ const m=await loadManifest(s,rel);
+ if(!fastCompatible(m))return resp({ok:false},404);
+ const id=firstId(m);
+ if(!firstJobs.has(id))firstJobs.set(id,firstLoad(s,rel,m,id).finally(()=>firstJobs.delete(id)));
+ const result=await firstJobs.get(id);
+ if(!result)return resp({ok:false},409);
+ const {b,cache}=result;
+ return resp(b,200,'application/octet-stream',{'Content-Length':String(b.length),'X-Content-SHA256':sha(b),'X-Band-Cache':cache})
+}
+
+// Install after the authenticated template has been checked and only on scan.
+const firstEdits=[
+ ["function scan(){\n   if(all)return null",String.raw`async function loadFirst(){
+   const c=new AbortController(),timer=setTimeout(()=>c.abort(),20000)
+   try{
+    const res=await fetch('/api/md/first-band/'+window.MD_RELEASE,{credentials:'same-origin',cache:'no-store',signal:c.signal})
+    required(res.ok)
+    const raw=await res.arrayBuffer()
+    required(raw.byteLength<=1000000&&Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',raw)),b=>b.toString(16).padStart(2,'0')).join('')===res.headers.get('X-Content-SHA256'))
+    return await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'))).json()
+   }finally{clearTimeout(timer)}
+ }
+ function scan(){
+   if(all)return null`],
+ ["const [s,x]=await Promise.all([unpack(cfg.snap),unpack(cfg.scan),recent()])",String.raw`const [s,x,extra]=await Promise.all([unpack(cfg.snap),unpack(cfg.scan),cfg.firstBand===1?null:loadFirst().catch(()=>null),recent()])
+    const overlay=extra||x.firstBand
+    if(overlay?.src===cfg.src&&overlay.version===1&&overlay.rows){
+    let count=0
+    for(const q of s.S){
+     const row=overlay.rows[q.k];if(!row)continue
+     const {back,dirs,anchors,events,...fields}=row
+     required(q.why&&!q.b.length&&!q.w.length&&q.live&&(q.o==null||q.o===row.o)&&row.b.length&&row.w.length&&row.b[0][6]===row.w[0][0]&&events&&x.scan[q.k])
+     Object.assign(q,fields,{recovered:true})
+     const base=x.scan[q.k]
+     base[1]=back;base[2]=dirs;base[6]=anchors;x.actions[q.k]=events;count++
+    }
+    required(count===Object.keys(overlay.rows).length)
+    }else{
+     const el=document.getElementById('stockTypes')
+     if(el)el.title='补带未加载，当前为原收盘结果。刷新重试。'
+     const msg=document.createElement('button')
+     msg.textContent='补带未加载 · 当前为原收盘结果，点此刷新'
+     msg.style.cssText='font-size:12px;color:#bf6e16;background:transparent;border:0;cursor:pointer'
+     msg.onclick=()=>location.reload()
+     document.getElementById('tabs').after(msg)
+    }`],
+ ["add([anchors[ix++],w[0],'o',j+1,w[1]])","add([anchors[ix++],w[0],q.recovered&&!j&&q.o!==w[0]?'y':'o',j+1,w[1]])"],
+ ["let cat=exactCats.find","const exactCats=getCats();let cat=exactCats.find"],
+ ["^[ulopasrfgvb]","^[ulopaysrfgvb]"],
+ ["const groupFor={u:'band'","const groupFor={y:'wave',u:'band'"],
+ ["const nameKey=(k,j)=>({u:","const nameKey=(k,j)=>({y:'B1 起点',u:"],
+ ["['波次','opa']","['波次','opay']"],
+ ["if(optsChart.alt)for(let i of q.alt||[])","if(q.recovered&&q.b[0][6]!==q.o&&q.b[0][2]<=end){const i=q.b[0][6];put(i,a[i][4],navy,'B1 起点  '+px(a[i][4])+'\\n'+dates(q,i),'ring',0,4.4)}\n if(optsChart.alt)for(let i of q.alt||[])"],
+ ["'<br>默认主带 B'+(q.v.fi+1)","(q.recovered?'<br>B1 起点 '+dates(q,q.b[0][6])+'　'+px(q.b[0][0])+' – '+px(q.b[0][1])+' 元':'')+'<br>默认主带 B'+(q.v.fi+1)"],
+ ["保留已回调个股。'","保留已回调个股。原起点未成带时，从后续独立下跌中补首个有效 B1，原起点继续计时。无起点时可自上市第 21 根起复核。补出的 B1 从成带日开始计两根收盘。局部带不单独入选。'"]
+];
+
 // Only constant presentation code is compressed. Session data is never part of this dictionary.
-const viewAdapter=brief=>gzipSync(JSON.stringify({intra:intraEdits,nav:navEdits,brief:brief?briefEdits:null}),{level:9}).toString('base64');
+const viewAdapter=brief=>gzipSync(JSON.stringify({first:firstEdits,intra:intraEdits,nav:navEdits,brief:brief?briefEdits:null}),{level:9}).toString('base64');
 const plainAdapter=viewAdapter(false),fullAdapter=viewAdapter(true);
 // Local writer queue. Cross-worker publishing still requires one external publisher.
 let writes=Promise.resolve();
@@ -1606,6 +2064,7 @@ async function handle(ctx,c,locked=false){
  }
  if(method!=='GET'&&method!=='HEAD')return resp({ok:false},405);
  const s=storeData();
+ if(method==='GET'&&p.length===2&&p[0]==='first-band'&&relOK(p[1]))return firstResponse(s,p[1]);
  if(p[0]==='intraday')return snapshotRoute(()=>readSnapshot(s,p,url,method));
  if(p.length===1&&p[0]==='view'){
   const [page,values]=await Promise.all([loadViewData(s,url.searchParams.get("full")==="1"),loadSettings(sess,[...KEYS,...BOOKS])]);

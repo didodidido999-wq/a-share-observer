@@ -720,3 +720,50 @@ test('provisional K is a render-local OHLC row on the formal price basis',async(
  assert.ok(intraEdits.some(([,v])=>v.includes('cardQuote(row,n,date==null)')));
  assert.ok(!code.includes("<small class="));
 });
+
+// Tests use synthetic closes only. Exercise exactly the deployed calculation.
+async function firstHelpers(){
+ const js=source.replace(blobImport,mock)+'\nexport {firstId,firstStructure,needsFirst,firstBand,readBars};';
+ return import('data:text/javascript;base64,'+Buffer.from(js).toString('base64'));
+}
+test('supplement requires a missing B1. Never replace a band, local wave, inactive close, or formed row',async()=>{
+ const {needsFirst,firstBand}=await firstHelpers();
+ const q={live:true,nbar:65,o:5,b:[],w:[],why:'首带待确认'};
+ assert.ok(needsFirst(q));
+ for(const changes of [{live:false},{b:[[1,2]]},{w:[[1,2]]},{why:''},{why:'起点超过一年'},{o:null},{nbar:15}]){
+  assert.equal(firstBand.patch({...q,...changes},[],''),null);
+ }
+ assert.ok(needsFirst({...q,o:null,why:'未见独立下跌'}));
+});
+test('the original origin, later B1 pivot, first eligible close pair and day-21 recovery are separate',async()=>{
+ const {firstStructure}=await firstHelpers();
+ const flat=Array(25).fill(1000), history=flat.concat(970,940,910,850,800,845,878,860);
+ const examine=(tail,o=5)=>firstStructure(history.concat(tail).map((v,i)=>[i,v,v,v+10,i===5?700:v-10,1]),o);
+ assert.equal(examine([910]).w[0][2],null);
+ assert.equal(examine([910,888]).w[0][2],null);
+ const x=examine([910,930]);assert.equal(x.o,5);
+ assert.deepEqual(x.b[0],[790,888,32,31,null,0,29,31]);
+ assert.equal(x.w[0][2],33);
+ assert.equal(examine([910,930],null).o,29);
+ assert.ok(examine([910,930,...Array(20).fill(740),790]));
+ assert.equal(examine([910,930,...Array(21).fill(740),930]),null);
+});
+test('first-band cache separates corrected closes, reuses macro-only releases, rejects partial histories',async()=>{
+ const {firstId,readBars}=await firstHelpers(),x={'index.html':{sha:hex(32)},'k-000.bin':{sha:hex(32),size:8},'macro-00.bin':{access:{meta:{r5:hex(32)}}}};
+ const id=firstId(x);
+ x['index.html'].sha=hex(32); x['macro-00.bin'].sha=hex(32);
+ assert.equal(firstId(x),id);
+ x['k-000.bin'].sha=hex(32);assert.notEqual(firstId(x),id);
+ assert.throws(()=>readBars('gA==',{nbar:1},[]));
+ assert.throws(()=>readBars('',{nbar:1},[]));
+});
+test('first-band reader is private, read-only and never writes a cache for malformed/legacy data',async()=>{
+ const {call,publish,user,keys}=await fixture(),a=await user(),base=await publish();
+ const r=await publish({previous:base.release,template:'<html><head><!--MD_SESSION--></head><body>'+'v'.repeat(110000)+'</body></html>'});
+ const route='first-band/'+r.release, before=keys();
+ assert.equal((await call(route)).status,401);
+ assert.equal((await a.post(route,{})).status,405);
+ assert.equal((await a.get('first-band/'+base.release)).status,404);
+ const response=await a.get(route); noStore(response); assert.equal(response.status,503);
+ assert.deepEqual(keys(),before);
+});
