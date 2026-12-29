@@ -986,6 +986,8 @@ test('desk appearance picker follows the existing options, single change hook an
   assert.equal(select.hidden,true);
   assert.ok(byId.deskTools.children.includes(logout));
   assert.ok(byId.deskStatus.children.includes(date));
+  assert.deepEqual(byId.deskEnd.children,[byId.deskStatus,byId.deskTools]);
+  assert.deepEqual(tools.children.slice(-2),[byId.deskTones,byId.deskEnd]);
   const picker=byId.deskTones,radios=document.querySelectorAll();
   assert.equal(picker.role,'radiogroup');
   assert.deepEqual(radios.map(r=>[r.type,r['aria-label'],r.checked]),[
@@ -1010,5 +1012,61 @@ test('all three desk palettes keep text and price moves legible on data, chrome 
    const [lo,hi]=[colors[f],colors[b]].sort((a,b)=>a-b);
    assert.ok((hi+.05)/(lo+.05)>=4.5,[theme,f,b].join(' '));
   }
+ }
+});
+
+test('one stock filter disclosure works across scan, observation and promotion in both builds',async()=>{
+ const mod=source.replace(blobImport,mock)+'\nexport {extraPatches,renderNav,privateBootstrap}';
+ const {extraPatches,renderNav,privateBootstrap}=await import('data:text/javascript;base64,'+Buffer.from(mod).toString('base64'));
+ const adapt=Function('return '+privateBootstrap.match(/const adapt=([\s\S]*?);\s+const source=adapt/)[1])();
+ for(const edition of [false,true]){
+  const group=extraPatches(edition).find(g=>g.some(([,js])=>js.includes('function toggleFilters()')));
+  const fixture=group.map(([s])=>s).join('\n'),out=renderNav(fixture,group,true);
+  assert.equal(adapt(fixture,group,true),out);
+  assert.notEqual(out,fixture);
+  const drift=fixture+group[0][0];assert.equal(renderNav(drift,group,true),drift);
+  assert.doesNotMatch(out,/baseSummary|baseButtons|panels\(\)\.visible/);
+  for(const id of ['sectorPart','topicFind','mainVenue','clearAll'])assert.equal(out.split('id="'+id+'"').length,2);
+  const code=group.find(([,s])=>s.includes('function toggleFilters()'))[1].split('function startBar')[0];
+  const row=group.find(([,s])=>s.includes('const bar=$(\'collection\')'))[1];
+  for(const view of [0,2,3]){
+   const panel={fold:true},elm={collection:{replaceChildren(){this.innerHTML=''}},picker:{}},grid={detail:false};
+   const toggle=Function('view','elm','gridState','p',`
+    const document={querySelector:()=>null},resizeDraw=()=>{},panels=()=>p,$=k=>elm[k]
+    const watch5={tab:()=>''},wgTools=()=>'<div id="wgTools"></div>',I=()=>'',countStage=()=>0
+    const stockTags=()=>['lead'],rulesFor=()=>[]
+    function picker(){let f={},isWatch=view>=2,detail=view===3&&gridState.detail
+     ${row}
+    }
+    ${code}
+    picker();return toggleFilters`)(view,elm,grid,panel);
+   for(const hidden of [true,false,true,false]){
+    assert.equal(elm.picker.hidden,hidden);
+    assert.equal(elm.collection.hidden,false);
+    assert.equal(elm.collection.innerHTML.split('aria-controls="picker"').length,2);
+    assert.ok(elm.collection.innerHTML.includes('aria-expanded="'+!hidden+'"'));
+    assert.equal(elm.collection.innerHTML.includes('collectionTabs'),view>=2);
+    toggle();
+   }
+   if(view===3){grid.detail=true;toggle();assert.ok(elm.collection.hidden&&elm.picker.hidden)}
+  }
+ }
+});
+
+test('replay dates take priority over refresh hints and disable exports until latest',async()=>{
+ const mod=source.replace(blobImport,mock)+'\nexport {extraPatches}';
+ const {extraPatches}=await import('data:text/javascript;base64,'+Buffer.from(mod).toString('base64'));
+ const code=extraPatches(true).flat().find(([,s])=>s.includes('function deskStamp()'))[1].split('function tabs(){')[0];
+ const day='2026-12-29',past='2026-12-28';
+ for(const macro of [false,true]){
+  const io={},chip={hasAttribute:()=>false,setAttribute(){}},date={value:past,max:day};
+  const document={querySelector:s=>s.includes('data-do=io')?io:null};
+  const tick=Function('document','macroActive','day','date','chip',`
+   const $=()=>chip,view=1,deskMode='market',RD={selected:()=>date.value}
+   const mdFeed={ready:true,caption:()=>'12-29 收盘'},macroHost={shadowRoot:{getElementById:()=>date}}
+   ${code}
+   return deskStamp`)(document,macro,day,date,chip);
+  tick();assert.equal(chip.textContent,past+' 回放');assert.equal(io.disabled,true);
+  date.value=day;tick();assert.match(chip.textContent,/刷新/);assert.equal(io.disabled,false);
  }
 });

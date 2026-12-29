@@ -2223,7 +2223,7 @@ function wgTools(){
  if(watch5.table)return ''
  const m=wgModes[view],hint=m===2?'总览按近5日热度最高的题材归组，每股只列一次。选择具体题材可看全部归属股。':'按当前匹配数分组，组内沿用原排序'
  return '<div id="wgTools"><div class="segments" role="group" aria-label="收藏排列">'+['全部','按板块','按题材'].map((t,i)=>'<button data-wgmode="'+i+'" aria-pressed="'+(i===m)+'">'+t+'</button>').join('')+'</div>'+
- (m?'<select id="wgPick" aria-label="选择收藏'+(m===1?'板块':'题材')+'" title="'+hint+'">'+opts(wgNames,panels().wgPick||'')+'</select>':'')+'</div>'
+ (m?'<select id="wgPick" aria-label="选择'+(m===1?'板块':'题材')+'" title="'+hint+'">'+opts(wgNames,panels().wgPick||'')+'</select>':'')+'</div>'
 }
 function wgLabel(q,prev,grid=false){
  if(!wgModes[view])return ''
@@ -2239,7 +2239,7 @@ const wgStyle=document.createElement('style')
 wgStyle.textContent='#collection{flex-wrap:wrap}#wgTools{display:flex;gap:6px;align-items:center;min-width:0;flex-wrap:wrap;margin-right:auto}#wgTools select{max-width:min(210px,44vw);height:32px;font-size:var(--type-body)}.wgTitle{font-size:var(--type-caption);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--blue);display:block;text-align:left}#list .wgTitle{width:100%;background:var(--work-support);padding:5px 9px}.compareCaption .wgTitle{max-width:38%;padding:0}@media(max-width:900px){#wgTools{order:3;width:100%}}'
 document.head.append(wgStyle)
 function collectionTools(){`],
- ["if(watch&&!inStage(q))return false","if(watch&&(!inStage(q)||!wgPass(q)))return false"],
+ ["if(watch&&!inStage(q))return false","if(watch&&!inStage(q)||(watch||view===0)&&wgModes[view]&&!wgPass(q))return false"],
  ["rows=perform()","rows=wgRows()"],
  ["${watch5.tab()}</div>","${watch5.tab()}</div>${wgTools()}"],
  ['visibleRows().map(q=>`<div class="stock ','visibleRows().map((q,i,a)=>`${wgLabel(q,a[i-1])}<div class="stock '],
@@ -2247,7 +2247,7 @@ function collectionTools(){`],
  ["function reset(){filters[stageIndex()]", "function reset(){panels().wgPick='';filters[stageIndex()]"],
  ["if([2,3].includes(p.cols))gridState.cols=p.cols","if([2,3].includes(p.cols))gridState.cols=p.cols\n  for(let v of [2,3])if([1,2].includes(p.wg?.[v-2]))wgModes[v]=p.wg[v-2]"],
  ["sizes:pageSizes,period:gridState.period","wg:wgModes.slice(2),sizes:pageSizes,period:gridState.period"],
- ["if('move'in d)return changeStage(d.move)",String.raw`if('wgmode'in d){wgModes[view]=+d.wgmode;storePrefs();return wgPick('')}
+ ["if('move'in d)return changeStage(d.move)",String.raw`if('wgmode'in d){if(+d.wgmode===wgModes[view]&&!panels().wgPick)return;wgModes[view]=+d.wgmode;if(view>=2)storePrefs();wgPick('');document.querySelector('[data-wgmode="'+wgModes[view]+'"]')?.focus({preventScroll:true});return}
  if('wgname'in d)return wgPick(panels().wgPick===d.wgname?'':d.wgname)
  if('move'in d)return changeStage(d.move)`],
  ["if(id==='themeSelect')return applyTheme(v)","if(id==='wgPick')return wgPick(v)\n if(id==='themeSelect')return applyTheme(v)"]
@@ -2655,12 +2655,12 @@ const polishEdits=[
  ["${rowSignal(q)}${view===2?observationInfo(q):''}", "${view===2?observationInfo(q):rowSignal(q)}"],
  [" return `<div class=\"memoTiny observed\"><span class=\"activity ${q.changed?'did':''}\" title=\"${day} 收盘 · ${q.changed?'有动作':'无新动作'}\">${q.changed?'有动作':'无变化'}</span><span class=\"cut\" title=\"${esc(w.added)}\">${esc(added)}</span>${stageButton(q,true)}</div>`", " let note=added+' · '+day+' 收盘'+(q.changed?'有动作':'无新动作')\n return `<div class=\"wdActions\" title=\"${esc(note)}\">${stageButton(q,true)}</div>${(scopedHits(F())||showPit(F()))?rowSignal(q):''}`"],
  ["  <div class=\"stockid\"><div class=\"stockNameLine\"><b class=\"nm\" title=\"${esc(q.n)}\">${esc(q.n)}</b>${starbtn(q)}</div><small>${code(q)}</small></div>", "  <div class=\"stockid\"><div class=\"stockNameLine\"><b class=\"nm\" title=\"${esc(q.n)}\">${esc(q.n)}</b>${starbtn(q)}</div><small>${code(q)}${view===2?'<span class=\"wdMark'+(q.changed?' marked':'')+'\" title=\"'+esc(fav[q.k].added+' 加入 · '+day+' 收盘'+(q.changed?'有动作':'无新动作'))+'\"></span>':''}</small></div>"],
- [" return '<div id=\"wgTools\"><div class=\"segments\" role=\"group\" aria-label=\"收藏排列\">'+['全部','按板块','按题材'].map((t,i)=>'<button data-wgmode=\"'+i+'\" aria-pressed=\"'+(i===m)+'\">'+t+'</button>').join('')+'</div>'+", " return '<div id=\"wgTools\"><div class=\"segments\" role=\"group\" aria-label=\"收藏排列\">'+['全部','板块','题材'].map((t,i)=>'<button data-wgmode=\"'+i+'\" aria-pressed=\"'+(i===m)+'\">'+t+'</button>').join('')+'</div>'+"],
+ [" return '<div id=\"wgTools\"><div class=\"segments\" role=\"group\" aria-label=\"收藏排列\">'+['全部','按板块','按题材'].map((t,i)=>'<button data-wgmode=\"'+i+'\" aria-pressed=\"'+(i===m)+'\">'+t+'</button>').join('')+'</div>'+", " return '<div id=\"wgTools\"><div class=\"segments\" role=\"group\" aria-label=\"分组排列\">'+['全部','板块','题材'].map((t,i)=>'<button data-wgmode=\"'+i+'\" aria-pressed=\"'+(i===m)+'\">'+t+'</button>').join('')+'</div>'+"],
  [" $('collection').innerHTML=`<div class=\"collectionTabs\" role=\"group\" aria-label=\"收藏分组\">${[2,3].map(j=>`<button data-tab=\"${j}\" aria-pressed=\"${!watch5.table&&view===j}\">${I(j===2?'grid':'tiles',16)}${j===2?'观察':'晋级'}<b>${countStage(j)}</b></button>`).join('')}${watch5.tab()}</div>${wgTools()}", " $('collection').innerHTML=`<div class=\"collectionTabs\" role=\"group\" aria-label=\"收藏分组\">${[2,3].map(j=>`<button data-tab=\"${j}\" aria-pressed=\"${!watch5.table&&view===j}\">${j===2?'观察':'晋级'}<b>${countStage(j)}</b></button>`).join('')}${watch5.tab()}</div>${wgTools()}"],
  [" el.innerHTML=(countStage(3)?compareHeader():'')+(rows.length?`<div class=\"gridNote\">点击日 K 放大，悬停对照同一天。<span>★ 收藏日　 ·　 虚线连接各波高低点</span></div>", " el.innerHTML=(countStage(3)?compareHeader():'')+(rows.length?`"],
  ["   <div class=\"compareId\"><div><strong>${esc(q.n)}</strong><small>${code(q)}<span class=\"compareIndustry\">　${esc(q.ind[1])}</span></small></div>${mdFeed.stock(q,'gridQuote')}${stageButton(q,true)}</div>", "   <div class=\"compareId\"><div><strong>${esc(q.n)}</strong><small>${code(q)}<span class=\"compareIndustry\">　${wgModes[view]?'' : esc(q.ind[1])}</span></small>${wgLabel(q,null,true)}</div>${mdFeed.stock(q,'gridQuote')}${stageButton(q,true)}</div>"],
  ["   <div class=\"compareCaption\">${wgLabel(q,null,true)}<span class=\"cut\" title=\"${esc(n)}\">${esc(n)}</span>${scopedHits(F())?'<span class=\"hitShort\">'+showTag(q.main,q)+' '+esc(keyDesc(q.main))+'</span>':''}<span class=\"enlarge\">${I('expand',14)} 大图</span></div>", "   <div class=\"compareCaption\"><span class=\"cut\" title=\"${esc(n)}\">${esc(n)}</span>${scopedHits(F())?'<span class=\"hitShort\">'+showTag(q.main,q)+' '+esc(keyDesc(q.main))+'</span>':''}</div>"],
- ["function collectionTools(){", "const wdStyle=document.createElement('style')\nwdStyle.textContent=String.raw`/* Collection navigation, local grouping and quick actions */\n#collection:not([hidden]){gap:4px 14px;margin:0 0 8px;padding:0 0 1px;border-bottom:1px solid var(--pal-edge-dce2ea);justify-content:flex-start;align-items:center}\n#collection .collectionTabs{padding:0;border:none;background:none;gap:clamp(12px,1.8vw,28px);flex-flow:row nowrap}\n#collection .collectionTabs button{gap:6px;border:none;border-radius:0;color:var(--sub);height:40px;background:none;padding:0 2px;font-size:var(--type-control);white-space:nowrap}\n#collection .collectionTabs button svg{display:none}\n#collection .collectionTabs button[aria-pressed=true]{box-shadow:inset 0 -2px var(--blue);color:var(--blue)}\n#collection .collectionTabs b{font-size:var(--type-caption);font-weight:500}\n#collection .collectionTabs button:hover,#wgTools button:hover{color:var(--blue)}\n#collection #wgTools{margin-left:auto;margin-right:0;gap:9px}\n#collection .watchFilter{margin-left:0}\n#collection .watchFilter button{box-shadow:none;border-color:transparent;background:none;padding:4px 6px;white-space:nowrap}\n#collection .watchFilter button:is(:hover,[aria-expanded=true]){background:var(--work-selected);color:var(--work-selected-ink)}\n#collection #wgTools button{padding:4px 12px;font-weight:540;white-space:nowrap}\n#collection #wgTools .segments{padding:2px}\n#collection #wgPick{height:31px;max-width:min(185px,17vw)}\n#collection:not([hidden])~.workspace #rail .railsub{margin:0;padding:2px 10px 5px;gap:2px}\n#collection:not([hidden])~.workspace #rail #railcount{font-size:var(--type-caption);white-space:nowrap;color:var(--sub)}\n#collection:not([hidden])~.workspace #rail #order{max-width:66%;width:auto;text-align:right}\n#collection:not([hidden])~.workspace #rail .stock{grid-template-columns:minmax(78px,1.23fr) minmax(34px,1fr) 60px 22px!important;gap:3px 4px!important;min-height:55px!important;padding:7px 6px 7px 9px!important;align-items:center}\n#collection:not([hidden])~.workspace #rail .stock .stockid{grid-column:1;min-width:0}\n#collection:not([hidden])~.workspace #rail .stock .stockid small{display:flex;align-items:center;gap:6px;line-height:1.25;margin-top:2px}\n#collection:not([hidden])~.workspace #rail .stock .stockNameLine .nm{font-weight:620;font-size:var(--type-control);line-height:20px}\n#collection:not([hidden])~.workspace #rail .stock canvas{width:100%;height:34px;grid-column:2}\n#collection:not([hidden])~.workspace #rail .stock .quote{grid-column:3;text-align:right}\n#collection:not([hidden])~.workspace #rail .stock .quote span{margin-top:2px}\n#collection:not([hidden])~.workspace #rail .stock .rowMacro{display:none}\n#collection:not([hidden])~.workspace #rail .stock .star{display:none}\n#collection:not([hidden])~.workspace #rail .stock .wdActions{grid-column:4;justify-self:center}\n#rail .wdActions .moveStage{padding:3px;min-width:22px;min-height:28px;display:inline-flex;color:var(--sub);align-items:center;justify-content:center}\n#rail .wdActions .moveStage:is(:hover,:focus-visible){color:var(--blue);background:var(--work-selected)}\n#rail .wdMark{display:inline-block;height:6px;width:6px;border-radius:50%}\n#rail .wdMark.marked{background:var(--blue)}\n#list .wgTitle{position:sticky;top:0;z-index:1}\n#compare .compareTools{padding:1px 0 9px;gap:6px;border:0;box-shadow:none;background:none}\n#compare .compareTools .gridTotal{font-size:var(--type-caption);white-space:nowrap}\n#compare .compareGrid{gap:9px}\n#compare .compareCard{padding:9px 12px 5px}\n#compare .compareCard .compareId{gap:6px;flex-wrap:nowrap}\n#compare .compareId>div:first-child{min-width:0;gap:7px}\n#compare .compareId strong,#compare .compareId small{white-space:nowrap}\n#compare .compareId small{overflow:hidden;text-overflow:ellipsis;min-width:0}\n#compare .compareId .wgTitle{display:block;min-width:22px;max-width:min(130px,10vw);font-weight:500;padding:0}\n#compare .compareCard .compareFacts{margin:3px 0;line-height:1.35;gap:2px 12px}\n#compare .compareCard .compareCaption{border:0;margin:0;padding:0}\n#compare .compareCaption .cut{display:none}\n#compare .compareCaption:not(:has(.hitShort)){display:none}\n#compare .comparePrice{min-height:18px}\n@media(min-width:950px){\n #compare .comparePlot canvas{height:clamp(200px,calc((100dvh - 372px)/2),385px)}\n}\n@media(max-width:920px){\n #collection:not([hidden]){gap:4px 8px}\n #collection .collectionTabs{gap:12px}\n #collection #wgTools button{padding-inline:8px}\n #collection #wgTools{gap:5px}\n #compare .compareCard{padding:8px}\n}\n@media(max-width:745px){\n #collection:not([hidden]){justify-content:space-between}\n #collection .collectionTabs{gap:clamp(8px,3vw,16px)}\n #collection .collectionTabs button{height:34px;font-size:14px;gap:4px}\n #collection #wgTools{order:3;width:100%;margin:0 0 5px;gap:8px;flex-wrap:nowrap}\n #collection #wgTools #wgPick{flex:1 1 auto;max-width:100%;min-width:0}\n #collection #wgTools .segments{flex-shrink:0}\n #collection #wgTools button{padding:4px 12px}\n #collection .watchFilter{gap:0}\n #compare .compareId .wgTitle{max-width:22vw}\n #compare .compareCard .compareId .littleStage svg{display:inline-block}\n #compare .compareId .littleStage{font-size:0;gap:0;padding-inline:5px}\n #compare .compareId strong{font-size:15px}\n #compare .compareTools{gap:5px}\n #compare .compareTools .segments button{padding-inline:6px}\n #collection:not([hidden])~.workspace #rail .stock{min-height:49px!important;padding:5px 9px!important}\n}\n#collection .w5stage{margin-left:auto}\n#collection .w5stage:before{content:'范围';font-size:var(--type-caption);color:var(--sub);margin-right:5px}\n#asof[data-ready]{color:var(--blue);cursor:pointer;text-decoration:underline;text-underline-offset:3px}\n@media(min-width:746px) and (max-width:930px){\n #collection:not([hidden]){gap:3px}\n #collection .collectionTabs button,#collection #wgTools button,#collection #wgPick{font-size:13px}\n #collection .collectionTabs{gap:9px}\n #collection #wgTools button{padding-inline:6px}\n #collection #wgTools #wgPick{max-width:126px}\n}\n`\ndocument.head.append(wdStyle)\nfunction collectionTools(){"]
+ ["function collectionTools(){", "const wdStyle=document.createElement('style')\nwdStyle.textContent=String.raw`/* Collection navigation, local grouping and quick actions */\n#collection:not([hidden]){gap:4px 14px;margin:0 0 8px;padding:0 0 1px;border-bottom:1px solid var(--pal-edge-dce2ea);justify-content:flex-start;align-items:center}\n#collection .collectionTabs{padding:0;border:none;background:none;gap:clamp(12px,1.8vw,28px);flex-flow:row nowrap}\n#collection .collectionTabs button{gap:6px;border:none;border-radius:0;color:var(--sub);height:40px;background:none;padding:0 2px;font-size:var(--type-control);white-space:nowrap}\n#collection .collectionTabs button svg{display:none}\n#collection .collectionTabs button[aria-pressed=true]{box-shadow:inset 0 -2px var(--blue);color:var(--blue)}\n#collection .collectionTabs b{font-size:var(--type-caption);font-weight:500}\n#collection .collectionTabs button:hover,#wgTools button:hover{color:var(--blue)}\n#collection #wgTools{margin-left:auto;margin-right:0;gap:9px}\n#collection .watchFilter{margin-left:0}\n#collection .watchFilter button{box-shadow:none;border-color:transparent;background:none;padding:4px 6px;white-space:nowrap}\n#collection .watchFilter button:is(:hover,[aria-expanded=true]){background:var(--work-selected);color:var(--work-selected-ink)}\n#collection #wgTools button{padding:4px 12px;font-weight:540;white-space:nowrap}\n#collection #wgTools .segments{padding:2px}\n#collection #wgPick{height:31px;max-width:min(185px,17vw)}\nbody.watching #collection:not([hidden])~.workspace #rail .railsub{margin:0;padding:2px 10px 5px;gap:2px}\nbody.watching #collection:not([hidden])~.workspace #rail #railcount{font-size:var(--type-caption);white-space:nowrap;color:var(--sub)}\nbody.watching #collection:not([hidden])~.workspace #rail #order{max-width:66%;width:auto;text-align:right}\nbody.watching #collection:not([hidden])~.workspace #rail .stock{grid-template-columns:minmax(78px,1.23fr) minmax(34px,1fr) 60px 22px!important;gap:3px 4px!important;min-height:55px!important;padding:7px 6px 7px 9px!important;align-items:center}\nbody.watching #collection:not([hidden])~.workspace #rail .stock .stockid{grid-column:1;min-width:0}\nbody.watching #collection:not([hidden])~.workspace #rail .stock .stockid small{display:flex;align-items:center;gap:6px;line-height:1.25;margin-top:2px}\nbody.watching #collection:not([hidden])~.workspace #rail .stock .stockNameLine .nm{font-weight:620;font-size:var(--type-control);line-height:20px}\nbody.watching #collection:not([hidden])~.workspace #rail .stock canvas{width:100%;height:34px;grid-column:2}\nbody.watching #collection:not([hidden])~.workspace #rail .stock .quote{grid-column:3;text-align:right}\nbody.watching #collection:not([hidden])~.workspace #rail .stock .quote span{margin-top:2px}\nbody.watching #collection:not([hidden])~.workspace #rail .stock .rowMacro{display:none}\nbody.watching #collection:not([hidden])~.workspace #rail .stock .star{display:none}\nbody.watching #collection:not([hidden])~.workspace #rail .stock .wdActions{grid-column:4;justify-self:center}\n#rail .wdActions .moveStage{padding:3px;min-width:22px;min-height:28px;display:inline-flex;color:var(--sub);align-items:center;justify-content:center}\n#rail .wdActions .moveStage:is(:hover,:focus-visible){color:var(--blue);background:var(--work-selected)}\n#rail .wdMark{display:inline-block;height:6px;width:6px;border-radius:50%}\n#rail .wdMark.marked{background:var(--blue)}\n#list .wgTitle{position:sticky;top:0;z-index:1}\n#compare .compareTools{padding:1px 0 9px;gap:6px;border:0;box-shadow:none;background:none}\n#compare .compareTools .gridTotal{font-size:var(--type-caption);white-space:nowrap}\n#compare .compareGrid{gap:9px}\n#compare .compareCard{padding:9px 12px 5px}\n#compare .compareCard .compareId{gap:6px;flex-wrap:nowrap}\n#compare .compareId>div:first-child{min-width:0;gap:7px}\n#compare .compareId strong,#compare .compareId small{white-space:nowrap}\n#compare .compareId small{overflow:hidden;text-overflow:ellipsis;min-width:0}\n#compare .compareId .wgTitle{display:block;min-width:22px;max-width:min(130px,10vw);font-weight:500;padding:0}\n#compare .compareCard .compareFacts{margin:3px 0;line-height:1.35;gap:2px 12px}\n#compare .compareCard .compareCaption{border:0;margin:0;padding:0}\n#compare .compareCaption .cut{display:none}\n#compare .compareCaption:not(:has(.hitShort)){display:none}\n#compare .comparePrice{min-height:18px}\n@media(min-width:950px){\n #compare .comparePlot canvas{height:clamp(200px,calc((100dvh - 372px)/2),385px)}\n}\n@media(max-width:920px){\n #collection:not([hidden]){gap:4px 8px}\n #collection .collectionTabs{gap:12px}\n #collection #wgTools button{padding-inline:8px}\n #collection #wgTools{gap:5px}\n #compare .compareCard{padding:8px}\n}\n@media(max-width:745px){\n #collection:not([hidden]){justify-content:space-between}\n #collection .collectionTabs{gap:clamp(8px,3vw,16px)}\n #collection .collectionTabs button{height:34px;font-size:14px;gap:4px}\n #collection #wgTools{order:3;width:100%;margin:0 0 5px;gap:8px;flex-wrap:nowrap}\n #collection #wgTools #wgPick{flex:1 1 auto;max-width:100%;min-width:0}\n #collection #wgTools .segments{flex-shrink:0}\n #collection #wgTools button{padding:4px 12px}\n #collection .watchFilter{gap:0}\n #compare .compareId .wgTitle{max-width:22vw}\n #compare .compareCard .compareId .littleStage svg{display:inline-block}\n #compare .compareId .littleStage{font-size:0;gap:0;padding-inline:5px}\n #compare .compareId strong{font-size:15px}\n #compare .compareTools{gap:5px}\n #compare .compareTools .segments button{padding-inline:6px}\n body.watching #collection:not([hidden])~.workspace #rail .stock{min-height:49px!important;padding:5px 9px!important}\n}\n#collection .w5stage{margin-left:auto}\n#collection .w5stage:before{content:'范围';font-size:var(--type-caption);color:var(--sub);margin-right:5px}\n#asof[data-ready]{color:var(--blue);cursor:pointer;text-decoration:underline;text-underline-offset:3px}\n@media(min-width:746px) and (max-width:930px){\n #collection:not([hidden]){gap:3px}\n #collection .collectionTabs button,#collection #wgTools button,#collection #wgPick{font-size:13px}\n #collection .collectionTabs{gap:9px}\n #collection #wgTools button{padding-inline:6px}\n #collection #wgTools #wgPick{max-width:126px}\n}\n`\ndocument.head.append(wdStyle)\nfunction collectionTools(){"],
 ];
 const macroTime=[
  ["  return {date:d,slot:mdFeed.stamp().slot,rows}", "  return {date:d,slot:mdFeed.minute(),rows}"]
@@ -2734,24 +2734,33 @@ body>header.deskReady .mainhead{
 }
 header.deskReady .mainhead>.headtools{display:contents}
 #deskStatus,#deskTools{display:flex;align-items:center;min-width:0}
-#deskStatus{grid-area:1/1;justify-self:start;gap:12px}
-#deskTools{grid-area:1/3;justify-self:end;gap:10px;flex-wrap:nowrap}
-#deskStatus .demo{font-size:12px;color:var(--ui-dim);padding:0;white-space:nowrap}
+#deskEnd{grid-area:1/3;justify-self:end;display:flex;min-width:0;align-items:center;gap:14px}
+#deskStatus{justify-content:flex-end}
+body>header.deskReady #deskStatus .demo{display:none}
+body>header.deskReady #deskStatus .datetag{display:inline-flex!important}
+body>header.deskReady #deskTools [data-do]{display:inline-flex!important}
+body>header.deskReady #deskTools [disabled]{opacity:.45;cursor:default}
+body>header.deskReady #tabs button svg{display:inline-block}
+body>header.deskReady .mainhead>button{grid-area:2/1/3/-1;justify-self:center}
+#deskStatus #asof{font-size:12px;white-space:normal;text-align:right}
+#deskTools{position:relative;flex:none}
+#deskTools:before{content:"";height:16px;width:1px;background:var(--desk-rim)}
+#deskTools{gap:7px;flex-wrap:nowrap}
 #deskStatus .datetag{color:var(--mid);gap:7px;min-width:0}
 #deskStatus .datetag:before{background:var(--desk-dot);flex:none}
 #deskStatus #asof{font-size:12px;font-weight:570;color:var(--ink);font-variant-numeric:tabular-nums;white-space:normal;overflow-wrap:anywhere;line-height:1.35}
 #deskStatus #asof[data-ready]{color:var(--blue)}
 body>header.deskReady .mainhead #tabs{
- grid-area:1/2;align-self:center;justify-self:center;align-items:center;justify-content:center;
+ grid-area:1/1;align-self:center;justify-self:start;align-items:center;justify-content:center;
  gap:2px;border:0;border-radius:12px;padding:3px;background:var(--ui-strip);height:38px;
- box-shadow:inset 0 1px 2px var(--desk-inset),0 1px var(--desk-glint);width:max-content;max-width:100%
+ box-shadow:inset 0 1px 2px var(--desk-inset),0 1px var(--desk-glint);width:max-content;max-width:100%;overflow:visible
 }
 body>header.deskReady .mainhead #tabs button{
  color:var(--ui-mid);border:0;border-radius:9px;background:transparent;
  line-height:1.2;min-height:0;height:32px;font-weight:550;letter-spacing:0;gap:6px;
- padding:0 15px;font-size:14px;flex:0 0 auto;min-width:78px
+ padding:0 13px;font-size:14px;flex:0 0 auto;min-width:80px
 }
-body>header #tabs button svg{color:inherit;flex-shrink:0;stroke-width:1.8}
+body>header.deskReady .mainhead #tabs button svg{color:inherit;flex-shrink:0;stroke-width:1.8}
 body>header.deskReady .mainhead #tabs button:hover:not(.chosen){background:var(--desk-hover);color:var(--ui-ink)}
 body>header.deskReady .mainhead #tabs button.chosen{
  color:var(--desk-current-ink);background:var(--desk-current);font-weight:640;
@@ -2772,8 +2781,7 @@ body>header.deskReady #tabs button.chosen em{background:#ffffff10}
 #deskTools button[title="退出"]{font-size:12px;line-height:1;color:var(--sub)}
 #deskTools .border:hover,#deskTools button.only:hover{background:var(--desk-hover);color:var(--ink)}
 #deskTools #themeSelect[hidden]{display:none!important}
-#deskTones{display:flex;align-items:center;gap:0;flex:none;padding-right:10px;position:relative}
-#deskTones::after{position:absolute;content:"";right:0;width:1px;height:16px;background:var(--desk-rim)}
+#deskTones{display:flex;align-items:center;gap:0;grid-area:1/2;justify-self:center;position:relative}
 #deskTones label{position:relative;display:grid;place-items:center;width:30px;height:32px;cursor:pointer}
 #deskTones input{
  appearance:none;-webkit-appearance:none;display:block;position:absolute;inset:0;margin:0;
@@ -2799,39 +2807,40 @@ body>header.deskReady #tabs button.chosen em{background:#ffffff10}
  #deskTones input:checked:before{outline-color:Highlight}
  body #deskTones input:focus-visible{outline-color:CanvasText!important}
 }
-@media(max-width:1110px){
+@media(max-width:1050px){
+ body>header.deskReady .mainhead{padding-inline:10px;column-gap:8px}
+ body>header.deskReady .mainhead #tabs button{padding-inline:10px;min-width:69px}
+ #deskEnd{gap:9px}
  #deskTools{gap:4px}
  #deskTools [data-do=io]{font-size:0;gap:0}
- body>header.deskReady .mainhead #tabs button{padding-inline:12px;min-width:68px}
- #deskStatus .demo{display:none}
 }
-@media(max-width:850px){
- body>header.deskReady .mainhead{padding-inline:8px;column-gap:6px}
- body>header.deskReady .mainhead #tabs button{padding-inline:9px;min-width:60px;gap:4px;font-size:13px}
- #deskTones{padding-right:4px}
- #deskTools{gap:2px}
- #deskTools .border{padding-inline:4px}
+@media(max-width:840px){
+ body>header.deskReady .mainhead #tabs button{padding-inline:7px;min-width:56px;font-size:13px;gap:4px}
+ #deskTools .border{padding-inline:5px}
 }
-@media(max-width:779px){
- body>header.deskReady .mainhead{grid-template-columns:minmax(0,1fr) auto;row-gap:2px;padding:4px 8px 2px}
- body>header.deskReady .mainhead #tabs{grid-area:1/1/2/-1;width:min(100%,420px)}
- body>header.deskReady .mainhead #tabs button{min-width:0;flex:1 1 auto;padding:0 3px;font-size:13px;gap:4px}
- body>header.deskReady .mainhead #tabs button svg{display:inline-block;width:15px;height:15px}
- #deskStatus{grid-area:2/1}
- #deskTools{grid-area:2/2;gap:3px}
- #deskStatus #asof{font-size:11px}
- #deskTools button.only{min-width:28px}
- #deskTools button[title="退出"]{padding:0 4px}
- #deskTones label{width:32px;height:32px}
- #deskTones{padding-right:5px}
- body.macroMode #deskTools{grid-column:1/-1}
+@media(max-width:759px){
+ body>header.deskReady .mainhead{padding:4px 8px 2px;column-gap:4px;row-gap:2px}
+ body>header.deskReady .mainhead #tabs{grid-area:1/1/2/-1}
+ body>header.deskReady .mainhead #tabs button{min-width:0;flex:1 1 auto;padding-inline:10px}
+ body>header.deskReady .mainhead>button{grid-row:3}
+ #deskEnd{display:contents}
+ #deskStatus{grid-area:2/1;justify-content:start}
+ #deskStatus #asof{font-size:11px;text-align:left}
+ #deskTones{grid-area:2/2}
+ #deskTools{grid-area:2/3;justify-self:end;gap:2px}
+ #deskTools:before{display:none}
+ #deskTools button[title="退出"]{padding:0 3px}
 }
-@media(max-width:374px){
+@media(max-width:420px){
+ body>header.deskReady .mainhead #tabs button{padding-inline:6px}
+ body>header.deskReady .mainhead #tabs button svg{width:15px;height:15px}
+ #deskTools :is(button.only,button.border){min-width:26px;padding:0 4px}
+ #deskTools{gap:1px}
+}
+@media(max-width:350px){
  body>header.deskReady .mainhead #tabs button svg{display:none}
- #deskTools{gap:0}
- #deskTones label{width:29px}
- #deskTones:after{display:none}
- #deskTones{padding-right:0}
+ #deskTones label{width:28px}
+ #deskStatus .datetag{gap:3px}
 }
 /* Keep information on one plane. Strong fill belongs to primary navigation only. */
 html body #rdesk{--paper:var(--ui-blank);--sheet:var(--ui-tool);--active:var(--ui-pick);--hair:var(--ui-hair)}
@@ -3007,15 +3016,70 @@ body :is(#detail .nt button,#railfoot button,#detail .chartActions button):not(:
 html[data-theme=soft] #deskTones input{--tone-edge:#636b77}
 html[data-theme=dark] #deskTones input{--tone-edge:#738399}
 #deskTones input:focus-visible{outline-offset:-1px}
-@media(max-width:740px){
- body>header.deskReady #deskStatus .datetag{display:flex}
- body.macroMode>header.deskReady #deskStatus{display:none}
-}
 @media(prefers-contrast:more){
  html:root[data-theme]{--ui-dim:var(--ui-ink);--ui-mid:var(--ui-ink);--ui-hair:var(--ui-line)}
  #deskTones input:checked:before{outline-color:var(--ui-ink)}
 }
-body .search :is(#search,#w5q,#w5stockQ,#compareSearch)::placeholder,body #rdesk .rq :is(#rStock,#rSearch)::placeholder{color:var(--ui-dim);opacity:1}`;
+body .search :is(#search,#w5q,#w5stockQ,#compareSearch)::placeholder,body #rdesk .rq :is(#rStock,#rSearch)::placeholder{color:var(--ui-dim);opacity:1}
+body:not(.big) #collection:not([hidden]):has(#wgTools){
+ display:grid;grid-template-columns:clamp(230px,19vw,320px) minmax(0,1fr) auto;gap:4px 8px;min-height:38px
+}
+body #collection .collectionTabs{justify-self:start}
+body #collection #wgTools{grid-area:1/2;margin:0;flex-wrap:nowrap}
+body #collection #wgTools .segments{flex:none}
+body #collection #wgTools #wgPick{width:200px;min-width:0;max-width:none;flex:0 1 auto}
+body #collection .watchFilter{grid-area:1/3;gap:2px}
+#collection .watchFilter [aria-controls]{width:84px;justify-content:center;gap:5px}
+#picker[hidden]{display:none!important}
+@media(min-width:791px){
+ body.scan:not(.big) #main{grid-template-rows:auto auto auto minmax(0,1fr)}
+ body.scan:not(.big) #rail{grid-row:1/5}
+ body.scan:not(.big) #collection:not([hidden]):has(#wgTools){grid-area:1/2;grid-template-columns:0 minmax(0,1fr) auto;column-gap:0}
+ body.scan #picker{grid-row:2}
+ body.scan #applied{grid-row:3}
+ body.scan #detail{grid-row:4}
+ #rdesk .memberPager{min-width:66px}
+}
+@media(max-width:790px){
+ body:not(.big) #collection:not([hidden]):has(#wgTools){grid-template-columns:1fr auto}
+ body #collection #wgTools{grid-area:2/1/3/-1;width:100%;margin-bottom:3px}
+ body #collection .watchFilter{grid-area:1/2;justify-self:end}
+}
+@media(max-width:430px){
+ body #collection #wgTools #wgPick{flex:1 1 0}
+ body #collection .watchFilter button{font-size:12px;padding-inline:3px}
+ body #collection .watchFilter [aria-controls]{width:65px;gap:2px}
+}
+#compare .gridTotal{min-width:6em}
+#rdesk :is(.rphase,.rroles) button small{display:inline-block;min-width:3ch;text-align:center;font-variant-numeric:tabular-nums}
+#rdesk .rphase button{font-size:12px;padding-inline:3px}
+#rdesk .rroles button{font-size:12px;padding-inline:4px}
+#rdesk .rroles [data-rd=compact]{min-width:64px}
+#rdesk .rmbhead .rtabs{order:-2}
+#rdesk .rmbhead [data-rd=omit]{order:-1}
+#rdesk [data-rd=play]{min-width:65px}
+#collection .watchFilter #clearAll{width:42px;font-size:13px;justify-content:center;padding-inline:0}
+@media(max-width:430px){#collection .watchFilter #clearAll{width:34px;font-size:12px}}
+#collection .watchFilter svg{transform:none}
+#collection .watchFilter [aria-expanded=false] svg+svg{transform:rotate(90deg)}
+#collection .watchFilter [aria-controls][aria-expanded=true] svg+svg{transform:rotate(-90deg)}
+#compare .paginate .pageNo{width:64px;flex:none}
+#rdesk .rcontrast:has(:nth-child(3):last-child):after{content:"";flex:1;padding:0 1px}
+@media(min-width:791px){
+ body.watching:not(.big) #main:has(#rail:not([hidden])){display:grid;grid-template-columns:clamp(230px,19vw,320px) minmax(0,1fr);column-gap:8px;grid-template-rows:auto auto auto minmax(0,1fr);align-items:start}
+ body.watching:not(.big) #main:has(#rail:not([hidden])) .workspace{display:contents}
+ body.watching #collection{grid-area:1/1/2/-1}
+ body.watching #rail{grid-area:2/1/5/2}
+ body.watching #picker{grid-area:2/2}
+ body.watching #applied{grid-area:3/2}
+ body.watching #detail{grid-area:4/2}
+ body:not(.scan):not(.watching) #collection:not([hidden])~:is(#picker,#applied){margin-left:calc(clamp(230px,19vw,320px) + 8px)}
+}
+#picker :is(#stockTypes,#waveOpts) .wavePick b{min-width:4ch;text-align:left}
+#picker .wavePick.picked{font-weight:550}
+@media(max-width:790px){
+ body #collection .watchFilter{height:34px}
+}`;
 const macroSurface=String.raw`:host([data-theme]){
  --ink:var(--ui-ink);--mid:var(--ui-mid);--soft:var(--ui-dim);--sky:var(--ui-pick);
  --paper:var(--ui-blank);--line:var(--ui-line);--grid:var(--ui-hair);--s:var(--ui-tool);--hi:var(--ui-tool);
@@ -3046,7 +3110,10 @@ button,.search,.replayer,.seg{border-radius:7px}
 :host([data-theme]) #feed .entry h3{color:var(--ink)}
 :host([data-theme=light]),:host([data-theme=soft]){--b1:#175da9;--b2:#8b5105;--b3:#7441a5;--b4:#00685a}
 :host([data-theme=light]) .matrix,:host([data-theme=soft]) .matrix{--up:#84132a;--dn:#004333}
-:host([data-theme=dark]) .matrix{--up:#ffb9bb;--dn:#8ff3d7}`;
+:host([data-theme=dark]) .matrix{--up:#ffb9bb;--dn:#8ff3d7}
+:host([data-theme]) #ncount{min-width:4ch;text-align:right}
+:host([data-theme]) #ctrl button:disabled{opacity:.5;cursor:default}
+:host([data-theme]) header #info,:host([data-theme]) header .divider:has(+#info){display:none}`;
 const mountSheet=(parent,id,css)=>"{const sheet=document.createElement('style');sheet.id='"+id+"';sheet.textContent="+JSON.stringify(css)+";"+parent+".append(sheet)}\n";
 const appearanceEdits=[
  ['initTheme()\nhookMacro()',String.raw`// Keep the existing preference and change handler as the single source of truth.
@@ -3079,12 +3146,14 @@ function mountDeskControls(){
   }
  })
  sel.hidden=true
- sel.before(tones)
  for(const child of [...tools.children]){
   const dest=child.matches('.datetag,.demo')?status:actions
   dest.append(child)
  }
- tools.append(status,actions)
+ const end=document.createElement('div')
+ end.id='deskEnd'
+ end.append(status,actions)
+ tools.append(tones,end)
  tools.closest('header').classList.add('deskReady')
 }
 mountDeskControls()
@@ -3092,6 +3161,71 @@ initTheme()
 hookMacro()`],
  ['const select=$("themeSelect");if(select)select.value=value',
   'const select=$("themeSelect");if(select)select.value=value\n for(const input of document.querySelectorAll("#deskTones input"))input.checked=input.value===value']
+];
+// One date cell for the visible workspace. Do not let a background update replace a replay date.
+const barEdits=[
+ ["function tabs(){",String.raw`function deskStamp(){
+ const chip=$('asof'),m=macroActive,root=m&&macroHost.shadowRoot
+ const local=root&&root.getElementById('asof'),d=local?.value
+ const market=!m&&view===1&&deskMode!=='legacy'
+ const historic=m?d&&d<local.max:market&&RD.selected()<day
+ const legacy=!m&&view===1&&!market
+ const ready=mdFeed.ready&&!historic&&!legacy
+ const label=historic?(m?d:RD.selected())+' 回放':m?(d?"截至 "+d.slice(5):''):legacy?day.slice(5)+' 收盘':mdFeed.caption()
+ chip.textContent=ready?'收盘已更新 · 刷新':label
+ chip.title=ready?mdFeed.caption():m?(d?'宏观观察截至 '+d:''):historic?label:[legacy?'':mdFeed.detail(),document.querySelector('.headtools .demo')?.textContent].filter(Boolean).join('　')
+ if(ready){
+  chip.setAttribute('data-ready','');chip.setAttribute('role','button');chip.tabIndex=0
+  chip.onclick=()=>location.reload()
+  chip.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();location.reload()}}
+ }else if(chip.hasAttribute('data-ready')){
+  for(const k of ['data-ready','role','tabindex'])chip.removeAttribute(k)
+  chip.onclick=chip.onkeydown=null
+ }
+ const io=document.querySelector('#deskTools [data-do=io]'),help=document.querySelector('#deskTools [data-do=info]')
+ if(io){io.disabled=!!historic||m&&!d;io.title=historic?'回到最新日期后可导入导出':'导入与导出'}
+ if(help)help.disabled=m&&!d
+}
+function tabs(){`],
+ ["  if(!macroActive&&!(view===1&&deskMode==='legacy')){$('asof').textContent=caption();$('asof').title=detail()}\n  const badge=$('asof')\n  if(ready&&!badge.hasAttribute('data-ready')){\n   badge.setAttribute('data-ready','');badge.setAttribute('role','button');badge.tabIndex=0\n   badge.onclick=()=>location.reload()\n   badge.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();location.reload()}}\n  }","  deskStamp()"],
+ ["  $('asof').textContent=intr()||now()&&mdFeed.ready?mdFeed.caption():ds().replaceAll('-','.')+' 收盘'","  deskStamp()"],
+ ["RD.pause();$('asof').textContent=mdFeed.caption();","RD.pause();deskStamp();"],
+ ["$('asof').textContent=day.replaceAll('-','.')+' 收盘'\n let r=session()","deskStamp()\n let r=session()"],
+ ["macroHost.hidden=true;document.body.classList.remove('macroMode');","macroHost.hidden=true;document.body.classList.remove('macroMode');deskStamp();"],
+ ["macroHost.dataset.theme=activeTheme;macroSize();","macroHost.dataset.theme=activeTheme;deskStamp();macroSize();"],
+ ["case 'info':info();break\n case 'browse':","case 'info':if(macroActive)macroHost.shadowRoot?.getElementById('info')?.click();else{if(view===1)RD.pause();info()}break\n case 'browse':"],
+ ["+(view===1?'<button class=\"border\" data-m=\"exportSet\">","+(macroActive?'':view===1?'<button class=\"border\" data-m=\"exportSet\">"],
+ ["  if(!macroActive||e.target===macroHost||e.ctrlKey","  if(document.querySelector('#modal[open]')||!macroActive||e.target===macroHost||e.ctrlKey"],
+ ["   ${bt('expand','about','口径',state.expanded==='about')}",""]
+];
+const macroBarEdits=[
+ ["$('asof').value=until;$('prev').disabled","$('asof').value=until;if(macroActive&&typeof deskStamp==='function')deskStamp();$('prev').disabled"],
+ [".filter(([,k])=>k!=='k'||!s.line).map(([l,k])=>tag(l,'mode',k,k===mode))",".map(([l,k])=>k==='k'&&s.line?'<button disabled data-a=\"mode\" data-v=\"k\" title=\"仅有收盘点位\">日 K</button>':tag(l,'mode',k,k===mode))"]
+];
+// One disclosure for all stock lists. Keep the original fields and their filter state.
+const controlsEdits=[
+[
+ [" let filters=stockTags(f).length+rulesFor(f).length,on=panels().visible\n $('collection').hidden=!isWatch||detail\n $('picker').hidden=isWatch&&(!on||detail)\n if($('collection').hidden){$('collection').replaceChildren();return}\n $('collection').innerHTML=`<div class=\"collectionTabs\" role=\"group\" aria-label=\"收藏分组\">${[2,3].map(j=>`<button data-tab=\"${j}\" aria-pressed=\"${!watch5.table&&view===j}\">${j===2?'观察':'晋级'}<b>${countStage(j)}</b></button>`).join('')}${watch5.tab()}</div>${wgTools()}\n <div class=\"watchFilter\" ${!countStage(view)&&!on&&!filters?\"hidden\":\"\"}>${!on&&filters?button('reset','清空条件','light'):''}\n <button data-do=\"showWatchFilter\" class=\"border\" aria-controls=\"picker\" aria-expanded=\"${!!on}\">${I('filter',15)}${on?'收起筛选':'筛选'}${filters?' · '+filters:''}</button></div>`", " let filters=stockTags(f).length+rulesFor(f).length,on=!panels().fold\n const bar=$('collection')\n bar.hidden=!!detail\n $('picker').hidden=!on||detail\n if(detail){bar.replaceChildren();return}\n bar.innerHTML=`${isWatch?`<div class=\"collectionTabs\" role=\"group\" aria-label=\"收藏分组\">${[2,3].map(j=>`<button data-tab=\"${j}\" aria-pressed=\"${!watch5.table&&view===j}\">${j===2?'观察':'晋级'}<b>${countStage(j)}</b></button>`).join('')}${watch5.tab()}</div>`:''}${wgTools()}\n <div class=\"watchFilter\"><button ${isWatch?'data-do=\"showWatchFilter\"':'data-stash id=\"stash\"'} class=\"border\" aria-controls=\"picker\" aria-expanded=\"${on}\">${I('filter',15)}筛选${filters?' '+filters:I('right',13)}</button><button data-do=\"reset\" id=\"clearAll\" class=\"muted\">重置</button></div>`"],
+ ["$('clearAll').classList.toggle", "$('clearAll')?.classList.toggle"],
+ ["case 'showWatchFilter':panels().visible=!panels().visible;picker();break", "case 'showWatchFilter':toggleFilters();break"],
+ ["if('stash'in d){panels().fold=!panels().fold;panels().lengths=false;panels().extra=false;picker();resizeDraw();return}", "if('stash'in d)return toggleFilters()"],
+ ["entry.lengths=false;entry.visible=false", "entry.lengths=false;entry.fold=true"],
+ [" let fold=!!panels().fold\n $('picker').classList.toggle('folded',fold)\n $('stash').innerHTML=(fold?'展开':'收起')+I('right',13)\n $('stash').setAttribute('aria-expanded',!fold)\n let a=stockTags(f).filter(([k])=>!['sector','venue','topic','part'].includes(k)).map(([,v])=>v).concat(rulesFor(f).map(ruleLabel))\n $('baseSummary').hidden=!fold||!a.length\n $('baseSummary').textContent=a.join('　·　')\n if(fold){$('baseSummary').title=a.join('，');$('stash').title=a.length?'当前条件：'+a.join('，'):'展开筛选';if(a.length)$('stash').innerHTML='展开 '+a.length+I('right',13)}else $('stash').title='收起筛选'", ""],
+ ["<div class=\"baseHead\"><div class=\"domains\">\n <select id=\"sectorPart\" aria-label=\"板块\" title=\"按板块筛选\"></select>\n <div class=\"topicWrap\"><input type=\"search\" id=\"topicFind\" autocomplete=\"off\" aria-label=\"搜索题材\" role=\"combobox\" aria-expanded=\"false\" aria-controls=\"themeChoices\" placeholder=\"全部题材\" title=\"输入关键词或点开选择题材\"><button data-topic=\"\" aria-label=\"清除题材\">${I('close',13)}</button><div id=\"themeChoices\" role=\"listbox\" hidden></div></div>\n <select id=\"mainVenue\" aria-label=\"上市板块\">${opts([['','沪深全部'],'沪市主板','深市主板','创业板','科创板'],'')}</select>\n </div><div class=\"baseButtons\"><button data-do=\"reset\" id=\"clearAll\" class=\"muted\">重置</button><button data-stash id=\"stash\" class=\"border\"></button></div>\n </div><div id=\"baseSummary\" hidden></div>\n ", ""],
+ ["<div id=\"auxLinks\"></div>", "<div class=\"baseHead\"><div class=\"domains\">\n <select id=\"sectorPart\" aria-label=\"板块\" title=\"按板块筛选\"></select>\n <div class=\"topicWrap\"><input type=\"search\" id=\"topicFind\" autocomplete=\"off\" aria-label=\"搜索题材\" role=\"combobox\" aria-expanded=\"false\" aria-controls=\"themeChoices\" placeholder=\"全部题材\" title=\"输入关键词或点开选择题材\"><button data-topic=\"\" aria-label=\"清除题材\">${I('close',13)}</button><div id=\"themeChoices\" role=\"listbox\" hidden></div></div>\n <select id=\"mainVenue\" aria-label=\"上市板块\">${opts([['','沪深全部'],'沪市主板','深市主板','创业板','科创板'],'')}</select>\n </div></div><div id=\"auxLinks\"></div>"],
+ ["function startBar(){", "function toggleFilters(){\n let p=panels()\n p.fold=!p.fold;p.lengths=p.extra=false\n picker();resizeDraw()\n document.querySelector('#collection [aria-controls=picker]')?.focus({preventScroll:true})\n}\nfunction startBar(){"],
+ ["['waves','sector','part','venue','topic','formed','kind']", "['waves','sector','formed','kind']"],
+ ["function emptyAux(f){emptyExtra(f);", "function emptyAux(f){emptyExtra(f);f.part=f.topic=f.venue='';"],
+ ["s.extra?'收起筛选':'辅助筛选'", "'辅助筛选'"],
+ ["if(count<=sizes[0])return ''", "if(count<=sizes[0]&&!(view===3&&countStage(3)>sizes[0]))return ''"],
+ ["filters[0]=blank();filters[0][t===1?", "panelState[0].wgPick='';filters[0]=blank();filters[0][t===1?"]
+],
+[
+ ["  paint()\n  document.querySelector('#rGrid .rcurr')?.scrollIntoView({block:'nearest'})\n }\n function handle(cmd,val){", "  paint()\n  const g=$('rGrid'),r=g?.querySelector('.rcurr')\n  if(r){\n   const b=g.getBoundingClientRect(),t=r.getBoundingClientRect()\n   g.scrollTop+=Math.max(0,t.bottom-b.bottom)||Math.min(0,t.top-b.top-(g.querySelector('thead')?.offsetHeight||0))\n  }\n }\n function handle(cmd,val){"],
+ ["value=\"${esc(state.search)}\"></label>${pager}", "value=\"${esc(state.search)}\"></label><span class=\"memberPager\">${pager}</span>"],
+ ["function favoriteChoices5(){\n if(!now())return ''", "function favoriteChoices5(){\n if(!now())return '<select id=\"scope5\" disabled aria-label=\"方向范围\"><option>全部方向</option></select>'"],
+ ["${hist0?bt('latest','','回最新'):''}", "${bt('latest','','回最新',false,hist0?'':'disabled')}"]
+]
 ];
 const surfaceEdits=[
  ["document.head.append(wdStyle)","document.head.append(wdStyle);\n"+mountSheet("document.head","md-desk-style",deskSurface)],
@@ -3106,7 +3240,7 @@ const surfaceEdits=[
 const macroSurfaceEdits=[
  [" const api={\n  store:mdStore,marks:macroMarks",mountSheet("root","md-macro-style",macroSurface)+" const api={\n  store:mdStore,marks:macroMarks"]
 ];
-const extraPatches=brief=>[watchEdits,stockLiveEdits,marketLiveEdits,moneyEdits,...(brief?[macroEdits,macroTime,macroSurfaceEdits]:[]),polishEdits,appearanceEdits,surfaceEdits];
+const extraPatches=brief=>[watchEdits,stockLiveEdits,marketLiveEdits,moneyEdits,...(brief?[macroEdits,macroTime,macroSurfaceEdits]:[]),polishEdits,appearanceEdits,barEdits,...(brief?[macroBarEdits]:[]),...controlsEdits,surfaceEdits];
 const viewAdapter=brief=>gzipSync(JSON.stringify({first:firstEdits,intra:intraEdits,nav:navEdits,brief:brief?briefEdits:null,more:extraPatches(brief)}),{level:9});
 const toolBytes=[viewAdapter(false),viewAdapter(true)];
 const [plainAdapter,fullAdapter]=toolBytes.map(b=>({size:b.length,sha:sha(b)}));
