@@ -725,7 +725,18 @@ const privateBootstrap=String.raw`// Private view only. The browser receives thi
         const scripts=[...doc.querySelectorAll('script')];
         if(scripts.length!==1||scripts[0].src||!scripts[0].textContent.includes('window.mdStart='))throw Error('unexpected format');
         const adapterBytes=await addon.arrayBuffer();
-        const patch=await new Response(new Blob([adapterBytes]).stream().pipeThrough(new DecompressionStream('gzip'))).json();
+        const unpackEdits=text=>{
+          const at=text.indexOf('\n'),groups=text.slice(at+1).split('\x1f').map(block=>{
+            if(!block)return null;
+            const fields=block.split('\x1e'),out=[];
+            if(fields.length%2)throw Error('incomplete edits');
+            for(let i=0;i<fields.length;i+=2)out.push([fields[i],fields[i+1]]);
+            return out;
+          });
+          const [first,intra,nav,brief,...more]=text.slice(0,at).split(',').map(i=>groups[+i]);
+          return {first,intra,nav,brief,more};
+        };
+        const patch=unpackEdits(await new Response(new Blob([adapterBytes]).stream().pipeThrough(new DecompressionStream('gzip'))).text());
         const adapt=(source,edits,extra=false)=>{
  if(!edits||!extra&&source.includes('/* md-nav-v1 */'))return source;
  let next=source;
@@ -2192,24 +2203,22 @@ function wgTags(q,m){
  const t=m===1?[q.ind[1]]:q.tags
  return t?.[0]?[...new Set(t)]:[m===1?'未分板块':'暂无题材']
 }
-function wgPass(q){
- const k=panels().wgPick
- return !k||wgTags(q,wgModes[view]).includes(k)
-}
 function wgRows(){
- const m=wgModes[view]
+ const f=F()
+ let m=wgModes[view]
+ if(!m&&(f.part||f.topic))m=wgModes[view]=f.topic?2:1
  if(!m)return perform()
- const p=panels(),v=p.wgPick
+ const key=m===1?'part':'topic',v=f[key]
  let a
- p.wgPick=''
- try{a=perform()}finally{p.wgPick=v}
+ f[key]=''
+ try{a=perform()}finally{f[key]=v}
  const totals=new Map(),buckets=new Map()
  wgLabels.clear();wgSizes.clear()
  for(const q of a){
   const names=wgTags(q,m)
   for(const k of names)totals.set(k,(totals.get(k)||0)+1)
   if(v&&!names.includes(v))continue
-  const k=v||(m===2&&(F().topic||recentStockThemes(q,1)[0]?.name))||names[0]
+  const k=v||(m===2&&recentStockThemes(q,1)[0]?.name)||names[0]
   if(!buckets.has(k))buckets.set(k,[])
   buckets.get(k).push(q);wgLabels.set(q,k)
  }
@@ -2221,34 +2230,43 @@ function wgRows(){
 }
 function wgTools(){
  if(watch5.table)return ''
- const m=wgModes[view],hint=m===2?'总览按近5日热度最高的题材归组，每股只列一次。选择具体题材可看全部归属股。':'按当前匹配数分组，组内沿用原排序'
+ const {part,topic}=F(),m=wgModes[view],other=m===1?topic:part
+ const chip=other?'<button class="intersection" data-clear="'+(m===1?'topic':'part')+'" title="移除'+esc(other)+'"><span>'+esc(other)+'</span>'+I('close',13)+'</button>':''
+ const hint=m===2?'总览按近5日热度最高的题材归组，每股只列一次。选择具体题材可看全部归属股。':'按当前匹配数分组，组内沿用原排序'
  return '<div id="wgTools"><div class="segments" role="group" aria-label="收藏排列">'+['全部','按板块','按题材'].map((t,i)=>'<button data-wgmode="'+i+'" aria-pressed="'+(i===m)+'">'+t+'</button>').join('')+'</div>'+
- (m?'<select id="wgPick" aria-label="选择'+(m===1?'板块':'题材')+'" title="'+hint+'">'+opts(wgNames,panels().wgPick||'')+'</select>':'')+'</div>'
+ (m===2?'<div class="topicWrap"><input type="search" id="topicFind" autocomplete="off" aria-label="搜索题材" role="combobox" aria-expanded="false" aria-controls="themeChoices" placeholder="搜索题材" value="'+esc(topic||'')+'" class="'+(topic?'chosenKind':'')+'" title="输入关键词或点开选择题材"><button data-topic="" aria-label="清除题材">'+I('close',13)+'</button><div id="themeChoices" role="listbox" hidden></div></div>':m?'<select id="wgPick" aria-label="选择板块" title="'+hint+'">'+opts(wgNames,part||'')+'</select>':'')+chip+'</div>'
 }
 function wgLabel(q,prev,grid=false){
  if(!wgModes[view])return ''
  const k=wgLabels.get(q)
  if(!k||!grid&&k===wgLabels.get(prev))return ''
- return '<button class="wgTitle" data-wgname="'+esc(k)+'" title="'+esc(k)+' · '+(panels().wgPick?'恢复全部':'查看全部归属股')+'">'+esc(k)+(grid?'':' · '+wgSizes.get(k))+'</button>'
+ return '<button class="wgTitle" data-wgname="'+esc(k)+'" title="'+esc(k)+' · '+(F()[wgModes[view]===1?'part':'topic']?'清除此项':'查看全部归属股')+'">'+esc(k)+(grid?'':' · '+wgSizes.get(k))+'</button>'
 }
 function wgPick(k){
- panels().wgPick=k
- changeFilter()
+ F()[wgModes[view]===1?'part':'topic']=k
+ requestEdit()
 }
 const wgStyle=document.createElement('style')
 wgStyle.textContent='#collection{flex-wrap:wrap}#wgTools{display:flex;gap:6px;align-items:center;min-width:0;flex-wrap:wrap;margin-right:auto}#wgTools select{max-width:min(210px,44vw);height:32px;font-size:var(--type-body)}.wgTitle{font-size:var(--type-caption);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--blue);display:block;text-align:left}#list .wgTitle{width:100%;background:var(--work-support);padding:5px 9px}.compareCaption .wgTitle{max-width:38%;padding:0}@media(max-width:900px){#wgTools{order:3;width:100%}}'
 document.head.append(wgStyle)
 function collectionTools(){`],
- ["if(watch&&!inStage(q))return false","if(watch&&!inStage(q)||(watch||view===0)&&wgModes[view]&&!wgPass(q))return false"],
+ ["f.part&&q.ind[1]!==f.part||f.topic&&!q.tags.includes(f.topic)","f.part&&(q.ind[1]||'未分板块')!==f.part||f.topic&&(f.topic==='暂无题材'?q.tags.length:!q.tags.includes(f.topic))"],
  ["rows=perform()","rows=wgRows()"],
  ["${watch5.tab()}</div>","${watch5.tab()}</div>${wgTools()}"],
  ['visibleRows().map(q=>`<div class="stock ','visibleRows().map((q,i,a)=>`${wgLabel(q,a[i-1])}<div class="stock '],
  ['<div class="compareCaption"><span','<div class="compareCaption">${wgLabel(q,null,true)}<span'],
- ["function reset(){filters[stageIndex()]", "function reset(){panels().wgPick='';filters[stageIndex()]"],
  ["if([2,3].includes(p.cols))gridState.cols=p.cols","if([2,3].includes(p.cols))gridState.cols=p.cols\n  for(let v of [2,3])if([1,2].includes(p.wg?.[v-2]))wgModes[v]=p.wg[v-2]"],
  ["sizes:pageSizes,period:gridState.period","wg:wgModes.slice(2),sizes:pageSizes,period:gridState.period"],
- ["if('move'in d)return changeStage(d.move)",String.raw`if('wgmode'in d){if(+d.wgmode===wgModes[view]&&!panels().wgPick)return;wgModes[view]=+d.wgmode;if(view>=2)storePrefs();wgPick('');document.querySelector('[data-wgmode="'+wgModes[view]+'"]')?.focus({preventScroll:true});return}
- if('wgname'in d)return wgPick(panels().wgPick===d.wgname?'':d.wgname)
+ ["if('move'in d)return changeStage(d.move)",String.raw`if('wgmode'in d){
+  const m=+d.wgmode
+  if(!m)f.part=f.topic=''
+  else if(m===wgModes[view])return
+  wgModes[view]=m
+  if(view>=2)storePrefs()
+  requestEdit()
+  document.querySelector('[data-wgmode="'+m+'"]')?.focus({preventScroll:true});return
+ }
+ if('wgname'in d)return wgPick(f[wgModes[view]===1?'part':'topic']===d.wgname?'':d.wgname)
  if('move'in d)return changeStage(d.move)`],
  ["if(id==='themeSelect')return applyTheme(v)","if(id==='wgPick')return wgPick(v)\n if(id==='themeSelect')return applyTheme(v)"]
 ];
@@ -2678,31 +2696,45 @@ html:root{
  --ui-strip:#eceef1;--ui-line:#dedfe3;--ui-hair:#eceef0;--ui-pick:#e2efff;
  --ui-mark:#0966d3;--ui-on:#fff;--ui-pill:0 1px 3px #13172421,0 0 0 .5px #1118270d;
  --desk-base:#fff;--desk-bar:#fff;--desk-rim:#dbdde2;--desk-dot:#00866a;--desk-inset:#181a2020;--desk-glint:#fff9;
- --desk-current:var(--ui-mark);--desk-current-ink:#fff;--desk-count:#85899720;--desk-hover:#ffffffcf;
+ --desk-current:#fff;--desk-current-ink:#121214;--desk-count:#85899720;--desk-hover:#ffffffcf;
  --desk-rail:#ffffff;--desk-input:#fff;--desk-raised:#fff;--desk-panel:var(--ui-tool);
  --desk-fineline:transparent;--desk-gold:#875200
 }
 html:root[data-theme=soft]{
- --ui-ink:#181b20;--ui-mid:#343941;--ui-dim:#424953;--ui-blue:#154e88;
- --ui-up:#a51c35;--ui-down:#005b45;--ui-blank:#e9ebee;--ui-tool:#d9dde2;
- --ui-strip:#c4c9d0;--ui-line:#c3c8cf;--ui-hair:#d7dbe0;--ui-pick:#c9dced;
- --ui-mark:#314f70;--ui-pill:0 1px 3px #222b3830,0 0 0 .5px #11182720;
- --desk-base:#c9cdd3;--desk-rim:#b2b8c0;--desk-bar:linear-gradient(#e1e4e8,#d2d6dc);
- --desk-dot:#00614f;--desk-glint:#ffffff82;--desk-inset:#26344830;
- --desk-current:linear-gradient(#465364,#313b49);--desk-count:#ffffff47;--desk-hover:#ffffff75;
- --desk-rail:#e0e3e7;--desk-input:#f0f2f4;--desk-raised:#f4f5f7;--desk-panel:#d9dde3;
- --desk-fineline:#ffffff80;--desk-gold:#754505;
+ --ui-ink:#fafafa;--ui-mid:#e4e4e5;--ui-dim:#c9c9cd;--ui-blue:#afd9ff;
+ --ui-up:#ffabad;--ui-down:#75efc2;--ui-blank:#343436;--ui-tool:#3b3b3e;
+ --ui-strip:#28282a;--ui-line:#555558;--ui-hair:#474749;--ui-pick:#41474e;
+ --desk-base:#262628;--desk-rim:#515154;--desk-bar:#39393b;
+ --desk-rail:#373739;--desk-input:#2e2e30;--desk-raised:#515154;--desk-panel:#3b3b3e;
 }
 html:root[data-theme=dark]{
- --ui-ink:#f1f4fa;--ui-mid:#cdd5e0;--ui-dim:#a1adbf;--ui-blue:#79baff;
- --ui-up:#ff7881;--ui-down:#4cd6ac;--ui-blank:#0d121b;--ui-tool:#171f2c;
- --ui-strip:#090e17;--ui-line:#293342;--ui-hair:#1b2431;--ui-pick:#1c334e;
- --ui-mark:#125fb6;--ui-pill:0 2px 5px #0005,0 0 0 .5px #b9d4ff21;
- --desk-base:#070b11;--desk-bar:linear-gradient(#151d29,#111823);--desk-rim:#303b4a;
- --desk-dot:#44d9b8;--desk-inset:#0005;--desk-glint:#d2e5ff10;--desk-fineline:#b4d0ff0a;
- --desk-current:linear-gradient(#364c68,#2b3e57);--desk-count:#b8ccff15;--desk-hover:#9bbbe017;
- --desk-rail:#111925;--desk-input:#0d141f;--desk-raised:#293647;--desk-panel:#141c28;--desk-gold:#ffc46c;
+ --ui-ink:#f5f5f6;--ui-mid:#d5d5d7;--ui-dim:#afafb3;--ui-blue:#8cc7ff;
+ --ui-up:#ff767d;--ui-down:#45daa4;--ui-blank:#0c0c0d;--ui-tool:#19191a;
+ --ui-strip:#080809;--ui-line:#303032;--ui-hair:#212123;--ui-pick:#272a2e;
+ --desk-base:#050506;--desk-bar:#131314;--desk-rim:#303032;
+ --desk-rail:#101011;--desk-input:#0c0c0d;--desk-raised:#333335;--desk-panel:#19191a;
 }
+html:root:is([data-theme=soft],[data-theme=dark]){
+ color-scheme:dark;
+ --ui-mark:#1161b5;--ui-pill:0 1px 3px #0003;
+ --desk-dot:#54deb4;--desk-inset:#0005;--desk-glint:#ffffff0e;--desk-fineline:#ffffff06;
+ --desk-current:var(--desk-raised);--desk-current-ink:#fff;--desk-count:#ffffff15;--desk-hover:#ffffff12;--desk-gold:#ffd18a;
+ --pal-bg-dbeafe:var(--ui-pick);--pal-bg-dce8f4:var(--ui-pick);--pal-bg-dceaff:var(--ui-pick);--pal-bg-deebfe:var(--ui-pick);--pal-bg-e3effe:var(--ui-pick);--pal-bg-e4ecf5:var(--ui-pick);--pal-bg-e4efff:var(--ui-pick);--pal-bg-e5effc:var(--ui-pick);--pal-bg-e7f1ff:var(--ui-pick);--pal-bg-e9f2fd:var(--ui-pick);--pal-bg-edf3fa:var(--ui-pick);--pal-bg-f4f8fe:var(--ui-pick);
+ --pal-bg-edf1f5:var(--ui-tool);--pal-bg-edf2f7:var(--ui-tool);--pal-bg-eef2f6:var(--ui-tool);--pal-bg-f0f3f7:var(--ui-tool);--pal-bg-f0f5fc:var(--ui-tool);--pal-bg-f1f4f7:var(--ui-tool);--pal-bg-f1f4f8:var(--ui-tool);--pal-bg-f2edfe:var(--ui-tool);--pal-bg-f4f7fb:var(--ui-tool);--pal-bg-f5f6f8:var(--ui-tool);--pal-bg-f5f7f9:var(--ui-tool);--pal-bg-f6f8fb:var(--ui-tool);--pal-bg-f7f9fc:var(--ui-tool);--pal-bg-f8fafb:var(--ui-tool);--pal-bg-fafbfc:var(--ui-tool);
+ --pal-edge-aac4e9:var(--ui-line);--pal-edge-b5c4d3:var(--ui-line);--pal-edge-b7c9df:var(--ui-line);--pal-edge-bdc9d7:var(--ui-line);--pal-edge-c0d2e7:var(--ui-line);--pal-edge-cad4e0:var(--ui-line);--pal-edge-cbd8e7:var(--ui-line);--pal-edge-cdd6e1:var(--ui-line);--pal-edge-cdd8e6:var(--ui-line);--pal-edge-ced9e7:var(--ui-line);--pal-edge-d1dbe7:var(--ui-line);--pal-edge-d6dee8:var(--ui-line);--pal-edge-d8e1ec:var(--ui-line);--pal-edge-d9e0e8:var(--ui-line);--pal-edge-e1e6ed:var(--ui-line);--pal-edge-f2edfe:var(--ui-line);--pal-edge-f8fafc:var(--ui-line);
+ --pal-fg-16243b:var(--ui-ink);--pal-fg-17263a:var(--ui-ink);--pal-fg-17283e:var(--ui-ink);--pal-fg-21344d:var(--ui-ink);--pal-fg-263a53:var(--ui-ink);--pal-fg-263a54:var(--ui-ink);--pal-fg-273c56:var(--ui-ink);--pal-fg-2b3c53:var(--ui-ink);
+ --pal-fg-205ca8:var(--ui-blue);--pal-fg-205fa9:var(--ui-blue);--pal-fg-224e78:var(--ui-blue);--pal-fg-225ca5:var(--ui-blue);--pal-fg-2362aa:var(--ui-blue);--pal-fg-254b70:var(--ui-blue);--pal-fg-2563aa:var(--ui-blue);--pal-fg-2766b0:var(--ui-blue);--pal-fg-2767b3:var(--ui-blue);--pal-fg-286dc0:var(--ui-blue);--pal-fg-345879:var(--ui-blue);--pal-fg-42658a:var(--ui-blue);
+ --pal-fg-304a65:var(--ui-mid);--pal-fg-33465b:var(--ui-mid);--pal-fg-33465c:var(--ui-mid);--pal-fg-334660:var(--ui-mid);--pal-fg-34465e:var(--ui-mid);--pal-fg-35465d:var(--ui-mid);--pal-fg-36495e:var(--ui-mid);--pal-fg-364a62:var(--ui-mid);--pal-fg-37485f:var(--ui-mid);--pal-fg-40546d:var(--ui-mid);--pal-fg-456c70:var(--ui-mid);--pal-fg-4e6685:var(--ui-mid);
+ --pal-fg-52647c:var(--ui-dim);--pal-fg-52667f:var(--ui-dim);--pal-fg-526780:var(--ui-dim);--pal-fg-526782:var(--ui-dim);--pal-fg-53667e:var(--ui-dim);--pal-fg-56677c:var(--ui-dim);--pal-fg-566981:var(--ui-dim);--pal-fg-586b81:var(--ui-dim);--pal-fg-596578:var(--ui-dim);--pal-fg-5a6f87:var(--ui-dim);--pal-fg-5c6e85:var(--ui-dim);--pal-fg-61748b:var(--ui-dim);--pal-fg-627389:var(--ui-dim);--pal-fg-655b77:var(--ui-dim);--pal-fg-687b93:var(--ui-dim);--pal-fg-8a9bb0:var(--ui-dim);
+ --pal-fg-c93444:var(--ui-up);
+ --pal-fg-008c74:var(--ui-down);
+ --pal-fg-895c06:var(--desk-gold);--pal-fg-946600:var(--desk-gold);--pal-fg-a96b00:var(--desk-gold);
+ --pal-bg-ffffffe0:var(--desk-input);--pal-bg-ffffffec:var(--desk-raised);--pal-bg-ffffffef:var(--desk-raised);
+ --pal-bg-2367bd:var(--ui-mark);--pal-fg-7752ad:#e3caff;--pal-bg-fff1d5:#514127;--pal-bg-fff5df:#514127
+}
+html[data-theme=soft] :is(.accent,.btnon,.pickrow .matrixbtn,#auxEditor .cross td button:not(:disabled):hover){background:var(--ui-mark);color:white}
+html:is([data-theme=soft],[data-theme=dark]) #detail .chartPinned{background:var(--desk-panel)}
+html:is([data-theme=soft],[data-theme=dark]) #detail .chartPinned :is(button.active,#rrTool[aria-pressed=true]){background:var(--ui-pick);color:var(--blue)}
 html:root[data-theme],html:root{
  --ink:var(--ui-ink);--mid:var(--ui-mid);--sub:var(--ui-dim);--line:var(--ui-line);
  --bg:var(--ui-blank);--blue:var(--ui-blue);--sky:var(--ui-pick);--up:var(--ui-up);--down:var(--ui-down);
@@ -2730,7 +2762,7 @@ body>header.deskReady,body>header.deskReady .mainhead{
 }
 body>header.deskReady .mainhead{
  display:grid;align-items:center;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
- column-gap:12px;height:auto;min-height:48px;padding:5px 16px;box-shadow:inset 0 1px var(--desk-glint)
+ column-gap:12px;height:auto;min-height:48px;padding:5px 9px;box-shadow:inset 0 1px var(--desk-glint)
 }
 header.deskReady .mainhead>.headtools{display:contents}
 #deskStatus,#deskTools{display:flex;align-items:center;min-width:0}
@@ -2752,7 +2784,7 @@ body>header.deskReady .mainhead>button{grid-area:2/1/3/-1;justify-self:center}
 #deskStatus #asof[data-ready]{color:var(--blue)}
 body>header.deskReady .mainhead #tabs{
  grid-area:1/1;align-self:center;justify-self:start;align-items:center;justify-content:center;
- gap:2px;border:0;border-radius:12px;padding:3px;background:var(--ui-strip);height:38px;
+ gap:2px;border:0;border-radius:12px;padding:2px;background:var(--ui-strip);height:38px;
  box-shadow:inset 0 1px 2px var(--desk-inset),0 1px var(--desk-glint);width:max-content;max-width:100%;overflow:visible
 }
 body>header.deskReady .mainhead #tabs button{
@@ -2790,25 +2822,22 @@ body>header.deskReady #tabs button.chosen em{background:#ffffff10}
 #deskTones input:before{
  content:"";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
  width:17px;height:17px;background:var(--chip);border-radius:50%;
- box-shadow:inset 0 0 0 1px var(--tone-edge,#737e8a),0 1px 1px #11182812
+ box-shadow:inset 0 0 0 1px #86868a
 }
-#deskTones input[value=light]{--chip:#fff;--check:#17212e}
-#deskTones input[value=soft]{--chip:linear-gradient(#c7ccd2,#adb4bd);--check:#182434}
-#deskTones input[value=dark]{--chip:linear-gradient(#222c3e,#0b101c);--check:white}
-#deskTones input:checked:before{outline:2px solid var(--blue);outline-offset:2px}
-#deskTones input:checked:after{
- content:"";position:absolute;top:50%;left:50%;width:4px;height:8px;
- border:solid var(--check);border-width:0 2px 2px 0;transform:translate(-50%,-60%) rotate(45deg)
-}
-#deskTones input:hover:not(:checked):before{outline:1px solid var(--sub);outline-offset:2px}
+#deskTones input[value=light]{--chip:#fff}
+#deskTones input[value=soft]{--chip:#86868a}
+#deskTones input[value=dark]{--chip:#0c0c0d}
+#deskTones input:checked:before{outline:1.5px solid var(--blue);outline-offset:2px;box-shadow:none}
+#deskTones input[value=light]:checked:before{outline-offset:0}
+#deskTones input:hover:not(:checked):before{box-shadow:inset 0 0 0 1px var(--sub)}
 @media(forced-colors:active){
- #deskTones input:before,#deskTones input:after{forced-color-adjust:none}
+ #deskTones input:before{forced-color-adjust:none}
  #deskTones input:before{border:1px solid CanvasText;box-sizing:border-box}
  #deskTones input:checked:before{outline-color:Highlight}
  body #deskTones input:focus-visible{outline-color:CanvasText!important}
 }
 @media(max-width:1050px){
- body>header.deskReady .mainhead{padding-inline:10px;column-gap:8px}
+ body>header.deskReady .mainhead{column-gap:8px}
  body>header.deskReady .mainhead #tabs button{padding-inline:10px;min-width:69px}
  #deskEnd{gap:9px}
  #deskTools{gap:4px}
@@ -2818,8 +2847,9 @@ body>header.deskReady #tabs button.chosen em{background:#ffffff10}
  body>header.deskReady .mainhead #tabs button{padding-inline:7px;min-width:56px;font-size:13px;gap:4px}
  #deskTools .border{padding-inline:5px}
 }
+@media(max-width:790px){body>header.deskReady .mainhead{padding-inline:5px}}
 @media(max-width:759px){
- body>header.deskReady .mainhead{padding:4px 8px 2px;column-gap:4px;row-gap:2px}
+ body>header.deskReady .mainhead{padding:4px 5px 2px;column-gap:4px;row-gap:2px}
  body>header.deskReady .mainhead #tabs{grid-area:1/1/2/-1}
  body>header.deskReady .mainhead #tabs button{min-width:0;flex:1 1 auto;padding-inline:10px}
  body>header.deskReady .mainhead>button{grid-row:3}
@@ -3002,19 +3032,14 @@ body #rail,body #rail #list,body #rail .stock:not(.focus,:hover){background:var(
 body #rail :is(.railsub,.railtools,#railfoot),body #picker{background:var(--desk-panel)}
 body #rail .railtools .search,body #picker .baseHead :is(select,input){background:var(--desk-input)}
 body #rail .stock:not(.focus):hover{background:color-mix(in srgb,var(--ui-pick) 55%,var(--desk-rail))}
-html[data-theme=soft] body #rail .stock{border-color:#cdd2d9}
 body #rdesk .rseg button.sel,body #collection .collectionTabs button[aria-pressed=true]{
  background:var(--desk-raised);box-shadow:inset 0 1px var(--desk-glint),var(--ui-pill)
 }
 body #rdesk .rline{background:var(--desk-panel);box-shadow:inset 0 1px var(--desk-fineline)}
 body #rdesk .rtable th{box-shadow:inset 0 1px var(--desk-fineline)}
 body #rdesk .rtable tbody tr.rcurr,body #rail .stock.focus{color:var(--ink)}
-html[data-theme=dark] :is(#detail,#rail,#picker,.compareCard){border-color:#232e3d}
-html[data-theme=soft] :is(#detail,#rail,#picker,.compareCard){border-color:#b9c0c9}
 body #detail .facts,body #detail .indicatorLine{background:var(--desk-panel)}
 body :is(#detail .nt button,#railfoot button,#detail .chartActions button):not(:disabled):hover{background:var(--ui-pick)}
-html[data-theme=soft] #deskTones input{--tone-edge:#636b77}
-html[data-theme=dark] #deskTones input{--tone-edge:#738399}
 #deskTones input:focus-visible{outline-offset:-1px}
 @media(prefers-contrast:more){
  html:root[data-theme]{--ui-dim:var(--ui-ink);--ui-mid:var(--ui-ink);--ui-hair:var(--ui-line)}
@@ -3027,7 +3052,7 @@ body:not(.big) #collection:not([hidden]):has(#wgTools){
 body #collection .collectionTabs{justify-self:start}
 body #collection #wgTools{grid-area:1/2;margin:0;flex-wrap:nowrap}
 body #collection #wgTools .segments{flex:none}
-body #collection #wgTools #wgPick{width:200px;min-width:0;max-width:none;flex:0 1 auto}
+body #collection #wgTools :is(#wgPick,.topicWrap){width:200px;min-width:0;max-width:none;flex:0 1 auto}
 body #collection .watchFilter{grid-area:1/3;gap:2px}
 #collection .watchFilter [aria-controls]{width:84px;justify-content:center;gap:5px}
 #picker[hidden]{display:none!important}
@@ -3046,7 +3071,7 @@ body #collection .watchFilter{grid-area:1/3;gap:2px}
  body #collection .watchFilter{grid-area:1/2;justify-self:end}
 }
 @media(max-width:430px){
- body #collection #wgTools #wgPick{flex:1 1 0}
+ body #collection #wgTools :is(#wgPick,.topicWrap){flex:1 1 0}
  body #collection .watchFilter button{font-size:12px;padding-inline:3px}
  body #collection .watchFilter [aria-controls]{width:65px;gap:2px}
 }
@@ -3077,6 +3102,64 @@ body #collection .watchFilter{grid-area:1/3;gap:2px}
 }
 #picker :is(#stockTypes,#waveOpts) .wavePick b{min-width:4ch;text-align:left}
 #picker .wavePick.picked{font-weight:550}
+html:root{--pal-fg-5c6e85:var(--ui-dim)}
+body #rdesk{--amber:var(--desk-gold)}
+#picker{container-type:inline-size}
+#picker .listScope,.intersection{display:flex;align-items:center;gap:6px}
+#collection #wgTools .intersection{background:var(--sky);color:var(--blue);min-width:0;max-width:150px;padding-inline:6px}
+.intersection span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.intersection svg{flex:none}
+#wgTools #themeChoices{right:0;left:auto;z-index:45}
+#wgTools .topicWrap input,#picker #mainVenue,#picker #when{height:30px;padding-block:1px;border-radius:6px;font-size:13px;background:var(--desk-input);color:var(--ink)}
+#wgTools .topicWrap input{min-width:0}
+#picker #mainRange,#picker #lengthPicker .broadSet{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px 10px;padding:5px 0}
+#picker #lengthPicker,#picker #auxPanel,#picker #mainRange{border-top:1px solid var(--line);background:none;margin:0;padding-inline:0}
+#picker #lengthPicker{padding-block:0}
+#picker .broadField>.wavePick,#picker #sortStrong{align-self:flex-start}
+#picker [data-do=clearLengths]{font-size:12px;color:var(--sub);height:30px}
+#picker .broadSet .widePair input::placeholder{color:var(--sub)}
+#picker #auxPanel #auxLinks,#picker #auxQuick .pickrow{padding-inline:0;background:none}
+#picker .auxResult{padding:0}
+#picker #when{margin-left:auto}
+#picker #auxQuick .pickrow,#picker #auxLinks{padding-block:3px}
+#picker .typeRow .listScope{align-self:center}
+@container(max-width:780px){
+ #picker #mainRange,#picker #lengthPicker .broadSet{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #picker:not(.folded) .typeRow{grid-template-columns:1fr auto}
+ #picker #stockTypes{grid-area:2/1/3/-1}
+}
+@container(max-width:384px){
+ #picker #mainRange,#picker #lengthPicker .broadSet{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:520px){
+ #collection #wgTools .intersection{max-width:25vw}
+ body #collection #wgTools .segments button{padding-inline:6px}
+ #wgTools #themeChoices{right:0;width:min(220px,65vw)}
+}
+#picker .broadSet>.broadField{grid-column:auto}
+#picker #waveOpts .wavePick{flex:none;flex-direction:row;gap:5px;padding-inline:6px;font-size:var(--type-body)}
+#picker .widePair>:is(span,button){width:22px;margin:0;text-align:center;justify-content:center;flex:none}
+#picker .broadField:not(.wideOn)>label,#picker .broadField:not(.wideOn)>#sortStrong,#picker #auxLinks button:not(.picked):not(:disabled),#picker #auxQuick .filterLabel{color:var(--sub)}
+#picker #lengthPicker [data-do=clearLengths]{align-self:flex-start;padding-inline:6px}
+#picker .listScope button{white-space:nowrap}
+@container(max-width:440px){
+ #picker #stockTypes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}
+ #picker #stockTypes .wavePick{min-width:0;padding-inline:2px;font-size:12px;gap:3px}
+ #picker #stockTypes .wavePick b,#picker #waveOpts .wavePick b{min-width:0}
+}
+#picker .typeRow .kindWhy{display:inline-flex;align-items:center;align-self:center;flex-direction:row;white-space:nowrap}
+#picker .broadSet .broadField:not(.wideOn) :is(label,#sortStrong:not(.sorting)),#picker #auxQuick .dim{color:var(--sub)}
+#picker #auxLinks .auxNav .switchAux.here{color:var(--ink)}
+@container(min-width:338px) and (max-width:384px){
+ #picker #mainRange,#picker #lengthPicker .broadSet{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:6px}
+}
+@container(min-width:502px) and (max-width:780px){
+ #picker #lengthPicker .broadSet{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@container(max-width:440px){
+ #picker .broadSet .widePair input::placeholder,#picker .broadSet .broadField>:is(label,#sortStrong){font-size:12px}
+ #picker #auxQuick .pickrow .strip{max-width:100%;flex-wrap:wrap}
+}
 @media(max-width:790px){
  body #collection .watchFilter{height:34px}
 }`;
@@ -3106,15 +3189,15 @@ button,.search,.replayer,.seg{border-radius:7px}
 :host([data-theme]) .search{background:var(--desk-input);box-shadow:inset 0 0 0 1px var(--line)}
 :host([data-theme]) #watchHead,:host([data-theme]) .daylabel{background:var(--desk-panel)}
 :host([data-theme]) #watch .asset:not(.sel):hover{background:color-mix(in srgb,var(--sky) 55%,var(--desk-rail))}
-:host([data-theme=soft]) aside{--grid:#cdd2d9}
 :host([data-theme]) #feed .entry h3{color:var(--ink)}
-:host([data-theme=light]),:host([data-theme=soft]){--b1:#175da9;--b2:#8b5105;--b3:#7441a5;--b4:#00685a}
-:host([data-theme=light]) .matrix,:host([data-theme=soft]) .matrix{--up:#84132a;--dn:#004333}
-:host([data-theme=dark]) .matrix{--up:#ffb9bb;--dn:#8ff3d7}
+:host([data-theme=light]){--b1:#175da9;--b2:#8b5105;--b3:#7441a5;--b4:#00685a}
+:host([data-theme=light]) .matrix{--up:#84132a;--dn:#004333}
+:host([data-theme=soft]){color-scheme:dark;--b1:var(--blue);--b2:#ffd18a;--b3:#e3caff;--b4:#86eddf;--gold:#ffd18a}
+:host(:is([data-theme=soft],[data-theme=dark])) .matrix{--up:#ffcbcb;--dn:#a1ffe0}
 :host([data-theme]) #ncount{min-width:4ch;text-align:right}
 :host([data-theme]) #ctrl button:disabled{opacity:.5;cursor:default}
 :host([data-theme]) header #info,:host([data-theme]) header .divider:has(+#info){display:none}`;
-const mountSheet=(parent,id,css)=>"{const sheet=document.createElement('style');sheet.id='"+id+"';sheet.textContent="+JSON.stringify(css)+";"+parent+".append(sheet)}\n";
+const mountSheet=(parent,id,css)=>"{const sheet=document.createElement('style');sheet.id='"+id+"';sheet.textContent="+JSON.stringify(css.replace(/\/\*[\s\S]*?\*\//g,"").replace(/\s*([{};,])\s*/g,"$1").trim())+";"+parent+".append(sheet)}\n";
 const appearanceEdits=[
  ['initTheme()\nhookMacro()',String.raw`// Keep the existing preference and change handler as the single source of truth.
 function mountDeskControls(){
@@ -3205,20 +3288,55 @@ const macroBarEdits=[
 // One disclosure for all stock lists. Keep the original fields and their filter state.
 const controlsEdits=[
 [
- [" let filters=stockTags(f).length+rulesFor(f).length,on=panels().visible\n $('collection').hidden=!isWatch||detail\n $('picker').hidden=isWatch&&(!on||detail)\n if($('collection').hidden){$('collection').replaceChildren();return}\n $('collection').innerHTML=`<div class=\"collectionTabs\" role=\"group\" aria-label=\"收藏分组\">${[2,3].map(j=>`<button data-tab=\"${j}\" aria-pressed=\"${!watch5.table&&view===j}\">${j===2?'观察':'晋级'}<b>${countStage(j)}</b></button>`).join('')}${watch5.tab()}</div>${wgTools()}\n <div class=\"watchFilter\" ${!countStage(view)&&!on&&!filters?\"hidden\":\"\"}>${!on&&filters?button('reset','清空条件','light'):''}\n <button data-do=\"showWatchFilter\" class=\"border\" aria-controls=\"picker\" aria-expanded=\"${!!on}\">${I('filter',15)}${on?'收起筛选':'筛选'}${filters?' · '+filters:''}</button></div>`", " let filters=stockTags(f).length+rulesFor(f).length,on=!panels().fold\n const bar=$('collection')\n bar.hidden=!!detail\n $('picker').hidden=!on||detail\n if(detail){bar.replaceChildren();return}\n bar.innerHTML=`${isWatch?`<div class=\"collectionTabs\" role=\"group\" aria-label=\"收藏分组\">${[2,3].map(j=>`<button data-tab=\"${j}\" aria-pressed=\"${!watch5.table&&view===j}\">${j===2?'观察':'晋级'}<b>${countStage(j)}</b></button>`).join('')}${watch5.tab()}</div>`:''}${wgTools()}\n <div class=\"watchFilter\"><button ${isWatch?'data-do=\"showWatchFilter\"':'data-stash id=\"stash\"'} class=\"border\" aria-controls=\"picker\" aria-expanded=\"${on}\">${I('filter',15)}筛选${filters?' '+filters:I('right',13)}</button><button data-do=\"reset\" id=\"clearAll\" class=\"muted\">重置</button></div>`"],
+ [" let filters=stockTags(f).length+rulesFor(f).length,on=panels().visible\n $('collection').hidden=!isWatch||detail\n $('picker').hidden=isWatch&&(!on||detail)\n if($('collection').hidden){$('collection').replaceChildren();return}\n $('collection').innerHTML=`<div class=\"collectionTabs\" role=\"group\" aria-label=\"收藏分组\">${[2,3].map(j=>`<button data-tab=\"${j}\" aria-pressed=\"${!watch5.table&&view===j}\">${j===2?'观察':'晋级'}<b>${countStage(j)}</b></button>`).join('')}${watch5.tab()}</div>${wgTools()}\n <div class=\"watchFilter\" ${!countStage(view)&&!on&&!filters?\"hidden\":\"\"}>${!on&&filters?button('reset','清空条件','light'):''}\n <button data-do=\"showWatchFilter\" class=\"border\" aria-controls=\"picker\" aria-expanded=\"${!!on}\">${I('filter',15)}${on?'收起筛选':'筛选'}${filters?' · '+filters:''}</button></div>`", " let filters=stockTags(f).filter(([k])=>k!=='part'&&k!=='topic').length+rulesFor(f).length,on=!panels().fold\n const bar=$('collection')\n bar.hidden=!!detail\n $('picker').hidden=!on||detail\n if(detail){bar.replaceChildren();return}\n bar.innerHTML=`${isWatch?`<div class=\"collectionTabs\" role=\"group\" aria-label=\"收藏分组\">${[2,3].map(j=>`<button data-tab=\"${j}\" aria-pressed=\"${!watch5.table&&view===j}\">${j===2?'观察':'晋级'}<b>${countStage(j)}</b></button>`).join('')}${watch5.tab()}</div>`:''}${wgTools()}\n <div class=\"watchFilter\"><button ${isWatch?'data-do=\"showWatchFilter\"':'data-stash id=\"stash\"'} class=\"border\" aria-controls=\"picker\" aria-expanded=\"${on}\">${I('filter',15)}筛选${filters?' '+filters:I('right',13)}</button><button data-do=\"reset\" id=\"clearAll\" class=\"muted\">重置</button></div>`"],
  ["$('clearAll').classList.toggle", "$('clearAll')?.classList.toggle"],
  ["case 'showWatchFilter':panels().visible=!panels().visible;picker();break", "case 'showWatchFilter':toggleFilters();break"],
  ["if('stash'in d){panels().fold=!panels().fold;panels().lengths=false;panels().extra=false;picker();resizeDraw();return}", "if('stash'in d)return toggleFilters()"],
  ["entry.lengths=false;entry.visible=false", "entry.lengths=false;entry.fold=true"],
  [" let fold=!!panels().fold\n $('picker').classList.toggle('folded',fold)\n $('stash').innerHTML=(fold?'展开':'收起')+I('right',13)\n $('stash').setAttribute('aria-expanded',!fold)\n let a=stockTags(f).filter(([k])=>!['sector','venue','topic','part'].includes(k)).map(([,v])=>v).concat(rulesFor(f).map(ruleLabel))\n $('baseSummary').hidden=!fold||!a.length\n $('baseSummary').textContent=a.join('　·　')\n if(fold){$('baseSummary').title=a.join('，');$('stash').title=a.length?'当前条件：'+a.join('，'):'展开筛选';if(a.length)$('stash').innerHTML='展开 '+a.length+I('right',13)}else $('stash').title='收起筛选'", ""],
  ["<div class=\"baseHead\"><div class=\"domains\">\n <select id=\"sectorPart\" aria-label=\"板块\" title=\"按板块筛选\"></select>\n <div class=\"topicWrap\"><input type=\"search\" id=\"topicFind\" autocomplete=\"off\" aria-label=\"搜索题材\" role=\"combobox\" aria-expanded=\"false\" aria-controls=\"themeChoices\" placeholder=\"全部题材\" title=\"输入关键词或点开选择题材\"><button data-topic=\"\" aria-label=\"清除题材\">${I('close',13)}</button><div id=\"themeChoices\" role=\"listbox\" hidden></div></div>\n <select id=\"mainVenue\" aria-label=\"上市板块\">${opts([['','沪深全部'],'沪市主板','深市主板','创业板','科创板'],'')}</select>\n </div><div class=\"baseButtons\"><button data-do=\"reset\" id=\"clearAll\" class=\"muted\">重置</button><button data-stash id=\"stash\" class=\"border\"></button></div>\n </div><div id=\"baseSummary\" hidden></div>\n ", ""],
- ["<div id=\"auxLinks\"></div>", "<div class=\"baseHead\"><div class=\"domains\">\n <select id=\"sectorPart\" aria-label=\"板块\" title=\"按板块筛选\"></select>\n <div class=\"topicWrap\"><input type=\"search\" id=\"topicFind\" autocomplete=\"off\" aria-label=\"搜索题材\" role=\"combobox\" aria-expanded=\"false\" aria-controls=\"themeChoices\" placeholder=\"全部题材\" title=\"输入关键词或点开选择题材\"><button data-topic=\"\" aria-label=\"清除题材\">${I('close',13)}</button><div id=\"themeChoices\" role=\"listbox\" hidden></div></div>\n <select id=\"mainVenue\" aria-label=\"上市板块\">${opts([['','沪深全部'],'沪市主板','深市主板','创业板','科创板'],'')}</select>\n </div></div><div id=\"auxLinks\"></div>"],
- ["function startBar(){", "function toggleFilters(){\n let p=panels()\n p.fold=!p.fold;p.lengths=p.extra=false\n picker();resizeDraw()\n document.querySelector('#collection [aria-controls=picker]')?.focus({preventScroll:true})\n}\nfunction startBar(){"],
- ["['waves','sector','part','venue','topic','formed','kind']", "['waves','sector','formed','kind']"],
- ["function emptyAux(f){emptyExtra(f);", "function emptyAux(f){emptyExtra(f);f.part=f.topic=f.venue='';"],
+ ["function startBar(){", "function toggleFilters(){\n let p=panels()\n p.fold=!p.fold;p.lengths=p.extra=!p.fold;p.sub=''\n picker();resizeDraw()\n document.querySelector('#collection [aria-controls=picker]')?.focus({preventScroll:true})\n}\nfunction startBar(){"],
  ["s.extra?'收起筛选':'辅助筛选'", "'辅助筛选'"],
  ["if(count<=sizes[0])return ''", "if(count<=sizes[0]&&!(view===3&&countStage(3)>sizes[0]))return ''"],
- ["filters[0]=blank();filters[0][t===1?", "panelState[0].wgPick='';filters[0]=blank();filters[0][t===1?"]
+ [" let sec=$('sectorPart')\n if(!sec.options.length)sec.innerHTML=opts([['','全部板块'],...sectorNames],f.part)\n for(let [id,k] of [['sectorPart','part'],['topicFind','topic'],['mainVenue','venue']]){\n  let t=$(id);t.value=f[k]||'';t.classList.toggle('chosenKind',!!f[k])\n }\n $('themeChoices').hidden=true;$('topicFind').setAttribute('aria-expanded','false')\n", " $('mainVenue').value=f.venue||''\n"],
+ ["if(id==='sectorPart'){F().part=v;requestEdit()}\n else if(id==='mainVenue')", "if(id==='mainVenue')"],
+ [" let c=new Map(),f={...F(),topic:''}\n for(let q of S)if(fits(q,f))for(let k of q.tags)c.set(k,(c.get(k)||0)+1)\n let a=topicNames.filter(s=>norm(s).includes(t)).sort((x,y)=>(c.get(y)||0)-(c.get(x)||0)||x.localeCompare(y,'zh'))\n", " let c=new Map(wgNames.slice(1).map(([k,n])=>[k,+n.split(' · ').at(-1)]))\n let a=[...c.keys()].filter(s=>norm(s).includes(t))\n"],
+ ["if('topic'in d){f.topic=d.topic;return requestEdit()}", "if('topic'in d){hideTopics();f.topic=d.topic;return requestEdit()}"],
+ ["if(!$('mainRange'))startBar()\n collectionTools()", "if(!$('mainRange'))startBar()\n collectionTools()\n if($('picker').hidden){$('applied').hidden=true;return}"],
+ [" for(let [key,isOpen,n,txt] of [['lengths',s.lengths,l,'各波时长'],['toggleAux',s.extra,a,'辅助筛选']]){\n  let b=document.querySelector('#picker [data-do=\"'+key+'\"]')\n  b.classList.toggle('selected',!!n||isOpen)\n  b.setAttribute('aria-expanded',isOpen)\n  b.innerHTML=txt+(n?'<em>'+n+'</em>':'')+I('right',14)\n }\n $('lengthPicker').hidden=!s.lengths\n", ""],
+ ["s.extra=true;s.sub=which", "s.fold=false;s.lengths=s.extra=true;s.sub=which"],
+ ["   panels().extra=false;picker()\n   if($('picker').getBoundingClientRect().top<0)window.scrollTo(0,0)", "   toggleFilters()"],
+ ["else if(panels().extra){panels().extra=false;picker()}\n  else if(panels().lengths){panels().lengths=false;picker()}", "else if(!panels().fold)toggleFilters()"],
+ [" case 'morewaves':panels().more=!panels().more;refreshWaveBar(f);resizeDraw();break\n case 'toggleAux':panels().extra=!panels().extra;panels().lengths=false;picker();break\n case 'lengths':panels().lengths=!panels().lengths;panels().extra=false;picker();break\n", ""],
+ ["<button class=\"kindWhy\" data-m=\"roles\">", "<div class=\"listScope\"><select id=\"mainVenue\" aria-label=\"上市市场\">${opts([['','沪深全部'],'沪市主板','深市主板','创业板','科创板'],'')}</select><button class=\"kindWhy\" data-m=\"roles\">"],
+ ["${I('help',15)} 口径</button></div>`", "${I('help',15)} 口径</button></div></div>`"],
+ ["<div class=\"topLine\"><span class=\"waveCaption filterLabel\">当前波次</span><div id=\"waveOpts\" role=\"group\" aria-label=\"当前波次，可多选\"></div>\n </div><div class=\"filterRangeHead\"><span class=\"filterLabel\">时间与强度</span><div class=\"mainTools\"><button data-do=\"lengths\" aria-controls=\"lengthPicker\">各波时长</button><button data-do=\"toggleAux\" class=\"auxToggle\" aria-controls=\"auxPanel\">辅助筛选</button></div></div>\n <div id=\"mainRange\" class=\"broadSet\">${topRanges(principal)}</div>\n <div id=\"lengthPicker\" hidden><div class=\"filterSectionTitle\">各波时长 <small>留空不限</small></div><div class=\"broadSet\">${topRanges(splitTime)}</div><div class=\"setHint\"><button data-do=\"clearLengths\" class=\"light\">清空各波时长</button></div></div>\n", "<div id=\"mainRange\" class=\"broadSet\" aria-label=\"时间与强度\" role=\"group\">${topRanges([...principal,...extraRange])}</div>\n <div id=\"lengthPicker\"><div class=\"broadSet\" id=\"waveOpts\" role=\"group\" aria-label=\"波次与时长\">\n <div class=\"broadField\"><button data-mainwave=\"0\"></button><button data-do=\"clearLengths\" title=\"仅清空第 1 至 11 波时长，保留波次选择\">清空分波时长</button></div>${topRanges(splitTime)}</div></div>\n "],
+ ["<div class=\"auxHead\"><div class=\"auxSecondary\">${topRanges(extraRange)}</div>\n  <div id=\"quickWhen\"></div></div>", ""],
+ ["$('quickWhen').innerHTML=`<label for=\"when\">动作回看</label><select id=\"when\" aria-label=\"动作回看范围\">${opts(dayOpts,g.days)}</select>`", ""],
+ ["g.acts.includes(k))).join('')}</div>", "g.acts.includes(k))).join('')}<select id=\"when\" aria-label=\"动作回看范围\" title=\"动作回看\">${opts(dayOpts,g.days)}</select></div>"],
+ [" $('waveOpts').innerHTML=Array.from({length:splitTime.length+1},(_,i)=>{\n  if(!more&&i>5&&!f.waves.includes(i))return ''\n  let n=i?v.filter(x=>x===i).length:v.length,on=i?f.waves.includes(i):!f.waves.length\n  return `<button class=\"wavePick ${on?'picked':''}\" aria-pressed=\"${on}\" data-mainwave=\"${i}\" title=\"${i?'可多选，同一行取任一波次':'解除波次限制'}\">${i?'第 '+i+' 波':'全部'}<b>${n}</b></button>`\n }).join('')+(splitTime.length>5?`<button class=\"waveMore\" data-do=\"morewaves\" aria-expanded=\"${!!more}\" title=\"选择更高波次\">${more?'收起':'更多'}${I('right',12)}</button>`:'')", " all('#waveOpts .broadField').forEach((box,i)=>{\n  let b=box.firstElementChild,n=i?v.filter(x=>x===i).length:v.length,on=i?f.waves.includes(i):!f.waves.length\n  if(b.tagName==='LABEL'){b.replaceWith(document.createElement('button'));b=box.firstElementChild}\n  b.dataset.mainwave=i;b.className='wavePick'+(on?' picked':'')\n  b.setAttribute('aria-pressed',on)\n  b.title=i?'选择第 '+i+' 波，可多选。下方输入时长范围':'解除波次限制'\n  b.innerHTML=(i?'第 '+i+' 波':'全部波次')+'<b>'+n+'</b>'\n })"],
+ [" let counts=k=>matchCount({...f,rules:[{...g,acts:k?[k]:[],all:false},...f.rules.slice(1)]})", ""],
+ ["let quick=(k,what,v,cnt,sel)", "let quick=(k,what,v,sel)"],
+ ["${cnt==null?'':' <b>'+cnt+'</b>'}", ""],
+ [",'全部',null,!g.pos.length", ",'全部',!g.pos.length"],
+ [",keyTitle(k),null,g.pos.includes", ",keyTitle(k),g.pos.includes"],
+ [",counts(''),!g.acts.length", ",!g.acts.length"],
+ [",counts(k),g.acts.includes", ",g.acts.includes"],
+ [" let stage=f.stage.filter(k=>!pitFields.includes(k))", ""],
+ [",more=panels().more", ""],
+ ["const zhlist=a=>[...new Set(a)].sort((a,b)=>a.localeCompare(b,'zh'))\nconst topicNames=zhlist(S.flatMap(q=>q.tags)),sectorNames=zhlist(S.map(q=>q.ind[1]))\n", ""],
+ ["+' 数量按该动作单独计算，保留其他组条件。'", ""],
+ [",n=matchCount({...f,stage:stage.concat(k)})", ""],
+ ["回升'][i]} <b>${n}</b>", "回升'][i]}"],
+ ["<small>匹配 <b>${rows.length}</b> 只</small>", ""],
+ ["点「各波时长」可分别填写", "点「筛选」可分别填写"],
+ ["点「辅助筛选」后，在「常用」里查本波最高突破和阶梯后挖底。", "点「筛选」即可查看时长、突破和常用条件。切换板块、题材可取交集，「全部」清除这两项。"],
+ ["const totalLabel=()=>rows.length+' / '+(view>=2?countStage(view):S.length)+' 只'", "const totalLabel=()=>{const n=view>=2?countStage(view):S.length;return rows.length+(rows.length===n?'':' / '+n)+' 只'}"],
+ [",['level','观察位'],['line','波次连线'],['steps','阶梯连线']", ""],
+ ["sym('layers','图层与标记','data-do=\"layers\"','图层','border')", "sym('layers','其他图表标记','data-do=\"layers\"','标记','border')"],
+ ["${mBtn('guide','',I('help',15)+' 统计口径','mkGuide')}", ""],
+ ["<span>${mdFeed.data?esc(mdFeed.caption()):day+' 收盘'}</span><span>${active?", "<span>${active?"],
+ ["new Set([...principal,...splitTime].map", "new Set([...principal,...extraRange,...splitTime].map"]
 ],
 [
  ["  paint()\n  document.querySelector('#rGrid .rcurr')?.scrollIntoView({block:'nearest'})\n }\n function handle(cmd,val){", "  paint()\n  const g=$('rGrid'),r=g?.querySelector('.rcurr')\n  if(r){\n   const b=g.getBoundingClientRect(),t=r.getBoundingClientRect()\n   g.scrollTop+=Math.max(0,t.bottom-b.bottom)||Math.min(0,t.top-b.top-(g.querySelector('thead')?.offsetHeight||0))\n  }\n }\n function handle(cmd,val){"],
@@ -3232,16 +3350,30 @@ const surfaceEdits=[
  ['function canvasThemeColor(c,role="fg"){return chartThemes[activeTheme]?.[c]?.[role]||c}',
   `const deskChartTones={
     light:{'#cf3446':'#c4233b','#008d73':'#007254','#63758b':'#5c6069','#2467b5':'#005fc8','#e5eaf0':'#ebedf0'},
-    soft:{'#cf3446':'#a51c35','#008d73':'#005b45','#63758b':'#424953','#2467b5':'#154e88','#e5eaf0':'#d5d9df','#a46d0b':'#754505','#347dcf':'#255891','#8762c1':'#67469a','#00998c':'#08645f','#ae7a21':'#764408','#4b8e3a':'#3b6238','#cb6285':'#963557','#238ba5':'#135e72'},
-    dark:{'#cf3446':'#ff7881','#008d73':'#4cd6ac','#63758b':'#a1adbf','#2467b5':'#79baff','#e5eaf0':'#202a38','#a46d0b':'#ffc46c','#347dcf':'#80baff','#8762c1':'#b6a1fc','#00998c':'#4edbcf','#ae7a21':'#ffc46c','#4b8e3a':'#a5d989','#cb6285':'#f89cbf','#238ba5':'#77d3f3','#ffffffdf':'#0d121bea'}
+    soft:{'#cf3446':'#ffabad','#008d73':'#75efc2','#63758b':'#c9c9cd','#2467b5':'#afd9ff','#e5eaf0':'#474749','#ffffff':'#343436','#ffffffdf':'#343436ef'},
+    dark:{'#cf3446':'#ff767d','#008d73':'#45daa4','#63758b':'#a1adbf','#2467b5':'#8cc7ff','#e5eaf0':'#212123','#ffffff':'#0c0c0d','#ffffffdf':'#0c0c0def'},
+    bands:{'#a46d0b':'#ffd18a','#347dcf':'#92cbff','#8762c1':'#d0b5ff','#00998c':'#71eada','#ae7a21':'#ffd18a','#4b8e3a':'#b0e698','#cb6285':'#ffa8cd','#238ba5':'#88e4fc'}
   }
-  function canvasThemeColor(c,role="fg"){return deskChartTones[activeTheme]?.[c]||chartThemes[activeTheme]?.[c]?.[role]||c}`]
+  function canvasThemeColor(c,role="fg"){return deskChartTones[activeTheme]?.[c]||(activeTheme==='light'?c:deskChartTones.bands[c]||chartThemes.dark?.[c]?.[role]||c)}`]
 ];
 const macroSurfaceEdits=[
  [" const api={\n  store:mdStore,marks:macroMarks",mountSheet("root","md-macro-style",macroSurface)+" const api={\n  store:mdStore,marks:macroMarks"]
 ];
 const extraPatches=brief=>[watchEdits,stockLiveEdits,marketLiveEdits,moneyEdits,...(brief?[macroEdits,macroTime,macroSurfaceEdits]:[]),polishEdits,appearanceEdits,barEdits,...(brief?[macroBarEdits]:[]),...controlsEdits,surfaceEdits];
-const viewAdapter=brief=>gzipSync(JSON.stringify({first:firstEdits,intra:intraEdits,nav:navEdits,brief:brief?briefEdits:null,more:extraPatches(brief)}),{level:9});
+// Group related source fragments within the gzip window. Only ship enabled edits.
+// The leading permutation restores the canonical patch order in the browser.
+const viewAdapter=brief=>{
+ const ordered=[firstEdits,intraEdits,navEdits,brief?briefEdits:null,...extraPatches(brief)];
+ const layout=[firstEdits,navEdits,moneyEdits,intraEdits,stockLiveEdits,barEdits,marketLiveEdits,macroEdits,briefEdits,appearanceEdits,macroBarEdits,controlsEdits[1],watchEdits,macroTime,controlsEdits[0],polishEdits,surfaceEdits,macroSurfaceEdits];
+ const groups=[...new Set([...layout.filter(g=>ordered.includes(g)),...ordered])];
+ const body=groups.map(group=>{
+  if(group===null)return '';
+  const fields=group.flat();
+  if(!fields.length||fields.some(t=>typeof t!=='string'||/[\x1e\x1f]/.test(t)))throw Error('Invalid desk tool fragment');
+  return fields.join('\x1e');
+ }).join('\x1f');
+ return gzipSync(ordered.map(g=>groups.indexOf(g)).join(',')+'\n'+body,{level:9});
+};
 const toolBytes=[viewAdapter(false),viewAdapter(true)];
 const [plainAdapter,fullAdapter]=toolBytes.map(b=>({size:b.length,sha:sha(b)}));
 // Local writer queue. Cross-worker publishing still requires one external publisher.

@@ -1026,7 +1026,7 @@ test('one stock filter disclosure works across scan, observation and promotion i
   assert.notEqual(out,fixture);
   const drift=fixture+group[0][0];assert.equal(renderNav(drift,group,true),drift);
   assert.doesNotMatch(out,/baseSummary|baseButtons|panels\(\)\.visible/);
-  for(const id of ['sectorPart','topicFind','mainVenue','clearAll'])assert.equal(out.split('id="'+id+'"').length,2);
+  for(const id of ['mainVenue','clearAll'])assert.equal(out.split('id="'+id+'"').length,2);
   const code=group.find(([,s])=>s.includes('function toggleFilters()'))[1].split('function startBar')[0];
   const row=group.find(([,s])=>s.includes('const bar=$(\'collection\')'))[1];
   for(const view of [0,2,3]){
@@ -1068,5 +1068,70 @@ test('replay dates take priority over refresh hints and disable exports until la
    return deskStamp`)(document,macro,day,date,chip);
   tick();assert.equal(chip.textContent,past+' 回放');assert.equal(io.disabled,true);
   date.value=day;tick();assert.match(chip.textContent,/刷新/);assert.equal(io.disabled,false);
+ }
+});
+
+test('graphite and black use neutral surfaces and one visible swatch ring',async()=>{
+ const mod=source.replace(blobImport,mock)+'\nexport {deskSurface}';
+ const {deskSurface:css}=await import('data:text/javascript;base64,'+Buffer.from(mod).toString('base64'));
+ const channels=hex=>(hex.length===3?hex.replace(/./g,c=>c+c):hex).match(/../g).map(v=>parseInt(v,16));
+ const luminance=hex=>channels(hex).map(n=>n/255).map(n=>n<=.04045?n/12.92:((n+.055)/1.055)**2.4)
+   .reduce((v,n,i)=>v+n*[.2126,.7152,.0722][i],0);
+ const tone=t=>Object.fromEntries([...css.split('html:root'+(t?'[data-theme='+t+']':'')+'{')[1].split('}')[0]
+  .matchAll(/--(?:ui|desk)-(\w+):#([a-f0-9]{3,6});/g)].map(([,k,v])=>[k,v]));
+ for(const t of ['', 'soft','dark']){
+  const colors=tone(t);
+  for(const key of ['blank','bar','tool','rail']){
+   const rgb=channels(colors[key]);
+   assert.ok(Math.max(...rgb)-Math.min(...rgb)<=5,t+' '+key);
+  }
+  const [lo,hi]=[colors.blue,colors.bar].map(luminance).sort((a,b)=>a-b);
+  assert.ok((hi+.05)/(lo+.05)>=4.5,t+' checked ring');
+ }
+ assert.ok(channels(tone('dark').blank)[0]+25<channels(tone('soft').blank)[0]);
+ assert.match(css,/#deskTones input:checked:before\{[^}]*outline:[^}]*solid var\(--blue\)/);
+ assert.doesNotMatch(css,/#deskTones input:checked::?after|--check:/);
+});
+
+test('both authenticated tool editions unpack exactly in application order',async()=>{
+ const mod=source.replace(blobImport,mock)+'\nexport {privateBootstrap,toolBytes,firstEdits,intraEdits,navEdits,briefEdits,extraPatches}';
+ const m=await import('data:text/javascript;base64,'+Buffer.from(mod).toString('base64'));
+ const unpack=Function('return '+m.privateBootstrap.match(/const unpackEdits=([\s\S]*?);\s+const patch=unpackEdits/)[1])();
+ for(const brief of [false,true]){
+  const code=gunzipSync(m.toolBytes[Number(brief)]).toString(),more=m.extraPatches(brief);
+  assert.deepEqual(unpack(code),{first:m.firstEdits,intra:m.intraEdits,nav:m.navEdits,brief:brief?m.briefEdits:null,more});
+  const group=more.find(g=>g.some(([,js])=>js.includes('function toggleFilters()')));
+  const out=group.map(([,s])=>s).join('\n');
+  assert.doesNotMatch(out,/id="sectorPart"|class="mainTools"/);
+  assert.match(out,/new Set\(\[\.\.\.principal,\.\.\.extraRange,\.\.\.splitTime\]/);
+  assert.match(out,/p\.lengths=p\.extra=!p\.fold/);
+ }
+});
+
+test('scope selection is unique, preserves the intersection in either direction and survives an empty result',async()=>{
+ const mod=source.replace(blobImport,mock)+'\nexport {extraPatches}';
+ const {extraPatches}=await import('data:text/javascript;base64,'+Buffer.from(mod).toString('base64'));
+ for(const edition of [false,true]){
+  const groups=extraPatches(edition);
+  const stock=groups.flat().find(([,s])=>s.includes('function wgRows()'))[1];
+  assert.equal(stock.split('id="topicFind"').length,2);
+  const setup=stock.slice(stock.indexOf('const wgModes='),stock.indexOf('function wgTools('));
+  const rows=[{ind:['','A'],tags:['B','C']},{ind:['','A'],tags:['D']},{ind:['','Z'],tags:['B']}];
+  const f={part:'A',topic:'B'};
+  const perform=()=>rows.filter(q=>(!f.part||q.ind[1]===f.part)&&(!f.topic||q.tags.includes(f.topic)));
+  for(const view of [0,2,3]){
+   const scan=Function('view','F','perform',setup+'\nreturn mode=>{wgModes[view]=mode;return wgRows()}')(view,()=>f,perform);
+   for(const mode of [0,1,2]){
+    assert.deepEqual(scan(mode),[rows[0]]);
+    assert.deepEqual(f,{part:'A',topic:'B'});
+   }
+   f.topic='none';
+   assert.deepEqual(scan(2),[]);
+   assert.equal(f.topic,'none');
+   f.topic='B';
+  }
+  const fail=Function('F','perform',setup+'\nconst view=0;return wgRows')(()=>f,()=>{throw Error('interrupted')});
+  assert.throws(fail,/interrupted/);
+  assert.deepEqual(f,{part:'A',topic:'B'});
  }
 });
