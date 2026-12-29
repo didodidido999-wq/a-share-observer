@@ -2224,7 +2224,7 @@ function wgRows(){
  }
  if(v&&!totals.has(v))totals.set(v,0)
  const order=([x,n],[y,r])=>r-n||x.localeCompare(y,'zh')
- wgNames=[['','全部'+(m===1?'板块':'题材')+' · '+a.length],...[...totals].sort(order).map(([k,n])=>[k,k+' · '+n])]
+ wgNames=[['','全部'+(m===1?'板块':'题材')],...[...totals].sort(order).map(([k,n])=>[k,k+' · '+n])]
  for(const [k,list] of buckets)wgSizes.set(k,list.length)
  return [...wgSizes].sort(order).flatMap(([k])=>buckets.get(k))
 }
@@ -2263,7 +2263,8 @@ function collectionTools(){`],
   else if(m===wgModes[view])return
   wgModes[view]=m
   if(view>=2)storePrefs()
-  requestEdit()
+  if(!m)presetTag=''
+  render(true,true)
   document.querySelector('[data-wgmode="'+m+'"]')?.focus({preventScroll:true});return
  }
  if('wgname'in d)return wgPick(f[wgModes[view]===1?'part':'topic']===d.wgname?'':d.wgname)
@@ -2678,7 +2679,7 @@ const polishEdits=[
  [" el.innerHTML=(countStage(3)?compareHeader():'')+(rows.length?`<div class=\"gridNote\">点击日 K 放大，悬停对照同一天。<span>★ 收藏日　 ·　 虚线连接各波高低点</span></div>", " el.innerHTML=(countStage(3)?compareHeader():'')+(rows.length?`"],
  ["   <div class=\"compareId\"><div><strong>${esc(q.n)}</strong><small>${code(q)}<span class=\"compareIndustry\">　${esc(q.ind[1])}</span></small></div>${mdFeed.stock(q,'gridQuote')}${stageButton(q,true)}</div>", "   <div class=\"compareId\"><div><strong>${esc(q.n)}</strong><small>${code(q)}<span class=\"compareIndustry\">　${wgModes[view]?'' : esc(q.ind[1])}</span></small>${wgLabel(q,null,true)}</div>${mdFeed.stock(q,'gridQuote')}${stageButton(q,true)}</div>"],
  ["   <div class=\"compareCaption\">${wgLabel(q,null,true)}<span class=\"cut\" title=\"${esc(n)}\">${esc(n)}</span>${scopedHits(F())?'<span class=\"hitShort\">'+showTag(q.main,q)+' '+esc(keyDesc(q.main))+'</span>':''}<span class=\"enlarge\">${I('expand',14)} 大图</span></div>", "   <div class=\"compareCaption\"><span class=\"cut\" title=\"${esc(n)}\">${esc(n)}</span>${scopedHits(F())?'<span class=\"hitShort\">'+showTag(q.main,q)+' '+esc(keyDesc(q.main))+'</span>':''}</div>"],
- ["function collectionTools(){", "const wdStyle=document.createElement('style')\nwdStyle.textContent=String.raw`/* Collection navigation, local grouping and quick actions */\n#collection:not([hidden]){gap:4px 14px;margin:0 0 8px;padding:0 0 1px;border-bottom:1px solid var(--pal-edge-dce2ea);justify-content:flex-start;align-items:center}\n#collection .collectionTabs{padding:0;border:none;background:none;gap:clamp(12px,1.8vw,28px);flex-flow:row nowrap}\n#collection .collectionTabs button{gap:6px;border:none;border-radius:0;color:var(--sub);height:40px;background:none;padding:0 2px;font-size:var(--type-control);white-space:nowrap}\n#collection .collectionTabs button svg{display:none}\n#collection .collectionTabs button[aria-pressed=true]{box-shadow:inset 0 -2px var(--blue);color:var(--blue)}\n#collection .collectionTabs b{font-size:var(--type-caption);font-weight:500}\n#collection .collectionTabs button:hover,#wgTools button:hover{color:var(--blue)}\n#collection #wgTools{margin-left:auto;margin-right:0;gap:9px}\n#collection .watchFilter{margin-left:0}\n#collection .watchFilter button{box-shadow:none;border-color:transparent;background:none;padding:4px 6px;white-space:nowrap}\n#collection .watchFilter button:is(:hover,[aria-expanded=true]){background:var(--work-selected);color:var(--work-selected-ink)}\n#collection #wgTools button{padding:4px 12px;font-weight:540;white-space:nowrap}\n#collection #wgTools .segments{padding:2px}\n#collection #wgPick{height:31px;max-width:min(185px,17vw)}\nbody.watching #collection:not([hidden])~.workspace #rail .railsub{margin:0;padding:2px 10px 5px;gap:2px}\nbody.watching #collection:not([hidden])~.workspace #rail #railcount{font-size:var(--type-caption);white-space:nowrap;color:var(--sub)}\nbody.watching #collection:not([hidden])~.workspace #rail #order{max-width:66%;width:auto;text-align:right}\nbody.watching #collection:not([hidden])~.workspace #rail .stock{grid-template-columns:minmax(78px,1.23fr) minmax(34px,1fr) 60px 22px!important;gap:3px 4px!important;min-height:55px!important;padding:7px 6px 7px 9px!important;align-items:center}\nbody.watching #collection:not([hidden])~.workspace #rail .stock .stockid{grid-column:1;min-width:0}\nbody.watching #collection:not([hidden])~.workspace #rail .stock .stockid small{display:flex;align-items:center;gap:6px;line-height:1.25;margin-top:2px}\nbody.watching #collection:not([hidden])~.workspace #rail .stock .stockNameLine .nm{font-weight:620;font-size:var(--type-control);line-height:20px}\nbody.watching #collection:not([hidden])~.workspace #rail .stock canvas{width:100%;height:34px;grid-column:2}\nbody.watching #collection:not([hidden])~.workspace #rail .stock .quote{grid-column:3;text-align:right}\nbody.watching #collection:not([hidden])~.workspace #rail .stock .quote span{margin-top:2px}\nbody.watching #collection:not([hidden])~.workspace #rail .stock .rowMacro{display:none}\nbody.watching #collection:not([hidden])~.workspace #rail .stock .star{display:none}\nbody.watching #collection:not([hidden])~.workspace #rail .stock .wdActions{grid-column:4;justify-self:center}\n#rail .wdActions .moveStage{padding:3px;min-width:22px;min-height:28px;display:inline-flex;color:var(--sub);align-items:center;justify-content:center}\n#rail .wdActions .moveStage:is(:hover,:focus-visible){color:var(--blue);background:var(--work-selected)}\n#rail .wdMark{display:inline-block;height:6px;width:6px;border-radius:50%}\n#rail .wdMark.marked{background:var(--blue)}\n#list .wgTitle{position:sticky;top:0;z-index:1}\n#compare .compareTools{padding:1px 0 9px;gap:6px;border:0;box-shadow:none;background:none}\n#compare .compareTools .gridTotal{font-size:var(--type-caption);white-space:nowrap}\n#compare .compareGrid{gap:9px}\n#compare .compareCard{padding:9px 12px 5px}\n#compare .compareCard .compareId{gap:6px;flex-wrap:nowrap}\n#compare .compareId>div:first-child{min-width:0;gap:7px}\n#compare .compareId strong,#compare .compareId small{white-space:nowrap}\n#compare .compareId small{overflow:hidden;text-overflow:ellipsis;min-width:0}\n#compare .compareId .wgTitle{display:block;min-width:22px;max-width:min(130px,10vw);font-weight:500;padding:0}\n#compare .compareCard .compareFacts{margin:3px 0;line-height:1.35;gap:2px 12px}\n#compare .compareCard .compareCaption{border:0;margin:0;padding:0}\n#compare .compareCaption .cut{display:none}\n#compare .compareCaption:not(:has(.hitShort)){display:none}\n#compare .comparePrice{min-height:18px}\n@media(min-width:950px){\n #compare .comparePlot canvas{height:clamp(200px,calc((100dvh - 372px)/2),385px)}\n}\n@media(max-width:920px){\n #collection:not([hidden]){gap:4px 8px}\n #collection .collectionTabs{gap:12px}\n #collection #wgTools button{padding-inline:8px}\n #collection #wgTools{gap:5px}\n #compare .compareCard{padding:8px}\n}\n@media(max-width:745px){\n #collection:not([hidden]){justify-content:space-between}\n #collection .collectionTabs{gap:clamp(8px,3vw,16px)}\n #collection .collectionTabs button{height:34px;font-size:14px;gap:4px}\n #collection #wgTools{order:3;width:100%;margin:0 0 5px;gap:8px;flex-wrap:nowrap}\n #collection #wgTools #wgPick{flex:1 1 auto;max-width:100%;min-width:0}\n #collection #wgTools .segments{flex-shrink:0}\n #collection #wgTools button{padding:4px 12px}\n #collection .watchFilter{gap:0}\n #compare .compareId .wgTitle{max-width:22vw}\n #compare .compareCard .compareId .littleStage svg{display:inline-block}\n #compare .compareId .littleStage{font-size:0;gap:0;padding-inline:5px}\n #compare .compareId strong{font-size:15px}\n #compare .compareTools{gap:5px}\n #compare .compareTools .segments button{padding-inline:6px}\n body.watching #collection:not([hidden])~.workspace #rail .stock{min-height:49px!important;padding:5px 9px!important}\n}\n#collection .w5stage{margin-left:auto}\n#collection .w5stage:before{content:'范围';font-size:var(--type-caption);color:var(--sub);margin-right:5px}\n#asof[data-ready]{color:var(--blue);cursor:pointer;text-decoration:underline;text-underline-offset:3px}\n@media(min-width:746px) and (max-width:930px){\n #collection:not([hidden]){gap:3px}\n #collection .collectionTabs button,#collection #wgTools button,#collection #wgPick{font-size:13px}\n #collection .collectionTabs{gap:9px}\n #collection #wgTools button{padding-inline:6px}\n #collection #wgTools #wgPick{max-width:126px}\n}\n`\ndocument.head.append(wdStyle)\nfunction collectionTools(){"],
+ ["function collectionTools(){", "const wdStyle=document.createElement('style')\nwdStyle.textContent=String.raw`/* Collection navigation, local grouping and quick actions */\n#collection .collectionTabs button svg{display:none}\n#collection .collectionTabs button:hover,#wgTools button:hover{color:var(--blue)}\n#collection .watchFilter button{box-shadow:none;border-color:transparent;background:none;padding:4px 6px;white-space:nowrap}\n#collection .watchFilter button:is(:hover,[aria-expanded=true]){background:var(--work-selected);color:var(--work-selected-ink)}\n#collection #wgTools button{padding:4px 10px;white-space:nowrap}\nbody.watching #collection:not([hidden])~.workspace #rail .railsub{margin:0;padding:2px 10px 5px;gap:2px}\nbody.watching #collection:not([hidden])~.workspace #rail #railcount{font-size:var(--type-caption);white-space:nowrap;color:var(--sub)}\nbody.watching #collection:not([hidden])~.workspace #rail #order{max-width:66%;width:auto;text-align:right}\nbody.watching #collection:not([hidden])~.workspace #rail .stock{grid-template-columns:minmax(78px,1.23fr) minmax(34px,1fr) 60px 22px!important;gap:3px 4px!important;min-height:55px!important;padding:7px 6px 7px 9px!important;align-items:center}\nbody.watching #collection:not([hidden])~.workspace #rail .stock .stockid{grid-column:1;min-width:0}\nbody.watching #collection:not([hidden])~.workspace #rail .stock .stockid small{display:flex;align-items:center;gap:6px;line-height:1.25;margin-top:2px}\nbody.watching #collection:not([hidden])~.workspace #rail .stock .stockNameLine .nm{font-weight:620;font-size:var(--type-control);line-height:20px}\nbody.watching #collection:not([hidden])~.workspace #rail .stock canvas{width:100%;height:34px;grid-column:2}\nbody.watching #collection:not([hidden])~.workspace #rail .stock .quote{grid-column:3;text-align:right}\nbody.watching #collection:not([hidden])~.workspace #rail .stock .quote span{margin-top:2px}\nbody.watching #collection:not([hidden])~.workspace #rail .stock .rowMacro{display:none}\nbody.watching #collection:not([hidden])~.workspace #rail .stock .star{display:none}\nbody.watching #collection:not([hidden])~.workspace #rail .stock .wdActions{grid-column:4;justify-self:center}\n#rail .wdActions .moveStage{padding:3px;min-width:22px;min-height:28px;display:inline-flex;color:var(--sub);align-items:center;justify-content:center}\n#rail .wdActions .moveStage:is(:hover,:focus-visible){color:var(--blue);background:var(--work-selected)}\n#rail .wdMark{display:inline-block;height:6px;width:6px;border-radius:50%}\n#rail .wdMark.marked{background:var(--blue)}\n#list .wgTitle{position:sticky;top:0;z-index:1}\n#compare .compareTools{padding:1px 0 9px;gap:6px;border:0;box-shadow:none;background:none}\n#compare .compareTools .gridTotal{font-size:var(--type-caption);white-space:nowrap}\n#compare .compareGrid{gap:9px}\n#compare .compareCard{padding:9px 12px 5px}\n#compare .compareCard .compareId{gap:6px;flex-wrap:nowrap}\n#compare .compareId>div:first-child{min-width:0;gap:7px}\n#compare .compareId strong,#compare .compareId small{white-space:nowrap}\n#compare .compareId small{overflow:hidden;text-overflow:ellipsis;min-width:0}\n#compare .compareId .wgTitle{display:block;min-width:22px;max-width:min(130px,10vw);font-weight:500;padding:0}\n#compare .compareCard .compareFacts{margin:3px 0;line-height:1.35;gap:2px 12px}\n#compare .compareCard .compareCaption{border:0;margin:0;padding:0}\n#compare .compareCaption .cut{display:none}\n#compare .compareCaption:not(:has(.hitShort)){display:none}\n#compare .comparePrice{min-height:18px}\n@media(min-width:950px){\n #compare .comparePlot canvas{height:clamp(200px,calc((100dvh - 372px)/2),385px)}\n}\n@media(max-width:920px){\n #collection #wgTools button{padding-inline:8px}\n #compare .compareCard{padding:8px}\n}\n@media(max-width:745px){\n #collection #wgTools button{padding:4px 12px}\n #compare .compareId .wgTitle{max-width:22vw}\n #compare .compareCard .compareId .littleStage svg{display:inline-block}\n #compare .compareId .littleStage{font-size:0;gap:0;padding-inline:5px}\n #compare .compareId strong{font-size:15px}\n #compare .compareTools{gap:5px}\n #compare .compareTools .segments button{padding-inline:6px}\n body.watching #collection:not([hidden])~.workspace #rail .stock{min-height:49px!important;padding:5px 9px!important}\n}\n#collection .w5stage{margin-left:auto}\n#asof[data-ready]{color:var(--blue);cursor:pointer;text-decoration:underline;text-underline-offset:3px}\n@media(min-width:746px) and (max-width:930px){\n #collection #wgTools button{padding-inline:6px}\n}\n`\ndocument.head.append(wdStyle)\nfunction collectionTools(){"],
 ];
 const macroTime=[
  ["  return {date:d,slot:mdFeed.stamp().slot,rows}", "  return {date:d,slot:mdFeed.minute(),rows}"]
@@ -2688,6 +2689,9 @@ const macroTime=[
 
 // MarketDesk surface. CSS rides the authenticated adapter, never the data release.
 // Optional macro styles use the same inherited --ui-* values inside the shadow root.
+const selectStyle=String.raw`@media(forced-colors:none){
+select:enabled:not([multiple],#rOrigin,#w5choose){background-image:linear-gradient(45deg,transparent 34%,currentColor 36% 60%,transparent 62%),linear-gradient(-45deg,transparent 34%,currentColor 36% 60%,transparent 62%)!important;background-position:right 11px center,right 7px center!important;background-size:5px 5px!important;background-repeat:no-repeat!important;appearance:none!important;padding-inline-end:21px!important}
+}`;
 const deskSurface=String.raw`/* Data surfaces, surrounding chrome, selected controls and positive/negative data are independent. */
 html:root{
  --font:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif;
@@ -2701,11 +2705,11 @@ html:root{
  --desk-fineline:transparent;--desk-gold:#875200
 }
 html:root[data-theme=soft]{
- --ui-ink:#fafafa;--ui-mid:#e4e4e5;--ui-dim:#c9c9cd;--ui-blue:#afd9ff;
+ --ui-ink:#fafafa;--ui-mid:#e4e4e5;--ui-dim:#d2d2d6;--ui-blue:#afd9ff;
  --ui-up:#ffabad;--ui-down:#75efc2;--ui-blank:#343436;--ui-tool:#3b3b3e;
- --ui-strip:#28282a;--ui-line:#555558;--ui-hair:#474749;--ui-pick:#41474e;
- --desk-base:#262628;--desk-rim:#515154;--desk-bar:#39393b;
- --desk-rail:#373739;--desk-input:#2e2e30;--desk-raised:#515154;--desk-panel:#3b3b3e;
+ --ui-strip:#28282a;--ui-line:#626266;--ui-hair:#505053;--ui-pick:#3e5062;
+ --desk-base:#262628;--desk-rim:#59595c;--desk-bar:#39393b;
+ --desk-rail:#373739;--desk-input:#252527;--desk-raised:#59595c;--desk-panel:#3b3b3e;
 }
 html:root[data-theme=dark]{
  --ui-ink:#f5f5f6;--ui-mid:#d5d5d7;--ui-dim:#afafb3;--ui-blue:#8cc7ff;
@@ -2962,7 +2966,7 @@ body #detail .facts{background:var(--ui-tool);border-radius:8px}
 #detail .facts .fact b{color:var(--ink)}
 #detail .quoteLine #ohlc{color:var(--mid);max-width:100%;min-width:0;overflow-wrap:anywhere}
 body #detail #mode button.active,body #detail #indicatorToggle[aria-expanded=true]{background:var(--ui-pick);color:var(--blue)}
-body #collection .collectionTabs button{height:30px;padding:3px 12px;min-height:0;border:0;font-size:13px;line-height:1.3}
+body #collection .collectionTabs button{height:34px;padding:3px 5px;min-height:0;border:0;font-size:13px;line-height:1.3}
 body #collection .collectionTabs button:after{display:none}
 body #collection .collectionTabs button b{color:var(--sub);font-size:12px}
 body #collection .collectionTabs button[aria-pressed=true] b{color:var(--blue)}
@@ -2978,7 +2982,7 @@ body #w5table .w5side,body #w5table #w5mainhead,body #w5table #w5sidehead{backgr
  body #detail .detailTop .nt button{min-width:32px}
  body #detail .detailTop .stockMeta{display:flex;flex-wrap:wrap}
  body:is(.scan,.watching):not(.big) #rail:not(:has(.empty)){height:clamp(228px,33dvh,328px);min-height:0;max-height:none}
- body #collection .collectionTabs button{padding-inline:8px}
+ body #collection .collectionTabs button{height:32px}
  #rdesk .rmetrics{row-gap:5px}
  #rdesk .rtoolbar{gap:3px 5px}
 }
@@ -3010,7 +3014,7 @@ body #w5table .w5side,body #w5table #w5mainhead,body #w5table #w5sidehead{backgr
  #rdesk .rviews{flex-wrap:nowrap;overflow-x:auto;min-width:0;max-width:100%;scrollbar-width:thin}
  #rdesk .rviews button{flex:none}
  body #collection .collectionTabs{max-width:100%}
- body #collection .collectionTabs button{padding-inline:6px}
+ body #collection .collectionTabs button{padding-inline:5px}
 }
 @media(max-width:359px){
  body #collection .collectionTabs button{padding-inline:4px}
@@ -3046,35 +3050,78 @@ body :is(#detail .nt button,#railfoot button,#detail .chartActions button):not(:
  #deskTones input:checked:before{outline-color:var(--ui-ink)}
 }
 body .search :is(#search,#w5q,#w5stockQ,#compareSearch)::placeholder,body #rdesk .rq :is(#rStock,#rSearch)::placeholder{color:var(--ui-dim);opacity:1}
-body:not(.big) #collection:not([hidden]):has(#wgTools){
- display:grid;grid-template-columns:clamp(230px,19vw,320px) minmax(0,1fr) auto;gap:4px 8px;min-height:38px
+/* Keep collection navigation over the list and stock controls over the plot. */
+body:not(.big) #collection:not([hidden]){
+ display:grid;grid-template-columns:clamp(230px,19vw,320px) minmax(0,1fr) auto;
+ gap:8px;align-items:center;min-height:38px;padding:0;margin:0 0 8px;background:none;border:0
 }
-body #collection .collectionTabs{justify-self:start}
-body #collection #wgTools{grid-area:1/2;margin:0;flex-wrap:nowrap}
-body #collection #wgTools .segments{flex:none}
+#collection:before{
+ content:"";grid-area:1/2/2/-1;align-self:stretch;background:var(--desk-panel);border:1px solid var(--ui-line);border-radius:10px;pointer-events:none
+}
+body #collection .collectionTabs{
+ display:flex;flex-wrap:nowrap;grid-area:1/1;width:100%;gap:2px;align-items:center;border-radius:10px
+}
+body #collection .collectionTabs button{flex:1;justify-content:center;gap:4px;white-space:nowrap;border-radius:8px}
+body #collection #wgTools{grid-area:1/2;margin:0;flex-wrap:nowrap;padding-left:4px;gap:6px}
+body #collection #wgTools .segments{flex:none;padding:0;gap:2px;background:none}
 body #collection #wgTools :is(#wgPick,.topicWrap){width:200px;min-width:0;max-width:none;flex:0 1 auto}
-body #collection .watchFilter{grid-area:1/3;gap:2px}
+#collection #wgTools .topicWrap button{padding:4px}
+#wgTools #topicFind.chosenKind{padding-right:30px}
+#wgTools #wgPick{text-overflow:ellipsis}
+body #collection :is(.watchFilter,.w5stage){grid-area:1/3;gap:2px;justify-self:end;padding-right:4px}
 #collection .watchFilter [aria-controls]{width:84px;justify-content:center;gap:5px}
 #picker[hidden]{display:none!important}
+body #rail{border:none;background:none;overflow:hidden}
+body #rail .railtools{padding:0;height:38px;background:none;margin-bottom:8px}
+body #rail .railtools .search{height:38px;border-radius:10px}
+body #rail .railsub{border-radius:10px 10px 0 0;padding-block:5px}
+#rail #list:has(+#railfoot[hidden]),#rail #railfoot{border-radius:0 0 10px 10px}
+body #rail :is(.railsub,#list,#railfoot){border-inline:1px solid var(--ui-line)}
+#rail :is(.railsub,#railfoot){border-block:1px solid var(--ui-line)}
+body #rail #list:has(+#railfoot[hidden]){border-bottom:1px solid var(--ui-line)}
 @media(min-width:791px){
- body.scan:not(.big) #main{grid-template-rows:auto auto auto minmax(0,1fr)}
+ body.scan:not(.big) #main{grid-template-rows:auto auto auto minmax(0,1fr);grid-template-columns:clamp(230px,19vw,320px) minmax(0,1fr)}
  body.scan:not(.big) #rail{grid-row:1/5}
- body.scan:not(.big) #collection:not([hidden]):has(#wgTools){grid-area:1/2;grid-template-columns:0 minmax(0,1fr) auto;column-gap:0}
+ body.scan:not(.big) #collection:not([hidden]){grid-area:1/2;grid-template-columns:0 minmax(0,1fr) auto;column-gap:0}
  body.scan #picker{grid-row:2}
  body.scan #applied{grid-row:3}
- body.scan #detail{grid-row:4}
+ body.scan:not(.big) #detail{grid-row:4;margin-top:0}
+ body:is(.scan,.watching) #picker:not([hidden])~.workspace #detail{margin-top:8px}
  #rdesk .memberPager{min-width:66px}
 }
 @media(max-width:790px){
- body:not(.big) #collection:not([hidden]):has(#wgTools){grid-template-columns:1fr auto}
- body #collection #wgTools{grid-area:2/1/3/-1;width:100%;margin-bottom:3px}
- body #collection .watchFilter{grid-area:1/2;justify-self:end}
+ body:not(.big) #collection:not([hidden]){grid-template-columns:minmax(0,1fr) auto}
+ body:not(.scan) #collection .collectionTabs{grid-area:1/1/2/-1}
+ body #collection:before{grid-column:1/-1}
+ body #collection #wgTools{grid-column:1}
+ body #collection :is(.watchFilter,.w5stage){grid-column:2}
+ body:not(.scan) #collection:before,body:not(.scan) #collection :is(#wgTools,.watchFilter,.w5stage){grid-row:2}
+ body #collection #wgTools,.w5stage{min-height:38px}
 }
-@media(max-width:430px){
+@media(max-width:550px){
+ body #collection #wgTools:has(.intersection){flex-wrap:wrap;gap:3px;padding-block:4px}
+ body #collection #wgTools:has(.intersection) .segments{flex-basis:100%}
+ #wgTools #themeChoices{width:min(220px,60vw)}
+ #wgTools:has(.intersection) #themeChoices{right:auto;left:0}
+ body #collection .watchFilter{align-self:start;margin-top:2px}
  body #collection #wgTools :is(#wgPick,.topicWrap){flex:1 1 0}
  body #collection .watchFilter button{font-size:12px;padding-inline:3px}
  body #collection .watchFilter [aria-controls]{width:65px;gap:2px}
 }
+@media(max-width:370px){
+ body #collection .watchFilter [aria-controls]{width:47px}
+ #collection .watchFilter svg:first-child{display:none}
+ body #collection #wgTools .segments button[data-wgmode]{padding-inline:4px}
+ #wgTools #wgPick{padding-left:4px;font-size:12px}
+}
+@media(min-width:791px) {
+ body .w5body{grid-template-columns:clamp(230px,19vw,320px) minmax(0,1fr);gap:8px}
+ #detail .nt small.optional{min-width:11ch;font-variant-numeric:tabular-nums;text-align:center}
+ #compare .compareTools>.search{flex-basis:clamp(230px,19vw,320px);max-width:clamp(230px,19vw,320px)}
+}
+body #collection .w5stage{grid-column:2/-1;justify-self:start;margin:0;padding:0 5px}
+body #collection .w5stage:before{content:'股票范围';color:var(--sub);margin-inline:5px;font-size:12px}
+@media(max-width:790px){body #collection .w5stage{grid-column:1/-1}}
 #compare .gridTotal{min-width:6em}
 #rdesk :is(.rphase,.rroles) button small{display:inline-block;min-width:3ch;text-align:center;font-variant-numeric:tabular-nums}
 #rdesk .rphase button{font-size:12px;padding-inline:3px}
@@ -3119,7 +3166,16 @@ body #rdesk{--amber:var(--desk-gold)}
 #picker [data-do=clearLengths]{font-size:12px;color:var(--sub);height:30px}
 #picker .broadSet .widePair input::placeholder{color:var(--sub)}
 #picker #auxPanel #auxLinks,#picker #auxQuick .pickrow{padding-inline:0;background:none}
-#picker .auxResult{padding:0}
+body #picker :is(.widePair,.rng,.wavePick,.qx,.mini,.switchAux,select,button),#applied :is(button,.apRule),#compare :is(.search,.segments,select,.w5links button),#collection .w5stage button{border-radius:7px}
+#picker :is(.widePair,.rng) input{background:none}
+#picker #auxError:empty{display:none}
+#compare .search{background:var(--desk-input)}
+#compare .compareTools>.search{height:38px;border-radius:10px}
+html[data-theme=soft] #picker .broadSet .wideOn .widePair{border-color:var(--blue)}
+html[data-theme=soft] #picker .broadSet .wideError .widePair{border-color:var(--up)}
+#picker #auxLinks .auxNav button,#picker #auxEditor :is(.mini,.groupline button,.prefs button,.rng),#picker #auxQuick .qx{border-radius:6px}
+#detail #indicatorArea,#detail #indicatorArea select{border-radius:7px}
+#detail #indicatorArea{overflow:clip}
 #picker #when{margin-left:auto}
 #picker #auxQuick .pickrow,#picker #auxLinks{padding-block:3px}
 #picker .typeRow .listScope{align-self:center}
@@ -3134,7 +3190,7 @@ body #rdesk{--amber:var(--desk-gold)}
 @media(max-width:520px){
  #collection #wgTools .intersection{max-width:25vw}
  body #collection #wgTools .segments button{padding-inline:6px}
- #wgTools #themeChoices{right:0;width:min(220px,65vw)}
+
 }
 #picker .broadSet>.broadField{grid-column:auto}
 #picker #waveOpts .wavePick{flex:none;flex-direction:row;gap:5px;padding-inline:6px;font-size:var(--type-body)}
@@ -3162,7 +3218,9 @@ body #rdesk{--amber:var(--desk-gold)}
 }
 @media(max-width:790px){
  body #collection .watchFilter{height:34px}
-}`;
+}
+html[data-theme=soft] :is(#picker button:is(.picked,.selected),.segments [aria-pressed=true],#rdesk button.sel){box-shadow:inset 0 -2px var(--blue)}
+html[data-theme=soft] :is(#picker .broadSet,#picker #lengthPicker) .broadField:not(.wideOn,.wideError) .widePair,html[data-theme=soft] :is(#rdesk .rq,#rail .railtools .search){background:var(--desk-input);border-color:#86868a}`+selectStyle;
 const macroSurface=String.raw`:host([data-theme]){
  --ink:var(--ui-ink);--mid:var(--ui-mid);--soft:var(--ui-dim);--sky:var(--ui-pick);
  --paper:var(--ui-blank);--line:var(--ui-line);--grid:var(--ui-hair);--s:var(--ui-tool);--hi:var(--ui-tool);
@@ -3196,7 +3254,7 @@ button,.search,.replayer,.seg{border-radius:7px}
 :host(:is([data-theme=soft],[data-theme=dark])) .matrix{--up:#ffcbcb;--dn:#a1ffe0}
 :host([data-theme]) #ncount{min-width:4ch;text-align:right}
 :host([data-theme]) #ctrl button:disabled{opacity:.5;cursor:default}
-:host([data-theme]) header #info,:host([data-theme]) header .divider:has(+#info){display:none}`;
+:host([data-theme]) header #info,:host([data-theme]) header .divider:has(+#info){display:none}`+selectStyle;
 const mountSheet=(parent,id,css)=>"{const sheet=document.createElement('style');sheet.id='"+id+"';sheet.textContent="+JSON.stringify(css.replace(/\/\*[\s\S]*?\*\//g,"").replace(/\s*([{};,])\s*/g,"$1").trim())+";"+parent+".append(sheet)}\n";
 const appearanceEdits=[
  ['initTheme()\nhookMacro()',String.raw`// Keep the existing preference and change handler as the single source of truth.
@@ -3305,7 +3363,7 @@ const controlsEdits=[
  ["if(!$('mainRange'))startBar()\n collectionTools()", "if(!$('mainRange'))startBar()\n collectionTools()\n if($('picker').hidden){$('applied').hidden=true;return}"],
  [" for(let [key,isOpen,n,txt] of [['lengths',s.lengths,l,'各波时长'],['toggleAux',s.extra,a,'辅助筛选']]){\n  let b=document.querySelector('#picker [data-do=\"'+key+'\"]')\n  b.classList.toggle('selected',!!n||isOpen)\n  b.setAttribute('aria-expanded',isOpen)\n  b.innerHTML=txt+(n?'<em>'+n+'</em>':'')+I('right',14)\n }\n $('lengthPicker').hidden=!s.lengths\n", ""],
  ["s.extra=true;s.sub=which", "s.fold=false;s.lengths=s.extra=true;s.sub=which"],
- ["   panels().extra=false;picker()\n   if($('picker').getBoundingClientRect().top<0)window.scrollTo(0,0)", "   toggleFilters()"],
+ [" case 'finishAux':{\n   panels().extra=false;picker()\n   if($('picker').getBoundingClientRect().top<0)window.scrollTo(0,0)\n   break\n }\n", ""],
  ["else if(panels().extra){panels().extra=false;picker()}\n  else if(panels().lengths){panels().lengths=false;picker()}", "else if(!panels().fold)toggleFilters()"],
  [" case 'morewaves':panels().more=!panels().more;refreshWaveBar(f);resizeDraw();break\n case 'toggleAux':panels().extra=!panels().extra;panels().lengths=false;picker();break\n case 'lengths':panels().lengths=!panels().lengths;panels().extra=false;picker();break\n", ""],
  ["<button class=\"kindWhy\" data-m=\"roles\">", "<div class=\"listScope\"><select id=\"mainVenue\" aria-label=\"上市市场\">${opts([['','沪深全部'],'沪市主板','深市主板','创业板','科创板'],'')}</select><button class=\"kindWhy\" data-m=\"roles\">"],
@@ -3328,7 +3386,7 @@ const controlsEdits=[
  ["+' 数量按该动作单独计算，保留其他组条件。'", ""],
  [",n=matchCount({...f,stage:stage.concat(k)})", ""],
  ["回升'][i]} <b>${n}</b>", "回升'][i]}"],
- ["<small>匹配 <b>${rows.length}</b> 只</small>", ""],
+ ["<div class=\"auxResult\"><small>匹配 <b>${rows.length}</b> 只</small>${button('finishAux','收起看图 '+I('right',13),'light')}</div>", ""],
  ["点「各波时长」可分别填写", "点「筛选」可分别填写"],
  ["点「辅助筛选」后，在「常用」里查本波最高突破和阶梯后挖底。", "点「筛选」即可查看时长、突破和常用条件。切换板块、题材可取交集，「全部」清除这两项。"],
  ["const totalLabel=()=>rows.length+' / '+(view>=2?countStage(view):S.length)+' 只'", "const totalLabel=()=>{const n=view>=2?countStage(view):S.length;return rows.length+(rows.length===n?'':' / '+n)+' 只'}"],
@@ -3336,7 +3394,9 @@ const controlsEdits=[
  ["sym('layers','图层与标记','data-do=\"layers\"','图层','border')", "sym('layers','其他图表标记','data-do=\"layers\"','标记','border')"],
  ["${mBtn('guide','',I('help',15)+' 统计口径','mkGuide')}", ""],
  ["<span>${mdFeed.data?esc(mdFeed.caption()):day+' 收盘'}</span><span>${active?", "<span>${active?"],
- ["new Set([...principal,...splitTime].map", "new Set([...principal,...extraRange,...splitTime].map"]
+ ["new Set([...principal,...splitTime].map", "new Set([...principal,...extraRange,...splitTime].map"],
+ ["<div class=\"editorFoot\"><span id=\"auxError\" role=\"alert\"></span><span class=\"right\" aria-live=\"polite\" id=\"matches\"></span>${button('finishAux','收起看图','border finishAux')}</div>", "<span id=\"auxError\" role=\"alert\"></span>"],
+ [" $('matches').innerHTML='匹配 <b>'+rows.length+'</b> 只'", ""]
 ],
 [
  ["  paint()\n  document.querySelector('#rGrid .rcurr')?.scrollIntoView({block:'nearest'})\n }\n function handle(cmd,val){", "  paint()\n  const g=$('rGrid'),r=g?.querySelector('.rcurr')\n  if(r){\n   const b=g.getBoundingClientRect(),t=r.getBoundingClientRect()\n   g.scrollTop+=Math.max(0,t.bottom-b.bottom)||Math.min(0,t.top-b.top-(g.querySelector('thead')?.offsetHeight||0))\n  }\n }\n function handle(cmd,val){"],
@@ -3350,7 +3410,7 @@ const surfaceEdits=[
  ['function canvasThemeColor(c,role="fg"){return chartThemes[activeTheme]?.[c]?.[role]||c}',
   `const deskChartTones={
     light:{'#cf3446':'#c4233b','#008d73':'#007254','#63758b':'#5c6069','#2467b5':'#005fc8','#e5eaf0':'#ebedf0'},
-    soft:{'#cf3446':'#ffabad','#008d73':'#75efc2','#63758b':'#c9c9cd','#2467b5':'#afd9ff','#e5eaf0':'#474749','#ffffff':'#343436','#ffffffdf':'#343436ef'},
+    soft:{'#cf3446':'#ffabad','#008d73':'#75efc2','#63758b':'#d2d2d6','#2467b5':'#afd9ff','#e5eaf0':'#505053','#ffffff':'#343436','#ffffffdf':'#343436ef'},
     dark:{'#cf3446':'#ff767d','#008d73':'#45daa4','#63758b':'#a1adbf','#2467b5':'#8cc7ff','#e5eaf0':'#212123','#ffffff':'#0c0c0d','#ffffffdf':'#0c0c0def'},
     bands:{'#a46d0b':'#ffd18a','#347dcf':'#92cbff','#8762c1':'#d0b5ff','#00998c':'#71eada','#ae7a21':'#ffd18a','#4b8e3a':'#b0e698','#cb6285':'#ffa8cd','#238ba5':'#88e4fc'}
   }

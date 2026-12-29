@@ -1135,3 +1135,42 @@ test('scope selection is unique, preserves the intersection in either direction 
   assert.deepEqual(f,{part:'A',topic:'B'});
  }
 });
+
+test('stock controls have one disclosure, inline validation and inset select arrows in both editions',async()=>{
+ const mod=source.replace(blobImport,mock)+'\nexport {deskSurface,macroSurface,extraPatches}';
+ const {deskSurface,macroSurface,extraPatches}=await import('data:text/javascript;base64,'+Buffer.from(mod).toString('base64'));
+ for(const sheet of [deskSurface,macroSurface]){
+  assert.match(sheet,/@media\(forced-colors:none\)/);
+  assert.match(sheet,/right 7px center/);
+  assert.match(sheet,/padding-inline-end:21px/);
+ }
+ assert.match(deskSurface,/\.railtools \.search\{height:38px;border-radius:10px/);
+ assert.match(deskSurface,/#collection:before\{[^}]+border-radius:10px/);
+ for(const edition of [false,true]){
+  const edits=extraPatches(edition).flat();
+  const changes=edits.filter(([from])=>/finishAux|editorFoot|auxResult|\$\('matches'\)/.test(from));
+  assert.ok(changes.length>=4);
+  const replacement=changes.map(([,s])=>s).join('\n');
+  assert.doesNotMatch(replacement,/finishAux|收起看图|editorFoot|auxResult|\$\('matches'\)/);
+  assert.match(replacement,/id="auxError" role="alert"/);
+ }
+});
+
+test('changing the sector view keeps chart focus and selecting all clears the intersection',async()=>{
+ const mod=source.replace(blobImport,mock)+'\nexport {extraPatches}';
+ const {extraPatches}=await import('data:text/javascript;base64,'+Buffer.from(mod).toString('base64'));
+ for(const edition of [false,true]){
+  const handler=extraPatches(edition).flat().find(([,s])=>s.startsWith("if('wgmode'in d)"))[1];
+  for(const view of [0,2,3]){
+   const state={part:'A',topic:'B'},modes={};
+   const renders=[];
+   const click=Function('view','f','wgModes','render','storePrefs','document','let presetTag="demo";return d=>{'+handler+'\n}')(view,state,modes,(...args)=>renders.push(args),()=>{},{querySelector:()=>null});
+   for(const m of [1,2,2,0]){
+    click({wgmode:String(m)});
+    assert.equal(modes[view],m);
+    assert.deepEqual(state,m?{part:'A',topic:'B'}:{part:'',topic:''});
+   }
+   assert.deepEqual(renders,[[true,true],[true,true],[true,true]]);
+  }
+ }
+});
