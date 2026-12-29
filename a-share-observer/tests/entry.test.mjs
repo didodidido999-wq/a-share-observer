@@ -768,15 +768,14 @@ test('first-band reader is private, read-only and never writes a cache for malfo
  assert.deepEqual(keys(),before);
 });
 
-test('minute & cash turnover readers are private, release tools are immutable and user-scoped',async()=>{
+test('cash turnover readers are private, release tools are immutable and user-scoped',async()=>{
  const {publish,user,call,keys}=await fixture(),a=await user(),b=await user()
  const base=await publish()
  await publish({previous:base.release,readers:[a.id],template:'<!--MD_SESSION-->'+'v'.repeat(120000)})
  const before=keys().slice().sort()
- for(const path of ['minute/sh600123','amounts/2024-12-12/sh600123','index-pulse','desk-tools/bad'])assert.equal((await call(path)).status,401)
- for(const path of ['minute/https:','minute/sh123','minute/sh600123/path','amounts/2020-12-12/other'])assert.equal((await a.get(path)).status,404)
+ for(const path of ['amounts/2024-12-12/sh600123','index-pulse','desk-tools/bad'])assert.equal((await call(path)).status,401)
+ for(const path of ['minute/sh600123','amounts/2020-12-12/other'])assert.equal((await a.get(path)).status,404)
  assert.equal((await b.get('index-pulse')).status,401)
- assert.equal((await b.get('minute/sh000001')).status,401)
  const hash=(await page(a)).match(/"adapter":\{"size":\d+,"sha":"([0-9a-f]{64})"/)[1]
  const path='desk-tools/'+hash,res=await a.get(path)
  noStore(res)
@@ -785,16 +784,21 @@ test('minute & cash turnover readers are private, release tools are immutable an
  assert.deepEqual(keys().slice().sort(),before)
 })
 test('amount alignment omits wrong symbol, impossible average prices, duplicates and future samples',async()=>{
- const mod=source.replace(blobImport,mock)+'\nexport {amountRows,minuteRows,quoteRead}'
- const {amountRows,minuteRows,quoteRead}=await import('data:text/javascript;base64,'+Buffer.from(mod).toString('base64'))
+ const mod=source.replace(blobImport,mock)+'\nexport {amountRows,quoteRead}'
+ const {amountRows,quoteRead}=await import('data:text/javascript;base64,'+Buffer.from(mod).toString('base64'))
  const d='2026-01-12',x=[d,10,11,0,0,9,12,100,10.52]
  const rows=[{code:'cn_600123',status:0,hq:[x,x,['2026-01-13',...x.slice(1)],['2026-01-11',10,11,0,0,9,12,100,10000]]}]
  assert.equal(amountRows(rows,'sh600124',d),null)
  assert.deepEqual(amountRows(rows,'sh600123',d).rows,[[d,100,10.52]])
- const book={data:{sh600123:{data:{date:'20260112',data:['0930 11 1 1100','0931 12 2 2300','0931 13 2 24','0932 10 1 10']},qt:{sh600123:[1,2,3,4,10]}}}}
- assert.equal(minuteRows(book,'sh600124'),null)
- assert.deepEqual(minuteRows(book,'sh600123').points,[['09:30',11,1100],['09:31',12,2300],['09:32',10,null]])
  let calls=0
  await Promise.all(Array.from({length:30},()=>quoteRead('t',1000,async()=>++calls)))
  assert.equal(calls,1)
+})
+
+test('quotes go directly into the daily K, no separate intraday UI or reader',()=>{
+ assert.doesNotMatch(source,/data-md-curve|data-minute|minuteButton|showMinute|mdMinute|readMinutes|minuteRows/)
+ assert.match(source,/replay\.temp/)
+ assert.doesNotMatch(source,/indexRibbon|mdIndices|klayers/)
+ assert.match(source,/turnover\.amount/)
+ assert.match(source,/macroSeries/)
 })
