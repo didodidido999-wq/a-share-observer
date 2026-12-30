@@ -2444,7 +2444,7 @@ const marketLiveEdits=[
  ["$('asof').textContent=ds().replaceAll('-','.')+' 收盘'", "$('asof').textContent=intr()?mdFeed.caption():ds().replaceAll('-','.')+' 收盘'"],
  ["function moveTo(i,keep=false){\n  mdFeed.suspend()", "function moveTo(i,keep=false){\n  if(i===lastI+1&&intr())return\n  mdFeed.suspend();syncTape()"],
  ['aria-label="收盘交易日" title="回看正式收盘"','aria-label="交易日" title="按交易日查看"'],
- ["p.d+(intr()&&i===idx?' 收盘':'')","p.d+(intr()&&i===idx?' 盘中':'')"],
+ ["p.d+(intr()&&i===idx?' 收盘':'')","p.d"],
  ['a=intr().market,l=intr().lists','a=intr().market,l=intr().lists,d=days[lastI]'],
  ['日${intr()?"收盘":""}</small>','日${intr()?"含盘中":""}</small>'],
  ['热度、近5日按收盘　·　差值对比上次收盘','热度含盘中估算　·　份额差对比昨收'],
