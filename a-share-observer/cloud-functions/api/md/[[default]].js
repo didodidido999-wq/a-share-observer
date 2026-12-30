@@ -248,31 +248,43 @@ function makeBrief(p){
  }
  return {...p,archive:true};
 }
-const posts=db.posts.map(p=>{try{return makeBrief(p)}catch{return {...p,archive:true}}});
+function sourceStamp(p){
+ const w=p.when||'';
+ if(/场次[待未]核/.test(w))return null;
+ const seg=w.split(' · '),x=/投稿/.test(seg[0])?seg.slice(1).find(v=>/^\d+\/\d+.*(?:午|晚|直播|原片)/.test(v))||'':seg[0];
+ if(/收录|补录/.test(x))return null;
+ const m=x.match(/^(?:(20\d\d)[-\/])?(\d{1,2})[-\/](\d{1,2})(?:\s+(\d{1,2}):(\d{2}))?/);
+ if(!m)return null;
+ const pad=n=>('0'+n).slice(-2),y=+(m[1]||p.d.slice(0,4))-(!m[1]&&p.d.slice(5,7)==='01'&&+m[2]===12?1:0),d=y+'-'+pad(m[2])+'-'+pad(m[3]),time=m[4]?pad(m[4])+':'+m[5]:'',v=new Date(d+'T00:00:00Z');
+ if(d>p.d||!Number.isFinite(+v)||v.toISOString().slice(0,10)!==d)return null;
+ return {d,time,key:d+time};
+}
+const originAuthor=p=>/野人|炒饭加火腿/.test(p.src+' '+p.tags)?'野人':'李大霄',originDay=p=>p.origin?.d||p.d,sourceOrder=(a,b)=>(b.origin?.key||'').localeCompare(a.origin?.key||'');
+const posts=db.posts.map(p=>{const origin=sourceStamp(p);try{return {...makeBrief(p),origin}}catch{return {...p,archive:true,origin}}});
+function latestBriefRows(rows){
+ const floor=next(until,-1),eligible=rows.filter(p=>!p.archive&&p.origin&&p.origin.d>=floor&&p.origin.d<=until);
+ const days=new Map();
+ for(const p of eligible){const k=originAuthor(p);if(!days.has(k)||p.origin.d>days.get(k))days.set(k,p.origin.d)}
+ return eligible.filter(p=>p.origin.d===days.get(originAuthor(p))).sort(sourceOrder);
+}
+function latestBriefDefault(){return !fileModeBrief&&!pstar&&notes==='all'&&!pday&&!exactGroup&&!$('query').value&&!$('source').value}
 const firstnote=posts.at(-1)?.d||latest;
 let fileModeBrief=false;
 function briefControls(){
- const brief=activePosts().filter(p=>!p.archive);
+ const brief=latestBriefRows(activePosts());
  const menu=document.querySelector('.rtitle h2');
  if(menu)menu.textContent='宏观简报';
  const bar=document.querySelector('#feedfilter');
- if(bar)bar.insertAdjacentHTML('afterbegin',tag('简报','briefMode','',!fileModeBrief,'按投资问题看简报')+tag('资料','rawMode','',fileModeBrief,'全部资料与原始出处'));
+ if(bar)bar.insertAdjacentHTML('afterbegin',tag('最新','briefMode','',!fileModeBrief,'近两日原始观点')+tag('资料','rawMode','',fileModeBrief,'全部历史资料'));
  for(const el of document.querySelectorAll('button[data-v="feed"]'))el.textContent='宏观简报';
  const status=document.querySelector('#status b');
  if(status&&until===latest)status.textContent='安牛宏观简报';
  const top=document.querySelector('#status .extra');
- if(top)top.textContent='　'+brief.length+' 条分析　·　收录至 '+(compact(brief[0]?.d)||'—')+'　·　各市场按当地收盘日';
+ if(top)top.textContent=fileModeBrief?'　资料 '+activePosts().length+' 条':brief.length?'　最新观点 '+brief.length+' 条　·　原始 '+compact(brief[0].origin.d):'　近两日暂无可核实的新观点';
 }
 function briefingRows(rows){
- if(fileModeBrief||pstar||notes!=='all'||pday||exactGroup||$('query').value||$('source').value)return rows;
- const used=new Set();
- return rows.filter(p=>{
-  if(p.archive)return false;
-  const key=p.theme;
-  if(!key)return true;
-  if(used.has(key))return expanded===p.id;
-  used.add(key);return true;
- });
+ if(latestBriefDefault())return latestBriefRows(rows);
+ return [...rows].sort(sourceOrder);
 }
 function briefReadout(p){
  if(p.archive)return '';
@@ -337,6 +349,12 @@ const briefEdits=[
   "$('ncount').textContent=arr.length",
   "arr=briefingRows(arr);$('ncount').textContent=arr.length"
  ],
+ ["for(let d of all(arr.map(x=>x.d))){","for(let d of all(arr.map(originDay))){"],
+ ["let a=arr.filter(p=>p.d===d);","let a=arr.filter(p=>originDay(p)===d);"],
+ ["<span>${compact(d)}　周${week(d)}　<small>${a.length} 条</small></span>${tag(d===until?'当前截止日':'回放至当日','asof',d)}","<span>${compact(d)}　${a.some(p=>!p.origin)?'资料日期':'观点日'}　<small>${a.length} 条</small></span>${tag('回放至收录日','asof',a.map(p=>p.d).sort().at(-1))}"],
+ ["<span>${p.when}</span><div class=\"fill\"></div>","<span>${p.origin?'原始 '+esc(compact(p.origin.d)+(p.origin.time?' '+p.origin.time:'')):'时间待核'}</span><span>收录 ${esc(compact(p.d)+' '+p.time)}</span><div class=\"fill\"></div>"],
+ ["记录依据 · ${compact(p.d)} ${p.time} 收录","出处 · ${esc(p.when)} · 收录 ${compact(p.d)} ${p.time}"],
+ ["当前条件下没有记录","暂无新观点；查看资料"],
  [
   "case 'allNotes':filtersOff();",
   "case 'briefMode':case 'rawMode':case 'allNotes':fileModeBrief=a==='rawMode';filtersOff();"
@@ -2635,7 +2653,7 @@ const macroEdits=[
  ["if(R6.hotStart&&macroDate&&days.findIndex", "if(R6.hotStart&&macroDate&&macroDate!==mdFeed.stamp()?.date&&days.findIndex"],
  ["if(macroDate){\n   s.q='';", "if(macroDate){\n   if(macroDate<=day&&mdFeed.data){mdFeed.suspend();syncTape()}\n   s.q='';"],
  ["if(!macroActive||e.target===macroHost||e.ctrlKey", "if(document.querySelector('dialog.indexPop[open]'))return;\n  if(!macroActive||e.target===macroHost||e.ctrlKey"],
- [" if(top)top.textContent='　'+brief.length+' 条分析　·　收录至 '+(compact(brief[0]?.d)||'—')+'　·　各市场按当地收盘日';", " if(top)top.textContent='　'+brief.length+' 条分析　·　收录至 '+(compact(brief[0]?.d)||'—')+'　·　交易地时间';"],
+
  [" $('status').innerHTML=`<b>${until===latest?'宏观观察':'历史回放'}</b><span class=\"extra\">　观点 ${activePosts().length} 条　·　收录至 ${compact(activePosts()[0]?.d)||'—'}　·　各市场按当地收盘日</span>`;", " $('status').innerHTML=`<b>${until===latest?'宏观观察':'历史回放'}</b><span class=\"extra\">　观点 ${activePosts().length} 条　·　收录至 ${compact(activePosts()[0]?.d)||'—'}　·　交易地时间</span>`;"],
  ["let latest=db.asof;", "const macroLimit=()=>mdFeed.fixed&&day<db.asof?day:db.asof\nlet pinnedMacro=mdFeed.fixed,latest=macroLimit()\nfunction syncMacroLimit(){\n if(pinnedMacro===mdFeed.fixed)return false\n const keepLatest=until===latest\n pinnedMacro=mdFeed.fixed\n latest=macroLimit()\n if(keepLatest||until>latest)until=latest\n $('asof').max=latest\n memo='';expanded='';pday='';focus='';gdate='';baseDay='';limit=0\n return true\n}"],
  ["const h=until===latest,top=$('watch').scrollTop", "const changed=syncMacroLimit(),h=until===latest,top=$('watch').scrollTop"],
