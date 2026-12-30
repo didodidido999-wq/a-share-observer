@@ -967,27 +967,36 @@ test('desk appearance picker follows the existing options, single change hook an
   function node(){
    return {children:[],matches(){return false},append(...xs){this.children.push(...xs)},
     setAttribute(k,v){this[k]=v},addEventListener(k,f){this[k]=f},
-    set id(value){byId[value]=this}};
+    set id(value){byId[value]=this},get id(){return Object.keys(byId).find(k=>byId[k]===this)},
+    querySelector(){return this.children.find(x=>x.children[0].checked).children[0]},focus(){this.hit=true}};
   }
-  const tools=node(),select=node(),date=node(),logout=node();
+  const tools=node(),select=node(),date=node(),io=node();
   date.matches=()=>true;
   tools.closest=()=>({classList:{add:s=>classes.push(s)}});
   select.options=['light','soft','dark'].map(value=>({value,textContent:value}));
   select.parentElement=tools;select.value='soft';
-  tools.append(date,select,logout);
+  tools.append(date,select,io);
   select.before=x=>tools.children.splice(1,0,x);
   select.dispatchEvent=e=>changes.push([e.type,e.bubbles,select.value]);
-  const document={createElement:node,getElementById:k=>k==='themeSelect'?select:byId[k],
+  const document={createElement:node,addEventListener(){},getElementById:k=>k==='themeSelect'?select:byId[k],
    querySelectorAll:()=>byId.deskTones.children.map(label=>label.children[0])};
   const mount=Function('document','initTheme','hookMacro','$','value',code+'\nreturn mountDeskControls');
   const again=mount(document,()=>{},()=>{},()=>select,'dark');
   again();
   assert.deepEqual(classes,['deskReady']);
   assert.equal(select.hidden,true);
-  assert.ok(byId.deskTools.children.includes(logout));
+  assert.ok(byId.deskTools.children.includes(io));
+  assert.deepEqual(byId.deskTools.children.slice(-2),[byId.tone,byId.deskTones]);
+  assert.equal(byId.deskTones.hidden,true);
+  assert.equal(byId.tone['aria-controls'],'deskTones');
+  byId.tone.onclick();
+  assert.equal(byId.tone['aria-expanded'],'true');
+  byId.deskTones.onkeydown({key:'Escape',preventDefault(){},stopPropagation(){}});
+  assert.ok(byId.tone.hit&&byId.deskTones.hidden);
+  assert.doesNotMatch(source,/logout\.(?:title|textContent)\s*=|title="退出"/);
   assert.ok(byId.deskStatus.children.includes(date));
   assert.deepEqual(byId.deskEnd.children,[byId.deskStatus,byId.deskTools]);
-  assert.deepEqual(tools.children.slice(-2),[byId.deskTones,byId.deskEnd]);
+  assert.equal(tools.children.at(-1),byId.deskEnd);
   const picker=byId.deskTones,radios=document.querySelectorAll();
   assert.equal(picker.role,'radiogroup');
   assert.deepEqual(radios.map(r=>[r.type,r['aria-label'],r.checked]),[
@@ -1173,4 +1182,74 @@ test('changing the sector view keeps chart focus and selecting all clears the in
    assert.deepEqual(renders,[[true,true],[true,true],[true,true]]);
   }
  }
+});
+
+async function styleView(deps={}){
+ const mod=source.replace(blobImport,mock)+'\nexport {styleEdits,renderNav}';
+ const {styleEdits,renderNav}=await import('data:text/javascript;base64,'+Buffer.from(mod).toString('base64'));
+ const [core,members]=styleEdits.map(v=>v[1]);
+ const feed=core.slice(0,core.indexOf('const heatListA='));
+ const list=members.slice(0,members.indexOf('const bkeys='));
+ const data={sessions:[],day:'2026-01-05',R6:{scanned:true},by:new Map(),...deps};
+ const api=Function(...Object.keys(data),feed+list+`
+ let idx=0,days=[],state={bucket:'@ten'};
+ const qOf=i=>[...by.values()].find(q=>q.rank===i);
+ return {read(r,i){days=[r];sk=i;return [skValue(r,'ten'),skMembers().map(x=>x.k)]},sum:r=>skTotals(r,'ten'),
+  format(r,i,x){sk=i;return skText(r,x)},menu:skNames}`)(...Object.values(data));
+ assert.equal(renderNav(styleEdits[0][0],styleEdits,true),styleEdits[0][0]);
+ return api
+}
+
+test('style grid separates declines, failed seals, promotions and first boards and converts STAR shares once',async()=>{
+ const quotes=[['sz000001',10,2],['sh688001',20,1],['sz000002',-5,0],['sh600002',-10,0],['sz000003',0,0]];
+ const view=await styleView({by:new Map(quotes.map(([k],rank)=>[k,{rank,n:k}]))});
+ const r={d:'2026-01-06',style:{},mean:3,y6:new Map([[0,1],[2,1]]),shares6:{ten:quotes.map(([k,x,height],id)=>({
+  k,r:x,height,id,amt:2,dn:id===3,broken:id===2,raw:{source_volume_raw:id===1?1000000:10000}
+ }))}};
+ r.style.ten=view.sum(r);
+ for(const [idx,n,ids] of [[3,2,[0,1]],[21,1,[1]],[12,1,[0]],[4,1,[3]],[5,40,[0,1]],[6,2,[0,2]],
+  [7,2.5,[0,2]],[9,50,[0]],[10,1,[2]],[11,40,[0,1]],[13,20,[3]],[14,2,[0,1]],[15,2,[2,3]],
+  [16,2,[0,1]],[17,2,[2,3]],[18,1,[2]],[19,10,[0,1,2,3,4]],[20,5,[0,1,2,3,4]]]){
+   assert.deepEqual(view.read(r,idx),[n,ids.map(i=>quotes[i][0])],view.menu[idx])
+ }
+ r.shares6.ten[1].amt=null;r.shares6.ten[1].raw.source_volume_raw=null;
+ r.style.ten=view.sum(r);
+ assert.deepEqual(view.read(r,19),[null,[]]);assert.deepEqual(view.read(r,20),[null,[]]);
+ assert.equal(view.format(r,4,0),'0');
+ assert.equal(view.format(r,19,null),'');
+ assert.equal(view.format(r,19,10),'10.0');
+ assert.equal(view.format({d:'2026-01-03'},19,10),'≈10.0')
+});
+
+test('historical style uses dated masks, exact thresholds and never borrows a later bar',async()=>{
+ const codes=[['B'],['A']],dates=['2026-01-01','2026-01-02','2026-01-05'];
+ const cut=Object.freeze({d:dates[1],style:{ten:[2,0,0,1,0,50,1,10,0,100,0,50]}});
+ const last={d:dates[2],style:{ten:[2,0,0,0,0,50,0,null,null,null,0,0]}};
+ const api=await styleView({cn:2,tapeDB:{codes},sessions:[{d:dates[0]},cut,last],lastSession:2,
+  snapshotLoad(){},styleHas:(i,j,k)=>k==='ten'&&j>0,D:dates,
+  by:new Map([['A',{rank:0,prev:9400,amtNow:7,_last:[[1,0,9500,0,0,20000],[2,0,9450,0,0,60000]]}],
+   ['B',{rank:1,prev:11000,amtNow:8,_last:[[1,0,11000,0,0,10000],[2,0,10900,0,0,80000]]}]]),
+  refList:[null,new Map([[0,[0,2,1,0]]]),new Map()],fullClose:[10000,11000,10900,10000,9500,9450]});
+ assert.deepEqual(api.read(cut,17),[1,['A']]);
+ assert.deepEqual(api.read(cut,12),[1,['B']]);
+ assert.deepEqual(api.read(cut,20),[3,['B','A']]);
+ assert.equal(api.read(cut,19)[0],.3);
+ assert.equal(api.read(last,19)[0],15);
+ assert.deepEqual(api.read(last,15),[1,['B']]);
+ assert.deepEqual(api.read(last,12),[0,[]]);
+ assert.deepEqual(api.read(last,9),[null,[]]);
+ assert.deepEqual(api.read({...cut,d:'2025-12-01'},17),[null,[]]);
+ assert.deepEqual(api.read({...cut,style:{}},3),[1,['B']]);
+});
+
+test('macro calendar uses the same four actions, remains independent of trading days and stops on leaving',async()=>{
+ const mod=source.replace(blobImport,mock)+'\nexport {macroBarEdits,deskSurface}';
+ const {macroBarEdits,deskSurface}=await import('data:text/javascript;base64,'+Buffer.from(mod).toString('base64'));
+ const code=macroBarEdits.map(p=>p[1]).join('\n');
+ assert.match(code,/createElement\('select'\)/);
+ assert.match(code,/new Option\(d,d\)/);
+ assert.match(code,/asOf\(next\(until,1\),true\)/);
+ assert.match(code,/!macroActive\|\|macroHost.hidden/);
+ assert.match(code,/x=>x.stop\(\)/);
+ assert.match(deskSurface,/body\.watching #rail \.railtools\{display:none\}/);
 });

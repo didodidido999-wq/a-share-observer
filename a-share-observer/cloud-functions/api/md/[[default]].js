@@ -143,7 +143,6 @@ function snapshotGroup(day,names){
   return a.date<=day&&a.rows?.length?a:null
  }catch{return null}
 }
-// Old notes only qualify when a concrete comparison can be calculated at the date of the note.
 function studyOf(p){
  const t=p.tags+' '+p.title+' '+p.brief+' '+p.proof;
  const key=p.tags.match(/(?:^| )主线[=＝]([^ ]+)/)?.[1];
@@ -436,8 +435,6 @@ const navEdits=[
     readyK.delete(f)`],
  [" function requireSeries(list){",
   String.raw` /* md-nav-v1 */
- // Within this document and snapshot only. Speculative reads never evict
- // a displayed group or change the state seen by market replay.
  const readyK=new Map(),flyingK=new Set()
  const keyK=q=>cfg.shards[cfg.shardOf[q.rank]]
  let targets=[],lastQ,step=0,planTimer,hoverTimer,hoverFile,guardK
@@ -495,7 +492,6 @@ const navEdits=[
      const v=near(i*(step||1))
      if(v)targets.push(keyK(v))
     }
-    // Let the selection start first. Fast jumps replace the old plan.
     planTimer=setTimeout(pumpK,dir?115:185)
    }
    return via
@@ -726,7 +722,13 @@ const privateBootstrap=String.raw`// Private view only. The browser receives thi
         if(scripts.length!==1||scripts[0].src||!scripts[0].textContent.includes('window.mdStart='))throw Error('unexpected format');
         const adapterBytes=await addon.arrayBuffer();
         const unpackEdits=text=>{
-          const at=text.indexOf('\n'),groups=text.slice(at+1).split('\x1f').map(block=>{
+          const at=text.indexOf('\n'),end=text.indexOf('\n',at+1);
+          const words=text.slice(at+1,end).split(','),abc='abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
+          const cut=text.indexOf('\n',end+1),labels=text.slice(end+1,cut).split('\x01');
+          let n=0;
+          const body=text.slice(cut+1).replace(/[a-zA-Z]+/g,w=>w.length>2?w:
+            words[abc.indexOf(w.at(-1))+(w.length===2?(abc.indexOf(w[0])+1)*52:0)]).replace(/\x01/g,()=>labels[n++]);
+          const groups=body.split('\x1f').map(block=>{
             if(!block)return null;
             const fields=block.split('\x1e'),out=[];
             if(fields.length%2)throw Error('incomplete edits');
@@ -756,10 +758,6 @@ const privateBootstrap=String.raw`// Private view only. The browser receives thi
         document.head.replaceChildren(...head);
         document.body.replaceChildren(...body);
         document.documentElement.dataset.theme='light';
-        const logout=document.createElement('button');
-        logout.type='button';logout.className='border';logout.title=logout.textContent='退出';
-        logout.onclick=()=>window.MD_LOGOUT();
-        document.querySelector('header .headtools')?.appendChild(logout);
         const script=document.createElement('script');
         script.textContent=updated;
         document.body.appendChild(script);
@@ -843,8 +841,7 @@ function indexTransform(html,rel,sess,values,manifest,c) {
   html=renderNav(renderNav(renderNav(html,firstEdits),intraEdits),navEdits);
   for(const group of extraPatches(canRead))html=renderNav(html,group,true);
  }
- return html.replace('<!--MD_SESSION-->',()=>scripts)
-   .replace('</button></div>\n</div></header>','</button><button class="border" type="button" onclick="window.MD_LOGOUT()" title="退出">退出</button></div>\n</div></header>');
+ return html.replace('<!--MD_SESSION-->',()=>scripts);
 }
 const fastView='<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>MarketDesk · 大盘、日 K 与宏观 · R6</title><style>body{margin:0;background:#fff;font:15px system-ui;color:#1c1c1e;text-align:center}#rSplash{padding:39vh 1em 0;font-weight:550;font-variant-numeric:tabular-nums}a{font-size:13px;color:#005fc8;text-decoration:none}a:hover{text-decoration:underline}@media(prefers-color-scheme:dark){body{background:#1c1d20;color:#f5f5f7}a{color:#7fbaff}}</style></head><body><div id="rSplash" role="status">核验收盘数据</div><p><a href="/api/md/view?full=1">完整页面</a></p><!--MD_SESSION--></body></html>';
 function fastCompatible(manifest){
@@ -1256,8 +1253,7 @@ async function snapshotRoute(fn){
 
 // Intraday presentation adapters. Apply atomically, independently of macro and K navigation.
 const intraEdits=[
- ["const {D,S}=window.SNAPSHOT,day=last(D),by=",String.raw`// Intraday values are presentation only. Never write to S, D, the study caches or daily tape.
-const mdFeed=(()=>{
+ ["const {D,S}=window.SNAPSHOT,day=last(D),by=",String.raw`const mdFeed=(()=>{
  let current=null,ready=false,follow=!location.hash.startsWith('#md?'),delay=0,lastCheck=0,timer,busy=false,seq=0,warning=''
  const times=['09:45','10:00','10:15','10:30','10:45','11:00','11:15','11:30','13:15','13:30','13:45','14:00','14:15','14:30','14:40','14:45']
  const china=ms=>new Date(ms+28800000).toISOString(),now=()=>Date.now()+delay,seconds=t=>t?.slice(11,19)||''
@@ -1323,8 +1319,6 @@ const mdFeed=(()=>{
   })
   return {item:a,quotes,groups,market,lists,values}
  }
- // Quotes use yuan, confirmed levels use the closing tape's units. Bridge through
- // the source's ex-date reference, not the nominal closing price of the prior day.
  function mark(q){
   const v=show(q.k)
   if(!v)return q.live?q.z:null
@@ -1436,7 +1430,6 @@ const mdFeed=(()=>{
    $('asof').textContent=caption()
    if(watch5.table)watch5.draw()
    else if(R6.scanned){
-    // Reselect and re-sort against one verified frame, retaining the user's zoom and line.
     refreshQuoteView()
    }
   }
@@ -2274,7 +2267,7 @@ function collectionTools(){`],
 
 ;
 const stockLiveEdits=[
- ["const metric={cap:","// Only project observations on top of the last confirmed wave. Never mutate the tape.\nlet quoteFrame,quoteMemo\nfunction stockNow(q){\n const frame=mdFeed.data\n if(quoteFrame!==frame){quoteFrame=frame;quoteMemo=new WeakMap()}\n if(frame&&quoteMemo.has(q))return quoteMemo.get(q)\n const v={peak:q.hiNow,age:q.pAge,drawdown:q.back==null?null:-q.back,high:null,low:null}\n if(!frame)return v\n const row=mdFeed.provisional(q)?.row\n if(!row)v.drawdown=null\n else{\n  const [,,z,h,l]=row,e=last(q.data||[])?.edge\n  v.high=h;v.low=l\n  if(v.peak!=null&&e>0)v.peak=Math.max(v.peak,diffP(h,e))\n  if(q.back!=null&&q.back>-100){\n   const high=q.z/(1+q.back/100)\n   if(h>high+1e-7)v.age=0\n   v.drawdown=Math.max(0,-diffP(z,Math.max(h,high)))\n  }\n }\n if(q.pAge!==undefined)quoteMemo.set(q,v)\n return v\n}\nconst traded=q=>q.live||mdFeed.show(q.k)?.r!=null\nconst metric={cap:"],
+ ["const metric={cap:","let quoteFrame,quoteMemo\nfunction stockNow(q){\n const frame=mdFeed.data\n if(quoteFrame!==frame){quoteFrame=frame;quoteMemo=new WeakMap()}\n if(frame&&quoteMemo.has(q))return quoteMemo.get(q)\n const v={peak:q.hiNow,age:q.pAge,drawdown:q.back==null?null:-q.back,high:null,low:null}\n if(!frame)return v\n const row=mdFeed.provisional(q)?.row\n if(!row)v.drawdown=null\n else{\n  const [,,z,h,l]=row,e=last(q.data||[])?.edge\n  v.high=h;v.low=l\n  if(v.peak!=null&&e>0)v.peak=Math.max(v.peak,diffP(h,e))\n  if(q.back!=null&&q.back>-100){\n   const high=q.z/(1+q.back/100)\n   if(h>high+1e-7)v.age=0\n   v.drawdown=Math.max(0,-diffP(z,Math.max(h,high)))\n  }\n }\n if(q.pAge!==undefined)quoteMemo.set(q,v)\n return v\n}\nconst traded=q=>q.live||mdFeed.show(q.k)?.r!=null\nconst metric={cap:"],
  ["cur:q=>q.hiNow,adjust:q=>q.pAge","cur:q=>stockNow(q).peak,adjust:q=>stockNow(q).age"],
  ["drop:q=>mdFeed.drawdown(q)","drop:q=>stockNow(q).drawdown"],
  ["['距本波高点',q.pAge,'根']","['距本波高点',stockNow(q).age,'根']"],
@@ -2296,9 +2289,9 @@ const stockLiveEdits=[
  ["if(!q.v.w||!q.live)return","if(!q.v.w||!traded(q))return"],
  ["esc(q.live?q.why:'停牌 · 最后成交 '+q.last)","esc(traded(q)?q.why:'停牌 · 最后成交 '+q.last)"],
  ["if(opened==='matrix')$('modalBody').innerHTML=matrixHTML()","if(opened==='facts'){\n  if(!q||q!==current)closePop()\n  else{const y=$('modalBody').scrollTop;facts(q);$('modalBody').scrollTop=y}\n }\n if(opened==='matrix')$('modalBody').innerHTML=matrixHTML()"],
- ["// Project only distance and the distance-only 'near' predicate. No new close,\n // OHLC, breakout, touch, duration or other daily confirmation is generated.","// Price, proximity and touch are observable intraday. All close confirmations stay intact."],
+ ["// Project only distance and the distance-only 'near' predicate. No new close,\n // OHLC, breakout, touch, duration or other daily confirmation is generated.",""],
  ["  let tags=t.tags\n  if(near!==tags.includes('near')){\n   tags=tags.filter(k=>k!=='near')\n   if(near){tags.push('near');tags.sort((a,b)=>priority.indexOf(a)-priority.indexOf(b))}\n  }","  const live=stockNow(q),touch=live.low!=null&&live.low<=x+1e-7&&live.high>=x-1e-7\n  let tags=t.tags\n  if(near!==tags.includes('near')||touch!==tags.includes('touch')){\n   tags=tags.filter(k=>k!=='near'&&k!=='touch')\n   if(near)tags.push('near')\n   if(touch)tags.push('touch')\n   tags.sort((a,b)=>priority.indexOf(a)-priority.indexOf(b))\n  }"],
- ["function refDay(r,g,q){","// Keep N confirmed days and put a separate observation first. Never satisfy\n// \"all on same day\" with today's touch plus yesterday's confirmed action.\nconst spotTag=k=>k==='near'||k==='touch'\nfunction pointDays(q,r,days){\n const rows=days===1?[r.t]:r.window(days)\n if(!mdFeed.data||stockNow(q).low==null)return rows\n const {n,gap,dist,tags}=mdFeed.point(q,r)\n const live=tags.filter(spotTag)\n return [{n,spot:true,intraOnly:true,gap,dist,tags:live,first:live[0]},...(days===1?rows.map(b=>({...b,tags:b.tags.filter(k=>!spotTag(k)),officialOnly:true})):rows)]\n}\nfunction refDay(r,g,q){\n if(mdFeed.data&&g.days===1&&g.all&&g.acts.some(spotTag)&&g.acts.some(k=>!spotTag(k)))return"],
+ ["function refDay(r,g,q){","const spotTag=k=>k==='near'||k==='touch'\nfunction pointDays(q,r,days){\n const rows=days===1?[r.t]:r.window(days)\n if(!mdFeed.data||stockNow(q).low==null)return rows\n const {n,gap,dist,tags}=mdFeed.point(q,r)\n const live=tags.filter(spotTag)\n return [{n,spot:true,intraOnly:true,gap,dist,tags:live,first:live[0]},...(days===1?rows.map(b=>({...b,tags:b.tags.filter(k=>!spotTag(k)),officialOnly:true})):rows)]\n}\nfunction refDay(r,g,q){\n if(mdFeed.data&&g.days===1&&g.all&&g.acts.some(spotTag)&&g.acts.some(k=>!spotTag(k)))return"],
  ["for(let t of (g.days>1?r.window(g.days):[mdFeed.point(q,r)])){","for(let t of pointDays(q,r,g.days)){\n  if(t.intraOnly&&!t.tags.length&&!('dist'in g.ranges||'gap'in g.ranges))continue\n  if(t.officialOnly&&(g.acts.length&&g.acts.every(spotTag)||!g.acts.length&&('dist'in g.ranges||'gap'in g.ranges)))continue"],
  ["for(let t of (matrixDays===1?[mdFeed.point(q,r)]:r.window(matrixDays))){","for(let t of pointDays(q,r,matrixDays)){"],
  ["found=true;let id=r.no+'_'+t.n","found=true;let id=r.no+'_'+t.n+(t.intraOnly?'_live':'')"],
@@ -2468,9 +2461,7 @@ const marketLiveEdits=[
  ['const t=days.findLastIndex(v=>v.d<=d);','const t=days.findLastIndex((v,i)=>i<=lastI&&v.d<=d);'],
  ['let i=days.findIndex(v=>v.d===date)\n  if(i<start)throw', 'let i=days.findIndex(v=>v.d===date)\n  if(i>lastI){i=lastI;date=days[i].d}\n  if(i<start)throw']
 
- ,['return {item:a,quotes,groups,market,lists,values}',`// Same trailing-five function as research/rankseries.cjs. Four finished
-  // sessions plus this quote, no mutation of the archived rankings.
-  const hot={}
+ ,['return {item:a,quotes,groups,market,lists,values}',`  const hot={}
   for(const [tier,kind] of [[1,'b'],[2,'t']]){
    const names=tapeDB.classes[tier],agg={},ids=new Map(rawGroups.filter(g=>g.k===kind).map(g=>[g.name,g.j]))
    for(const [i,name] of names.entries()){
@@ -2570,8 +2561,8 @@ const marketLiveEdits=[
 
 ;
 const moneyEdits=[
- ["const mdFeed=(()=>{", "// Amounts are a date-keyed view. Never replace raw K slot 5 (lots).\nconst turnover=(()=>{\n const books=new Map(), jobs=new Map(), retry=new Map(), wait=new Map()\n let active=0\n function amount(q,row){\n  const d=D[row[0]]\n  if(q.live&&d===day&&q.amtNow>0)return q.amtNow\n  const a=books.get(q.k)?.get(d)\n  if(!a||!(row[5]>0))return null\n  const [v,w]=a\n  return Math.abs(v-row[5])<=Math.max(1,v*.0005)?w/10000:null\n }\n function fmt(x){\n  return !Number.isFinite(x)?'—':x>=1?x.toFixed(2)+'亿':(x*10000).toFixed(x<.001?2:0)+'万'\n }\n const temp=t=>Number.isFinite(t.raw.source_amount_raw)?t.raw.source_amount_raw/10000:null\n function fill(){\n  while(active<3&&wait.size){\n   const k=wait.keys().next().value,job=wait.get(k)\n   wait.delete(k)\n   if(!job.some(r=>r.canvas.isConnected))continue\n   active++;jobs.set(k,job)\n   fetch('/api/md/amounts/'+day+'/'+k,{credentials:'same-origin',cache:'no-store',redirect:'error',signal:AbortSignal.timeout(13500)})\n    .then(r=>{if(!r.ok)throw Error();return r.json()}).then(b=>{\n     if(b.k!==k||b.end!==day||!b.rows.length)throw Error()\n     books.set(k,new Map(b.rows.map(([d,v,w])=>[d,[v,w]])))\n     if(books.size>160)books.delete(books.keys().next().value)\n     retry.delete(k)\n    }).catch(()=>retry.set(k,Date.now()+30000)).finally(()=>{\n     active--;jobs.delete(k);fill()\n     for(const r of job)if(r.canvas.isConnected&&r.canvas.dataset.amountKey===k)r.redraw()\n    })\n  }\n }\n function need(q,canvas,redraw){\n  const k=q.k\n  canvas.dataset.amountKey=k\n  const done=books.has(k),fail=retry.get(k)>Date.now()\n  canvas.dataset.amountStatus=done?'ready':fail?'missing':'loading'\n  if(done||fail)return\n  let list=jobs.get(k)||wait.get(k)\n  if(!list)wait.set(k,list=[])\n  const old=list.find(x=>x.canvas===canvas)\n  if(old)old.redraw=redraw;else list.push({canvas,redraw})\n  fill()\n }\n return {amount,fmt,temp,need}\n})()\n\nconst mdFeed=(()=>{\n let pendingView=null,paintedFrame=null"],
- ["  // Tencent field 6 reports lots (cross-checked with Sina shares / 100).\n  const vol=Number.isFinite(r.source_volume_raw)&&r.source_volume_raw>=0?r.source_volume_raw:0", "  // Do not infer CNY turnover from field 6. STAR reports shares, other stocks lots.\n  const vol=Number.isFinite(r.source_volume_raw)&&r.source_volume_raw>=0?r.source_volume_raw/(q.k.startsWith('sh68')?100:1):0"],
+ ["const mdFeed=(()=>{", "const turnover=(()=>{\n const books=new Map(), jobs=new Map(), retry=new Map(), wait=new Map()\n let active=0\n function amount(q,row){\n  const d=D[row[0]]\n  if(q.live&&d===day&&q.amtNow>0)return q.amtNow\n  const a=books.get(q.k)?.get(d)\n  if(!a||!(row[5]>0))return null\n  const [v,w]=a\n  return Math.abs(v-row[5])<=Math.max(1,v*.0005)?w/10000:null\n }\n function fmt(x){\n  return !Number.isFinite(x)?'—':x>=1?x.toFixed(2)+'亿':(x*10000).toFixed(x<.001?2:0)+'万'\n }\n const temp=t=>Number.isFinite(t.raw.source_amount_raw)?t.raw.source_amount_raw/10000:null\n function fill(){\n  while(active<3&&wait.size){\n   const k=wait.keys().next().value,job=wait.get(k)\n   wait.delete(k)\n   if(!job.some(r=>r.canvas.isConnected))continue\n   active++;jobs.set(k,job)\n   fetch('/api/md/amounts/'+day+'/'+k,{credentials:'same-origin',cache:'no-store',redirect:'error',signal:AbortSignal.timeout(13500)})\n    .then(r=>{if(!r.ok)throw Error();return r.json()}).then(b=>{\n     if(b.k!==k||b.end!==day||!b.rows.length)throw Error()\n     books.set(k,new Map(b.rows.map(([d,v,w])=>[d,[v,w]])))\n     if(books.size>160)books.delete(books.keys().next().value)\n     retry.delete(k)\n    }).catch(()=>retry.set(k,Date.now()+30000)).finally(()=>{\n     active--;jobs.delete(k);fill()\n     for(const r of job)if(r.canvas.isConnected&&r.canvas.dataset.amountKey===k)r.redraw()\n    })\n  }\n }\n function need(q,canvas,redraw){\n  const k=q.k\n  canvas.dataset.amountKey=k\n  const done=books.has(k),fail=retry.get(k)>Date.now()\n  canvas.dataset.amountStatus=done?'ready':fail?'missing':'loading'\n  if(done||fail)return\n  let list=jobs.get(k)||wait.get(k)\n  if(!list)wait.set(k,list=[])\n  const old=list.find(x=>x.canvas===canvas)\n  if(old)old.redraw=redraw;else list.push({canvas,redraw})\n  fill()\n }\n return {amount,fmt,temp,need}\n})()\n\nconst mdFeed=(()=>{\n let pendingView=null,paintedFrame=null"],
+ ["  // Tencent field 6 reports lots (cross-checked with Sina shares / 100).\n  const vol=Number.isFinite(r.source_volume_raw)&&r.source_volume_raw>=0?r.source_volume_raw:0", "  const vol=Number.isFinite(r.source_volume_raw)&&r.source_volume_raw>=0?r.source_volume_raw/(q.k.startsWith('sh68')?100:1):0"],
  [" function readK(t){\n  const [_,o,c,h,l,v]=t.row\n  $('ohlc').innerHTML='<b>'+t.date+' 盘中</b>　开 <b>'+px(o)+'</b>　高 <b>'+px(h)+'</b>　低 <b>'+px(l)+'</b>　现 <b class=\"'+kls(t.pct)+'\">'+px(c)+'　'+pc(t.pct)+'</b>　量 '+v.toLocaleString('zh-CN')+' 手'\n  $('ohlc').title='当日未收盘；图形按正式日 K 价格基准衔接，收盘结构不改变'\n }", " function readK(t,target='ohlc',q=null,avg=false){\n  const [_,o,c,h,l]=t.row,el=$(target),raw=t.raw\n  if(!el)return\n  const tm=raw.source_time?.slice(11,16)||stamp()?.slot\n  el.innerHTML='<b>'+t.date+' '+esc(tm)+' 盘中</b>　开 <b>'+px(o)+'</b>　高 <b>'+px(h)+'</b>　低 <b>'+px(l)+'</b>　现 <b class=\"'+kls(t.pct)+'\">'+px(c)+'　'+pc(t.pct)+'</b>　成交额 '+turnover.fmt(turnover.temp(t))\n  if(avg&&q?.a?.length>=4)el.innerHTML+='　<span style=\"color:'+gold+'\">MA5 '+px(q.a.slice(-4).reduce((v,r)=>v+r[2],c)/5)+'</span>'\n  el.title='当日临时 K · 按昨收基准衔接 · 成交额为当日累计'\n }"],
  ["　量 '+v.toLocaleString('zh-CN')+' 手'", "　成交额 '+turnover.fmt(turnover.amount(q,a[i]))"],
  [" $(target).innerHTML=s\n}\nconst nameMark", " $(target).innerHTML=s;$(target).removeAttribute('title')\n}\nconst nameMark"],
@@ -2613,7 +2604,7 @@ const moneyEdits=[
 
 ;
 const macroEdits=[
- ["const macroHost=document.getElementById", "// Read provisional index quotes only while the original macro view is active.\nlet macroQuotes=new Map(),pulsePending,pulseStamp=0,pulseClock=0\nconst localDate=()=>new Date(Date.now()+28800000).toISOString().slice(0,10)\nconst macroPoint=(k,d,live=true)=>{\n if(!live)return null\n const q=macroQuotes.get(k)\n if(!q||q.d>d||mdFeed.fixed)return null\n return q\n}\nfunction macroSeries(s,a,until,live){\n const q=macroPoint(s.k,until,live)\n if(!q||q.d<=(a.at(-1)?.[0]||''))return a\n const b=[q.d,q.o,q.h,q.l,q.c,100*(q.c/q.prev-1)]\n b.observed=q\n return a.concat([b])\n}\nfunction pulseActive(){return macroAllowed&&!document.hidden&&macroActive&&!mdFeed.fixed}\nfunction getPulse(){\n if(pulsePending)return pulsePending\n if(!pulseActive())return Promise.resolve()\n if(Date.now()-pulseStamp<55000){\n  clearTimeout(pulseClock);pulseClock=setTimeout(getPulse,90000-(Date.now()-pulseStamp));return Promise.resolve()\n }\n pulsePending=fetch('/api/md/index-pulse',{cache:'no-store',credentials:'same-origin',redirect:'error',signal:AbortSignal.timeout(13000)})\n .then(r=>{if(!r.ok)throw Error();return r.json()}).then(({rows})=>{\n  if(!Array.isArray(rows)||rows.length>100)throw Error()\n  const fresh=new Map()\n  for(const q of rows){\n   if(!Number.isFinite(Date.parse(q.at))||!(q.prev>0&&q.c>0)||!(q.l<=q.c&&q.c<=q.h)||!Number.isFinite(q.h)||!Number.isFinite(q.prev))continue\n   if((fresh.get(q.k)?.at||'')<=q.at)fresh.set(q.k,q)\n  }\n  macroQuotes=fresh\n }).catch(()=>{macroQuotes.clear()}).finally(()=>{\n  pulsePending=null;pulseStamp=Date.now()\n  if(macroActive)macroReady?.then(i=>i.refresh()).catch(()=>{})\n  document.querySelector('dialog.indexPop[open]')?.updateIndex?.()\n  clearTimeout(pulseClock);pulseClock=setTimeout(getPulse,90000)\n })\n return pulsePending\n}\ndocument.addEventListener('visibilitychange',()=>{if(!document.hidden)getPulse()})\nfunction indexDialog(s,a,live,focus){\n if(document.querySelector('dialog.indexPop[open]'))return\n const dlg=document.createElement('dialog')\n dlg.className='indexPop'\n dlg.setAttribute('aria-label',s.n+' · 行情')\n dlg.innerHTML=`<style>\n .indexPop{width:min(1120px,96vw);max-width:96vw;max-height:94dvh;padding:16px;border:1px solid var(--line);color:var(--ink);background:var(--pal-bg-ffffff,var(--bg));font:14px var(--font);font-variant-numeric:tabular-nums}\n .indexPop::backdrop{background:#0c23454f}\n .indexPop [data-top]{display:flex;align-items:center;gap:6px;flex-wrap:wrap}\n .indexPop [data-top] strong{font-size:17px;margin-right:auto}\n .indexPop button{padding:5px 9px;color:inherit;background:transparent;border:0;cursor:pointer}\n .indexPop button:hover,.indexPop button.on{color:var(--blue);background:var(--sky)}\n .indexPop [data-info]{min-height:30px;padding-top:8px;color:var(--sub);line-height:1.7}\n .indexPop canvas{display:block;width:100%;height:clamp(190px,56dvh,620px);touch-action:none;cursor:crosshair}\n @media(max-width:490px){.indexPop{padding:10px 8px}.indexPop [data-top] strong{width:100%}.indexPop button{padding:5px}}\n </style><div data-top><strong></strong><button data-kind=\"daily\">日 K</button><button data-kind=\"line\">走势</button><button data-ma>MA5</button><button data-n=\"10\">10 日</button><button data-n=\"20\">20 日</button><button data-n=\"0\">全部</button><button aria-label=\"关闭\" data-x>✕</button></div><div data-info></div><canvas aria-label=\"指数走势\"></canvas>`\n const el=k=>dlg.querySelector(k),canvas=el('canvas'),out=el('[data-info]')\n el('strong').textContent=s.n+'  '+s.k\n el('[data-kind=daily]').hidden=s.line\n let n=0,end=a.length,asLine=!!s.line,avg=!!optsChart.avg,point=null,drag=null,frame\n const mean=i=>i<4?null:a.slice(i-4,i+1).reduce((sum,b)=>sum+b[4],0)/5\n const clamp=(x,l,r)=>Math.max(l,Math.min(x,r))\n const bp=[31,48,49].includes(s.i)\n function render(){\n  if(!dlg.open)return\n  const {W,H,ln,ink,candle,rect,g}=painter(canvas)\n  if(!a.length){out.textContent='所选日期暂无数据';return}\n  const len=Math.min(a.length,n||a.length)\n  end=clamp(end,len,a.length)\n  const start=end-len,rows=a.slice(start,end)\n  canvas.dataset.count=String(len)\n  canvas.dataset.through=rows.at(-1)[0]\n  for(const b of dlg.querySelectorAll('button')){\n   if(b.hasAttribute('data-x'))continue\n   const active=b.hasAttribute('data-n')?+b.dataset.n===n:b.hasAttribute('data-ma')?avg:b.dataset.kind===(asLine?'line':'daily')\n   b.classList.toggle('on',active);b.setAttribute('aria-pressed',String(active))\n  }\n  let hi=Math.max(...rows.map(b=>asLine?b[4]:b[2]??b[4])),lo=Math.min(...rows.map(b=>asLine?b[4]:b[3]??b[4]))\n  if(avg)for(let i=Math.max(4,start);i<end;i++){const v=mean(i);hi=Math.max(hi,v);lo=Math.min(lo,v)}\n  const pad=(hi-lo)*.06||Math.max(Math.abs(hi)*.01,.01)\n  hi+=pad;lo-=pad\n  const L=5,R=Math.max(60,W-(hi>=10000?82:71)),T=15,B=H-30,gap=hi-lo\n  const dx=(R-L)/len,X=i=>L+(i+.5)*dx,Y=v=>T+(hi-v)*(B-T)/gap\n  frame={L,R,dx,len}\n  const at=point==null?rows.findIndex(b=>b[0]===focus):clamp(Math.floor((point.x-L)/dx),0,len-1)\n  const j=at<0?len-1:at,r=rows[j],t=r.observed\n  const change=bp?(t?(r[4]-t.prev)*100:start+j>0?(r[4]-a[start+j-1][4])*100:null):r[5]\n  const fmtChange=Number.isFinite(change)?bp?(change>0?'+':'')+change.toFixed(1)+' bp':pc(change):''\n  out.textContent=[r[0],t?t.time+' 当地':'',...['开','高','低',t?'现':'收'].map((v,i)=>r[i+1]==null?'':v+' '+r[i+1].toFixed(s.p)),fmtChange,avg&&start+j>=4?'MA5 '+mean(start+j).toFixed(s.p):''].filter(Boolean).join('　')\n  for(let j=0;j<=4;j++){const p=hi-gap*j/4,y=Y(p);ln(L,y,R,y,grid);ink(p.toFixed(s.p),R+5,y)}\n  g.save();g.beginPath();g.rect(L,T-4,R-L,B-T+8);g.clip()\n  rows.forEach((b,i)=>{\n   const x=X(i)\n   if(b.observed)g.globalAlpha=.72\n   if(!asLine&&b[1]!=null&&b[2]!=null&&b[3]!=null)candle([0,b[1],b[4],b[2],b[3]],x,Y,dx)\n   else if(asLine&&i)ln(X(i-1),Y(rows[i-1][4]),x,Y(b[4]),navy,1.65)\n   else ln(x-3,Y(b[4]),x+3,Y(b[4]),navy,2)\n   if(avg&&i&&i+start>=5)ln(X(i-1),Y(mean(start+i-1)),x,Y(mean(start+i)),gold,1.4)\n   g.globalAlpha=1\n  })\n  g.restore()\n  const skip=Math.max(1,Math.ceil(79/dx))\n  for(let i=0;i<rows.length;i+=skip)ink(rows[i][0].slice(5),clamp(X(i),22,R-19),H-12,muted,12,'center')\n  if(at>=0){\n   const x=X(j),y=clamp(point?.y??Y(r[4]),T,B)\n   ln(x,T,x,B,muted,1,[4,3]);ln(L,y,R,y,muted,1,[4,3])\n   rect(R,y-10,W-R,20,navy);ink((hi-(y-T)*gap/(B-T)).toFixed(s.p),R+5,y,'#fff')\n   const tx=clamp(x,44,Math.max(44,R-44))\n   rect(tx-43,H-23,86,22,navy);ink(r[0],tx,H-12,'#fff',12,'center')\n  }\n }\n dlg.onclick=e=>{\n  const b=e.target.closest('button')\n  if(e.target===dlg||b?.hasAttribute('data-x')){dlg.close();return}\n  if(!b)return\n  if(b.dataset.n!=null){n=+b.dataset.n;end=a.length}\n  else if(b.hasAttribute('data-ma'))avg=!avg\n  else asLine=b.dataset.kind==='line'\n  point=null;render()\n }\n dlg.onkeydown=e=>e.stopPropagation()\n canvas.onpointerdown=e=>{\n  if(e.button||!frame)return\n  drag={x:e.clientX,end};canvas.setPointerCapture(e.pointerId)\n }\n canvas.onpointerup=canvas.onpointercancel=()=>{drag=null}\n canvas.onpointermove=e=>{\n  const b=canvas.getBoundingClientRect()\n  point={x:e.clientX-b.left,y:e.clientY-b.top}\n  if(drag)end=drag.end+Math.round((drag.x-e.clientX)/frame.dx)\n  render()\n }\n canvas.onpointerleave=()=>{point=null;render()}\n canvas.onwheel=e=>{\n  e.preventDefault()\n  if(!frame)return\n  const {L,R,len}=frame,u=clamp((e.clientX-canvas.getBoundingClientRect().left-L)/(R-L),0,1)\n  const next=clamp(Math.round(len*(e.deltaY<0?.8:1.25)),Math.min(a.length,5),a.length)\n  end+=Math.round((next-len)*(1-u));n=next===a.length?0:next\n  render()\n }\n canvas.ondblclick=()=>{n=0;point=null;end=a.length;render()}\n dlg.updateIndex=()=>{\n  if(!live||mdFeed.fixed||!dlg.open)return\n  const next=macroSeries(s,s.v.filter(r=>r[0]<=localDate()),localDate(),true)\n  if(end===a.length)end=next.length\n  a=next;render()\n }\n const ro=new ResizeObserver(render)\n dlg.onclose=()=>{ro.disconnect();dlg.remove()}\n document.body.append(dlg);dlg.showModal();ro.observe(canvas);render()\n}\n\nconst macroHost=document.getElementById"],
+ ["const macroHost=document.getElementById", "let macroQuotes=new Map(),pulsePending,pulseStamp=0,pulseClock=0\nconst localDate=()=>new Date(Date.now()+28800000).toISOString().slice(0,10)\nconst macroPoint=(k,d,live=true)=>{\n if(!live)return null\n const q=macroQuotes.get(k)\n if(!q||q.d>d||mdFeed.fixed)return null\n return q\n}\nfunction macroSeries(s,a,until,live){\n const q=macroPoint(s.k,until,live)\n if(!q||q.d<=(a.at(-1)?.[0]||''))return a\n const b=[q.d,q.o,q.h,q.l,q.c,100*(q.c/q.prev-1)]\n b.observed=q\n return a.concat([b])\n}\nfunction pulseActive(){return macroAllowed&&!document.hidden&&macroActive&&!mdFeed.fixed}\nfunction getPulse(){\n if(pulsePending)return pulsePending\n if(!pulseActive())return Promise.resolve()\n if(Date.now()-pulseStamp<55000){\n  clearTimeout(pulseClock);pulseClock=setTimeout(getPulse,90000-(Date.now()-pulseStamp));return Promise.resolve()\n }\n pulsePending=fetch('/api/md/index-pulse',{cache:'no-store',credentials:'same-origin',redirect:'error',signal:AbortSignal.timeout(13000)})\n .then(r=>{if(!r.ok)throw Error();return r.json()}).then(({rows})=>{\n  if(!Array.isArray(rows)||rows.length>100)throw Error()\n  const fresh=new Map()\n  for(const q of rows){\n   if(!Number.isFinite(Date.parse(q.at))||!(q.prev>0&&q.c>0)||!(q.l<=q.c&&q.c<=q.h)||!Number.isFinite(q.h)||!Number.isFinite(q.prev))continue\n   if((fresh.get(q.k)?.at||'')<=q.at)fresh.set(q.k,q)\n  }\n  macroQuotes=fresh\n }).catch(()=>{macroQuotes.clear()}).finally(()=>{\n  pulsePending=null;pulseStamp=Date.now()\n  if(macroActive)macroReady?.then(i=>i.refresh()).catch(()=>{})\n  document.querySelector('dialog.indexPop[open]')?.updateIndex?.()\n  clearTimeout(pulseClock);pulseClock=setTimeout(getPulse,90000)\n })\n return pulsePending\n}\ndocument.addEventListener('visibilitychange',()=>{if(!document.hidden)getPulse()})\nfunction indexDialog(s,a,live,focus){\n if(document.querySelector('dialog.indexPop[open]'))return\n const dlg=document.createElement('dialog')\n dlg.className='indexPop'\n dlg.setAttribute('aria-label',s.n+' · 行情')\n dlg.innerHTML=`<style>\n .indexPop{width:min(1120px,96vw);max-width:96vw;max-height:94dvh;padding:16px;border:1px solid var(--line);color:var(--ink);background:var(--pal-bg-ffffff,var(--bg));font:14px var(--font);font-variant-numeric:tabular-nums}\n .indexPop::backdrop{background:#0c23454f}\n .indexPop [data-top]{display:flex;align-items:center;gap:6px;flex-wrap:wrap}\n .indexPop [data-top] strong{font-size:17px;margin-right:auto}\n .indexPop button{padding:5px 9px;color:inherit;background:transparent;border:0;cursor:pointer}\n .indexPop button:hover,.indexPop button.on{color:var(--blue);background:var(--sky)}\n .indexPop [data-info]{min-height:30px;padding-top:8px;color:var(--sub);line-height:1.7}\n .indexPop canvas{display:block;width:100%;height:clamp(190px,56dvh,620px);touch-action:none;cursor:crosshair}\n @media(max-width:490px){.indexPop{padding:10px 8px}.indexPop [data-top] strong{width:100%}.indexPop button{padding:5px}}\n </style><div data-top><strong></strong><button data-kind=\"daily\">日 K</button><button data-kind=\"line\">走势</button><button data-ma>MA5</button><button data-n=\"10\">10 日</button><button data-n=\"20\">20 日</button><button data-n=\"0\">全部</button><button aria-label=\"关闭\" data-x>✕</button></div><div data-info></div><canvas aria-label=\"指数走势\"></canvas>`\n const el=k=>dlg.querySelector(k),canvas=el('canvas'),out=el('[data-info]')\n el('strong').textContent=s.n+'  '+s.k\n el('[data-kind=daily]').hidden=s.line\n let n=0,end=a.length,asLine=!!s.line,avg=!!optsChart.avg,point=null,drag=null,frame\n const mean=i=>i<4?null:a.slice(i-4,i+1).reduce((sum,b)=>sum+b[4],0)/5\n const clamp=(x,l,r)=>Math.max(l,Math.min(x,r))\n const bp=[31,48,49].includes(s.i)\n function render(){\n  if(!dlg.open)return\n  const {W,H,ln,ink,candle,rect,g}=painter(canvas)\n  if(!a.length){out.textContent='所选日期暂无数据';return}\n  const len=Math.min(a.length,n||a.length)\n  end=clamp(end,len,a.length)\n  const start=end-len,rows=a.slice(start,end)\n  canvas.dataset.count=String(len)\n  canvas.dataset.through=rows.at(-1)[0]\n  for(const b of dlg.querySelectorAll('button')){\n   if(b.hasAttribute('data-x'))continue\n   const active=b.hasAttribute('data-n')?+b.dataset.n===n:b.hasAttribute('data-ma')?avg:b.dataset.kind===(asLine?'line':'daily')\n   b.classList.toggle('on',active);b.setAttribute('aria-pressed',String(active))\n  }\n  let hi=Math.max(...rows.map(b=>asLine?b[4]:b[2]??b[4])),lo=Math.min(...rows.map(b=>asLine?b[4]:b[3]??b[4]))\n  if(avg)for(let i=Math.max(4,start);i<end;i++){const v=mean(i);hi=Math.max(hi,v);lo=Math.min(lo,v)}\n  const pad=(hi-lo)*.06||Math.max(Math.abs(hi)*.01,.01)\n  hi+=pad;lo-=pad\n  const L=5,R=Math.max(60,W-(hi>=10000?82:71)),T=15,B=H-30,gap=hi-lo\n  const dx=(R-L)/len,X=i=>L+(i+.5)*dx,Y=v=>T+(hi-v)*(B-T)/gap\n  frame={L,R,dx,len}\n  const at=point==null?rows.findIndex(b=>b[0]===focus):clamp(Math.floor((point.x-L)/dx),0,len-1)\n  const j=at<0?len-1:at,r=rows[j],t=r.observed\n  const change=bp?(t?(r[4]-t.prev)*100:start+j>0?(r[4]-a[start+j-1][4])*100:null):r[5]\n  const fmtChange=Number.isFinite(change)?bp?(change>0?'+':'')+change.toFixed(1)+' bp':pc(change):''\n  out.textContent=[r[0],t?t.time+' 当地':'',...['开','高','低',t?'现':'收'].map((v,i)=>r[i+1]==null?'':v+' '+r[i+1].toFixed(s.p)),fmtChange,avg&&start+j>=4?'MA5 '+mean(start+j).toFixed(s.p):''].filter(Boolean).join('　')\n  for(let j=0;j<=4;j++){const p=hi-gap*j/4,y=Y(p);ln(L,y,R,y,grid);ink(p.toFixed(s.p),R+5,y)}\n  g.save();g.beginPath();g.rect(L,T-4,R-L,B-T+8);g.clip()\n  rows.forEach((b,i)=>{\n   const x=X(i)\n   if(b.observed)g.globalAlpha=.72\n   if(!asLine&&b[1]!=null&&b[2]!=null&&b[3]!=null)candle([0,b[1],b[4],b[2],b[3]],x,Y,dx)\n   else if(asLine&&i)ln(X(i-1),Y(rows[i-1][4]),x,Y(b[4]),navy,1.65)\n   else ln(x-3,Y(b[4]),x+3,Y(b[4]),navy,2)\n   if(avg&&i&&i+start>=5)ln(X(i-1),Y(mean(start+i-1)),x,Y(mean(start+i)),gold,1.4)\n   g.globalAlpha=1\n  })\n  g.restore()\n  const skip=Math.max(1,Math.ceil(79/dx))\n  for(let i=0;i<rows.length;i+=skip)ink(rows[i][0].slice(5),clamp(X(i),22,R-19),H-12,muted,12,'center')\n  if(at>=0){\n   const x=X(j),y=clamp(point?.y??Y(r[4]),T,B)\n   ln(x,T,x,B,muted,1,[4,3]);ln(L,y,R,y,muted,1,[4,3])\n   rect(R,y-10,W-R,20,navy);ink((hi-(y-T)*gap/(B-T)).toFixed(s.p),R+5,y,'#fff')\n   const tx=clamp(x,44,Math.max(44,R-44))\n   rect(tx-43,H-23,86,22,navy);ink(r[0],tx,H-12,'#fff',12,'center')\n  }\n }\n dlg.onclick=e=>{\n  const b=e.target.closest('button')\n  if(e.target===dlg||b?.hasAttribute('data-x')){dlg.close();return}\n  if(!b)return\n  if(b.dataset.n!=null){n=+b.dataset.n;end=a.length}\n  else if(b.hasAttribute('data-ma'))avg=!avg\n  else asLine=b.dataset.kind==='line'\n  point=null;render()\n }\n dlg.onkeydown=e=>e.stopPropagation()\n canvas.onpointerdown=e=>{\n  if(e.button||!frame)return\n  drag={x:e.clientX,end};canvas.setPointerCapture(e.pointerId)\n }\n canvas.onpointerup=canvas.onpointercancel=()=>{drag=null}\n canvas.onpointermove=e=>{\n  const b=canvas.getBoundingClientRect()\n  point={x:e.clientX-b.left,y:e.clientY-b.top}\n  if(drag)end=drag.end+Math.round((drag.x-e.clientX)/frame.dx)\n  render()\n }\n canvas.onpointerleave=()=>{point=null;render()}\n canvas.onwheel=e=>{\n  e.preventDefault()\n  if(!frame)return\n  const {L,R,len}=frame,u=clamp((e.clientX-canvas.getBoundingClientRect().left-L)/(R-L),0,1)\n  const next=clamp(Math.round(len*(e.deltaY<0?.8:1.25)),Math.min(a.length,5),a.length)\n  end+=Math.round((next-len)*(1-u));n=next===a.length?0:next\n  render()\n }\n canvas.ondblclick=()=>{n=0;point=null;end=a.length;render()}\n dlg.updateIndex=()=>{\n  if(!live||mdFeed.fixed||!dlg.open)return\n  const next=macroSeries(s,s.v.filter(r=>r[0]<=localDate()),localDate(),true)\n  if(end===a.length)end=next.length\n  a=next;render()\n }\n const ro=new ResizeObserver(render)\n dlg.onclose=()=>{ro.disconnect();dlg.remove()}\n document.body.append(dlg);dlg.showModal();ro.observe(canvas);render()\n}\n\nconst macroHost=document.getElementById"],
  ["if(loaded||date||name)inst.open(date,name)", "if(loaded||date||name)inst.open(date,name)\n  getPulse()"],
  ["macroGeneration++;macroActive=false;queueMicrotask(mdFeed.resume);", "macroGeneration++;macroActive=false;queueMicrotask(()=>{mdFeed.flush();mdFeed.resume()});"],
  ["const {items,asof:latest,min}=db;", "const {items,min}=db;\nlet latest=db.asof;\nfunction refreshMacro(){\n if(!macroActive)return\n const h=until===latest,top=$('watch').scrollTop\n const d=[db.asof,...Array.from(macroQuotes.values(),q=>q.d),mdFeed.stamp()?.date||''].sort().at(-1)\n if(d>latest){latest=d;$('asof').max=d;if(h)until=d}\n if(!h)return\n memo='';header();sidebar();quote();lower();$('watch').scrollTop=top\n const stat=$('status').querySelector('.extra');if(stat)stat.textContent='　'+items.filter(q=>series(q.i).at(-1)?.observed).length+' 项更新 · 交易地时间'\n}\nfunction popIndex(i,at=''){\n const s=S(i),a=series(i),recent=until===latest&&(!at||at===until)\n indexDialog(s,at?a.filter(r=>r[0]<=at):a,recent,at)\n}"],
@@ -2760,17 +2751,16 @@ body input::placeholder{color:var(--ui-dim);opacity:1}
 body :is(#list,.rscroll,.rmscroll,#rRight,.rphase,.rroles,#w5stocks,.w5main){
  scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--ui-dim) 36%,transparent) transparent
 }
-/* The two outside tracks are equal, independent of date, status, badge and permissions. */
 body>header.deskReady,body>header.deskReady .mainhead{
  background:var(--desk-bar);border-color:var(--desk-rim)
 }
 body>header.deskReady .mainhead{
- display:grid;align-items:center;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+ display:grid;align-items:center;grid-template-columns:minmax(0,1fr) auto;
  column-gap:12px;height:auto;min-height:48px;padding:5px 9px;box-shadow:inset 0 1px var(--desk-glint)
 }
 header.deskReady .mainhead>.headtools{display:contents}
 #deskStatus,#deskTools{display:flex;align-items:center;min-width:0}
-#deskEnd{grid-area:1/3;justify-self:end;display:flex;min-width:0;align-items:center;gap:14px}
+#deskEnd{grid-area:1/2;justify-self:end;display:flex;min-width:0;align-items:center;gap:14px}
 #deskStatus{justify-content:flex-end}
 body>header.deskReady #deskStatus .demo{display:none}
 body>header.deskReady #deskStatus .datetag{display:inline-flex!important}
@@ -2814,11 +2804,22 @@ body>header.deskReady #tabs button.chosen em{background:#ffffff10}
  height:31px;min-width:30px;white-space:nowrap;padding:0 8px
 }
 #deskTools button.only{padding:0 5px}
-#deskTools button[title="退出"]{font-size:12px;line-height:1;color:var(--sub)}
 #deskTools .border:hover,#deskTools button.only:hover{background:var(--desk-hover);color:var(--ink)}
 #deskTools #themeSelect[hidden]{display:none!important}
-#deskTones{display:flex;align-items:center;gap:0;grid-area:1/2;justify-self:center;position:relative}
-#deskTones label{position:relative;display:grid;place-items:center;width:30px;height:32px;cursor:pointer}
+#rdesk .rtrend:has(#skMetric) :is(th,td):first-child{position:sticky;left:0;z-index:1;background-color:var(--sheet)}
+#rdesk .rtrend:has(#skMetric) table{table-layout:fixed;min-width:859px}
+#pool select#skMetric{width:110px;height:26px;min-width:0;box-sizing:border-box;padding:0 17px 0 5px;cursor:pointer;color:var(--ink);background-color:var(--sheet);font:600 12px var(--font);border:var(--border);border-radius:6px}
+#deskTones{
+ position:absolute;right:0;top:calc(100% + 5px);z-index:2;display:flex;
+ background:var(--desk-bar);border:1px solid var(--desk-rim);border-radius:12px;
+ padding:4px;box-shadow:0 4px 16px var(--desk-inset)
+}
+#deskTones[hidden],body.watching #rail .railtools{display:none}
+#deskTools #tone{display:grid;grid-template-columns:auto auto;align-items:center;justify-content:center;gap:6px;padding-inline:6px;--chip:#fff}
+#tone:before{content:"";width:15px;height:15px;border-radius:50%;background:var(--chip);box-shadow:0 0 0 1px #86868a}
+#tone:after{content:"";width:5px;height:5px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-1px) rotate(45deg)}
+#tone[aria-expanded=true]:after{transform:translateY(2px) rotate(225deg)}
+#deskTones label{position:relative;display:grid;place-items:center;width:34px;height:34px;cursor:pointer}
 #deskTones input{
  appearance:none;-webkit-appearance:none;display:block;position:absolute;inset:0;margin:0;
  border:0;box-shadow:none;border-radius:8px;background:transparent;cursor:pointer;width:100%;height:100%
@@ -2829,8 +2830,8 @@ body>header.deskReady #tabs button.chosen em{background:#ffffff10}
  box-shadow:inset 0 0 0 1px #86868a
 }
 #deskTones input[value=light]{--chip:#fff}
-#deskTones input[value=soft]{--chip:#86868a}
-#deskTones input[value=dark]{--chip:#0c0c0d}
+html[data-theme=soft] #deskTools #tone,#deskTones input[value=soft]{--chip:#86868a}
+html[data-theme=dark] #deskTools #tone,#deskTones input[value=dark]{--chip:#0c0c0d}
 #deskTones input:checked:before{outline:1.5px solid var(--blue);outline-offset:2px;box-shadow:none}
 #deskTones input[value=light]:checked:before{outline-offset:0}
 #deskTones input:hover:not(:checked):before{box-shadow:inset 0 0 0 1px var(--sub)}
@@ -2860,10 +2861,8 @@ body>header.deskReady #tabs button.chosen em{background:#ffffff10}
  #deskEnd{display:contents}
  #deskStatus{grid-area:2/1;justify-content:start}
  #deskStatus #asof{font-size:11px;text-align:left}
- #deskTones{grid-area:2/2}
- #deskTools{grid-area:2/3;justify-self:end;gap:2px}
+ #deskTools{grid-area:2/2;justify-self:end;gap:2px}
  #deskTools:before{display:none}
- #deskTools button[title="退出"]{padding:0 3px}
 }
 @media(max-width:420px){
  body>header.deskReady .mainhead #tabs button{padding-inline:6px}
@@ -2873,7 +2872,6 @@ body>header.deskReady #tabs button.chosen em{background:#ffffff10}
 }
 @media(max-width:350px){
  body>header.deskReady .mainhead #tabs button svg{display:none}
- #deskTones label{width:28px}
  #deskStatus .datetag{gap:3px}
 }
 /* Keep information on one plane. Strong fill belongs to primary navigation only. */
@@ -3230,6 +3228,27 @@ const macroSurface=String.raw`:host([data-theme]){
 :is(button,input,select,[tabindex],a):focus-visible{outline:2px solid var(--blue)!important;outline-offset:-2px}
 input::placeholder{color:var(--soft);opacity:1}
 button,.search,.replayer,.seg{border-radius:7px}
+:host([data-theme]) header{padding-inline:16px;gap:12px}
+header .replayer{order:-1;gap:2px;margin:0;padding:0;flex:none}
+header .replayer .optional{display:none}
+header .replayer button{color:var(--mid);background:none;padding:5px 7px;font:500 13px/1.4 var(--font);border:0;border-radius:7px}
+header .replayer #last{color:var(--mid);background:none;font-weight:500}
+header .replayer button:hover,#mPlay{background:var(--ui-tool)}
+header .replayer :disabled{opacity:.5}
+header .replayer #asof{border:0;background-color:transparent;color:var(--ink);font:650 15px var(--font);height:30px;padding:0;cursor:pointer}
+header .replayer :is(#mPlay,#last){padding-inline:10px;white-space:nowrap}
+header .replayer #mPlay[aria-pressed=true]{color:var(--blue);background:var(--sky)}
+@media(max-width:790px){
+ :host([data-theme]) header{padding-inline:7px}
+ }
+@media(max-width:620px){
+ header .replayer{gap:0}
+ header .replayer #asof{font-size:14px}
+ header .replayer button{padding-inline:3px}
+ header .replayer #mPlay{padding-inline:6px;font-size:12px}
+ header .replayer #last{padding-inline:5px}
+}
+
 .seg{background:var(--ui-strip)}
 .seg button.on{background:var(--paper);box-shadow:var(--ui-pill);color:var(--ink);font-weight:630}
 #watch .asset.sel{background:var(--sky);color:var(--ink);box-shadow:inset 3px 0 var(--blue)}
@@ -3257,8 +3276,7 @@ button,.search,.replayer,.seg{border-radius:7px}
 :host([data-theme]) header #info,:host([data-theme]) header .divider:has(+#info){display:none}`+selectStyle;
 const mountSheet=(parent,id,css)=>"{const sheet=document.createElement('style');sheet.id='"+id+"';sheet.textContent="+JSON.stringify(css.replace(/\/\*[\s\S]*?\*\//g,"").replace(/\s*([{};,])\s*/g,"$1").trim())+";"+parent+".append(sheet)}\n";
 const appearanceEdits=[
- ['initTheme()\nhookMacro()',String.raw`// Keep the existing preference and change handler as the single source of truth.
-function mountDeskControls(){
+ ['initTheme()\nhookMacro()',String.raw`function mountDeskControls(){
  const sel=document.getElementById('themeSelect')
  if(!sel||document.getElementById('deskTones'))return
  const tools=sel.parentElement, status=document.createElement('div'), actions=document.createElement('div')
@@ -3270,7 +3288,6 @@ function mountDeskControls(){
  tones.setAttribute('aria-label','页面配色')
  for(const opt of sel.options){
   const label=document.createElement('label'),radio=document.createElement('input')
-  label.title=opt.textContent
   radio.type='radio'
   radio.name='deskAppearance'
   radio.autocomplete='off'
@@ -3294,7 +3311,33 @@ function mountDeskControls(){
  const end=document.createElement('div')
  end.id='deskEnd'
  end.append(status,actions)
- tools.append(tones,end)
+ const tone=document.createElement('button')
+ tone.id='tone'
+ tone.type='button'
+ tone.className='only'
+ tone.setAttribute('aria-label','页面配色')
+ tone.setAttribute('aria-controls',tones.id)
+ actions.append(tone,tones)
+ tools.append(end)
+ function show(open){
+  tones.hidden=!open
+  tone.setAttribute('aria-expanded',String(open))
+  if(open)tones.querySelector(':checked').focus({preventScroll:true})
+ }
+ function dismiss(e){
+  if(!tones.hidden&&e.target!==tone&&!tones.contains(e.target))show(false)
+ }
+ show(false)
+ tone.onclick=()=>show(tones.hidden)
+ for(const name of ['pointerdown','focusin','click'])document.addEventListener(name,dismiss,true)
+ tones.onclick=e=>{
+  if(e.target.type==='radio'&&(e.detail||e.pointerType))close()
+ }
+ function close(){show(false);tone.focus({preventScroll:true})}
+ tones.onkeydown=e=>{
+  e.stopPropagation()
+  if(e.key==='Escape'||e.key==='Enter'){e.preventDefault();close()}
+ }
  tools.closest('header').classList.add('deskReady')
 }
 mountDeskControls()
@@ -3340,6 +3383,44 @@ function tabs(){`],
  ["   ${bt('expand','about','口径',state.expanded==='about')}",""]
 ];
 const macroBarEdits=[
+ ["$('asof').min=min;",String.raw`const dateMenu=window.document.createElement('select'),play=window.document.createElement('button')
+dateMenu.id='asof'
+dateMenu.setAttribute('aria-label','北京回放截止日期')
+$('asof').replaceWith(dateMenu)
+play.id='mPlay'
+play.type='button'
+$('last').textContent='回最新'
+$('next').after(play,$('last'))
+let timerId
+function playing(on){
+ clearInterval(timerId)
+ timerId=on?setInterval(()=>{
+  if(!macroActive||macroHost.hidden||window.document.hidden||$('modal').open||until>=latest)return playing(false)
+  asOf(next(until,1),true)
+ },1550):0
+ play.textContent=on?'Ⅱ 暂停':'▷ 回放'
+ play.setAttribute('aria-pressed',String(on))
+}
+playing(false)
+play.onclick=()=>{
+ if(timerId)return playing(false)
+ if(until===latest)asOf(next(latest,-19)<min?min:next(latest,-19))
+ if(until<latest)playing(true)
+}
+function syncDays(){
+ if(dateMenu.firstChild?.value!==latest||dateMenu.lastChild?.value!==(until<min?until:min)){
+  dateMenu.replaceChildren()
+  for(let d=latest;d>=min;d=next(d,-1))dateMenu.add(new Option(d,d))
+  if(until<min)dateMenu.add(new Option(until,until))
+ }
+ if(timerId&&until>=latest)playing(false)
+}
+$('asof').min=min;`],
+ ["const top=Math.max(0,Math.round(macroHead.getBoundingClientRect().bottom));", "const top=Math.max(0,Math.round(macroHead.getBoundingClientRect().bottom))+7;"],
+ ["function header(){\n $('asof').value=until;", "function header(){\n syncDays();$('asof').value=until;"],
+ ["function asOf(d){", "function asOf(d,auto=false){\n if(!auto&&timerId)playing(false)"],
+ ["refresh:refreshMacro,", "refresh:refreshMacro,stop:()=>playing(false),"],
+ ["macroGeneration++;macroActive=false;queueMicrotask(", "macroGeneration++;macroActive=false;macroReady?.then(x=>x.stop()).catch(()=>{});queueMicrotask("],
  ["$('asof').value=until;$('prev').disabled","$('asof').value=until;if(macroActive&&typeof deskStamp==='function')deskStamp();$('prev').disabled"],
  [".filter(([,k])=>k!=='k'||!s.line).map(([l,k])=>tag(l,'mode',k,k===mode))",".map(([l,k])=>k==='k'&&s.line?'<button disabled data-a=\"mode\" data-v=\"k\" title=\"仅有收盘点位\">日 K</button>':tag(l,'mode',k,k===mode))"]
 ];
@@ -3419,12 +3500,192 @@ const surfaceEdits=[
 const macroSurfaceEdits=[
  [" const api={\n  store:mdStore,marks:macroMarks",mountSheet("root","md-macro-style",macroSurface)+" const api={\n  store:mdStore,marks:macroMarks"]
 ];
-const extraPatches=brief=>[watchEdits,stockLiveEdits,marketLiveEdits,moneyEdits,...(brief?[macroEdits,macroTime,macroSurfaceEdits]:[]),polishEdits,appearanceEdits,barEdits,...(brief?[macroBarEdits]:[]),...controlsEdits,surfaceEdits];
+// Compare the same row and trading day across measures. Close tape field positions
+// 0..11 are immutable, additional cells are read-only and never enter the data pack.
+// The original daily tape has 60 membership masks, recent bars 40 days. Work from
+// the matching date and code, not array order or a list of stocks the user opened.
+const styleEdits=[
+ ["const heatListA=",String.raw`let sk=2,skTicket=0
+const skNames=['样本数','平均涨跌 %','中位涨跌 %','涨停数','跌停数','上涨占比 %','昨涨停数','昨板溢价 %','','晋级率 %','炸板数','涨停率 %','晋级数','跌停率 %','上涨数','下跌数','涨幅 ≥5%','跌幅 ≥5%','昨板跌 ≥5%','成交额 / 亿','成交量 / 万手','首板数']
+const skMenu=()=>'<select id="skMetric" aria-label="市场风格指标" title="市场风格指标">'+opts([2,1,3,21,12,4,10,18,16,17,14,15,11,13,6,9,7,5,19,20,0].map(i=>[i,skNames[i]]),sk)+'</select>'
+const skDay=r=>sessions.findIndex(t=>t.d===r.d)
+const skBase=(r,k)=>r.style[k]??sessions[skDay(r)]?.style?.[k]
+const skDown=()=>[4,13,15,17,18].includes(sk)
+const skHue=x=>sk===19||sk===20||!sk?'blue':skDown()||x<0||sk===5&&x<50?'down':'up'
+const skText=(r,x)=>x==null?'':[1,2,7].includes(sk)?(x>0?'+':'')+x.toFixed(1):[5,9,11,13].includes(sk)?x.toFixed(2):sk===19||sk===20?(sk===19&&r.d<day?'≈':'')+x.toFixed(x<100?1:0):String(x)
+const skCache=new Map()
+function skLoop(r,k,fn){
+ if(r.shares6){
+  for(const v of r.shares6[k]||[]){
+   const raw=v.raw.source_volume_raw
+   fn(v.k,v.r,v.height||0,r.y6.get(v.id)||0,v.dn,v.broken,v.close,v.amt,raw>0?raw/(v.k.startsWith('sh68')?100:1):null)
+  }
+  return
+ }
+ const j=skDay(r)
+ if(j<1||!R6.scanned)return
+ snapshotLoad()
+ const date=D.indexOf(r.d)
+ for(let i=0;i<cn;i++)if(styleHas(i,j,k)){
+  const code=tapeDB.codes[i][0],q=by.get(code),p=i*(lastSession+1)+j,t=refList[j].get(i)||[]
+  const z=fullClose[p],prior=r.d===day?q.prev:fullClose[p-1]
+  if(!z||!prior)continue
+  const bar=date>=D.length-40?q._last.find(a=>a[0]===date):null
+  fn(code,(z-prior)*100/prior,t[1]||0,t[2]||0,t[3]&1,t[3]&2,z/1000,r.d===day?q.amtNow:bar?bar[2]*bar[5]/1e9:null,bar?.[5])
+ }
+}
+function skTotals(r,k){
+ const key=r.d+k
+ if(!r.shares6&&skCache.has(key))return skCache.get(key)
+ let a=Array(22).fill(0),z=[]
+ skLoop(r,k,(code,x,h,y,d,b,c,m,v)=>{
+  a[0]++;if(r.shares6){a[1]+=x;z.push(x)}
+  if(h){a[3]++;a[y?12:21]++}
+  if(d)a[4]++
+  if(b)a[10]++
+  if(y){a[6]++;a[7]+=x;if(x<=-5)a[18]++}
+  if(x>0)a[14]++
+  if(x<0)a[15]++
+  if(x>=5)a[16]++
+  if(x<=-5)a[17]++
+  a[19]=a[19]!=null&&m>0?a[19]+m:null
+  a[20]=a[20]!=null&&v>0?a[20]+v/10000:null
+ })
+ let n=a[0]
+ if(!n)return []
+ if(r.shares6){
+  z.sort((a,b)=>a-b);a[2]=(z[(n-1)>>1]+z[n>>1])/2
+  a[1]/=n;a[5]=a[14]*100/n;a[11]=a[3]*100/n
+  a[7]=a[6]?a[7]/a[6]:null;a[9]=a[6]?a[12]*100/a[6]:null
+ }else skCache.set(key,a)
+ return a
+}
+function skValue(r,k){
+ const a=skBase(r,k)
+ if(!a?.[0])return null
+ if(sk===13&&a[4]!=null)return 100*a[4]/a[0]
+ if(sk===14&&a[5]!=null)return Math.round(a[0]*a[5]/100)
+ if(sk===12||sk===21){
+  if(a[6]==null||a[6]&&a[9]==null||a[3]==null)return null
+  const n=a[6]?Math.round(a[6]*a[9]/100):0
+  return sk===12?n:a[3]-n
+ }
+ if(sk<12||r.shares6)return a[sk]
+ const t=skTotals(r,k)
+ return t[0]===a[0]?t[sk]:null
+}
+function skPick(i){
+ const ticket=++skTicket
+ if(i>=15&&i<=20&&!R6.scanned){
+  $('skMetric').value=sk
+  return R6.wait(R6.scan(),()=>{if(ticket===skTicket&&view===1&&$('skMetric'))skPick(i)},'读取风格明细')
+ }
+ sk=i
+ if(view===1){paintMarket();$('skMetric')?.focus({preventScroll:true})}
+}
+
+const heatListA=`],
+ [" const bkeys={up:",String.raw` const skList=()=>state.bucket?.[0]==='@'
+ function skMembers(){
+  const r=days[idx],k=state.bucket.slice(1),out=[]
+  if(skValue(r,k)==null)return out
+
+  skLoop(r,k,(code,x,h,y,d,b,close,amt,vol)=>{
+   if(!({3:h,4:d,5:x>0,6:y,7:y,9:y&&h,10:b,11:h,12:y&&h,13:d,14:x>0,15:x<0,16:x>=5,17:x<=-5,18:y&&x<=-5,21:h&&!y}[sk]??true))return
+   const id=by.get(code).rank
+   out.push({id,k:code,name:qOf(id).n,r:x,er:x-r.mean,amt,vol:vol==null?null:vol/10000,close,height:h,flags:h?h+' 板':d?'跌停':b?'炸板':y?'昨板':''})
+  })
+  return out
+ }
+ function skSort(){
+  state.order=sk===19?'amt':sk===20?'vol':'r'
+  state.sign=skDown()?1:-1
+  state.page=0;state.search=''
+ }
+
+ const bkeys={up:`],
+ ["const heatListC=[", "const heatListC=()=>["],
+ ["r=>r.style[k][2],'','p'", "r=>skValue(r,k),'',skDown()?'d':skHue(1)==='blue'?'b':'u'"],
+ ["?heatListB:heatListC", "?heatListB:heatListC()"],
+ ["ms.mode==='style'?'涨跌中位数'", "ms.mode==='style'?skMenu()"],
+ ["let s=val==null?'—':type==='bars'", "let s=ms.mode==='style'?skText(r,val):val==null?'—':type==='bars'"],
+ ["(pctVal?type==='p'?pc(val):mval(val,2):num(val))", "(ms.mode==='style'?skNames[sk]+' '+skText(r,val):pctVal?type==='p'?pc(val):mval(val,2):num(val))"],
+ ["'按各组日涨跌幅中位数着色，分组口径见下方市场风格。'", "sk===19?'≈ 为历史估算，量额覆盖近 40 日。':'按行比较，空白为缺数。'"],
+ ["case 'heatMetric':ms.heatMetric=", "case 'skMetric':if(deskMode==='legacy')skPick(+v);return\n case 'heatMetric':ms.heatMetric="],
+ ["const styleMedian=(r,k)=>(r.style[k]??sessions.find(t=>t.d===r.d)?.style?.[k])?.[2]??null", "const styleMedian=(r,k)=>skBase(r,k)?.[2]"],
+ ["[styleDefs[k],r=>styleMedian(r,k),'']", "[styleDefs[k],r=>skValue(r,k),'@'+k]"],
+ ["style?'风格 · 中位 %'", "style?skMenu()"],
+ ["tone=k==='grad'?'blue'", "tone=style?skHue(x):k==='grad'?'blue'"],
+ ["x==null?'':style||k==='prem'", "style?skText(days[i],x):x==null?'':k==='prem'"],
+ ["ti(days[i].d+' '+name+' '+v0(x))", "ti(days[i].d+' '+name+' '+(style?skNames[sk]+' '+skText(days[i],x)+(x==null?'无可比数据':sk===19&&days[i].d<day?' 历史估算':''):v0(x)))+(style&&x==null?' disabled':'')"],
+ ["let kind=state.bucket\n", "let kind=state.bucket\n  if(skList())return skMembers()\n"],
+ ["[event?'height':'flags',event?'连板':'角色']", "skList()&&sk===20?['vol','万手']:[event?'height':'flags',event?'连板':'角色']"],
+ ["<td>${esc(p.flags||'')}</td><td>${num(p.close)}", "<td>${skList()&&sk===20?num(p.vol,1):esc(p.flags||'')}</td><td>${num(p.close)}"],
+ ["if(!bucket&&id!=null&&mode==='waves')task=", "if(skList())task=null\n  else if(!bucket&&id!=null&&mode==='waves')task="],
+ ["${bkeys[state.bucket]||state.bucket.slice(1)+' 板'}", "${skList()?styleDefs[state.bucket.slice(1)]+' · '+skNames[sk]:bkeys[state.bucket]||state.bucket.slice(1)+' 板'}"],
+ ["if(cmd==='legacy'&&!R6.scanned)", "if(cmd==='point'&&val.includes('|@')){\n   const i=+val.split('|')[0]\n   if(i<=lastI&&skDay(days[i])<1)val=i+'|'\n   else if(i<=lastI&&!R6.scanned)return R6.wait(R6.scan(),()=>{if(view===1&&state.expanded==='style')handle(cmd,val)},'读取风格明细')\n  }\n  if(cmd==='legacy'&&!R6.scanned)"],
+ ["moveTo(+i);resetMember();state.expanded='';state.bucket=k;if(k)detailVisible=true", "moveTo(+i);resetMember();state.bucket=k\n    if(skList()){skSort();state.expanded='style'}else state.expanded=''\n    if(k)detailVisible=true"],
+ ["if(t.id==='rDate')handle('date',t.value)", "if(t.id==='skMetric'&&deskMode!=='legacy'){\n   pause();skPick(+t.value);return\n  }\n  if(t.id==='rDate')handle('date',t.value)"],
+ ["function trends(){", "function trends(){\n  if(skList()&&state.skPrev!==sk){skSort();state.skPrev=sk}"],
+ ["  for(const [k,a] of Object.entries(styles))if(a.length){\n   a.sort((a,b)=>a-b);d.style[k]=[a.length,null,(a[(a.length-1)>>1]+a[a.length>>1])/2]\n  }\n", "  d.shares6=styles;d.y6=prior\n  for(const k of Object.keys(styles))d.style[k]=skTotals(d,k)\n"],
+ ["styles[/^(sh68|sz30)/.test(v.k)?'twenty':'ten'].push(v.r)", "styles[/^(sh68|sz30)/.test(v.k)?'twenty':'ten'].push(v)"],
+ ["styles.cheap.push(v.r)", "styles.cheap.push(v)"],
+ ["styles.exp.push(v.r)", "styles.exp.push(v)"],
+ ["styles.hot.push(v.r)", "styles.hot.push(v)"],
+ ["styles.cold.push(v.r)", "styles.cold.push(v)"],
+ ["styles.revive.push(v.r)", "styles.revive.push(v)"],
+ ["let expansion=state.expanded\n", "let expansion=state.expanded\n  const trendX=$('skMetric')?.closest('.rtrend')?.scrollLeft\n"],
+ ["listArea(false,fullSet)\n  if(preserve)", "listArea(false,fullSet)\n  const matrix=$('skMetric')?.closest('.rtrend')\n  if(matrix)matrix.scrollLeft=trendX??matrix.scrollWidth\n  if(preserve)"],
+ ["mkShade(val,type,max)+", "mkShade(val,ms.mode==='style'&&sk===5&&val<50?'d':type,max)+"],
+ ["return mBtn('heat',j+start,s,", "if(ms.mode==='style')attr+=' data-skgroup=\"'+skRows[l]+'\"'+(val==null?' disabled':'')\n   return mBtn('heat',j+start,s,"],
+ ["case 'heat':\n  if(n>0", "case 'heat':\n  if(d.skgroup&&ms.mode==='style'){\n   dateMark(n);deskMode='market';RD.date(session().d,'','@'+d.skgroup)\n   return paintMarket()\n  }\n  if(n>0"],
+ ["}else if(Object.hasOwn(bkeys,bucket)", "}else if(bucket[0]==='@'&&skRows.includes(bucket.slice(1))){\n   state.bucket=bucket;skSort();detailVisible=true;state.expanded='style'\n  }else if(Object.hasOwn(bkeys,bucket)"],
+ ["if(state.bucket)return `<div class=\"rrhead\">", "if(skList()&&(skDay(days[idx])<1&&!intr()||skValue(days[idx],state.bucket.slice(1))==null))\n   return '<div class=\"rempty\">'+bt('clearBucket','','‹ 返回分组')+' 此日暂无该组明细</div>'\n  if(state.bucket)return `<div class=\"rrhead\">"],
+ ["${num(p.amt,1)}</td>`", "${skList()&&p.amt>0&&p.amt<.05?'<0.05':num(p.amt,1)}</td>`"],
+ ["const heatListC=()=>['ten','twenty','cheap','exp','hpos','lpos','small','big','ipo','recent','hot','cold','trend','revive','div','earn'].map(", "const skRows=['ten','twenty','cheap','exp','hpos','lpos','small','big','ipo','recent','hot','cold','trend','revive','div','earn'],heatListC=()=>skRows.map("]
+];
+const extraPatches=brief=>[watchEdits,stockLiveEdits,marketLiveEdits,moneyEdits,...(brief?[macroEdits,macroTime,macroSurfaceEdits]:[]),polishEdits,appearanceEdits,barEdits,...(brief?[macroBarEdits]:[]),...controlsEdits,styleEdits,surfaceEdits];
+// Adapter notes (kept out of the payload).
+// Within this document and snapshot only. Speculative reads never evict
+// a displayed group or change the state seen by market replay.
+// Let the selection start first. Fast jumps replace the old plan.
+// Amounts are a date-keyed view. Never replace raw K slot 5 (lots).
+// Do not infer CNY turnover from field 6. STAR reports shares, other stocks lots.
+// Intraday values are presentation only. Never write to S, D, the study caches or daily tape.
+// Quotes use yuan, confirmed levels use the closing tape's units. Bridge through
+// the source's ex-date reference, not the nominal closing price of the prior day.
+// Reselect and re-sort against one verified frame, retaining the user's zoom and line.
+// Only project observations on top of the last confirmed wave. Never mutate the tape.
+// Price, proximity and touch are observable intraday. All close confirmations stay intact.
+// Keep N confirmed days and put a separate observation first. Never satisfy
+// "all on same day" with today's touch plus yesterday's confirmed action.
+// Same trailing-five function as research/rankseries.cjs. Four finished
+// sessions plus this quote, no mutation of the archived rankings.
+// Read provisional index quotes only while the original macro view is active.
+// Old notes only qualify when a concrete comparison can be calculated at the date of the note.
+// Keep the existing preference and change handler as the single source of truth.
 // Group related source fragments within the gzip window. Only ship enabled edits.
 // The leading permutation restores the canonical patch order in the browser.
+// Static source only. Map frequent ASCII words onto short tokens before deflate.
+// Include every occupied 1-2 letter word so literal identifiers round-trip.
+function encodeTools(body){
+ const counts=new Map();
+ for(const w of body.match(/[a-zA-Z]+/g))counts.set(w,(counts.get(w)||0)+1);
+ const words=[...counts.keys()].filter(w=>w.length<=2||counts.get(w)>3)
+  .sort((a,b)=>counts.get(b)-counts.get(a));
+ const abc='abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
+ const code=i=>(i<52?'':abc[Math.floor(i/52)-1])+abc[i%52];
+ if(words.length>52*53)throw Error('Too many desk identifiers');
+ const table=new Map(words.map((w,i)=>[w,code(i)]));
+ // Localized text has a different byte distribution. Keep it together.
+ if(body.includes('\x01'))throw Error('Unexpected text delimiter');
+ const labels=[],codeText=body.replace(/[a-zA-Z]+/g,w=>table.get(w)||w)
+  .replace(/[^\x00-\x7f]+/g,label=>{labels.push(label);return '\x01'});
+ return words.join(',')+'\n'+labels.join('\x01')+'\n'+codeText;
+}
 const viewAdapter=brief=>{
  const ordered=[firstEdits,intraEdits,navEdits,brief?briefEdits:null,...extraPatches(brief)];
- const layout=[firstEdits,navEdits,moneyEdits,intraEdits,stockLiveEdits,barEdits,marketLiveEdits,macroEdits,briefEdits,appearanceEdits,macroBarEdits,controlsEdits[1],watchEdits,macroTime,controlsEdits[0],polishEdits,surfaceEdits,macroSurfaceEdits];
+ const layout=[firstEdits,navEdits,moneyEdits,intraEdits,stockLiveEdits,barEdits,marketLiveEdits,styleEdits,macroEdits,briefEdits,appearanceEdits,macroBarEdits,controlsEdits[1],watchEdits,macroTime,controlsEdits[0],polishEdits,surfaceEdits,macroSurfaceEdits];
  const groups=[...new Set([...layout.filter(g=>ordered.includes(g)),...ordered])];
  const body=groups.map(group=>{
   if(group===null)return '';
@@ -3432,7 +3693,7 @@ const viewAdapter=brief=>{
   if(!fields.length||fields.some(t=>typeof t!=='string'||/[\x1e\x1f]/.test(t)))throw Error('Invalid desk tool fragment');
   return fields.join('\x1e');
  }).join('\x1f');
- return gzipSync(ordered.map(g=>groups.indexOf(g)).join(',')+'\n'+body,{level:9});
+ return gzipSync(ordered.map(g=>groups.indexOf(g)).join(',')+'\n'+encodeTools(body),{level:9,memLevel:6});
 };
 const toolBytes=[viewAdapter(false),viewAdapter(true)];
 const [plainAdapter,fullAdapter]=toolBytes.map(b=>({size:b.length,sha:sha(b)}));
