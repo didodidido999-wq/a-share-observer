@@ -2,7 +2,7 @@
   "schema_version": 1,
   "version": "cross-index-policy-research-v1.1",
   "kind": "scenario_research_not_scored_forecast",
-  "generated_at": "2026-12-31T16:57:23.024027+00:00",
+  "generated_at": "2026-12-31T17:09:07.771423+00:00",
   "data_date": "2026-12-31",
   "headline": "指数与市场宽度分化，暂不归为单边趋势",
   "scenario": "mixed",
@@ -839,7 +839,7 @@
     {
       "current_eligible": false,
       "freshness": "background_only",
-      "age_days": 47.6,
+      "age_days": 47.7,
       "evidence_id": "nbs-202611-early-materials-v1",
       "title": "11月上旬生产资料：多数品种旬环比回落",
       "kind": "statistic",
@@ -2033,7 +2033,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 37.6,
+      "age_days": 37.7,
       "evidence_id": "nbs-20261124-material-prices-v1",
       "title": "11月中旬流通领域生产资料价格",
       "kind": "statistic",
@@ -2459,7 +2459,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 34.6,
+      "age_days": 34.7,
       "evidence_id": "nbs-20261127-profits-v1",
       "title": "1—10月工业企业利润增长16.0%，行业分化明显",
       "kind": "statistic",
@@ -2867,7 +2867,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 31.6,
+      "age_days": 31.7,
       "evidence_id": "nbs-202611-pmi-v1",
       "title": "11月采购经理指数：生产恢复、新订单仍收缩",
       "kind": "statistic",
@@ -3906,7 +3906,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 27.6,
+      "age_days": 27.7,
       "evidence_id": "nbs-materials-202611late-v1",
       "title": "11月下旬重要生产资料价格",
       "kind": "statistic",
@@ -4520,7 +4520,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 22.6,
+      "age_days": 22.7,
       "evidence_id": "nbs-202611-cpi-v1",
       "title": "11月CPI同比上涨0.6%",
       "kind": "statistic",
@@ -4613,7 +4613,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 22.6,
+      "age_days": 22.7,
       "evidence_id": "nbs-202611-ppi-v1",
       "title": "11月PPI同比上涨5.3%、环比下降0.3%",
       "kind": "statistic",
@@ -5296,7 +5296,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 21.1,
+      "age_days": 21.2,
       "evidence_id": "bls-202611-us-cpi-v1",
       "title": "美国11月CPI环比下降0.1%，核心CPI环比上涨0.2%",
       "kind": "statistic",
@@ -6564,7 +6564,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 17.4,
+      "age_days": 17.5,
       "evidence_id": "mof-20261214-consumption-tax-v2",
       "title": "三部门调整部分消费税征收环节",
       "kind": "policy",
@@ -6608,7 +6608,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 17.6,
+      "age_days": 17.7,
       "evidence_id": "nbs-20261214-materials-stat-v1",
       "title": "12月上旬流通领域重要生产资料价格",
       "kind": "statistic",
@@ -6854,7 +6854,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 16.6,
+      "age_days": 16.7,
       "evidence_id": "nbs-20261215-70city-home-prices-stat-v1",
       "title": "11月一线新房与二手住宅价格方向不一",
       "kind": "statistic",
@@ -7109,7 +7109,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 16.7,
+      "age_days": 16.8,
       "evidence_id": "mfa-20261215-g20-first-session-v3",
       "title": "迈阿密G20第一阶段会议讲话",
       "kind": "official_commentary",
@@ -8009,7 +8009,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 7.6,
+      "age_days": 7.7,
       "evidence_id": "nbs-20261224-materials-v1",
       "title": "12月中旬生产资料价格：32种下降",
       "kind": "statistic",
@@ -8348,5 +8348,5 @@
       "sha256": "caf34b2cee929e22ea669d55008d57ae512a02010e56ebcaa15e04218d3ca91b"
     }
   ],
-  "input_digest": "e42a189fd7be6d0993507f0980bc4176d79971bc1dead22c83cb7df72749fa2c"
+  "input_digest": "38aa3aacb441295e92e35b644353e81f93a2498b894bad577d37a22fb11e45ee"
 }
