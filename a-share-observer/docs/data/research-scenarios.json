@@ -2,7 +2,7 @@
   "schema_version": 1,
   "version": "cross-index-policy-research-v1.1",
   "kind": "scenario_research_not_scored_forecast",
-  "generated_at": "2026-12-31T16:07:46.607280+00:00",
+  "generated_at": "2026-12-31T16:18:55.885645+00:00",
   "data_date": "2026-12-31",
   "headline": "指数与市场宽度分化，暂不归为单边趋势",
   "scenario": "mixed",
@@ -2711,7 +2711,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 35.6,
+      "age_days": 35.7,
       "evidence_id": "miit-20261126-next-gen-network-v1",
       "title": "三部门印发新一代通信网建设实施方案",
       "kind": "policy",
@@ -4775,7 +4775,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 22.5,
+      "age_days": 22.6,
       "evidence_id": "cfets-20261209-shibor-v1",
       "title": "12月9日隔夜Shibor报1.2520%",
       "kind": "statistic",
@@ -5089,7 +5089,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 21.5,
+      "age_days": 21.6,
       "evidence_id": "cfets-20261210-shibor-v1",
       "title": "12月10日隔夜Shibor维持1.2520%",
       "kind": "statistic",
@@ -5494,7 +5494,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 20.5,
+      "age_days": 20.6,
       "evidence_id": "cfets-20261211-shibor-v1",
       "title": "12月11日隔夜Shibor 1.2550%",
       "kind": "statistic",
@@ -8348,5 +8348,5 @@
       "sha256": "caf34b2cee929e22ea669d55008d57ae512a02010e56ebcaa15e04218d3ca91b"
     }
   ],
-  "input_digest": "06ef0ba8e5d94561ee20569ccc05b1461958770814f98adb59e8762b47a0a634"
+  "input_digest": "adbbd7bf37fe870eee4beac53f9806373c6045b7c0e1ee2c9ded513183bb7c2e"
 }
