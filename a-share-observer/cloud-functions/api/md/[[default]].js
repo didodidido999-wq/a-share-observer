@@ -1025,7 +1025,9 @@ function verifySnapshot(q){
  checkSnapshot(q?.schema===1&&q.kind==='intraday_snapshot'&&q.source==='Tencent Finance qt.gtimg.cn'&&q.ready===true&&
   /^20\d\d-\d\d-\d\d$/.test(q.date)&&slotNames.includes(q.scheduled_slot)&&/^20\d\d-\d\d-\d\d$/.test(q.formal_baseline)&&q.formal_baseline<q.date);
  const slot=stamp(q.date+'T'+q.scheduled_slot+':00+08:00'),begin=stamp(q.capture_started),end=stamp(q.capture_finished);
- checkSnapshot(![0,6].includes(new Date(slot+28800000).getUTCDay())&&begin>=slot&&begin<=slot+900000&&end>=begin&&end<=slot+1200000&&end<=Date.now()+5000);
+ // The 11:30 lunch-recess snapshot can be retrieved during the actual recess.
+ const lunch=q.scheduled_slot==='11:30',startLimit=slot+(lunch?5400000:900000),endLimit=slot+(lunch?5400000:1200000);
+ checkSnapshot(![0,6].includes(new Date(slot+28800000).getUTCDay())&&begin>=slot&&begin<=startLimit&&end>=begin&&end<=endLimit&&(!lunch||end<endLimit)&&end<=Date.now()+5000);
  checkSnapshot(Number.isInteger(q.expected)&&q.expected>=4500&&q.expected<=6500&&Array.isArray(q.rows)&&Array.isArray(q.missing)&&
    Array.isArray(q.batch_errors)&&q.received===q.rows.length&&q.received+q.missing.length===q.expected&&q.received>=.99*q.expected&&
    q.units?.price==='CNY'&&q.units?.pct==='percent vs source previous close'&&q.units?.source_volume_raw==='Tencent field 6, unconverted'&&q.units?.source_amount_raw==='Tencent field 37, unconverted');

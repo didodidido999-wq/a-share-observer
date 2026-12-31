@@ -1317,3 +1317,16 @@ test('stock and macro chart navigation use workspace or inline historical view, 
  const fn=Function('$','S','setTicker','view','pane',`let focus='',gdate='',until='2026-12-31';${macro};return popIndex`)(()=>bottom,i=>({i}),(...a)=>calls.push(['ticker',...a]),(...a)=>calls.push(['view',...a]),(...a)=>calls.push(['pane',...a]));
  fn(2,'2026-12-30');assert.deepEqual(calls,[['ticker',2,true],['view',false,true],['pane','chart']]);assert.equal(bottom.scrollTop,120);
 });
+
+test('lunch recovery accepts actual collection before the restart without widening other slots',async t=>{
+ const {put,a}=await intrafixture(t);
+ const later=(slot,time)=>{const q=sample(slot);q.capture_started=q.capture_finished=atCN(time);q.rows.forEach(r=>r.source_time=atCN(time));return q};
+ assert.equal((await put(later('11:15','11:35'))).status,422);
+ assert.equal((await put(later('11:30','13:00'))).status,422);
+ const q=later('11:30','11:53');
+ const res=await put(q);assert.equal(res.status,200);
+ const item=(await res.json()).item;assert.equal(item.slot,'11:30');assert.equal(item.end,atCN('11:53'));
+ assert.equal((await put(sample('11:15'))).status,409);
+ const newer=await put(sample('13:15'));assert.equal(newer.status,200);
+ assert.equal((await put(q)).status,409);
+})
