@@ -1253,3 +1253,67 @@ test('macro calendar uses the same four actions, remains independent of trading 
  assert.match(code,/x=>x.stop\(\)/);
  assert.match(deskSurface,/body\.watching #rail \.railtools\{display:none\}/);
 });
+
+test('history dropdown retains an observed live date and requesting it resumes latest quotes',async()=>{
+ const mod=source.replace(blobImport,mock)+'\nexport {extraPatches}';
+ const {extraPatches}=await import('data:text/javascript;base64,'+Buffer.from(mod).toString('base64'));
+ for(const edition of [false,true]){
+  const edits=extraPatches(edition).find(g=>g.some(([,to])=>to.includes('seenLiveDate=\'\'')));
+  assert.ok(edits);
+  const moveStart=edits.find(([from])=>from.startsWith('function moveTo(i,keep=false)'))[1];
+  const moveEnd=edits.find(([from])=>from.startsWith('if(idx===lastI)pause()'))[1].split('\n function date(')[0];
+  const dates=edits.find(([from])=>from==='let r=days[idx],hist0=!now()')[1];
+  const fixture=Function(`
+   let idx=2,lastI=1,start=0,marketFollow=true,frame=true,chosen=0,paused=0;
+   const day='2026-12-30',today='2026-12-31',days=[{d:'2026-12-29'},{d:day},{d:today}];
+   const state={page:0,sel:null,rankOffset:0,b:{sort:'rank5'},t:{sort:'rank5'},role:'all',panel5:'members'},member={chosen:false},st=()=>member;
+   let selectedMember=null;const intr=()=>idx>lastI&&frame,now=()=>idx>=lastI,pause=()=>paused++,gather=()=>{},step=(n,a,b)=>Math.max(a,Math.min(b,n));
+   const mdFeed={latestDay:()=>today,ready:false,suspend(){frame=false},choose(){chosen++;frame=true}},syncTape=()=>{days.length=2;if(frame&&marketFollow){days.push({d:today});idx=2}else idx=Math.min(idx,lastI)};
+   const location={reload(){throw Error('no reload during trading')}};
+   ${moveStart}
+    idx=step(i,start,lastI)
+    if(!keep)pause()
+    state.page=0;state.sel=null;selectedMember=null;st().page=0
+    state.rankOffset=0
+    if(!st().chosen)st().id=null
+    else if(st().id!=null)gather()
+    if(!now()){state.clip5=null;state.hold5=null;if(state.panel5==='waves')state.panel5='members'}
+    if(!now())for(let s of [state.b,state.t])if(['major','mgap','nFav'].includes(s.sort)){s.sort='rank5';s.dir=1}
+    if(!now()&&['major','fav5'].includes(state.role))state.role='all'
+    ${moveEnd}
+   function dates(){${dates}\nreturn {dateOptions,navEnd,hist0,idx,frame,chosen,marketFollow}}
+   return {moveTo,dates}
+  `)();
+  fixture.moveTo(1);let a=fixture.dates();assert.equal(a.idx,1);assert.equal(a.frame,false);assert.equal(a.marketFollow,false);
+  assert.deepEqual(a.dateOptions,[[0,'2026-12-29'],[1,'2026-12-30'],[2,'2026-12-31']]);assert.equal(a.navEnd,2);assert.equal(a.hist0,true);
+  fixture.moveTo(2);a=fixture.dates();assert.equal(a.idx,2);assert.equal(a.frame,true);assert.equal(a.chosen,1);assert.equal(a.hist0,false);
+  fixture.moveTo(0);fixture.moveTo(1);assert.equal(fixture.dates().frame,false);fixture.moveTo(2);assert.equal(fixture.dates().chosen,2);
+ }
+});
+
+test('stock and macro chart navigation use workspace or inline historical view, never a new dialog',async()=>{
+ const mod=source.replace(blobImport,mock)+'\nexport {extraPatches}';
+ const {extraPatches}=await import('data:text/javascript;base64,'+Buffer.from(mod).toString('base64'));
+ const groups=extraPatches(true),g=groups.find(g=>g.some(([f])=>f.startsWith('function workspace(n)')));
+ const workspace=g.find(([f])=>f.startsWith('function workspace(n)'))[1];
+ for (const isLive of [true,false]){
+  const seen=[];
+  const fn=Function('openFromMarket','drawStock','isLive',`
+   const legacyContext=null,now=()=>isLive,intr=()=>isLive,mdFeed={latestDay:()=> '2026-12-31'};
+   const state={kind:'b',bucket:''},st=()=>({id:null}),groups=[],qOf=()=>({k:'sh600000'}),tapeDB={classes:[]},activeOrigin=()=>null,document={querySelectorAll:()=>[]};
+   let selectedMember,focusPoint;
+   ${workspace}
+   document.querySelectorAll('[data-member]').forEach(r=>r.classList.toggle('rselmem',+r.dataset.member===n))
+   return drawStock()
+   }
+   return workspace
+  `)((...a)=>seen.push(['workspace',a[0]]),()=>seen.push(['inline']),isLive);
+  fn(1);assert.deepEqual(seen,isLive?[['workspace','sh600000']]:[['inline']]);
+ }
+ const markup=g.find(([f])=>f.includes('role="dialog" aria-label="个股日 K"'))[1];
+ assert.match(markup,/role="region"/);assert.doesNotMatch(markup,/rkshade|aria-modal/);
+ const macro=groups.find(g=>g.some(([f])=>f.startsWith('function popIndex(i,at=')))[0][1];
+ const calls=[],bottom={scrollTop:120};
+ const fn=Function('$','S','setTicker','view','pane',`let focus='',gdate='',until='2026-12-31';${macro};return popIndex`)(()=>bottom,i=>({i}),(...a)=>calls.push(['ticker',...a]),(...a)=>calls.push(['view',...a]),(...a)=>calls.push(['pane',...a]));
+ fn(2,'2026-12-30');assert.deepEqual(calls,[['ticker',2,true],['view',false,true],['pane','chart']]);assert.equal(bottom.scrollTop,120);
+});

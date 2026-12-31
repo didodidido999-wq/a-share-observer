@@ -2622,7 +2622,7 @@ const moneyEdits=[
 
 ;
 const macroEdits=[
- ["const macroHost=document.getElementById", "let macroQuotes=new Map(),pulsePending,pulseStamp=0,pulseClock=0\nconst localDate=()=>new Date(Date.now()+28800000).toISOString().slice(0,10)\nconst macroPoint=(k,d,live=true)=>{\n if(!live)return null\n const q=macroQuotes.get(k)\n if(!q||q.d>d||mdFeed.fixed)return null\n return q\n}\nfunction macroSeries(s,a,until,live){\n const q=macroPoint(s.k,until,live)\n if(!q||q.d<=(a.at(-1)?.[0]||''))return a\n const b=[q.d,q.o,q.h,q.l,q.c,100*(q.c/q.prev-1)]\n b.observed=q\n return a.concat([b])\n}\nfunction pulseActive(){return macroAllowed&&!document.hidden&&macroActive&&!mdFeed.fixed}\nfunction getPulse(){\n if(pulsePending)return pulsePending\n if(!pulseActive())return Promise.resolve()\n if(Date.now()-pulseStamp<55000){\n  clearTimeout(pulseClock);pulseClock=setTimeout(getPulse,90000-(Date.now()-pulseStamp));return Promise.resolve()\n }\n pulsePending=fetch('/api/md/index-pulse',{cache:'no-store',credentials:'same-origin',redirect:'error',signal:AbortSignal.timeout(13000)})\n .then(r=>{if(!r.ok)throw Error();return r.json()}).then(({rows})=>{\n  if(!Array.isArray(rows)||rows.length>100)throw Error()\n  const fresh=new Map()\n  for(const q of rows){\n   if(!Number.isFinite(Date.parse(q.at))||!(q.prev>0&&q.c>0)||!(q.l<=q.c&&q.c<=q.h)||!Number.isFinite(q.h)||!Number.isFinite(q.prev))continue\n   if((fresh.get(q.k)?.at||'')<=q.at)fresh.set(q.k,q)\n  }\n  macroQuotes=fresh\n }).catch(()=>{macroQuotes.clear()}).finally(()=>{\n  pulsePending=null;pulseStamp=Date.now()\n  if(macroActive)macroReady?.then(i=>i.refresh()).catch(()=>{})\n  document.querySelector('dialog.indexPop[open]')?.updateIndex?.()\n  clearTimeout(pulseClock);pulseClock=setTimeout(getPulse,90000)\n })\n return pulsePending\n}\ndocument.addEventListener('visibilitychange',()=>{if(!document.hidden)getPulse()})\nfunction indexDialog(s,a,live,focus){\n if(document.querySelector('dialog.indexPop[open]'))return\n const dlg=document.createElement('dialog')\n dlg.className='indexPop'\n dlg.setAttribute('aria-label',s.n+' · 行情')\n dlg.innerHTML=`<style>\n .indexPop{width:min(1120px,96vw);max-width:96vw;max-height:94dvh;padding:16px;border:1px solid var(--line);color:var(--ink);background:var(--pal-bg-ffffff,var(--bg));font:14px var(--font);font-variant-numeric:tabular-nums}\n .indexPop::backdrop{background:#0c23454f}\n .indexPop [data-top]{display:flex;align-items:center;gap:6px;flex-wrap:wrap}\n .indexPop [data-top] strong{font-size:17px;margin-right:auto}\n .indexPop button{padding:5px 9px;color:inherit;background:transparent;border:0;cursor:pointer}\n .indexPop button:hover,.indexPop button.on{color:var(--blue);background:var(--sky)}\n .indexPop [data-info]{min-height:30px;padding-top:8px;color:var(--sub);line-height:1.7}\n .indexPop canvas{display:block;width:100%;height:clamp(190px,56dvh,620px);touch-action:none;cursor:crosshair}\n @media(max-width:490px){.indexPop{padding:10px 8px}.indexPop [data-top] strong{width:100%}.indexPop button{padding:5px}}\n </style><div data-top><strong></strong><button data-kind=\"daily\">日 K</button><button data-kind=\"line\">走势</button><button data-ma>MA5</button><button data-n=\"10\">10 日</button><button data-n=\"20\">20 日</button><button data-n=\"0\">全部</button><button aria-label=\"关闭\" data-x>✕</button></div><div data-info></div><canvas aria-label=\"指数走势\"></canvas>`\n const el=k=>dlg.querySelector(k),canvas=el('canvas'),out=el('[data-info]')\n el('strong').textContent=s.n+'  '+s.k\n el('[data-kind=daily]').hidden=s.line\n let n=0,end=a.length,asLine=!!s.line,avg=!!optsChart.avg,point=null,drag=null,frame\n const mean=i=>i<4?null:a.slice(i-4,i+1).reduce((sum,b)=>sum+b[4],0)/5\n const clamp=(x,l,r)=>Math.max(l,Math.min(x,r))\n const bp=[31,48,49].includes(s.i)\n function render(){\n  if(!dlg.open)return\n  const {W,H,ln,ink,candle,rect,g}=painter(canvas)\n  if(!a.length){out.textContent='所选日期暂无数据';return}\n  const len=Math.min(a.length,n||a.length)\n  end=clamp(end,len,a.length)\n  const start=end-len,rows=a.slice(start,end)\n  canvas.dataset.count=String(len)\n  canvas.dataset.through=rows.at(-1)[0]\n  for(const b of dlg.querySelectorAll('button')){\n   if(b.hasAttribute('data-x'))continue\n   const active=b.hasAttribute('data-n')?+b.dataset.n===n:b.hasAttribute('data-ma')?avg:b.dataset.kind===(asLine?'line':'daily')\n   b.classList.toggle('on',active);b.setAttribute('aria-pressed',String(active))\n  }\n  let hi=Math.max(...rows.map(b=>asLine?b[4]:b[2]??b[4])),lo=Math.min(...rows.map(b=>asLine?b[4]:b[3]??b[4]))\n  if(avg)for(let i=Math.max(4,start);i<end;i++){const v=mean(i);hi=Math.max(hi,v);lo=Math.min(lo,v)}\n  const pad=(hi-lo)*.06||Math.max(Math.abs(hi)*.01,.01)\n  hi+=pad;lo-=pad\n  const L=5,R=Math.max(60,W-(hi>=10000?82:71)),T=15,B=H-30,gap=hi-lo\n  const dx=(R-L)/len,X=i=>L+(i+.5)*dx,Y=v=>T+(hi-v)*(B-T)/gap\n  frame={L,R,dx,len}\n  const at=point==null?rows.findIndex(b=>b[0]===focus):clamp(Math.floor((point.x-L)/dx),0,len-1)\n  const j=at<0?len-1:at,r=rows[j],t=r.observed\n  const change=bp?(t?(r[4]-t.prev)*100:start+j>0?(r[4]-a[start+j-1][4])*100:null):r[5]\n  const fmtChange=Number.isFinite(change)?bp?(change>0?'+':'')+change.toFixed(1)+' bp':pc(change):''\n  out.textContent=[r[0],t?t.time+' 当地':'',...['开','高','低',t?'现':'收'].map((v,i)=>r[i+1]==null?'':v+' '+r[i+1].toFixed(s.p)),fmtChange,avg&&start+j>=4?'MA5 '+mean(start+j).toFixed(s.p):''].filter(Boolean).join('　')\n  for(let j=0;j<=4;j++){const p=hi-gap*j/4,y=Y(p);ln(L,y,R,y,grid);ink(p.toFixed(s.p),R+5,y)}\n  g.save();g.beginPath();g.rect(L,T-4,R-L,B-T+8);g.clip()\n  rows.forEach((b,i)=>{\n   const x=X(i)\n   if(b.observed)g.globalAlpha=.72\n   if(!asLine&&b[1]!=null&&b[2]!=null&&b[3]!=null)candle([0,b[1],b[4],b[2],b[3]],x,Y,dx)\n   else if(asLine&&i)ln(X(i-1),Y(rows[i-1][4]),x,Y(b[4]),navy,1.65)\n   else ln(x-3,Y(b[4]),x+3,Y(b[4]),navy,2)\n   if(avg&&i&&i+start>=5)ln(X(i-1),Y(mean(start+i-1)),x,Y(mean(start+i)),gold,1.4)\n   g.globalAlpha=1\n  })\n  g.restore()\n  const skip=Math.max(1,Math.ceil(79/dx))\n  for(let i=0;i<rows.length;i+=skip)ink(rows[i][0].slice(5),clamp(X(i),22,R-19),H-12,muted,12,'center')\n  if(at>=0){\n   const x=X(j),y=clamp(point?.y??Y(r[4]),T,B)\n   ln(x,T,x,B,muted,1,[4,3]);ln(L,y,R,y,muted,1,[4,3])\n   rect(R,y-10,W-R,20,navy);ink((hi-(y-T)*gap/(B-T)).toFixed(s.p),R+5,y,'#fff')\n   const tx=clamp(x,44,Math.max(44,R-44))\n   rect(tx-43,H-23,86,22,navy);ink(r[0],tx,H-12,'#fff',12,'center')\n  }\n }\n dlg.onclick=e=>{\n  const b=e.target.closest('button')\n  if(e.target===dlg||b?.hasAttribute('data-x')){dlg.close();return}\n  if(!b)return\n  if(b.dataset.n!=null){n=+b.dataset.n;end=a.length}\n  else if(b.hasAttribute('data-ma'))avg=!avg\n  else asLine=b.dataset.kind==='line'\n  point=null;render()\n }\n dlg.onkeydown=e=>e.stopPropagation()\n canvas.onpointerdown=e=>{\n  if(e.button||!frame)return\n  drag={x:e.clientX,end};canvas.setPointerCapture(e.pointerId)\n }\n canvas.onpointerup=canvas.onpointercancel=()=>{drag=null}\n canvas.onpointermove=e=>{\n  const b=canvas.getBoundingClientRect()\n  point={x:e.clientX-b.left,y:e.clientY-b.top}\n  if(drag)end=drag.end+Math.round((drag.x-e.clientX)/frame.dx)\n  render()\n }\n canvas.onpointerleave=()=>{point=null;render()}\n canvas.onwheel=e=>{\n  e.preventDefault()\n  if(!frame)return\n  const {L,R,len}=frame,u=clamp((e.clientX-canvas.getBoundingClientRect().left-L)/(R-L),0,1)\n  const next=clamp(Math.round(len*(e.deltaY<0?.8:1.25)),Math.min(a.length,5),a.length)\n  end+=Math.round((next-len)*(1-u));n=next===a.length?0:next\n  render()\n }\n canvas.ondblclick=()=>{n=0;point=null;end=a.length;render()}\n dlg.updateIndex=()=>{\n  if(!live||mdFeed.fixed||!dlg.open)return\n  const next=macroSeries(s,s.v.filter(r=>r[0]<=localDate()),localDate(),true)\n  if(end===a.length)end=next.length\n  a=next;render()\n }\n const ro=new ResizeObserver(render)\n dlg.onclose=()=>{ro.disconnect();dlg.remove()}\n document.body.append(dlg);dlg.showModal();ro.observe(canvas);render()\n}\n\nconst macroHost=document.getElementById"],
+ ["const macroHost=document.getElementById", "let macroQuotes=new Map(),pulsePending,pulseStamp=0,pulseClock=0\nconst localDate=()=>new Date(Date.now()+28800000).toISOString().slice(0,10)\nconst macroPoint=(k,d,live=true)=>{\n if(!live)return null\n const q=macroQuotes.get(k)\n if(!q||q.d>d||mdFeed.fixed)return null\n return q\n}\nfunction macroSeries(s,a,until,live){\n const q=macroPoint(s.k,until,live)\n if(!q||q.d<=(a.at(-1)?.[0]||''))return a\n const b=[q.d,q.o,q.h,q.l,q.c,100*(q.c/q.prev-1)]\n b.observed=q\n return a.concat([b])\n}\nfunction pulseActive(){return macroAllowed&&!document.hidden&&macroActive&&!mdFeed.fixed}\nfunction getPulse(){\n if(pulsePending)return pulsePending\n if(!pulseActive())return Promise.resolve()\n if(Date.now()-pulseStamp<55000){\n  clearTimeout(pulseClock);pulseClock=setTimeout(getPulse,90000-(Date.now()-pulseStamp));return Promise.resolve()\n }\n pulsePending=fetch('/api/md/index-pulse',{cache:'no-store',credentials:'same-origin',redirect:'error',signal:AbortSignal.timeout(13000)})\n .then(r=>{if(!r.ok)throw Error();return r.json()}).then(({rows})=>{\n  if(!Array.isArray(rows)||rows.length>100)throw Error()\n  const fresh=new Map()\n  for(const q of rows){\n   if(!Number.isFinite(Date.parse(q.at))||!(q.prev>0&&q.c>0)||!(q.l<=q.c&&q.c<=q.h)||!Number.isFinite(q.h)||!Number.isFinite(q.prev))continue\n   if((fresh.get(q.k)?.at||'')<=q.at)fresh.set(q.k,q)\n  }\n  macroQuotes=fresh\n }).catch(()=>{macroQuotes.clear()}).finally(()=>{\n  pulsePending=null;pulseStamp=Date.now()\n  if(macroActive)macroReady?.then(i=>i.refresh()).catch(()=>{})\n  document.querySelector('dialog.indexPop[open]')?.updateIndex?.()\n  clearTimeout(pulseClock);pulseClock=setTimeout(getPulse,90000)\n })\n return pulsePending\n}\ndocument.addEventListener('visibilitychange',()=>{if(!document.hidden)getPulse()})\nconst macroHost=document.getElementById"],
  ["if(loaded||date||name)inst.open(date,name)", "if(loaded||date||name)inst.open(date,name)\n  getPulse()"],
  ["macroGeneration++;macroActive=false;queueMicrotask(mdFeed.resume);", "macroGeneration++;macroActive=false;queueMicrotask(()=>{mdFeed.flush();mdFeed.resume()});"],
  ["const {items,asof:latest,min}=db;", "const {items,min}=db;\nlet latest=db.asof;\nfunction refreshMacro(){\n if(!macroActive)return\n const h=until===latest,top=$('watch').scrollTop\n const d=[db.asof,...Array.from(macroQuotes.values(),q=>q.d),mdFeed.stamp()?.date||''].sort().at(-1)\n if(d>latest){latest=d;$('asof').max=d;if(h)until=d}\n if(!h)return\n memo='';header();sidebar();quote();lower();$('watch').scrollTop=top\n const stat=$('status').querySelector('.extra');if(stat)stat.textContent='　'+items.filter(q=>series(q.i).at(-1)?.observed).length+' 项更新 · 交易地时间'\n}\nfunction popIndex(i,at=''){\n const s=S(i),a=series(i),recent=until===latest&&(!at||at===until)\n indexDialog(s,at?a.filter(r=>r[0]<=at):a,recent,at)\n}"],
@@ -3236,7 +3236,16 @@ html[data-theme=soft] #picker .broadSet .wideError .widePair{border-color:var(--
  body #collection .watchFilter{height:34px}
 }
 html[data-theme=soft] :is(#picker button:is(.picked,.selected),.segments [aria-pressed=true],#rdesk button.sel){box-shadow:inset 0 -2px var(--blue)}
-html[data-theme=soft] :is(#picker .broadSet,#picker #lengthPicker) .broadField:not(.wideOn,.wideError) .widePair,html[data-theme=soft] :is(#rdesk .rq,#rail .railtools .search){background:var(--desk-input);border-color:#86868a}`+selectStyle;
+html[data-theme=soft] :is(#picker .broadSet,#picker #lengthPicker) .broadField:not(.wideOn,.wideError) .widePair,html[data-theme=soft] :is(#rdesk .rq,#rail .railtools .search){background:var(--desk-input);border-color:#86868a}
+#pool:has(>#rdesk #rkHost:not(:empty))>#rdesk>*:not(#rkHost){display:none!important}
+#pool:has(>#rdesk #rkHost:not(:empty))>:not(#rdesk){display:none!important}
+body:has(.rkInline #rReplayPlot){overflow:auto}
+#rdesk .rkInline{width:100%;background:var(--paper);padding:0}
+#rdesk .rkPage{width:auto;max-height:none;box-shadow:none;overflow:visible;border-radius:0;min-height:calc(100dvh - 72px)}
+#rdesk .rkPage #rKplot{height:calc(100dvh - 195px);min-height:340px}
+#rdesk .rkPage #rReplayPlot{height:100%;width:100%}
+@media(max-width:690px){#rdesk .rkPage #rKplot{height:60dvh}}
+`+selectStyle;
 const macroSurface=String.raw`:host([data-theme]){
  --ink:var(--ui-ink);--mid:var(--ui-mid);--soft:var(--ui-dim);--sky:var(--ui-pick);
  --paper:var(--ui-blank);--line:var(--ui-line);--grid:var(--ui-hair);--s:var(--ui-tool);--hi:var(--ui-tool);
@@ -3662,7 +3671,116 @@ const heatListA=`],
  ["${num(p.amt,1)}</td>`", "${skList()&&p.amt>0&&p.amt<.05?'<0.05':num(p.amt,1)}</td>`"],
  ["const heatListC=()=>['ten','twenty','cheap','exp','hpos','lpos','small','big','ipo','recent','hot','cold','trend','revive','div','earn'].map(", "const skRows=['ten','twenty','cheap','exp','hpos','lpos','small','big','ipo','recent','hot','cold','trend','revive','div','earn'],heatListC=()=>skRows.map("]
 ];
-const extraPatches=brief=>[watchEdits,stockLiveEdits,marketLiveEdits,moneyEdits,...(brief?[macroEdits,macroTime,macroSurfaceEdits]:[]),polishEdits,appearanceEdits,barEdits,...(brief?[macroBarEdits]:[]),...controlsEdits,styleEdits,surfaceEdits];
+
+const returnLiveEdits=[
+ [
+  " let pendingView=null,paintedFrame=null",
+  " let pendingView=null,paintedFrame=null,seenLiveDate=''"
+ ],
+ [
+  "current=data;releasePrior();warning='';redraw();paintedFrame=a.sha",
+  "current=data;seenLiveDate=a.date;releasePrior();warning='';redraw();paintedFrame=a.sha"
+ ],
+ [
+  "return {start,show,stamp,flush()",
+  "return {start,show,stamp,latestDay:()=>seenLiveDate>day&&seenLiveDate===china(now()).slice(0,10)?seenLiveDate:'',flush()"
+ ],
+ [
+  "let frameLive=null,liveRows=[]",
+  "let frameLive=null,liveRows=[],marketFollow=true"
+ ],
+ [
+  "const live=now()&&!clock&&deskMode!=='legacy'?mdFeed.data:null",
+  "const live=marketFollow&&now()&&!clock&&deskMode!=='legacy'?mdFeed.data:null"
+ ],
+ [
+  "function moveTo(i,keep=false){\n  if(i===lastI+1&&intr())return\n  mdFeed.suspend();syncTape()\n  if(!Number.isFinite(i))return",
+  "function moveTo(i,keep=false){\n  if(!Number.isFinite(i))return\n  const heldDay=mdFeed.latestDay()\n  if(i>lastI&&heldDay){\n   if(!keep)pause()\n   marketFollow=true\n   if(mdFeed.ready){location.reload();return}\n   if(intr())return\n   idx=lastI;state.sel=null;selectedMember=null;mdFeed.choose();syncTape();return\n  }\n  marketFollow=false;mdFeed.suspend();syncTape()"
+ ],
+ [
+  "if(idx===lastI)pause()\n }\n function date(",
+  "if(idx===lastI){pause();if(!mdFeed.latestDay()&&!keep){marketFollow=true;mdFeed.choose()}}\n }\n function date("
+ ],
+ [
+  "let r=days[idx],hist0=!now()",
+  "let r=days[idx],endDate=mdFeed.latestDay(),dateOptions=days.map((p,i)=>[i,p.d]).slice(start),navEnd=endDate?lastI+1:lastI,hist0=idx<navEnd\n  if(endDate&&!dateOptions.some(([,d])=>d===endDate))dateOptions.push([lastI+1,endDate])"
+ ],
+ [
+  "opts(days.map((p,i)=>[i,p.d]).slice(start).reverse(),idx)",
+  "opts(dateOptions.reverse(),idx)"
+ ],
+ [
+  "ti('下一交易日')+(now()?' disabled':'')",
+  "ti('下一交易日')+(idx>=navEnd?' disabled':'')"
+ ],
+ [
+  "case 'latest':moveTo(lastI);mdFeed.choose('');break",
+  "case 'latest':moveTo(mdFeed.latestDay()?lastI+1:lastI);break"
+ ],
+ [
+  "market&&RD.selected()<day",
+  "market&&RD.selected()<(mdFeed.latestDay()||day)"
+ ],
+ [
+  "if(RD.selected()<day){",
+  "if(RD.selected()<(mdFeed.latestDay()||day)){"
+ ],
+ [
+  "function workspace(n){\n  state.sel=n;selectedMember=n;state.chartEnd=0",
+  "function workspace(n){\n  if(!legacyContext&&now()&&(!mdFeed.latestDay()||intr())){\n   const q=qOf(n),g=st().id==null?null:groups[st().id],tier=state.kind==='b'?1:2,j=g?tapeDB.classes[tier].indexOf(g.name):-1\n   state.sel=null;selectedMember=n;focusPoint=activeOrigin()\n   return openFromMarket(q.k,state.bucket||j<0?'':tier+'_'+j,false)\n  }\n  state.sel=n;selectedMember=n;state.chartEnd=0"
+ ],
+ [
+  "<div class=\"rkshade\"><section class=\"rkPop\" role=\"dialog\" aria-label=\"个股日 K\" aria-modal=\"true\">",
+  "<div class=\"rkInline\"><section class=\"rkPop rkPage\" role=\"region\" aria-label=\"个股日 K\">"
+ ],
+ [
+  "ti('关闭日 K')",
+  "ti('返回大盘')"
+ ],
+ [
+  "'日 K 弹窗 '",
+  "'查看日 K '"
+ ],
+ [
+  "if(R6.hotStart&&d!==day)return R6.wait(R6.history(),()=>{date(d,direction,bucket);if(view===1)paint()})",
+  "if(R6.hotStart&&d!==day&&d!==mdFeed.latestDay())return R6.wait(R6.history(),()=>{date(d,direction,bucket);if(view===1)paint()})"
+ ],
+ [
+  "setup();moveTo(days.findIndex(q=>q.d===d));resetMember()",
+  "setup();moveTo(d===mdFeed.latestDay()?lastI+1:days.findIndex(q=>q.d===d));resetMember()"
+ ]
+];
+const inlineMacroEdits=[
+ [
+  "function popIndex(i,at=''){\n const s=S(i),a=series(i),recent=!pinnedMacro&&until===latest&&(!at||at===until)\n indexDialog(s,at?a.filter(r=>r[0]<=at):a,recent,at)\n}",
+  "function popIndex(i,at=''){\n if(!S(i))return\n const scroll=$('bottom').scrollTop\n setTicker(i,true);focus=at&&at<=until?at:'';gdate=focus\n view(false,true);pane('chart');$('bottom').scrollTop=scroll\n}"
+ ],
+ [
+  "until=d;gdate='';focus='';limit=0;baseDay='';expanded='';pday='';if(!series(id).length)setTicker(0);",
+  "until=d;gdate='';focus='';limit=0;baseDay='';expanded='';pday='';if(!pinnedMacro&&until===latest&&!mdFeed.follows)mdFeed.choose();if(!series(id).length)setTicker(0);"
+ ],
+ [
+  "macroDate!==mdFeed.stamp()?.date&&days.findIndex",
+  "macroDate!==mdFeed.latestDay()&&days.findIndex"
+ ],
+ [
+  "const dest=macroDate&&macroDate!==mdFeed.stamp()?.date?days.findIndex(v=>v.d===macroDate):lastI",
+  "const dest=macroDate&&macroDate!==mdFeed.latestDay()?days.findIndex(v=>v.d===macroDate):lastI"
+ ],
+ [
+  "contexts5.push({macro:!!macroDate,state,idx,bridge",
+  "contexts5.push({macro:!!macroDate,state,idx,marketFollow,bridge"
+ ],
+ [
+  "bridge=null;parked=null;focusPoint=null;deskMode='market';idx=dest;ms.y=0",
+  "bridge=null;parked=null;focusPoint=null;deskMode='market';idx=dest;ms.y=0;marketFollow=!macroDate||macroDate===mdFeed.latestDay()||macroDate===day&&!mdFeed.latestDay();if(marketFollow&&!mdFeed.data)mdFeed.choose()"
+ ],
+ [
+  ";({state,idx,bridge,parked,detailVisible,focusPoint,selectedMember,deskMode}=a)",
+  ";({state,idx,marketFollow,bridge,parked,detailVisible,focusPoint,selectedMember,deskMode}=a)"
+ ]
+];
+const extraPatches=brief=>[watchEdits,stockLiveEdits,marketLiveEdits,moneyEdits,...(brief?[macroEdits,macroTime,macroSurfaceEdits]:[]),polishEdits,appearanceEdits,barEdits,...(brief?[macroBarEdits]:[]),...controlsEdits,styleEdits,returnLiveEdits,...(brief?[inlineMacroEdits]:[]),surfaceEdits];
 // Adapter notes (kept out of the payload).
 // Within this document and snapshot only. Speculative reads never evict
 // a displayed group or change the state seen by market replay.
