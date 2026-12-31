@@ -2,7 +2,7 @@
   "schema_version": 1,
   "version": "cross-index-policy-research-v1.1",
   "kind": "scenario_research_not_scored_forecast",
-  "generated_at": "2026-12-31T17:20:36.845505+00:00",
+  "generated_at": "2026-12-31T17:32:07.341316+00:00",
   "data_date": "2026-12-31",
   "headline": "指数与市场宽度分化，暂不归为单边趋势",
   "scenario": "mixed",
@@ -722,7 +722,7 @@
     {
       "current_eligible": false,
       "freshness": "background_only",
-      "age_days": 48.3,
+      "age_days": 48.4,
       "evidence_id": "pbc-202610-financial-statistics-v1",
       "title": "10月金融统计：社融存量与货币增速",
       "kind": "statistic",
@@ -968,7 +968,7 @@
     {
       "current_eligible": false,
       "freshness": "background_only",
-      "age_days": 48.3,
+      "age_days": 48.4,
       "evidence_id": "pbc-20261116-outright-repo-plan-v1",
       "title": "11月16日买断式逆回购：已公告计划，结果待核验",
       "kind": "policy",
@@ -2207,7 +2207,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 37.3,
+      "age_days": 37.4,
       "evidence_id": "pbc-20261125-7d-repo-tender-plan-v1",
       "title": "央行预告11月25日5000亿元7天期逆回购",
       "kind": "policy",
@@ -3192,7 +3192,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 30.6,
+      "age_days": 30.7,
       "evidence_id": "margin-20261130-first-day-v2",
       "title": "融资保证金新规首日三所融资余额增加572.65亿元",
       "kind": "statistic",
@@ -4100,7 +4100,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 28.3,
+      "age_days": 28.4,
       "evidence_id": "pbc-20261204-outright-repo-plan-v1",
       "title": "央行预告12月4日开展8000亿元买断式逆回购",
       "kind": "policy",
@@ -5651,7 +5651,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 20.2,
+      "age_days": 20.3,
       "evidence_id": "pbc-20261211-cewc-implementation-v1",
       "title": "央行部署2027年货币政策及稳市工作",
       "kind": "policy",
@@ -5694,7 +5694,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 20.3,
+      "age_days": 20.4,
       "evidence_id": "pbc-amcm-20261211-payment-connect-plan-v1",
       "title": "跨境支付通（内地—澳门）拟于12月14日上线",
       "kind": "policy",
@@ -6383,7 +6383,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 17.3,
+      "age_days": 17.4,
       "evidence_id": "pbc-20261215-outright-repo-plan-v1",
       "title": "央行预告12月15日5000亿元买断式逆回购",
       "kind": "policy",
@@ -6452,7 +6452,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 17.3,
+      "age_days": 17.4,
       "evidence_id": "pbc-20261215-14d-repo-plan-v1",
       "title": "央行另预告12月15日4000亿元14天期逆回购",
       "kind": "policy",
@@ -8348,5 +8348,5 @@
       "sha256": "caf34b2cee929e22ea669d55008d57ae512a02010e56ebcaa15e04218d3ca91b"
     }
   ],
-  "input_digest": "55d9f8591561502af0c562f65b059b4361666f9bdd47fb59dc387bdc7d228378"
+  "input_digest": "b09bd81e2db2805d913b470838f8c4938999fd9b2423b85c13273c203aa045bd"
 }
