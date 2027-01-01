@@ -2,7 +2,7 @@
   "schema_version": 1,
   "version": "cross-index-policy-research-v1.1",
   "kind": "scenario_research_not_scored_forecast",
-  "generated_at": "2027-01-01T15:59:10.094200+00:00",
+  "generated_at": "2027-01-01T16:14:36.553902+00:00",
   "data_date": "2026-12-31",
   "headline": "指数与市场宽度分化，暂不归为单边趋势",
   "scenario": "mixed",
@@ -1676,7 +1676,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 42.2,
+      "age_days": 42.3,
       "evidence_id": "pbc-202610-financial-market-operations-v1",
       "title": "10月金融市场：银行间资金利率回落",
       "kind": "statistic",
@@ -2711,7 +2711,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 36.6,
+      "age_days": 36.7,
       "evidence_id": "miit-20261126-next-gen-network-v1",
       "title": "三部门印发新一代通信网建设实施方案",
       "kind": "policy",
@@ -3412,7 +3412,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 30.2,
+      "age_days": 30.3,
       "evidence_id": "pbc-202611-liquidity-tools-v1",
       "title": "央行公布11月各项工具流动性投放情况",
       "kind": "statistic",
@@ -4775,7 +4775,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 23.5,
+      "age_days": 23.6,
       "evidence_id": "cfets-20261209-shibor-v1",
       "title": "12月9日隔夜Shibor报1.2520%",
       "kind": "statistic",
@@ -5089,7 +5089,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 22.5,
+      "age_days": 22.6,
       "evidence_id": "cfets-20261210-shibor-v1",
       "title": "12月10日隔夜Shibor维持1.2520%",
       "kind": "statistic",
@@ -5239,7 +5239,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 22.2,
+      "age_days": 22.3,
       "evidence_id": "cewc-20261210-v1",
       "title": "中央经济工作会议部署2027年经济工作",
       "kind": "policy",
@@ -5494,7 +5494,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 21.5,
+      "age_days": 21.6,
       "evidence_id": "cfets-20261211-shibor-v1",
       "title": "12月11日隔夜Shibor 1.2550%",
       "kind": "statistic",
@@ -8348,5 +8348,5 @@
       "sha256": "caf34b2cee929e22ea669d55008d57ae512a02010e56ebcaa15e04218d3ca91b"
     }
   ],
-  "input_digest": "ff0c1e9f528b5eaf2ee5429dfb56536871c4431587024721092006b68c4b8a02"
+  "input_digest": "b258c0a208bda784acdc045da1530079747462259081513df84cdd08ef56f5d8"
 }
