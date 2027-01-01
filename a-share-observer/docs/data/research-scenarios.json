@@ -2,7 +2,7 @@
   "schema_version": 1,
   "version": "cross-index-policy-research-v1.1",
   "kind": "scenario_research_not_scored_forecast",
-  "generated_at": "2027-01-01T16:37:55.013327+00:00",
+  "generated_at": "2027-01-01T16:50:07.254436+00:00",
   "data_date": "2026-12-31",
   "headline": "指数与市场宽度分化，暂不归为单边趋势",
   "scenario": "mixed",
@@ -2114,7 +2114,7 @@
     {
       "current_eligible": true,
       "freshness": "current_review_window",
-      "age_days": 38.4,
+      "age_days": 38.5,
       "evidence_id": "pbc-20261124-hk-central-bank-bills-v1",
       "title": "人民银行在香港发行两期央票",
       "kind": "policy",
@@ -8348,5 +8348,5 @@
       "sha256": "caf34b2cee929e22ea669d55008d57ae512a02010e56ebcaa15e04218d3ca91b"
     }
   ],
-  "input_digest": "a1f1f225e3ae383b99fabc4661993f47d870324fccdb93f16fe19a4e6c6a24cd"
+  "input_digest": "7255b702ffcc23bdac7eabe4afe35dc53022e996f4ecc33631c154cf96145210"
 }
